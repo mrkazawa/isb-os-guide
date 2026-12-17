@@ -1,0 +1,6 @@
+/* Wide tables stay readable: smaller text, scroll inside their own box */
+.md-typeset table:not([class]) { font-size: .68rem; }
+.md-typeset table:not([class]) td { vertical-align: top; }
+.md-typeset .md-typeset__table { width: 100%; }
+.md-typeset .md-typeset__table table { display: table; width: 100%; }
+.md-grid { max-width: 1400px; }
