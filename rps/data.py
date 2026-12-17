@@ -95,7 +95,7 @@ ATURAN = [  # exact text and order as stored in CEdX
     "Dosen wajib menjalankan pembelajaran berbasis kepada RPS yang telah disampaikan kepada mahasiswa.",
     "Mahasiswa dengan nilai suatu tugas di bawah 70 (belum mencapai mastery) mendapat satu kesempatan perbaikan dalam dua minggu setelah umpan balik, dengan nilai maksimum 70.",
     "Mahasiswa yang memalsukan identitas, baik dalam presensi mata kuliah, pengerjaan tugas atau ujian, maka nilai mata kuliah tersebut dinyatakan batal (nilai mata kuliah = 0).",
-    "Penggunaan AI mengikuti AI Level pada setiap tugas. Setiap jawaban AI yang dipakai wajib diverifikasi dan dicatat di log belajar; bukti praktik harus berasal dari perintah yang benar-benar dijalankan mahasiswa.",
+    "Penggunaan AI mengikuti Pedoman Penggunaan Gen AI Universitas Ciputra (UC/GUI/REC/18) dan AI Level pada setiap tugas. Setiap laporan wajib memuat lampiran penggunaan AI dan hasil pendeteksi AI; konten teks hasil AI maksimal 30%, di atas itu laporan ditolak dan dapat direvisi dalam tenggang waktu dari dosen. Setiap jawaban AI yang dipakai wajib diverifikasi dan dicatat di log belajar; bukti praktik harus berasal dari perintah yang benar-benar dijalankan mahasiswa.",
     "Presensi dosen juga diberlakukan keterlambatan maksimum 15 menit sejak jadwal kuliah dimulai, sebagai tanda kehadirannya.",
     "Presensi mahasiswa hanya dibuka selama 15 menit sejak jadwal kuliah dimulai. Jika melebihi batas waktu tersebut, maka nama mahasiwa tidak bisa tercantum dalam presensi kehadiran.",
 ]
