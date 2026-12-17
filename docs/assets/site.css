@@ -1,8 +1,33 @@
-/* Wide tables stay readable: smaller text, scroll inside their own box */
+/* Tables: column widths come from their content (set per table by gen_site.py) */
 .md-typeset table:not([class]) { font-size: .68rem; }
 .md-typeset table:not([class]) td { vertical-align: top; }
 .md-typeset .md-typeset__table { width: 100%; }
 .md-typeset .md-typeset__table table { display: table; width: 100%; }
+.md-typeset .tw th { overflow-wrap: normal; }
+.md-typeset .tw th:nth-child(1) { width: var(--c1); } .md-typeset .tw td:nth-child(1) { white-space: var(--ws1, normal); }
+.md-typeset .tw th:nth-child(2) { width: var(--c2); } .md-typeset .tw td:nth-child(2) { white-space: var(--ws2, normal); }
+.md-typeset .tw th:nth-child(3) { width: var(--c3); } .md-typeset .tw td:nth-child(3) { white-space: var(--ws3, normal); }
+.md-typeset .tw th:nth-child(4) { width: var(--c4); } .md-typeset .tw td:nth-child(4) { white-space: var(--ws4, normal); }
+.md-typeset .tw th:nth-child(5) { width: var(--c5); } .md-typeset .tw td:nth-child(5) { white-space: var(--ws5, normal); }
+.md-typeset .tw th:nth-child(6) { width: var(--c6); } .md-typeset .tw td:nth-child(6) { white-space: var(--ws6, normal); }
+.md-typeset .tw th:nth-child(7) { width: var(--c7); } .md-typeset .tw td:nth-child(7) { white-space: var(--ws7, normal); }
+.md-typeset .tw th:nth-child(8) { width: var(--c8); } .md-typeset .tw td:nth-child(8) { white-space: var(--ws8, normal); }
+.md-typeset .tw th:nth-child(9) { width: var(--c9); } .md-typeset .tw td:nth-child(9) { white-space: var(--ws9, normal); }
+.md-typeset .tw th:nth-child(10) { width: var(--c10); } .md-typeset .tw td:nth-child(10) { white-space: var(--ws10, normal); }
+.md-typeset .tw th:nth-child(11) { width: var(--c11); } .md-typeset .tw td:nth-child(11) { white-space: var(--ws11, normal); }
+.md-typeset .tw th:nth-child(12) { width: var(--c12); } .md-typeset .tw td:nth-child(12) { white-space: var(--ws12, normal); }
+.md-typeset .tw th:nth-child(13) { width: var(--c13); } .md-typeset .tw td:nth-child(13) { white-space: var(--ws13, normal); }
+.md-typeset .tw th:nth-child(14) { width: var(--c14); } .md-typeset .tw td:nth-child(14) { white-space: var(--ws14, normal); }
+.md-typeset .tw th:nth-child(15) { width: var(--c15); } .md-typeset .tw td:nth-child(15) { white-space: var(--ws15, normal); }
+.md-typeset .tw th:nth-child(16) { width: var(--c16); } .md-typeset .tw td:nth-child(16) { white-space: var(--ws16, normal); }
+.md-typeset .tw th:nth-child(17) { width: var(--c17); } .md-typeset .tw td:nth-child(17) { white-space: var(--ws17, normal); }
+.md-typeset .tw th:nth-child(18) { width: var(--c18); } .md-typeset .tw td:nth-child(18) { white-space: var(--ws18, normal); }
+.md-typeset .tw th:nth-child(19) { width: var(--c19); } .md-typeset .tw td:nth-child(19) { white-space: var(--ws19, normal); }
+
+/* Notes and callouts: one even border, no coloured side stripe */
+.md-typeset .admonition, .md-typeset details {
+  border: 1px solid var(--neut-line); border-radius: .4rem; box-shadow: none;
+}
 .md-grid { max-width: 1400px; }
 
 /* ------------------------------------------------------------------ colour roles
@@ -48,23 +73,12 @@
 .md-typeset .lbl.ind.c2 { background: var(--cpl2-soft); color: var(--cpl2-ink); border-color: var(--cpl2); }
 .md-typeset .lbl.ind.c9 { background: var(--cpl9-soft); color: var(--cpl9-ink); border-color: var(--cpl9); }
 .md-typeset .lbl.sub    { background: var(--cpmk-soft); color: var(--cpmk-ink); border-color: var(--cpmk); }
-/* criterion: neutral with the stripe of the CPL it measures */
-.md-typeset .lbl.krit { background: var(--neut); color: var(--neut-ink); border-left: .32em solid; padding-left: .4em; }
-.md-typeset .lbl.krit.c3 { border-left-color: var(--cpl3-viz); }
-.md-typeset .lbl.krit.c2 { border-left-color: var(--cpl2-viz); }
-.md-typeset .lbl.krit.c9 { border-left-color: var(--cpl9-viz); }
 /* neutral tags */
 .md-typeset .lbl.wk, .md-typeset .lbl.ref, .md-typeset .lbl.kind { background: transparent; color: var(--md-default-fg-color--light); border-color: var(--neut-line); font-weight: 600; }
 .md-typeset .lbl.mode-d { background: var(--daring); color: var(--cpl3-ink); border-color: var(--cpl3-viz); font-weight: 600; }
 .md-typeset .lbl.mode-l { background: var(--neut); color: var(--neut-ink); font-weight: 600; }
 /* ordered scales */
-.md-typeset .lbl.bloom { background: var(--neut); color: var(--neut-ink); padding-left: .6em; }
-.md-typeset .lbl.bloom.b2 { box-shadow: inset .3em 0 0 #9aa5b4; }
-.md-typeset .lbl.bloom.b3 { box-shadow: inset .3em 0 0 #5f6b7c; }
-.md-typeset .lbl.bloom.b4 { box-shadow: inset .3em 0 0 #2f3846; }
-[data-md-color-scheme="slate"] .md-typeset .lbl.bloom.b2 { box-shadow: inset .3em 0 0 #5f6b7c; }
-[data-md-color-scheme="slate"] .md-typeset .lbl.bloom.b3 { box-shadow: inset .3em 0 0 #9aa5b4; }
-[data-md-color-scheme="slate"] .md-typeset .lbl.bloom.b4 { box-shadow: inset .3em 0 0 #e5e7eb; }
+.md-typeset .lbl.bloom { background: var(--neut); color: var(--neut-ink); border-color: var(--neut-line); }
 .md-typeset .lbl.ai    { background: var(--neut); color: var(--neut-ink); border-color: var(--neut-line); }
 .md-typeset .lbl.ai.a1 { background: #fde2e2; color: #8f1d1e; border-color: #dc3c3d; }
 .md-typeset .lbl.ai.a2 { background: #fdf0d2; color: #6e4a00; border-color: #d28e05; }
@@ -95,9 +109,9 @@ svg.viz .ts { font-size: 12px; fill: var(--viz-text2); paint-order: stroke; stro
 svg.viz .tm { font-size: 11px; font-weight: 700; fill: #fff; }
 svg.viz .lk { opacity: .35; transition: opacity .15s; }
 svg.viz .lk:hover { opacity: .8; }
-svg.viz .lk.c3, svg.viz .nd.c3, svg.viz .dot.c3, svg.viz .rowstripe.c3 { fill: var(--cpl3-viz); }
-svg.viz .lk.c2, svg.viz .nd.c2, svg.viz .dot.c2, svg.viz .rowstripe.c2 { fill: var(--cpl2-viz); }
-svg.viz .lk.c9, svg.viz .nd.c9, svg.viz .dot.c9, svg.viz .rowstripe.c9 { fill: var(--cpl9-viz); }
+svg.viz .lk.c3, svg.viz .nd.c3, svg.viz .dot.c3 { fill: var(--cpl3-viz); }
+svg.viz .lk.c2, svg.viz .nd.c2, svg.viz .dot.c2 { fill: var(--cpl2-viz); }
+svg.viz .lk.c9, svg.viz .nd.c9, svg.viz .dot.c9 { fill: var(--cpl9-viz); }
 svg.viz .lk.cpmk, svg.viz .nd.cpmk { fill: var(--cpmk-viz); }
 svg.viz .nd.task { fill: var(--task-viz); }
 svg.viz .nd.neut, svg.viz .lk.neut { fill: var(--viz-text2); }

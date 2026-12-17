@@ -11,6 +11,8 @@ Isi kartu:
 
 ## Contoh kartu
 
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:25.4%;--c3:22.0%;--c4:33.4%;--c5:19.3%;" markdown="1">
+
 | Usaha | Peran pengguna | Aplikasi | Beban kerja | Data sensitif |
 |---|---|---|---|---|
 | Toko bangunan | Pemilik, kasir, staf gudang, akuntan | POS kasir, stok gudang, laporan penjualan | Transaksi kasir pendek dan sering; laporan harian berat; backup malam | Harga beli dan laba |
@@ -20,7 +22,11 @@ Isi kartu:
 | Distributor makanan | Sales, gudang, keuangan, manajer | ERP pesanan, gudang, piutang | Input pesanan sales pagi; rekap piutang; sinkron cabang | Piutang dan harga khusus pelanggan |
 | Hotel kecil | Resepsionis, housekeeping, keuangan, manajer | Reservasi, kamar, tagihan | Check-in sore; laporan okupansi malam; backup | Data tamu (KTP) dan tagihan |
 
+</div>
+
 ## Kasus dipakai di setiap tugas
+
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;" markdown="1">
 
 | Tugas | Yang dianalisis dari kasus |
 |---|---|
@@ -28,3 +34,5 @@ Isi kartu:
 | [<span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>](tugas/afl-2.md) | Proses aplikasi, job mix, data bersama (stok/antrean), kebijakan beban kerja |
 | [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md) | Kebutuhan RAM dan disk, backup, hak akses per peran |
 | [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md) | Insiden pada server kasus: keluhan staf → akar masalah → perbaikan → dampak |
+
+</div>

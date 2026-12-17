@@ -114,9 +114,8 @@ def timeline(rows, weeks, caption="", width=1000):
             out.append(f'<line class="sep" x1="8" x2="{width - 10}" y1="{y - 4}" y2="{y - 4}"/>')
         prev = r["group"]
         cy = y + rh / 2
-        out.append(f'<rect class="rowstripe {r["cls"]}" x="8" y="{y + 4}" width="4" height="{rh - 8}" rx="2"/>'
-                   f'<text class="tl" x="18" y="{cy + 4:.1f}">{escape(r["label"])}</text>'
-                   f'<text class="ts" x="62" y="{cy + 4:.1f}">{escape(r["sub"])}</text>')
+        out.append(f'<text class="tl" x="10" y="{cy + 4:.1f}">{escape(r["label"])}</text>'
+                   f'<text class="ts" x="74" y="{cy + 4:.1f}">{escape(r["sub"])}</text>')
         out.append(f'<line class="grid" x1="{left}" x2="{width - 10}" y1="{cy:.1f}" y2="{cy:.1f}"/>')
         for i, w in enumerate(weeks):
             c = r["cells"].get(w["wk"])

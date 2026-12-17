@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate the Markdown pages in docs/ from the RPS sources in rps/.
 Run from the repo root:  python tools/gen_site.py"""
-import os, sys
+import html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "rps"))
@@ -69,9 +69,16 @@ def L_task(m, link=None):
     return f"[{s}]({link}{BRIEFS[m['task']]['slug']}.md)" if link is not None else s
 
 
-def L_krit(k):
+def L_krit(k, w=False):
+    """A rubric criterion is shown as the indicator it measures plus its short name."""
     m, c = CRIT[k]
-    return lbl(f"krit c{cpl_of(c['ind'])}", k, c["aspek"])
+    return lbl(f"ind c{cpl_of(c['ind'])}", f"CPL-{c['ind']}", IND_ID[c["ind"]]) + f" {c['nama']}" + (f" {c['w']}%" if w else "")
+
+
+def L_kind_ind(k):
+    """Compact: only the indicator label, criterion name in the tooltip."""
+    m, c = CRIT[k]
+    return lbl(f"ind c{cpl_of(c['ind'])}", f"CPL-{c['ind']}", f"{c['nama']}: {IND_ID[c['ind']]}")
 
 
 def L_wk(n):
@@ -105,7 +112,7 @@ def legend():
         (L_cpmk(), "Capaian Pembelajaran Mata Kuliah (CPMK)."),
         (lbl("sub", "CPMK-1.1") + lbl("sub", "CPMK-1.4"), "Sub-CPMK: turunan CPMK-1, satu per modul."),
         (L_task(MODULES[0]) + L_task(MODULES[3]), "Tugas. AFL = assessment for learning, ALP = asesmen akhir."),
-        (L_krit("K1a") + L_krit("K1c") + L_krit("K3c"), "Kriteria rubrik. Garis kiri = warna CPL yang diukurnya."),
+        (L_ind("3.1") + " Penjelasan konsep SO", "Kriteria rubrik: label indikator yang diukurnya, diikuti nama kriteria."),
         (L_bloom(2) + L_bloom(4), "Level proses kognitif Sub-CPMK."),
         (L_ai(1) + L_ai(2) + L_ai(3), "Level penggunaan AI (Pedoman Gen AI UC)."),
         (L_wk(9) + L_mode("D"), "Minggu dan mode kuliah."),
@@ -118,10 +125,33 @@ def cell(s):
     return str(s).replace("|", "\\|").replace("\n", " ")
 
 
+def vis(s):
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", str(s))
+    s = re.sub(r"<br\s*/?>", "\n", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return html.unescape(s.replace("**", "").replace("`", ""))
+
+
+def col_widths(head, rows):
+    """Per column: short content (dates, labels, numbers) shrinks to fit on one line;
+    long-text columns share the remaining width by how much text they hold."""
+    spec = []
+    for j in range(len(head)):
+        cells = [str(r[j]) for r in rows]
+        mx = max([len(x) for c in cells for x in vis(c).split("\n")] + [0])
+        avg = sum(len(vis(c)) for c in cells) / max(len(cells), 1)
+        spec.append(None if mx <= 26 else avg)
+    tot = sum(a ** .75 for a in spec if a)
+    return [f"{a ** .75 / tot * 100:.1f}%" if a else "1%" for a in spec], [a is None for a in spec]
+
+
 def table(head, rows):
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
     out += ["| " + " | ".join(cell(x) for x in r) + " |" for r in rows]
-    return "\n".join(out)
+    ws, nowrap = col_widths(head, rows)
+    style = "".join(f"--c{i}:{w};" + (f"--ws{i}:nowrap;" if n else "") for i, (w, n) in enumerate(zip(ws, nowrap), 1))
+    cls = "tw wide" if len(head) >= 4 else "tw"
+    return f'<div class="{cls}" style="{style}" markdown="1">\n\n' + "\n".join(out) + "\n\n</div>"
 
 
 def indent(s, n=4):
@@ -158,7 +188,7 @@ def overview_sankey():
         for c in m["criteria"]:
             v = bobot(m) * c["w"] / 100
             links.append(dict(s=nid, t="i" + c["ind"], v=v, cls=f"c{cpl_of(c['ind'])}",
-                              tip=f"{m['nama']} {c['id']} ({c['w']}% tugas) → CPL-{c['ind']} {IND_SHORT[c['ind']]}: {v:g}% nilai akhir"))
+                              tip=f"{m['nama']}, kriteria {c['nama']} ({c['w']}% tugas) → CPL-{c['ind']} {IND_SHORT[c['ind']]}: {v:g}% nilai akhir"))
     for i in IND_ORDER:
         n = cpl_of(i)
         nodes["i" + i] = dict(label=f"CPL-{i}", sub=f"{IND_SHORT[i]} · {INDV[i]:g}%", cls=f"c{n}", tip=IND_ID[i])
@@ -175,24 +205,18 @@ def task_sankey(m):
     b = BRIEFS[m["task"]]
     acts = [a for a in b["aktivitas"] if a["links"]]
     nodes, links = {}, []
-    cols = [[], [c["id"] for c in m["criteria"]], []]
+    cols = [[], [c["id"] for c in m["criteria"]]]
     for j, a in enumerate(acts):
         nid = f"a{j}"
         cols[0].append(nid)
         nodes[nid] = dict(label=f"Mg {a['wk']} · {a['kode']}", sub=short(a["judul"], 38), cls="neut", tip=f"{a['judul']}: {a['tujuan']}")
         for k, why in a["links"].items():
-            links.append(dict(s=nid, t=k, v=1, cls=f"c{cpl_of(CRIT[k][1]['ind'])}", tip=f"{a['kode']} → {k}: {why}"))
+            links.append(dict(s=nid, t=k, v=1, cls=f"c{cpl_of(CRIT[k][1]['ind'])}", tip=f"{a['kode']} → {CRIT[k][1]['nama']}: {why}"))
     for c in m["criteria"]:
         n = cpl_of(c["ind"])
-        cnt = sum(1 for a in acts if c["id"] in a["links"])
-        nodes[c["id"]] = dict(label=f"{c['id']} · {c['w']}%", sub=short(c["aspek"], 40), cls=f"c{n}", tip=c["aspek"])
-        if "i" + c["ind"] not in cols[2]:
-            cols[2].append("i" + c["ind"])
-            nodes["i" + c["ind"]] = dict(label=f"CPL-{c['ind']}", sub=IND_SHORT[c["ind"]], cls=f"c{n}", tip=IND_ID[c["ind"]])
-        links.append(dict(s=c["id"], t="i" + c["ind"], v=cnt, cls=f"c{n}",
-                          tip=f"{c['id']} mengukur CPL-{c['ind']} {IND_ID[c['ind']]}; dilatih {cnt} aktivitas"))
-    return sankey(cols, nodes, links, width=1000, unit=30, gap=12, left=270, right=210, node_w=12,
-                  caption=f"Aktivitas minggu belajar → kriteria rubrik {m['nama']} → indikator CPL. Setiap pita adalah satu tautan "
+        nodes[c["id"]] = dict(label=f"CPL-{c['ind']} · {c['nama']}", sub=f"{c['w']}% tugas · {IND_SHORT[c['ind']]}", cls=f"c{n}", tip=c["aspek"])
+    return sankey(cols, nodes, links, width=1000, unit=30, gap=12, left=270, right=300, node_w=12,
+                  caption=f"Aktivitas minggu belajar → kriteria rubrik {m['nama']}, masing-masing dengan indikator CPL yang diukurnya. Setiap pita adalah satu tautan "
                           "aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya.")
 
 
@@ -203,12 +227,12 @@ def week_timeline():
         cells = {}
         for w in WEEKS:
             if w.get("assess") and w["mod"] == m["no"]:
-                cells[w["wk"]] = ("A", 0, f"{k} dinilai di {m['nama']}, minggu {w['wk']}")
+                cells[w["wk"]] = ("A", 0, f"{c['nama']} dinilai di {m['nama']}, minggu {w['wk']}")
             else:
                 hit = [a["kode"] for a in acts if a["wk"] == w["wk"] and k in a["links"]]
                 if hit:
-                    cells[w["wk"]] = ("L", len(hit), f"{k} · minggu {w['wk']}: {', '.join(hit)}")
-        rows.append(dict(id=k, label=k, sub=f"CPL-{c['ind']} {IND_SHORT[c['ind']]}", cls=f"c{cpl_of(c['ind'])}", group=m["nama"], cells=cells))
+                    cells[w["wk"]] = ("L", len(hit), f"{c['nama']} · minggu {w['wk']}: {', '.join(hit)}")
+        rows.append(dict(id=k, label=f"CPL-{c['ind']}", sub=c["nama"], cls=f"c{cpl_of(c['ind'])}", group=m["nama"], cells=cells))
     weeks = [dict(wk=w["wk"], daring=w["mode"] == "D", mod=w["mod"]) for w in WEEKS]
     return timeline(rows, weeks, caption="Kapan setiap kriteria dilatih (lingkaran, warna = CPL yang diukur) dan dinilai (belah ketupat). "
                                          "Setiap kriteria dilatih beberapa kali sebelum minggu asesmennya. Arahkan kursor ke titik untuk melihat aktivitasnya.")
@@ -260,9 +284,10 @@ for k in CPL_ORDER:
     kw, txt = CPL[k]
     for i in [i for i in IND_ORDER if IND[i][0] == k]:
         cpl_rows.append([f"{L_cpl(k)} {kw}", txt, L_ind(i, True)])
-mod_rows = [[L_sub(m), f"Minggu {m['weeks'][0]}–{m['weeks'][1]}", L_bloom(m["level"]), m["sub"],
-             f"{L_task(m, 'tugas/')}<br>{m['task_full'].replace('Assessment', 'Assesment')}<br>**{bobot(m):.2f}%**",
-             "<br>".join("- " + x.strip() for x in m["luaran"].split(";")), m["strategi"], "IT Infrastructure", m["pengetahuan"]] for m in MODULES]
+mod_rows = [[f"{L_sub(m)}<br>Minggu {m['weeks'][0]}–{m['weeks'][1]}<br>{L_bloom(m['level'])}", m["sub"],
+             f"{L_task(m, 'tugas/')} **{bobot(m):.2f}%**<br>{m['task_full'].replace('Assessment', 'Assesment')}",
+             "<br>".join("• " + x.strip() for x in m["luaran"].split(";")),
+             f"{m['strategi']}<br>*Dimensi pengetahuan:* {m['pengetahuan']}"] for m in MODULES]
 ref_rows = [[lbl("ref", r), "Utama" if g == "Utama" else "Pendukung", t] for g, r, t in REFERENSI]
 akt = "\n\n".join(f"{L_sub(MODULES[n - 1])} {L_task(MODULES[n - 1])}\n\n" + "\n".join(f"- {a}" for a in AKT[n]) for n in AKT)
 page("rps.md", f"""
@@ -297,7 +322,9 @@ Isi halaman ini sama dengan yang tersimpan di CEdX (17 Desember 2026, status **R
 
 ## Modul dan Sub-CPMK
 
-{table(["Sub-CPMK", "Minggu", "Proses kognitif", "Rumusan", "Tugas dan bobot", "Luaran tugas", "Strategi", "Materi", "Dimensi pengetahuan"], mod_rows)}
+Bahan kajian semua modul: IT Infrastructure.
+
+{table(["Sub-CPMK, minggu, level", "Rumusan Sub-CPMK", "Tugas dan bobot", "Luaran tugas", "Strategi dan dimensi pengetahuan"], mod_rows)}
 
 ## Aktivitas pembelajaran per modul
 
@@ -321,14 +348,14 @@ def acts_in_week(w):
 
 def link_line(k, why):
     i = CRIT[k][1]["ind"]
-    return f"{L_krit(k)} {L_ind(i)} {why}"
+    return f"{L_krit(k)}: {why}"
 
 
 over = []
 for w in WEEKS:
     m = MODULES[w["mod"] - 1]
     over.append([f"[{w['wk']}](#minggu-{w['wk']})", L_mode(w["mode"]), L_sub(m), w["topik"],
-                 f"Asesmen {L_task(m, 'tugas/')}" if w.get("assess") else " ".join(L_krit(k) for k in w["builds"])])
+                 f"Asesmen {L_task(m, 'tugas/')}" if w.get("assess") else " ".join(L_kind_ind(k) for k in w["builds"])])
 det = []
 for w in WEEKS:
     m = MODULES[w["mod"] - 1]
@@ -427,7 +454,7 @@ for m in MODULES:
                ["Luaran (CEdX)", "; ".join(x.strip() for x in m["luaran"].split(";"))]])
     learn = [a for a in b["aktivitas"] if a["links"]]
     kait = table(["Indikator CPL", "Kriteria (bobot)", "Mengapa kriteria ini mengukur indikator", "Bukti yang dinilai", "Dilatih di"],
-                 [[f"{L_ind(c['ind'])} {IND_ID[c['ind']]}<br>bagian dari {L_cpl(cpl_of(c['ind']))}", f"{L_krit(c['id'])} **{c['w']}%** {c['aspek']}",
+                 [[f"{L_ind(c['ind'])}<br>{IND_ID[c['ind']]}", f"**{c['nama']}** ({c['w']}%)<br>{c['aspek']}",
                    b["kaitan"][c["id"]]["alasan"], b["kaitan"][c["id"]]["bukti"],
                    "<br>".join(f"{L_wk(a['wk'])} {a['kode']}" for a in learn if c["id"] in a["links"])] for c in m["criteria"]])
     acts = []
@@ -450,13 +477,13 @@ for m in MODULES:
 """)
     act_tbl = table(["Minggu", "Aktivitas", "Jenis", "Melatih"],
                     [[L_wk(a["wk"]), f"{a['kode']}: {a['judul']}", L_kind(a["kind"]),
-                      " ".join(f"{L_krit(k)}{L_ind(CRIT[k][1]['ind'])}" for k in a["links"]) or "bagian asesmen"] for a in b["aktivitas"]])
+                      "<br>".join(L_krit(k) for k in a["links"]) or "bagian asesmen"] for a in b["aktivitas"]])
     extra = ""
     if "metode" in b:
         extra = ("\n## Metode penanganan insiden\n\n" + " → ".join(f"**{x}**" for x in b["metode"]) +
                  "\n\n" + table(["Keluhan (contoh)", "Sumber daya", "Ukur dengan", "Mekanisme SO"], b["insiden"]) + "\n")
     rub = "\n\n".join(
-        f"### {L_krit(c['id'])} {L_ind(c['ind'])} {IND_ID[c['ind']]} · {c['w']}%\n\n{c['aspek']}\n\n" +
+        f"### {L_ind(c['ind'])} {c['nama']} · {c['w']}%\n\nMengukur indikator {L_ind(c['ind'], True)}. {c['aspek']}.\n\n" +
         table(["Nilai", "Deskripsi"], [[f"{L_band('D')} 45–54,99", c["D"]], [f"{L_band('C')} 55–69,99", c["C"]],
                                        [f"{L_band('B')} **70–84,99 (mastery)**", f"**{c['B']}**"], [f"{L_band('A')} 85–100", c["A"]]])
         for c in m["criteria"])
@@ -562,20 +589,20 @@ Isi kartu:
 
 # ------------------------------------------------------------------ alignment
 chain = [[f"{L_sub(m)} {CPMK_PARTS[m['part']]}", f"{L_bloom(m['level'])} {m['sub']}", L_task(m, "tugas/"),
-          "<br>".join(f"{L_krit(c['id'])} {L_ind(c['ind'])} {c['w']}%" for c in m["criteria"])] for m in MODULES]
+          "<br>".join(L_krit(c["id"], True) for c in m["criteria"])] for m in MODULES]
 ind_rows = [[f"{L_ind(i)} {IND_ID[i]}", L_cpl(cpl_of(i))] +
             [f"{bobot(m) * c['w'] / 100:g}%" if (c := next((c for c in m['criteria'] if c['ind'] == i), None)) else "–" for m in MODULES] +
             [f"**{INDV[i]:g}%**"] for i in IND_ORDER]
 grid = []
 for cid, (m, c) in CRIT.items():
-    r = [L_krit(cid), L_ind(c["ind"])]
+    r = [L_ind(c["ind"]), c["nama"]]
     for w in WEEKS:
         r.append("**A**" if w.get("assess") and w["mod"] == m["no"] else ("L" if cid in w["builds"] else ""))
     grid.append(r)
 act_rows = [[L_wk(a["wk"]), L_task(m, "tugas/"), f"{a['kode']}: {a['judul']}",
-             "<br>".join(f"{L_krit(k)} → {L_ind(CRIT[k][1]['ind'], True)}" for k in a["links"]) or "bagian asesmen"]
+             "<br>".join(L_krit(k) for k in a["links"]) or "bagian asesmen"]
             for m in MODULES for a in BRIEFS[m["task"]]["aktivitas"]]
-grid_tbl = table(["Kriteria", "Indikator"] + [str(w["wk"]) for w in WEEKS], grid)
+grid_tbl = table(["Indikator", "Kriteria"] + [str(w["wk"]) for w in WEEKS], grid)
 page("keselarasan.md", f"""
 # Keselarasan OBE
 
@@ -587,7 +614,7 @@ Alur dari capaian lulusan sampai kegiatan mingguan. Semua diagram dan tabel dibu
 
 {overview_sankey()}
 
-{table(["Sub-CPMK dan bagian CPMK", "Rumusan", "Tugas", "Kriteria, indikator, bobot dalam tugas"], chain)}
+{table(["Sub-CPMK dan bagian CPMK", "Rumusan", "Tugas", "Kriteria (indikator, bobot dalam tugas)"], chain)}
 
 ## Kontribusi ke nilai akhir
 

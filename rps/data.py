@@ -102,9 +102,12 @@ ATURAN = [  # exact text and order as stored in CEdX
 
 BANDS = [("D", "45 – 54,99 (D)"), ("C", "55 – 69,99 (C, C+)"), ("B", "MASTERY 70 – 84,99 (B-, B, B+)"), ("A", "85 – 100 (A-, A)")]
 
+# Short display names of the rubric criteria (the site shows these, not the internal ids)
+KRIT_NAMA = {'K1a': 'Penjelasan konsep SO', 'K1b': 'Bukti pengamatan Linux', 'K1c': 'Keterlibatan dalam eksplorasi', 'K2a': 'Analisis penjadwalan', 'K2b': 'Kajian konkurensi dan kebijakan', 'K3a': 'Analisis kapasitas', 'K3b': 'Kajian proteksi data', 'K3c': 'Literasi digital', 'K4a': 'Penerapan mekanisme SO', 'K4b': 'Inisiatif pada insiden baru', 'K4c': 'Strategi belajar mandiri'}
 for _m in MODULES:
     for _i, _c in enumerate(_m["criteria"]):
         _c["id"] = f"K{_m['no']}{'abc'[_i]}"
+        _c["nama"] = KRIT_NAMA[_c["id"]]
 
 # Criteria trained per week are derived from the activity links in briefs.py (one source, no hand-typed copy).
 from briefs import BRIEFS as _BRIEFS

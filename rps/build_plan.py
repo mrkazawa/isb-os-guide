@@ -35,7 +35,7 @@ w("<table><tr><th>Bagian CPMK</th><th style='width:30%'>Sub-CPMK</th><th>Minggu<
 for m in MODULES:
     w(f"<tr><td>{E(CPMK_PARTS[m['part']])}</td><td><b>Sub-CPMK {m['no']}</b> · {E(m['kognitif'])}<br>{E(m['sub'])}</td><td class='c'>{m['weeks'][0]}–{m['weeks'][1]}</td>"
       f"<td>{E(m['task'])}, {bobot(m):g}%<br><span class='note'>check-in mg {m['weeks'][1]-1}, asesmen mg {m['weeks'][1]}</span></td>"
-      f"<td><ul>{''.join(f'<li><b>{c['id']}</b> ({c['w']}%) → {c['ind']} {E(IND[c['ind']][1])}: {E(c['aspek'])}</li>' for c in m['criteria'])}</ul></td></tr>")
+      f"<td><ul>{''.join(f'<li><b>{E(c['nama'])}</b> ({c['w']}%) → CPL-{c['ind']} {E(IND[c['ind']][1])}: {E(c['aspek'])}</li>' for c in m['criteria'])}</ul></td></tr>")
 w("</table>")
 
 w("<h2 class='pg'>2. Rencana pembelajaran mingguan (flipped dan blended)</h2>")
@@ -47,7 +47,7 @@ for x in WEEKS:
     m = MODULES[x["mod"] - 1]
     cls = " class='as'" if x.get("assess") else (" class='on'" if x["mode"] == "D" else "")
     mats = "; ".join(m["materi"][i] for i in x["mat"]) if not x.get("assess") else "Asesmen " + m["task"]
-    tags = ", ".join(x["builds"]) if x["builds"] else f"Asesmen {m['task']}: " + ", ".join(c["id"] for c in m["criteria"])
+    tags = ", ".join(f"{crit[k][1]['nama']} (CPL-{crit[k][1]['ind']})" for k in x["builds"]) if x["builds"] else f"Asesmen {m['nama']}: " + ", ".join(c["nama"] for c in m["criteria"])
     w(f"<tr{cls}><td class='c'><b>{x['wk']}</b></td><td class='c'>{x['mode']}</td><td>M{m['no']}<br><span class='tag'>{E(m['kognitif'].split(' (')[0])}</span></td>"
       f"<td><b>{E(x['topik'])}</b><br><span class='tag'>{E(mats)}</span></td><td><ul>{''.join('<li>'+E(a)+'</li>' for a in x['pra'])}</ul></td>"
       f"<td><ul>{''.join('<li>'+E(a)+'</li>' for a in x['sesi'])}</ul></td><td>{E(x['dalam'])}</td><td>{E(x['res'])}</td><td>{E(tags)}</td></tr>")

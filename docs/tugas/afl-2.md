@@ -25,26 +25,34 @@ Pertanyaan yang harus Anda jawab:
 
 Tugas ini menilai 2 indikator CPL. Diagram di bawah menunjukkan aktivitas mana melatih kriteria mana, dan kriteria itu mengukur indikator apa. Tabel sesudahnya menjelaskan alasannya dan di mana buktinya dinilai.
 
-<figure class="viz-fig"><svg class="viz" viewBox="0 0 1000 320" role="img" aria-label="Aktivitas minggu belajar → kriteria rubrik AFL-2 → indikator CPL. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya." xmlns="http://www.w3.org/2000/svg"><path class="lk c3" d="M282.0,4.0 C403.0,4.0 403.0,34.0 524.0,34.0 L524.0,64.0 C403.0,64.0 403.0,34.0 282.0,34.0 Z"><title>LK4 → K2a: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.</title></path><path class="lk c3" d="M282.0,46.0 C403.0,46.0 403.0,64.0 524.0,64.0 L524.0,94.0 C403.0,94.0 403.0,76.0 282.0,76.0 Z"><title>Kuis 2 → K2a: Kesesuaian hitungan adalah bagian rubrik K2a; menemukan sendiri langkah yang keliru melatih ketelitian itu.</title></path><path class="lk c3" d="M282.0,88.0 C403.0,88.0 403.0,94.0 524.0,94.0 L524.0,124.0 C403.0,124.0 403.0,118.0 282.0,118.0 Z"><title>LK5 → K2a: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).</title></path><path class="lk c3" d="M282.0,130.0 C403.0,130.0 403.0,166.0 524.0,166.0 L524.0,196.0 C403.0,196.0 403.0,160.0 282.0,160.0 Z"><title>Uji race → K2b: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B untuk K2b.</title></path><path class="lk c3" d="M282.0,172.0 C403.0,172.0 403.0,196.0 524.0,196.0 L524.0,226.0 C403.0,226.0 403.0,202.0 282.0,202.0 Z"><title>Uji kunci → K2b: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.</title></path><path class="lk c3" d="M282.0,214.0 C403.0,214.0 403.0,226.0 524.0,226.0 L524.0,256.0 C403.0,256.0 403.0,244.0 282.0,244.0 Z"><title>Graf → K2b: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A untuk K2b.</title></path><path class="lk c3" d="M282.0,256.0 C403.0,256.0 403.0,124.0 524.0,124.0 L524.0,154.0 C403.0,154.0 403.0,286.0 282.0,286.0 Z"><title>Check-in → K2a: Umpan balik pada hitungan dan eksperimen sebelum dinilai.</title></path><path class="lk c3" d="M282.0,286.0 C403.0,286.0 403.0,256.0 524.0,256.0 L524.0,286.0 C403.0,286.0 403.0,316.0 282.0,316.0 Z"><title>Check-in → K2b: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.</title></path><path class="lk c3" d="M536.0,34.0 C657.0,34.0 657.0,34.0 778.0,34.0 L778.0,154.0 C657.0,154.0 657.0,154.0 536.0,154.0 Z"><title>K2a mengukur CPL-3.2 Ketajaman analisis; dilatih 4 aktivitas</title></path><path class="lk c3" d="M536.0,166.0 C657.0,166.0 657.0,166.0 778.0,166.0 L778.0,286.0 C657.0,286.0 657.0,286.0 536.0,286.0 Z"><title>K2b mengukur CPL-3.3 Kekritisan kajian; dilatih 4 aktivitas</title></path><rect class="nd neut" x="270.0" y="4.0" width="12" height="30.0" rx="3"><title>Proses dan thread aplikasi bisnis: Memetakan proses dan thread yang melayani aplikasi kasus.</title></rect><text class="tl" x="262.0" y="17.0" text-anchor="end">Mg 5 · LK4</text><text class="ts" x="262.0" y="31.0" text-anchor="end">Proses dan thread aplikasi bisnis</text><rect class="nd neut" x="270.0" y="46.0" width="12" height="30.0" rx="3"><title>Menghitung Gantt chart: Latihan menghitung waktu tunggu dan waktu respons, lalu menemukan letak kesalahan.</title></rect><text class="tl" x="262.0" y="59.0" text-anchor="end">Mg 6 · Kuis 2</text><text class="ts" x="262.0" y="73.0" text-anchor="end">Menghitung Gantt chart</text><rect class="nd neut" x="270.0" y="88.0" width="12" height="30.0" rx="3"><title>Hitung, simulator dan Linux: Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.</title></rect><text class="tl" x="262.0" y="101.0" text-anchor="end">Mg 6 · LK5</text><text class="ts" x="262.0" y="115.0" text-anchor="end">Hitung, simulator dan Linux</text><rect class="nd neut" x="270.0" y="130.0" width="12" height="30.0" rx="3"><title>Dua kasir, satu stok: Membuktikan race condition pada data bersama.</title></rect><text class="tl" x="262.0" y="143.0" text-anchor="end">Mg 6 · Uji race</text><text class="ts" x="262.0" y="157.0" text-anchor="end">Dua kasir, satu stok</text><rect class="nd neut" x="270.0" y="172.0" width="12" height="30.0" rx="3"><title>Race dengan penguncian: Menguji solusi dan mengukur harganya.</title></rect><text class="tl" x="262.0" y="185.0" text-anchor="end">Mg 7 · Uji kunci</text><text class="ts" x="262.0" y="199.0" text-anchor="end">Race dengan penguncian</text><rect class="nd neut" x="270.0" y="214.0" width="12" height="30.0" rx="3"><title>Graf alokasi sumber daya: Mengenali deadlock pada transaksi kasus.</title></rect><text class="tl" x="262.0" y="227.0" text-anchor="end">Mg 7 · Graf</text><text class="ts" x="262.0" y="241.0" text-anchor="end">Graf alokasi sumber daya</text><rect class="nd neut" x="270.0" y="256.0" width="12" height="60.0" rx="3"><title>Hitungan, eksperimen dan draf rekomendasi: Mendapat umpan balik sebelum dinilai.</title></rect><text class="tl" x="262.0" y="284.0" text-anchor="end">Mg 7 · Check-in</text><text class="ts" x="262.0" y="298.0" text-anchor="end">Hitungan, eksperimen dan draf rekomen…</text><rect class="nd c3" x="524.0" y="34.0" width="12" height="120.0" rx="3"><title>Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)</title></rect><text class="tl" x="544.0" y="92.0" text-anchor="start">K2a · 50%</text><text class="ts" x="544.0" y="106.0" text-anchor="start">Ketepatan analisis proses, thread dan p…</text><rect class="nd c3" x="524.0" y="166.0" width="12" height="120.0" rx="3"><title>Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)</title></rect><text class="tl" x="544.0" y="224.0" text-anchor="start">K2b · 50%</text><text class="ts" x="544.0" y="238.0" text-anchor="start">Kedalaman telaah kritis konkurensi, dea…</text><rect class="nd c3" x="778.0" y="34.0" width="12" height="120.0" rx="3"><title>Ketajaman analisis</title></rect><text class="tl" x="798.0" y="92.0" text-anchor="start">CPL-3.2</text><text class="ts" x="798.0" y="106.0" text-anchor="start">Ketajaman analisis</text><rect class="nd c3" x="778.0" y="166.0" width="12" height="120.0" rx="3"><title>Kekritisan kajian</title></rect><text class="tl" x="798.0" y="224.0" text-anchor="start">CPL-3.3</text><text class="ts" x="798.0" y="238.0" text-anchor="start">Kekritisan kajian</text></svg><figcaption>Aktivitas minggu belajar → kriteria rubrik AFL-2 → indikator CPL. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya.</figcaption></figure>
+<figure class="viz-fig"><svg class="viz" viewBox="0 0 1000 320" role="img" aria-label="Aktivitas minggu belajar → kriteria rubrik AFL-2, masing-masing dengan indikator CPL yang diukurnya. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya." xmlns="http://www.w3.org/2000/svg"><path class="lk c3" d="M282.0,4.0 C485.0,4.0 485.0,34.0 688.0,34.0 L688.0,64.0 C485.0,64.0 485.0,34.0 282.0,34.0 Z"><title>LK4 → Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.</title></path><path class="lk c3" d="M282.0,46.0 C485.0,46.0 485.0,64.0 688.0,64.0 L688.0,94.0 C485.0,94.0 485.0,76.0 282.0,76.0 Z"><title>Kuis 2 → Analisis penjadwalan: Kesesuaian hitungan adalah bagian rubrik kriteria ini; menemukan sendiri langkah yang keliru melatih ketelitian itu.</title></path><path class="lk c3" d="M282.0,88.0 C485.0,88.0 485.0,94.0 688.0,94.0 L688.0,124.0 C485.0,124.0 485.0,118.0 282.0,118.0 Z"><title>LK5 → Analisis penjadwalan: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).</title></path><path class="lk c3" d="M282.0,130.0 C485.0,130.0 485.0,166.0 688.0,166.0 L688.0,196.0 C485.0,196.0 485.0,160.0 282.0,160.0 Z"><title>Uji race → Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.</title></path><path class="lk c3" d="M282.0,172.0 C485.0,172.0 485.0,196.0 688.0,196.0 L688.0,226.0 C485.0,226.0 485.0,202.0 282.0,202.0 Z"><title>Uji kunci → Kajian konkurensi dan kebijakan: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.</title></path><path class="lk c3" d="M282.0,214.0 C485.0,214.0 485.0,226.0 688.0,226.0 L688.0,256.0 C485.0,256.0 485.0,244.0 282.0,244.0 Z"><title>Graf → Kajian konkurensi dan kebijakan: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A kriteria ini.</title></path><path class="lk c3" d="M282.0,256.0 C485.0,256.0 485.0,124.0 688.0,124.0 L688.0,154.0 C485.0,154.0 485.0,286.0 282.0,286.0 Z"><title>Check-in → Analisis penjadwalan: Umpan balik pada hitungan dan eksperimen sebelum dinilai.</title></path><path class="lk c3" d="M282.0,286.0 C485.0,286.0 485.0,256.0 688.0,256.0 L688.0,286.0 C485.0,286.0 485.0,316.0 282.0,316.0 Z"><title>Check-in → Kajian konkurensi dan kebijakan: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.</title></path><rect class="nd neut" x="270.0" y="4.0" width="12" height="30.0" rx="3"><title>Proses dan thread aplikasi bisnis: Memetakan proses dan thread yang melayani aplikasi kasus.</title></rect><text class="tl" x="262.0" y="17.0" text-anchor="end">Mg 5 · LK4</text><text class="ts" x="262.0" y="31.0" text-anchor="end">Proses dan thread aplikasi bisnis</text><rect class="nd neut" x="270.0" y="46.0" width="12" height="30.0" rx="3"><title>Menghitung Gantt chart: Latihan menghitung waktu tunggu dan waktu respons, lalu menemukan letak kesalahan.</title></rect><text class="tl" x="262.0" y="59.0" text-anchor="end">Mg 6 · Kuis 2</text><text class="ts" x="262.0" y="73.0" text-anchor="end">Menghitung Gantt chart</text><rect class="nd neut" x="270.0" y="88.0" width="12" height="30.0" rx="3"><title>Hitung, simulator dan Linux: Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.</title></rect><text class="tl" x="262.0" y="101.0" text-anchor="end">Mg 6 · LK5</text><text class="ts" x="262.0" y="115.0" text-anchor="end">Hitung, simulator dan Linux</text><rect class="nd neut" x="270.0" y="130.0" width="12" height="30.0" rx="3"><title>Dua kasir, satu stok: Membuktikan race condition pada data bersama.</title></rect><text class="tl" x="262.0" y="143.0" text-anchor="end">Mg 6 · Uji race</text><text class="ts" x="262.0" y="157.0" text-anchor="end">Dua kasir, satu stok</text><rect class="nd neut" x="270.0" y="172.0" width="12" height="30.0" rx="3"><title>Race dengan penguncian: Menguji solusi dan mengukur harganya.</title></rect><text class="tl" x="262.0" y="185.0" text-anchor="end">Mg 7 · Uji kunci</text><text class="ts" x="262.0" y="199.0" text-anchor="end">Race dengan penguncian</text><rect class="nd neut" x="270.0" y="214.0" width="12" height="30.0" rx="3"><title>Graf alokasi sumber daya: Mengenali deadlock pada transaksi kasus.</title></rect><text class="tl" x="262.0" y="227.0" text-anchor="end">Mg 7 · Graf</text><text class="ts" x="262.0" y="241.0" text-anchor="end">Graf alokasi sumber daya</text><rect class="nd neut" x="270.0" y="256.0" width="12" height="60.0" rx="3"><title>Hitungan, eksperimen dan draf rekomendasi: Mendapat umpan balik sebelum dinilai.</title></rect><text class="tl" x="262.0" y="284.0" text-anchor="end">Mg 7 · Check-in</text><text class="ts" x="262.0" y="298.0" text-anchor="end">Hitungan, eksperimen dan draf rekomen…</text><rect class="nd c3" x="688.0" y="34.0" width="12" height="120.0" rx="3"><title>Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)</title></rect><text class="tl" x="708.0" y="92.0" text-anchor="start">CPL-3.2 · Analisis penjadwalan</text><text class="ts" x="708.0" y="106.0" text-anchor="start">50% tugas · Ketajaman analisis</text><rect class="nd c3" x="688.0" y="166.0" width="12" height="120.0" rx="3"><title>Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)</title></rect><text class="tl" x="708.0" y="224.0" text-anchor="start">CPL-3.3 · Kajian konkurensi dan kebijakan</text><text class="ts" x="708.0" y="238.0" text-anchor="start">50% tugas · Kekritisan kajian</text></svg><figcaption>Aktivitas minggu belajar → kriteria rubrik AFL-2, masing-masing dengan indikator CPL yang diukurnya. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya.</figcaption></figure>
+
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:39.8%;--c3:35.1%;--c4:25.2%;--c5:1%;--ws5:nowrap;" markdown="1">
 
 | Indikator CPL | Kriteria (bobot) | Mengapa kriteria ini mengukur indikator | Bukti yang dinilai | Dilatih di |
 |---|---|---|---|---|
-| <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ketajaman analisis<br>bagian dari <span class="lbl cpl c3" title="Analytical &amp; Critical thinking">CPL-3</span> | <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> **50%** Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen) | Ketajaman analisis berarti memecah beban kerja usaha menjadi proses dan job mix, menghitung metriknya dengan benar, lalu mencocokkan teori, simulator dan Linux. | Bagian 1–2 laporan: peta proses, tabel hitungan, keluaran simulator, hasil eksperimen `nice`. | <span class="lbl wk">Mg 5</span> LK4<br><span class="lbl wk">Mg 6</span> Kuis 2<br><span class="lbl wk">Mg 6</span> LK5<br><span class="lbl wk">Mg 7</span> Check-in |
-| <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kekritisan kajian<br>bagian dari <span class="lbl cpl c3" title="Analytical &amp; Critical thinking">CPL-3</span> | <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> **50%** Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan) | Kekritisan kajian berarti tidak berhenti pada temuan: membuktikan masalah dengan uji, menguji solusinya, menimbang trade-off, dan menyatakan batas rekomendasi. | Bagian 3–4 laporan: uji race tanpa/dengan kunci, graf deadlock, rekomendasi kebijakan dengan trade-off dan dampak. | <span class="lbl wk">Mg 6</span> Uji race<br><span class="lbl wk">Mg 7</span> Uji kunci<br><span class="lbl wk">Mg 7</span> Graf<br><span class="lbl wk">Mg 7</span> Check-in |
+| <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span><br>Ketajaman analisis | **Analisis penjadwalan** (50%)<br>Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen) | Ketajaman analisis berarti memecah beban kerja usaha menjadi proses dan job mix, menghitung metriknya dengan benar, lalu mencocokkan teori, simulator dan Linux. | Bagian 1–2 laporan: peta proses, tabel hitungan, keluaran simulator, hasil eksperimen `nice`. | <span class="lbl wk">Mg 5</span> LK4<br><span class="lbl wk">Mg 6</span> Kuis 2<br><span class="lbl wk">Mg 6</span> LK5<br><span class="lbl wk">Mg 7</span> Check-in |
+| <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span><br>Kekritisan kajian | **Kajian konkurensi dan kebijakan** (50%)<br>Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan) | Kekritisan kajian berarti tidak berhenti pada temuan: membuktikan masalah dengan uji, menguji solusinya, menimbang trade-off, dan menyatakan batas rekomendasi. | Bagian 3–4 laporan: uji race tanpa/dengan kunci, graf deadlock, rekomendasi kebijakan dengan trade-off dan dampak. | <span class="lbl wk">Mg 6</span> Uji race<br><span class="lbl wk">Mg 7</span> Uji kunci<br><span class="lbl wk">Mg 7</span> Graf<br><span class="lbl wk">Mg 7</span> Check-in |
+
+</div>
 
 ## Aktivitas yang membangun tugas ini
 
 Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihnya dan bagaimana. Hasilnya menjadi bahan laporan.
 
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:48.2%;--c3:1%;--ws3:nowrap;--c4:51.8%;" markdown="1">
+
 | Minggu | Aktivitas | Jenis | Melatih |
 |---|---|---|---|
-| <span class="lbl wk">Mg 5</span> | LK4: Proses dan thread aplikasi bisnis | <span class="lbl kind">Lembar kerja</span> | <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> |
-| <span class="lbl wk">Mg 6</span> | Kuis 2: Menghitung Gantt chart | <span class="lbl kind">Kuis daring + koreksi</span> | <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> |
-| <span class="lbl wk">Mg 6</span> | LK5: Hitung, simulator dan Linux | <span class="lbl kind">Lembar kerja</span> | <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> |
-| <span class="lbl wk">Mg 6</span> | Uji race: Dua kasir, satu stok | <span class="lbl kind">Uji</span> | <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> |
-| <span class="lbl wk">Mg 7</span> | Uji kunci: Race dengan penguncian | <span class="lbl kind">Uji</span> | <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> |
-| <span class="lbl wk">Mg 7</span> | Graf: Graf alokasi sumber daya | <span class="lbl kind">Latihan</span> | <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> |
-| <span class="lbl wk">Mg 7</span> | Check-in: Hitungan, eksperimen dan draf rekomendasi | <span class="lbl kind">Check-in</span> | <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> |
+| <span class="lbl wk">Mg 5</span> | LK4: Proses dan thread aplikasi bisnis | <span class="lbl kind">Lembar kerja</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
+| <span class="lbl wk">Mg 6</span> | Kuis 2: Menghitung Gantt chart | <span class="lbl kind">Kuis daring + koreksi</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
+| <span class="lbl wk">Mg 6</span> | LK5: Hitung, simulator dan Linux | <span class="lbl kind">Lembar kerja</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
+| <span class="lbl wk">Mg 6</span> | Uji race: Dua kasir, satu stok | <span class="lbl kind">Uji</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
+| <span class="lbl wk">Mg 7</span> | Uji kunci: Race dengan penguncian | <span class="lbl kind">Uji</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
+| <span class="lbl wk">Mg 7</span> | Graf: Graf alokasi sumber daya | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
+| <span class="lbl wk">Mg 7</span> | Check-in: Hitungan, eksperimen dan draf rekomendasi | <span class="lbl kind">Check-in</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan<br><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
+
+</div>
 
 ??? note "Minggu 5 · LK4: Proses dan thread aplikasi bisnis"
     <span class="lbl wk">Mg 5</span> <span class="lbl kind">Lembar kerja</span> Memetakan proses dan thread yang melayani aplikasi kasus.
@@ -58,7 +66,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.
+    - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.
 
 ??? note "Minggu 6 · Kuis 2: Menghitung Gantt chart"
     <span class="lbl wk">Mg 6</span> <span class="lbl kind">Kuis daring + koreksi</span> Latihan menghitung waktu tunggu dan waktu respons, lalu menemukan letak kesalahan.
@@ -70,7 +78,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Kesesuaian hitungan adalah bagian rubrik K2a; menemukan sendiri langkah yang keliru melatih ketelitian itu.
+    - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Kesesuaian hitungan adalah bagian rubrik kriteria ini; menemukan sendiri langkah yang keliru melatih ketelitian itu.
 
 ??? note "Minggu 6 · LK5: Hitung, simulator dan Linux"
     <span class="lbl wk">Mg 6</span> <span class="lbl kind">Lembar kerja</span> Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.
@@ -85,7 +93,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).
+    - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).
 
 ??? note "Minggu 6 · Uji race: Dua kasir, satu stok"
     <span class="lbl wk">Mg 6</span> <span class="lbl kind">Uji</span> Membuktikan race condition pada data bersama.
@@ -98,7 +106,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B untuk K2b.
+    - <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.
 
 ??? note "Minggu 7 · Uji kunci: Race dengan penguncian"
     <span class="lbl wk">Mg 7</span> <span class="lbl kind">Uji</span> Menguji solusi dan mengukur harganya.
@@ -111,7 +119,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.
+    - <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.
 
 ??? note "Minggu 7 · Graf: Graf alokasi sumber daya"
     <span class="lbl wk">Mg 7</span> <span class="lbl kind">Latihan</span> Mengenali deadlock pada transaksi kasus.
@@ -124,7 +132,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A untuk K2b.
+    - <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A kriteria ini.
 
 ??? note "Minggu 7 · Check-in: Hitungan, eksperimen dan draf rekomendasi"
     <span class="lbl wk">Mg 7</span> <span class="lbl kind">Check-in</span> Mendapat umpan balik sebelum dinilai.
@@ -136,8 +144,8 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
     **Indikator yang dilatih:**
 
-    - <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Umpan balik pada hitungan dan eksperimen sebelum dinilai.
-    - <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.
+    - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Umpan balik pada hitungan dan eksperimen sebelum dinilai.
+    - <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.
 
 
 ## Langkah pengerjaan tugas
@@ -151,6 +159,8 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
 ## Isi laporan
 
+<div class="tw" style="--c1:100.0%;--c2:1%;--ws2:nowrap;" markdown="1">
+
 | Bagian | Halaman |
 |---|---|
 | 1. Peta proses dan thread | 0,5 |
@@ -159,6 +169,8 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 | 4. Rekomendasi kebijakan dan dampaknya | 1,5 |
 | 5. Sumber | 0,5 |
 | Lampiran penggunaan AI dan hasil pendeteksi AI | – |
+
+</div>
 
 ## Yang dikumpulkan
 
@@ -195,9 +207,11 @@ Yang dinilai adalah analisis dan kajian kritis Anda (3.2, 3.3). AI boleh memberi
 
 Mastery = <span class="lbl band B">B</span> (nilai 70). Bobot di bawah adalah bobot kriteria dalam tugas ini.
 
-### <span class="lbl krit c3" title="Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)">K2a</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ketajaman analisis · 50%
+### <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan · 50%
 
-Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)
+Mengukur indikator <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ketajaman analisis. Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen).
+
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;" markdown="1">
 
 | Nilai | Deskripsi |
 |---|---|
@@ -206,9 +220,13 @@ Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis ka
 | <span class="lbl band B">B</span> **70–84,99 (mastery)** | **Perhitungan semua algoritma benar, cocok dengan simulator, dan eksperimen Linux ditafsirkan dengan benar.** |
 | <span class="lbl band A">A</span> 85–100 | Seperti B, ditambah perbedaan antara teori, simulator dan Linux dijelaskan penyebabnya. |
 
-### <span class="lbl krit c3" title="Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)">K2b</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kekritisan kajian · 50%
+</div>
 
-Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)
+### <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan · 50%
+
+Mengukur indikator <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kekritisan kajian. Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan).
+
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;" markdown="1">
 
 | Nilai | Deskripsi |
 |---|---|
@@ -216,6 +234,8 @@ Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban ker
 | <span class="lbl band C">C</span> 55–69,99 | Masalah dikenali, tetapi rekomendasi tidak didukung data atau tidak membahas trade-off. |
 | <span class="lbl band B">B</span> **70–84,99 (mastery)** | **Masalah dibuktikan dengan uji, solusi diuji ulang, dan rekomendasi didukung data dengan trade-off dan dampaknya pada layanan.** |
 | <span class="lbl band A">A</span> 85–100 | Seperti B, ditambah alternatif dibandingkan dan batasan rekomendasi (kapan tidak berlaku) dinyatakan. |
+
+</div>
 
 ## Cek sebelum mengumpulkan
 
