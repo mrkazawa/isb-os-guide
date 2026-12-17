@@ -7,7 +7,7 @@ Kasir baru Sinar Jaya iseng membuka folder bersama di server dan menemukan berka
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg11/sampul.svg" alt="Kasir baru bisa membuka gaji.csv, dan pemilik ingin tahu siapa lagi yang bisa membuka apa" loading="lazy">
+<img src="../assets/img/mg11/sampul.svg" alt="Kasir baru bisa membuka gaji.csv, dan pemilik ingin tahu siapa lagi yang bisa membuka apa" loading="lazy">
 <figcaption markdown="span">Kasir baru bisa membuka gaji.csv, dan pemilik ingin tahu siapa lagi yang bisa membuka apa</figcaption>
 </figure>
 
@@ -41,7 +41,7 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 Setiap kali seseorang membuka data di server, SO menjawab tiga pertanyaan berurutan: **identifikasi** (*identification*), **otentikasi** (*authentication*), dan **otorisasi** (*authorization*). Kegagalan di masing-masing punya akibat dan perbaikan yang berbeda. Tahap keempat yang sering dilupakan adalah **pencatatan** (*accounting* atau *audit*), yang hanya berguna jika identifikasi dan otentikasi benar.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/tiga-tahap.svg" alt="Empat tahap akses, contohnya di Sinar Jaya, dan akibatnya jika gagal." loading="lazy">
+<img src="../assets/img/mg11/tiga-tahap.svg" alt="Empat tahap akses, contohnya di Sinar Jaya, dan akibatnya jika gagal." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.1</b> Empat tahap akses, contohnya di Sinar Jaya, dan akibatnya jika gagal.</figcaption>
 </figure>
 
@@ -50,7 +50,7 @@ Kasus di awal bab ini adalah kegagalan **otorisasi**: kasir itu sah sebagai diri
 ### Faktor otentikasi
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/faktor-mfa.svg" alt="Tiga jenis faktor otentikasi. Otentikasi multifaktor (MFA) menggabungkan dua jenis atau lebih." loading="lazy">
+<img src="../assets/img/mg11/faktor-mfa.svg" alt="Tiga jenis faktor otentikasi. Otentikasi multifaktor (MFA) menggabungkan dua jenis atau lebih." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.2</b> Tiga jenis faktor otentikasi. **Otentikasi multifaktor** (MFA) menggabungkan dua jenis atau lebih.</figcaption>
 </figure>
 
@@ -128,7 +128,7 @@ citra:x:1003:1006:Citra Keuangan:/home/citra:/bin/bash
 Setiap baris berisi tujuh kolom yang dipisah titik dua:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/passwd-ani.svg" alt="Tujuh kolom baris /etc/passwd, dengan baris milik ani sebagai contoh." loading="lazy">
+<img src="../assets/img/mg11/passwd-ani.svg" alt="Tujuh kolom baris /etc/passwd, dengan baris milik ani sebagai contoh." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.3</b> Tujuh kolom baris `/etc/passwd`, dengan baris milik ani sebagai contoh.</figcaption>
 </figure>
 
@@ -146,7 +146,7 @@ keuangan:x:1003:citra,dewi
 Kolom terakhir `/etc/group` berisi anggota tambahan:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/grup-anggota.svg" alt="Keanggotaan grup tambahan menurut keluaran /etc/group di atas. Dewi ada di dua grup." loading="lazy">
+<img src="../assets/img/mg11/grup-anggota.svg" alt="Keanggotaan grup tambahan menurut keluaran /etc/group di atas. Dewi ada di dua grup." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.4</b> Keanggotaan grup tambahan menurut keluaran `/etc/group` di atas. Dewi ada di dua grup.</figcaption>
 </figure>
 
@@ -191,7 +191,7 @@ pos         1312 /opt/sinarjaya/pos --port 8080
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/akun-layanan.svg" alt="Setiap layanan berjalan sebagai pengguna sendiri. Inilah least privilege untuk program." loading="lazy">
+<img src="../assets/img/mg11/akun-layanan.svg" alt="Setiap layanan berjalan sebagai pengguna sendiri. Inilah least privilege untuk program." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.5</b> Setiap layanan berjalan sebagai pengguna sendiri. Inilah least privilege untuk program.</figcaption>
 </figure>
 
@@ -245,7 +245,7 @@ total 40
 Ambil baris `keuangan.csv`. Sembilan karakter setelah karakter jenis dibaca per tiga:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/ls-l.svg" alt="Membaca baris keuangan.csv dari keluaran ls -l di atas." loading="lazy">
+<img src="../assets/img/mg11/ls-l.svg" alt="Membaca baris keuangan.csv dari keluaran ls -l di atas." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.6</b> Membaca baris `keuangan.csv` dari keluaran `ls -l` di atas.</figcaption>
 </figure>
 
@@ -256,7 +256,7 @@ Artinya **semua pengguna** di server bisa membaca data keuangan, termasuk kasir 
 Setiap izin punya nilai: `r` = 4, `w` = 2, `x` = 1. Jumlahkan per set:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/oktal.svg" alt="Izin keuangan.csv dalam angka oktal." loading="lazy">
+<img src="../assets/img/mg11/oktal.svg" alt="Izin keuangan.csv dalam angka oktal." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.7</b> Izin `keuangan.csv` dalam angka oktal.</figcaption>
 </figure>
 
@@ -274,7 +274,7 @@ Contoh lain:
 Linux memeriksa **satu** set saja, dengan urutan tetap:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/keputusan.svg" alt="Urutan pemeriksaan izin. Kotak menandai set yang dipakai di setiap cabang." loading="lazy">
+<img src="../assets/img/mg11/keputusan.svg" alt="Urutan pemeriksaan izin. Kotak menandai set yang dipakai di setiap cabang." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.8</b> Urutan pemeriksaan izin. Kotak menandai set yang dipakai di setiap cabang.</figcaption>
 </figure>
 
@@ -296,7 +296,7 @@ Dua baris terakhir adalah masalahnya. Perbaikannya bukan mengubah grup ani atau 
 ### Arti rwx pada direktori
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/rwx-direktori.svg" alt="Arti r, w, dan x pada berkas dan pada direktori." loading="lazy">
+<img src="../assets/img/mg11/rwx-direktori.svg" alt="Arti r, w, dan x pada berkas dan pada direktori." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.9</b> Arti `r`, `w`, dan `x` pada berkas dan pada direktori.</figcaption>
 </figure>
 
@@ -392,7 +392,7 @@ Program biasanya meminta `666` untuk berkas dan `777` untuk direktori, lalu SO m
 Ketika ani membuat berkas di folder penjualan, grup berkas itu adalah grup utama ani (`ani`), bukan `kasir`, sehingga kasir lain tidak bisa membukanya. Solusinya adalah bit **setgid** pada direktori: `sudo chmod 2770 /srv/kasus/penjualan`.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/berkas-baru.svg" alt="Dua hal yang menentukan berkas baru: umask (izin) dan setgid pada direktori (grup)." loading="lazy">
+<img src="../assets/img/mg11/berkas-baru.svg" alt="Dua hal yang menentukan berkas baru: umask (izin) dan setgid pada direktori (grup)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.10</b> Dua hal yang menentukan berkas baru: umask (izin) dan setgid pada direktori (grup).</figcaption>
 </figure>
 
@@ -430,7 +430,7 @@ Berkas berizin `644` diubah dengan `chmod u+x,o-r`. Izin akhirnya dalam oktal?
 **Root** adalah akun administrator Linux (UID 0). Pemeriksaan izin baca dan tulis tidak berlaku untuk root: root bisa membaca `gaji.csv` apa pun izinnya. Karena itu Ubuntu tidak menyarankan masuk sebagai root. Pengguna yang dipercaya menjalankan satu perintah sebagai root dengan **sudo**:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/sudo-alur.svg" alt="Alur sebuah perintah sudo. Setiap tindakan admin tercatat atas nama orangnya." loading="lazy">
+<img src="../assets/img/mg11/sudo-alur.svg" alt="Alur sebuah perintah sudo. Setiap tindakan admin tercatat atas nama orangnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.11</b> Alur sebuah perintah `sudo`. Setiap tindakan admin tercatat atas nama orangnya.</figcaption>
 </figure>
 
@@ -459,7 +459,7 @@ Grup Linux adalah bentuk sederhana dari **kendali akses berbasis peran** (*role-
 Langkah pertama analisis hak akses adalah **matriks peran × data**: baris adalah data, kolom adalah peran, isinya hak yang dibutuhkan pekerjaan. Untuk Sinar Jaya:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/matriks.svg" alt="Matriks peran × data Sinar Jaya." loading="lazy">
+<img src="../assets/img/mg11/matriks.svg" alt="Matriks peran × data Sinar Jaya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.12</b> Matriks peran × data Sinar Jaya.</figcaption>
 </figure>
 
@@ -516,7 +516,7 @@ Sebagian data rahasia adalah **data pribadi**. Di Indonesia, pelindungannya diat
 ### Ketika dua peran butuh hak berbeda pada data yang sama
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/klinik-acl.svg" alt="Di klinik, dokter dan perawat butuh hak berbeda pada rekam medis yang sama." loading="lazy">
+<img src="../assets/img/mg11/klinik-acl.svg" alt="Di klinik, dokter dan perawat butuh hak berbeda pada rekam medis yang sama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.13</b> Di klinik, dokter dan perawat butuh hak berbeda pada rekam medis yang sama.</figcaption>
 </figure>
 
@@ -554,7 +554,7 @@ Direktori `jadwal_praktik` harus bisa dimasuki, dibaca dan diubah isinya oleh pe
 Mengubah izin belum membuktikan apa pun. Klaim "izin sudah aman" baru bernilai jika diuji dengan **uji positif** dan **uji negatif**.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg11/uji-dua-arah.svg" alt="Dua jenis uji hak akses, dijalankan sebelum dan sesudah perbaikan." loading="lazy">
+<img src="../assets/img/mg11/uji-dua-arah.svg" alt="Dua jenis uji hak akses, dijalankan sebelum dan sesudah perbaikan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 11.14</b> Dua jenis uji hak akses, dijalankan sebelum dan sesudah perbaikan.</figcaption>
 </figure>
 

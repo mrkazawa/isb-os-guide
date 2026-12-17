@@ -7,7 +7,7 @@ Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg09/sampul.svg" alt="Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk" loading="lazy">
+<img src="../assets/img/mg09/sampul.svg" alt="Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk" loading="lazy">
 <figcaption markdown="span">Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk</figcaption>
 </figure>
 
@@ -41,14 +41,14 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 Setiap transaksi kasir melibatkan data yang berpindah-pindah: dari disk ke RAM, dari RAM ke CPU, lalu kembali lagi. Masalahnya, tidak ada satu jenis penyimpanan yang sekaligus cepat, besar, murah, dan tahan mati listrik. Karena itu komputer memakai beberapa tingkat penyimpanan yang disebut **hierarki memori** (*memory hierarchy*). Semakin dekat ke CPU, semakin cepat, semakin kecil, dan semakin mahal per gigabyte.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/hierarki.svg" alt="Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan." loading="lazy">
+<img src="../assets/img/mg09/hierarki.svg" alt="Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.1</b> Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan.</figcaption>
 </figure>
 
 Satuan waktunya perlu dibaca dengan teliti: 1 ms (milidetik) = 1.000 µs (mikrodetik) = 1.000.000 ns (nanodetik). Selisih antartingkat bukan dua atau tiga kali, melainkan ratusan sampai ratusan ribu kali.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/skala-waktu.svg" alt="Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms." loading="lazy">
+<img src="../assets/img/mg09/skala-waktu.svg" alt="Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.2</b> Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms.</figcaption>
 </figure>
 
@@ -106,7 +106,7 @@ Server Sinar Jaya menjalankan MariaDB, aplikasi POS, server web, laporan harian,
 Jawabannya adalah **memori virtual** (*virtual memory*). Setiap proses diberi **ruang alamat** (*address space*) sendiri: deretan alamat yang dimulai dari 0 sampai batas tertentu, seolah-olah seluruh memori miliknya. Alamat yang dipakai program disebut **alamat virtual**. Alamat sebenarnya di keping RAM disebut **alamat fisik**. Perangkat keras khusus di CPU, **MMU** (*memory management unit*), menerjemahkan alamat virtual ke alamat fisik pada setiap akses, memakai tabel yang disiapkan SO.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/ruang-alamat.svg" alt="Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar." loading="lazy">
+<img src="../assets/img/mg09/ruang-alamat.svg" alt="Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.3</b> Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar.</figcaption>
 </figure>
 
@@ -142,7 +142,7 @@ ps -o pid,vsz,rss,cmd -p 902,1312
 **VSZ** (*virtual size*) adalah ukuran ruang alamat virtual dalam KiB: semua yang sudah dipesan proses, termasuk yang belum pernah dipakai. **RSS** (*resident set size*) adalah bagian yang benar-benar sedang berada di RAM, juga dalam KiB. Untuk perencanaan RAM, yang relevan adalah RSS. MariaDB di atas memesan jauh lebih banyak ruang alamat (VSZ) daripada yang benar-benar menempati RAM (RSS).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/vsz-rss.svg" alt="Angka VSZ dan RSS dari keluaran ps di atas, digambar dengan skala yang sama." loading="lazy">
+<img src="../assets/img/mg09/vsz-rss.svg" alt="Angka VSZ dan RSS dari keluaran ps di atas, digambar dengan skala yang sama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.4</b> Angka VSZ dan RSS dari keluaran `ps` di atas, digambar dengan skala yang sama.</figcaption>
 </figure>
 
@@ -174,7 +174,7 @@ Bagaimana MMU menerjemahkan alamat? Menerjemahkan setiap byte satu per satu terl
 Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. RAM bisa diisi penuh tanpa sisa celah, dan memindahkan satu page ke disk atau kembali ke RAM cukup dilakukan dengan mengubah satu baris page table.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/paging-tabel.svg" alt="Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap." loading="lazy">
+<img src="../assets/img/mg09/paging-tabel.svg" alt="Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.5</b> Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap.</figcaption>
 </figure>
 
@@ -183,7 +183,7 @@ Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. RAM bis
 Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (**offset**). Nomor page = alamat ÷ ukuran page, dibulatkan ke bawah; offset = sisa pembagian itu; alamat fisik = nomor frame × ukuran page + offset.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy">
+<img src="../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.6</b> Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat.</figcaption>
 </figure>
 
@@ -260,7 +260,7 @@ Coba alamat di **luar** ruang alamat proses. Apa yang terjadi?
 **Page fault** terjadi ketika proses mengakses page yang tidak sedang berada di RAM. MMU menghentikan sebentar proses itu dan menyerahkan kendali ke SO, yang memuat page tersebut lalu menjalankan ulang instruksi yang tadi gagal.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/page-fault.svg" alt="Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain." loading="lazy">
+<img src="../assets/img/mg09/page-fault.svg" alt="Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.7</b> Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain.</figcaption>
 </figure>
 
@@ -306,7 +306,7 @@ Ubuntu Server memakai berkas `/swap.img` sebagai swap secara bawaan. `USED` 0B b
 ### Bagaimana kekurangan memori terlihat oleh usaha
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/tahap-memori.svg" alt="Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha." loading="lazy">
+<img src="../assets/img/mg09/tahap-memori.svg" alt="Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.8</b> Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha.</figcaption>
 </figure>
 
@@ -342,7 +342,7 @@ free -m
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/free-m.svg" alt="Keluaran free -m server Sinar Jaya. Opsi -m menampilkan MiB; available adalah angka utama untuk menilai cukup atau tidak." loading="lazy">
+<img src="../assets/img/mg09/free-m.svg" alt="Keluaran free -m server Sinar Jaya. Opsi -m menampilkan MiB; available adalah angka utama untuk menilai cukup atau tidak." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.9</b> Keluaran `free -m` server Sinar Jaya. Opsi `-m` menampilkan MiB; `available` adalah angka utama untuk menilai cukup atau tidak.</figcaption>
 </figure>
 
@@ -380,7 +380,7 @@ vmstat 1 5
 Perintah ini mencetak lima baris, satu per detik. Kolom yang paling penting untuk memori adalah `si` dan `so`: banyaknya data (KiB per detik) yang dibaca dari swap ke RAM dan ditulis dari RAM ke swap. Kolom pendukungnya adalah `wa` (persentase waktu CPU menunggu disk) dan `b` (proses yang tertahan menunggu I/O).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/vmstat.svg" alt="Beberapa kolom vmstat 1 5 dari skenario simulator, saat tenang dan saat beban berat." loading="lazy">
+<img src="../assets/img/mg09/vmstat.svg" alt="Beberapa kolom vmstat 1 5 dari skenario simulator, saat tenang dan saat beban berat." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.10</b> Beberapa kolom `vmstat 1 5` dari skenario simulator, saat tenang dan saat beban berat.</figcaption>
 </figure>
 
@@ -458,7 +458,7 @@ Bandingkan selalu kondisi yang sama dengan satuan yang sama. Contoh dari server 
 | Proses terbesar | `ps --sort=-rss` | mariadbd | mariadbd, laporan | Siapa yang menekan memori |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/patokan.svg" alt="Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban." loading="lazy">
+<img src="../assets/img/mg09/patokan.svg" alt="Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.11</b> Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban.</figcaption>
 </figure>
 
@@ -513,7 +513,7 @@ Versi itu penting. Cek dengan `free -V`. Di Ubuntu 24.04 hasilnya `free from pro
 ### Contoh: klaim yang terdengar benar
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg09/cek-ai.svg" alt="Alur verifikasi dan satu contohnya: klaim rumus used diuji dengan angka free -m server Sinar Jaya dan dengan man free." loading="lazy">
+<img src="../assets/img/mg09/cek-ai.svg" alt="Alur verifikasi dan satu contohnya: klaim rumus used diuji dengan angka free -m server Sinar Jaya dan dengan man free." loading="lazy">
 <figcaption markdown="span"><b>Gambar 9.12</b> Alur verifikasi dan satu contohnya: klaim rumus `used` diuji dengan angka `free -m` server Sinar Jaya dan dengan `man free`.</figcaption>
 </figure>
 

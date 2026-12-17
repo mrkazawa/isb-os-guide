@@ -7,7 +7,7 @@ Hari ini Anda menerima satu insiden baru di VM kasus, tanpa AI dan tanpa petunju
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg16/sampul.svg" alt="Hari asesmen: satu insiden baru di VM selama 45 menit tanpa AI, lalu laporan lisan 5 menit kepada dosen sebagai pemilik usaha." loading="lazy">
+<img src="../assets/img/mg16/sampul.svg" alt="Hari asesmen: satu insiden baru di VM selama 45 menit tanpa AI, lalu laporan lisan 5 menit kepada dosen sebagai pemilik usaha." loading="lazy">
 <figcaption markdown="span">Hari asesmen: satu insiden baru di VM selama 45 menit tanpa AI, lalu laporan lisan 5 menit kepada dosen sebagai pemilik usaha.</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ Seluruh modul ini menjawab satu pertanyaan: ketika layanan usaha terganggu, meka
 Peta di atas rapi, tetapi insiden nyata sering menyamar.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/saling-memengaruhi.svg" alt="Insiden yang menyamar sebagai masalah lain, dan petunjuk yang membedakannya." loading="lazy">
+<img src="../assets/img/mg16/saling-memengaruhi.svg" alt="Insiden yang menyamar sebagai masalah lain, dan petunjuk yang membedakannya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.1</b> Insiden yang menyamar sebagai masalah lain, dan petunjuk yang membedakannya.</figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ Akuntan distributor melapor: "Rekap piutang tidak bisa disimpan, muncul pesan No
 Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden memori di Sinar Jaya. Bacalah sebagai contoh bentuk: laporan Anda harus berisi data dari VM kasus Anda sendiri.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/laporan-timeline.svg" alt="Urutan waktu insiden dalam contoh laporan. Setiap langkah di bawah punya jam." loading="lazy">
+<img src="../assets/img/mg16/laporan-timeline.svg" alt="Urutan waktu insiden dalam contoh laporan. Setiap langkah di bawah punya jam." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.2</b> Urutan waktu insiden dalam contoh laporan. Setiap langkah di bawah punya jam.</figcaption>
 </figure>
 
@@ -156,7 +156,7 @@ Versi yang memenuhi jenjang A:
 > "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 14 GB karena aplikasi kasir menulis log debug tanpa rotasi. Saya memilih `logrotate -f` dengan aturan harian, 7 salinan dan kompresi, bukan `rm`, karena `rm` tidak mencegah berkas tumbuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: log debug lebih dari 7 hari tidak tersedia lagi."
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/pola-paragraf.svg" alt="Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu." loading="lazy">
+<img src="../assets/img/mg16/pola-paragraf.svg" alt="Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.3</b> Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu.</figcaption>
 </figure>
 
@@ -176,7 +176,7 @@ Pasangan bukti mana yang sah sebagai verifikasi sebelum–sesudah?
 Misi-misi berikut mencampur semua topik modul.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/latihan-loop.svg" alt="Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, baru baca petunjuk dan kembali ke bab bila salah." loading="lazy">
+<img src="../assets/img/mg16/latihan-loop.svg" alt="Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, baru baca petunjuk dan kembali ke bab bila salah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.4</b> Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, baru baca petunjuk dan kembali ke bab bila salah.</figcaption>
 </figure>
 
@@ -244,7 +244,7 @@ Pernyataan lisan mana yang menunjukkan jenjang **A** kriteria inisiatif pada ins
 Gladi ini sama dengan bentuk penanganan langsung: jenis insiden dirahasiakan, tanpa tombol perintah dan petunjuk, 30 menit. Kerjakan seperti ujian: lima menit pertama, simpan data sebelum, ubah satu hal setiap kali, verifikasi dengan perintah yang sama, lalu tulis dampaknya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/gladi-empat.svg" alt="Ulangi gladi sampai keempat jenis insiden pernah Anda temui. Skor di akhir menunjukkan bagian yang masih lemah." loading="lazy">
+<img src="../assets/img/mg16/gladi-empat.svg" alt="Ulangi gladi sampai keempat jenis insiden pernah Anda temui. Skor di akhir menunjukkan bagian yang masih lemah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.5</b> Ulangi gladi sampai keempat jenis insiden pernah Anda temui. Skor di akhir menunjukkan bagian yang masih lemah.</figcaption>
 </figure>
 
@@ -280,7 +280,7 @@ Laporan lisan 5 menit kepada pemilik usaha sebaiknya berisi ...
 ### Selama 45 menit
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/jadwal-45.svg" alt="Pembagian 45 menit penanganan langsung. Tindakan dan pencegahan mendapat waktu paling banyak, tetapi baru dimulai setelah ada data dan dugaan." loading="lazy">
+<img src="../assets/img/mg16/jadwal-45.svg" alt="Pembagian 45 menit penanganan langsung. Tindakan dan pencegahan mendapat waktu paling banyak, tetapi baru dimulai setelah ada data dan dugaan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.6</b> Pembagian 45 menit penanganan langsung. Tindakan dan pencegahan mendapat waktu paling banyak, tetapi baru dimulai setelah ada data dan dugaan.</figcaption>
 </figure>
 
@@ -310,7 +310,7 @@ Selama penanganan langsung minggu 16, bolehkah Anda bertanya kepada AI perintah 
 Pakai penilai di bawah untuk menilai draf laporan dan log belajar Anda sendiri sebelum mengumpulkan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg16/rubrik-bukti.svg" alt="Untuk setiap kriteria, pilih jenjang dengan jujur dan tunjuk buktinya. Bila bukti tidak bisa ditunjuk, jenjangnya belum tercapai." loading="lazy">
+<img src="../assets/img/mg16/rubrik-bukti.svg" alt="Untuk setiap kriteria, pilih jenjang dengan jujur dan tunjuk buktinya. Bila bukti tidak bisa ditunjuk, jenjangnya belum tercapai." loading="lazy">
 <figcaption markdown="span"><b>Gambar 16.7</b> Untuk setiap kriteria, pilih jenjang dengan jujur dan tunjuk buktinya. Bila bukti tidak bisa ditunjuk, jenjangnya belum tercapai.</figcaption>
 </figure>
 

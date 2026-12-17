@@ -7,7 +7,7 @@ Pukul 17.00, laporan harian Sinar Jaya mulai berjalan dan kasir langsung lambat.
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg06/sampul.svg" alt="Pukul 17.00: transaksi kasir dan laporan harian berebut satu CPU" loading="lazy">
+<img src="../assets/img/mg06/sampul.svg" alt="Pukul 17.00: transaksi kasir dan laporan harian berebut satu CPU" loading="lazy">
 <figcaption markdown="span">Pukul 17.00: transaksi kasir dan laporan harian berebut satu CPU</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Di bab 5 Anda melihat bahwa proses bergantian antara memakai CPU dan menunggu I/
 **Pekerjaan CPU-bound** memakai CPU lama dan jarang menunggu: laporan laba bulanan, kompresi backup (`gzip`), menghitung ulang harga pokok seluruh barang. **Pekerjaan I/O-bound** memakai CPU sebentar lalu menunggu lama: transaksi kasir, pendaftaran pasien, pesanan online kafe, menyalin backup dengan `rsync`. Kebanyakan pekerjaan yang dirasakan pelanggan bersifat I/O-bound.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/burst-pola.svg" alt="Transaksi kasir memakai CPU sebentar lalu menunggu lama; laporan bulanan memakai CPU lama dan jarang menunggu." loading="lazy">
+<img src="../assets/img/mg06/burst-pola.svg" alt="Transaksi kasir memakai CPU sebentar lalu menunggu lama; laporan bulanan memakai CPU lama dan jarang menunggu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.1</b> Transaksi kasir memakai CPU sebentar lalu menunggu lama; laporan bulanan memakai CPU lama dan jarang menunggu.</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ Di bab 5 Anda melihat bahwa proses bergantian antara memakai CPU dan menunggu I/
 Jika penjadwal hanya mengambil keputusan saat proses meminta I/O atau selesai, penjadwalannya **non-preemptif** (*non-preemptive*): proses yang sudah berjalan tidak bisa direbut CPU-nya. Jika penjadwal boleh merebut CPU dari proses yang sedang berjalan (karena jatah waktunya habis atau ada proses yang lebih penting), penjadwalannya **preemptif** (*preemptive*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/preemptif.svg" alt="Teller bank tidak menyela nasabah yang sedang dilayani; IGD langsung mendahulukan pasien kritis." loading="lazy">
+<img src="../assets/img/mg06/preemptif.svg" alt="Teller bank tidak menyela nasabah yang sedang dilayani; IGD langsung mendahulukan pasien kritis." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.2</b> Teller bank tidak menyela nasabah yang sedang dilayani; IGD langsung mendahulukan pasien kritis.</figcaption>
 </figure>
 
@@ -104,7 +104,7 @@ Rumus tunggu ini berlaku karena di model bab ini pekerjaan hanya memakai CPU. Pa
 Backup datang pada waktu 2, durasinya 4, mulai pertama kali pada waktu 10, dan selesai pada waktu 14.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/metrik.svg" alt="Satu pekerjaan Backup pada garis waktu: dari datang sampai mulai, lalu sampai selesai." loading="lazy">
+<img src="../assets/img/mg06/metrik.svg" alt="Satu pekerjaan Backup pada garis waktu: dari datang sampai mulai, lalu sampai selesai." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.3</b> Satu pekerjaan Backup pada garis waktu: dari datang sampai mulai, lalu sampai selesai.</figcaption>
 </figure>
 
@@ -168,7 +168,7 @@ Total durasi 15 dan CPU tidak pernah menganggur, sehingga semua algoritme selesa
 Aturannya: siapa datang duluan, dilayani duluan, sampai selesai (non-preemptif). K1 dan L datang bersamaan pada 0; K1 lebih dulu di tabel.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/gantt-fcfs.svg" alt="Gantt chart FCFS untuk job mix contoh. Segitiga menandai waktu datang." loading="lazy">
+<img src="../assets/img/mg06/gantt-fcfs.svg" alt="Gantt chart FCFS untuk job mix contoh. Segitiga menandai waktu datang." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.4</b> Gantt chart FCFS untuk job mix contoh. Segitiga menandai waktu datang.</figcaption>
 </figure>
 
@@ -193,7 +193,7 @@ Aturannya: setiap kali CPU bebas, pilih pekerjaan siap yang **durasinya paling p
 - Waktu 8: siap L (6), K3 (1) → K3. Waktu 9: tinggal L.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/gantt-sjf.svg" alt="Gantt chart SJF non-preemptif untuk job mix yang sama." loading="lazy">
+<img src="../assets/img/mg06/gantt-sjf.svg" alt="Gantt chart SJF non-preemptif untuk job mix yang sama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.5</b> Gantt chart SJF non-preemptif untuk job mix yang sama.</figcaption>
 </figure>
 
@@ -242,7 +242,7 @@ Dengan **SJF**, berapa waktu tunggu rata-rata?
 **Round Robin (RR)** memberi setiap pekerjaan jatah waktu tetap yang disebut **quantum** (*time quantum* atau *time slice*). Jika pekerjaan belum selesai saat quantum habis, ia disela (preemptif) dan masuk ke **belakang** antrean Siap. Pekerjaan yang baru datang juga masuk ke belakang antrean.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/rr-antrean.svg" alt="Keadaan pada waktu 2: L di depan antrean mendapat CPU satu quantum, lalu kembali ke belakang bila belum selesai." loading="lazy">
+<img src="../assets/img/mg06/rr-antrean.svg" alt="Keadaan pada waktu 2: L di depan antrean mendapat CPU satu quantum, lalu kembali ke belakang bila belum selesai." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.6</b> Keadaan pada waktu 2: L di depan antrean mendapat CPU satu quantum, lalu kembali ke belakang bila belum selesai.</figcaption>
 </figure>
 
@@ -258,7 +258,7 @@ Dalam simulator, pekerjaan yang datang tepat ketika quantum pekerjaan lain habis
 - Waktu 10: K3 berjalan 10–11 selesai. B 11–13 selesai. L 13–15 selesai.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/gantt-rr2.svg" alt="Gantt chart Round Robin quantum 2 untuk job mix yang sama." loading="lazy">
+<img src="../assets/img/mg06/gantt-rr2.svg" alt="Gantt chart Round Robin quantum 2 untuk job mix yang sama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.7</b> Gantt chart Round Robin quantum 2 untuk job mix yang sama.</figcaption>
 </figure>
 
@@ -330,7 +330,7 @@ Untuk perintah OSTEP `-p RR -q 2 -l 5,1,4` (semua datang pada 0), berapa **rata-
 - Waktu 10: siap B (4), K3 (1) → K3. Lalu B 11–15.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/gantt-priority.svg" alt="Gantt chart Priority: versi non-preemptif (simulator) dan versi preemptif sebagai pembanding." loading="lazy">
+<img src="../assets/img/mg06/gantt-priority.svg" alt="Gantt chart Priority: versi non-preemptif (simulator) dan versi preemptif sebagai pembanding." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.8</b> Gantt chart Priority: versi non-preemptif (simulator) dan versi preemptif sebagai pembanding.</figcaption>
 </figure>
 
@@ -350,7 +350,7 @@ Hasilnya: rata-rata turnaround 6,8, tunggu 3,8, respons kasir (0 + 1 + 5) ÷ 3 =
 Algoritme yang selalu mendahulukan kelompok tertentu (SJF untuk yang pendek, Priority untuk yang penting) punya risiko **starvation** (kelaparan): pekerjaan yang tidak diutamakan bisa tidak pernah mendapat CPU selama pekerjaan utama terus berdatangan, misalnya menjelang Lebaran. Solusi klasiknya adalah **aging**: prioritas pekerjaan dinaikkan sedikit demi sedikit selama ia menunggu.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/starvation-aging.svg" alt="Tanpa aging, backup kalah terus oleh kasir; dengan aging, prioritasnya naik selama menunggu." loading="lazy">
+<img src="../assets/img/mg06/starvation-aging.svg" alt="Tanpa aging, backup kalah terus oleh kasir; dengan aging, prioritasnya naik selama menunggu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.9</b> Tanpa aging, backup kalah terus oleh kasir; dengan aging, prioritasnya naik selama menunggu.</figcaption>
 </figure>
 
@@ -406,7 +406,7 @@ Keduanya tidak menebak durasi, tetapi membagi CPU **secara adil sesuai bobot**. 
 Bobot ditentukan oleh **nilai nice**, dari −20 (paling diutamakan) sampai 19 (paling mengalah). Bawaannya 0. Namanya dari kata *nice*: proses dengan nilai tinggi "berbaik hati" memberi CPU ke proses lain. Setiap selisih satu tingkat mengubah bobot sekitar 1,25 kali, kira-kira 10% bagian CPU. Bobot nice 0 = 1024, nice 5 = 335, nice 10 = 110, nice 19 = 15. Bagian CPU sebuah proses = bobotnya ÷ jumlah bobot proses yang bersaing, misalnya nice 5 melawan nice 0: 335 ÷ (335 + 1024) = 24,7%.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/nice-skala.svg" alt="Skala nice dan bagian CPU laporan ketika bersaing dengan transaksi nice 0 di satu CPU." loading="lazy">
+<img src="../assets/img/mg06/nice-skala.svg" alt="Skala nice dan bagian CPU laporan ketika bersaing dengan transaksi nice 0 di satu CPU." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.10</b> Skala nice dan bagian CPU laporan ketika bersaing dengan transaksi nice 0 di satu CPU.</figcaption>
 </figure>
 
@@ -444,7 +444,7 @@ Di LK5 Anda menjalankan `laporan.sh` bersamaan dengan `transaksi.sh` (keduanya s
 | D. + laporan nice 0, bebas memakai 4 CPU | 2,02 | 2,03 | 2,01 | 2,02 |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/eksperimen-nice.svg" alt="Rata-rata keempat kondisi: hanya kondisi B yang jauh lebih lambat dari transaksi sendirian." loading="lazy">
+<img src="../assets/img/mg06/eksperimen-nice.svg" alt="Rata-rata keempat kondisi: hanya kondisi B yang jauh lebih lambat dari transaksi sendirian." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.11</b> Rata-rata keempat kondisi: hanya kondisi B yang jauh lebih lambat dari transaksi sendirian.</figcaption>
 </figure>
 
@@ -517,7 +517,7 @@ Mengurangi stok terlihat seperti satu langkah, tetapi sebenarnya tiga: **baca** 
 Dua sak terjual, tetapi stok hanya turun satu. Penjualan ani "tertimpa" oleh budi. Kejadian ini disebut **lost update**, salah satu bentuk **race condition**: hasil akhir bergantung pada urutan kebetulan siapa yang lebih dulu.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg06/race-urutan.svg" alt="Langkah yang sama dengan urutan berbeda: berurutan menghasilkan stok benar, bersilangan menghilangkan satu penjualan." loading="lazy">
+<img src="../assets/img/mg06/race-urutan.svg" alt="Langkah yang sama dengan urutan berbeda: berurutan menghasilkan stok benar, bersilangan menghilangkan satu penjualan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 6.12</b> Langkah yang sama dengan urutan berbeda: berurutan menghasilkan stok benar, bersilangan menghilangkan satu penjualan.</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ Mulai minggu ini Anda adalah penjaga server usaha kasus Anda. Keluhan datang dal
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg13/sampul.svg" alt="Pukul 10.18 di Sinar Jaya: pembeli antre, kasir mengeluh, dan penjaga server mengukur dulu sebelum bertindak" loading="lazy">
+<img src="../assets/img/mg13/sampul.svg" alt="Pukul 10.18 di Sinar Jaya: pembeli antre, kasir mengeluh, dan penjaga server mengukur dulu sebelum bertindak" loading="lazy">
 <figcaption markdown="span">Pukul 10.18 di Sinar Jaya: pembeli antre, kasir mengeluh, dan penjaga server mengukur dulu sebelum bertindak</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Pemilik Toko Bangunan Sinar Jaya tidak peduli berapa persen CPU servernya. Ia pe
 Jembatan di antara keduanya disebut **indikator layanan** (*service indicator*): angka yang mengukur layanan dari sudut pandang pengguna. Tiga yang paling umum adalah **waktu respons** (*response time*), **ketersediaan** (*availability*) dan **tingkat kesalahan** (*error rate*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/indikator.svg" alt="Tiga indikator layanan beserta contohnya di server kasir Sinar Jaya." loading="lazy">
+<img src="../assets/img/mg13/indikator.svg" alt="Tiga indikator layanan beserta contohnya di server kasir Sinar Jaya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.1</b> Tiga indikator layanan beserta contohnya di server kasir Sinar Jaya.</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ Setiap angka 9 tambahan memotong waktu henti menjadi sepersepuluh, tetapi biayan
 Indikator layanan memburuk karena ada sumber daya SO yang bermasalah. Hubungan inilah yang akan Anda telusuri sepanjang modul.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/keluhan-sumber.svg" alt="Dari keluhan bisnis ke indikator yang memburuk, lalu ke sumber daya yang dicurigai." loading="lazy">
+<img src="../assets/img/mg13/keluhan-sumber.svg" alt="Dari keluhan bisnis ke indikator yang memburuk, lalu ke sumber daya yang dicurigai." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.2</b> Dari keluhan bisnis ke indikator yang memburuk, lalu ke sumber daya yang dicurigai.</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ nproc
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/load-antrean.svg" alt="Load average dibaca terhadap jumlah inti: di bawahnya ada inti menganggur, di atasnya ada proses yang antre." loading="lazy">
+<img src="../assets/img/mg13/load-antrean.svg" alt="Load average dibaca terhadap jumlah inti: di bawahnya ada inti menganggur, di atasnya ada proses yang antre." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.3</b> Load average dibaca terhadap jumlah inti: di bawahnya ada inti menganggur, di atasnya ada proses yang antre.</figcaption>
 </figure>
 
@@ -145,7 +145,7 @@ Load 5,84 pada 4 inti berarti rata-rata sekitar 1,84 proses lebih banyak daripad
 Berikut cuplikan `top` dari server kasir Sinar Jaya pada pukul 10.21, saat Ani mengeluh kasir lambat (beberapa baris dan kolom dihilangkan).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/top-anotasi.svg" alt="Cuplikan top pukul 10.21 dan cara membaca bagian-bagiannya." loading="lazy">
+<img src="../assets/img/mg13/top-anotasi.svg" alt="Cuplikan top pukul 10.21 dan cara membaca bagian-bagiannya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.4</b> Cuplikan `top` pukul 10.21 dan cara membaca bagian-bagiannya.</figcaption>
 </figure>
 
@@ -205,7 +205,7 @@ Swap:           2047           0        2047
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/free-bar.svg" alt="Keluaran free -m di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang." loading="lazy">
+<img src="../assets/img/mg13/free-bar.svg" alt="Keluaran free -m di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.5</b> Keluaran `free -m` di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang.</figcaption>
 </figure>
 
@@ -218,7 +218,7 @@ Swap terpakai sedikit dan tidak berubah bukan masalah. Yang berbahaya adalah swa
 `vmstat 5 3` mencetak keadaan sistem setiap 5 detik sebanyak 3 kali. Baris pertama adalah rata-rata sejak server menyala, bukan keadaan sekarang, jadi baca baris kedua dan seterusnya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/vmstat-anotasi.svg" alt="Keluaran vmstat 5 3 pada pukul 10.21. Baris pertama (abu-abu) dilewati; kolom yang ditandai dijelaskan di tabel bawah." loading="lazy">
+<img src="../assets/img/mg13/vmstat-anotasi.svg" alt="Keluaran vmstat 5 3 pada pukul 10.21. Baris pertama (abu-abu) dilewati; kolom yang ditandai dijelaskan di tabel bawah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.6</b> Keluaran `vmstat 5 3` pada pukul 10.21. Baris pertama (abu-abu) dilewati; kolom yang ditandai dijelaskan di tabel bawah.</figcaption>
 </figure>
 
@@ -236,7 +236,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/disk-penuh.svg" alt="Skala Use%: di atas 90% saatnya bertindak, pada 100% setiap penulisan gagal." loading="lazy">
+<img src="../assets/img/mg13/disk-penuh.svg" alt="Skala Use%: di atas 90% saatnya bertindak, pada 100% setiap penulisan gagal." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.7</b> Skala `Use%`: di atas 90% saatnya bertindak, pada 100% setiap penulisan gagal.</figcaption>
 </figure>
 
@@ -292,7 +292,7 @@ systemctl status pos
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/status-anotasi.svg" alt="Keluaran systemctl status pos pukul 10.21 dan arti setiap baris. Ujung baris log dipotong; aslinya diakhiri (batas 500 ms)." loading="lazy">
+<img src="../assets/img/mg13/status-anotasi.svg" alt="Keluaran systemctl status pos pukul 10.21 dan arti setiap baris. Ujung baris log dipotong; aslinya diakhiri (batas 500 ms)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.8</b> Keluaran `systemctl status pos` pukul 10.21 dan arti setiap baris. Ujung baris log dipotong; aslinya diakhiri `(batas 500 ms)`.</figcaption>
 </figure>
 
@@ -327,7 +327,7 @@ Dec 17 10:01:15 kasir-srv pos[1312]: WARN POST /api/transaksi selesai 1980 ms (b
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/garis-waktu.svg" alt="Garis waktu insiden kasir lambat. Penyebab muncul jauh sebelum keluhan, jadi log dicari mundur dari jam keluhan." loading="lazy">
+<img src="../assets/img/mg13/garis-waktu.svg" alt="Garis waktu insiden kasir lambat. Penyebab muncul jauh sebelum keluhan, jadi log dicari mundur dari jam keluhan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.9</b> Garis waktu insiden kasir lambat. Penyebab muncul jauh sebelum keluhan, jadi log dicari mundur dari jam keluhan.</figcaption>
 </figure>
 
@@ -404,7 +404,7 @@ Ringkas hasil rekaman menjadi satu tabel. Contoh baseline server kasir Sinar Jay
 | Waktu respons kasir | 120 ms | 180 ms |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/baseline-banding.svg" alt="Baseline jam sibuk (biru) dibandingkan keadaan pukul 10.21 (merah). Tanpa baseline, angka merah tidak punya pembanding." loading="lazy">
+<img src="../assets/img/mg13/baseline-banding.svg" alt="Baseline jam sibuk (biru) dibandingkan keadaan pukul 10.21 (merah). Tanpa baseline, angka merah tidak punya pembanding." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.10</b> Baseline jam sibuk (biru) dibandingkan keadaan pukul 10.21 (merah). Tanpa baseline, angka merah tidak punya pembanding.</figcaption>
 </figure>
 
@@ -462,7 +462,7 @@ Mengapa baris data pertama `vmstat` sebaiknya tidak dipakai saat menghitung rata
 | 7. Dampak dan pencegahan | Apa arti insiden ini bagi usaha, dan bagaimana agar tidak terulang? | Paragraf untuk pemilik dan pencegahan yang diuji |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/tujuh-langkah.svg" alt="Tujuh langkah penanganan insiden. Langkah 2 dan 6 memakai perintah yang sama agar perbandingannya adil." loading="lazy">
+<img src="../assets/img/mg13/tujuh-langkah.svg" alt="Tujuh langkah penanganan insiden. Langkah 2 dan 6 memakai perintah yang sama agar perbandingannya adil." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.11</b> Tujuh langkah penanganan insiden. Langkah 2 dan 6 memakai perintah yang sama agar perbandingannya adil.</figcaption>
 </figure>
 
@@ -522,7 +522,7 @@ sudo systemctl restart backup-harian.timer
 **6. Verifikasi.** Pukul 10.31, dengan perintah yang sama: load 0,94, `wa` 1%, `bi` kembali puluhan, transaksi 118–131 ms. `systemctl list-timers backup-harian.timer` kini menunjukkan jadwal berikutnya pukul 22.00.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/sebelum-sesudah.svg" alt="Bukti sebelum–sesudah insiden kasir lambat, diukur dengan perintah yang sama." loading="lazy">
+<img src="../assets/img/mg13/sebelum-sesudah.svg" alt="Bukti sebelum–sesudah insiden kasir lambat, diukur dengan perintah yang sama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.12</b> Bukti sebelum–sesudah insiden kasir lambat, diukur dengan perintah yang sama.</figcaption>
 </figure>
 
@@ -574,7 +574,7 @@ Penanganan insiden belum selesai sebelum pemilik usaha memahami apa yang terjadi
 Bandingkan dua ringkasan untuk insiden backup di atas.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/dua-ringkasan.svg" alt="Ringkasan yang sama isinya, dua bahasa: yang teknis membuat pemilik bingung, yang berbahasa bisnis bisa langsung diputuskan." loading="lazy">
+<img src="../assets/img/mg13/dua-ringkasan.svg" alt="Ringkasan yang sama isinya, dua bahasa: yang teknis membuat pemilik bingung, yang berbahasa bisnis bisa langsung diputuskan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.13</b> Ringkasan yang sama isinya, dua bahasa: yang teknis membuat pemilik bingung, yang berbahasa bisnis bisa langsung diputuskan.</figcaption>
 </figure>
 
@@ -609,7 +609,7 @@ Contoh entri yang lemah dan yang kuat:
 Entri yang kuat memperlihatkan sumber, verifikasi dan refleksi. Rubrik ALP menilai log belajar seperti tangga berikut.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg13/log-belajar.svg" alt="Jenjang log belajar pada kriteria Strategi belajar mandiri." loading="lazy">
+<img src="../assets/img/mg13/log-belajar.svg" alt="Jenjang log belajar pada kriteria Strategi belajar mandiri." loading="lazy">
 <figcaption markdown="span"><b>Gambar 13.14</b> Jenjang log belajar pada kriteria Strategi belajar mandiri.</figcaption>
 </figure>
 

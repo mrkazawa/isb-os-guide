@@ -7,7 +7,7 @@ Minggu ini tidak ada materi baru. Anda mempresentasikan AFL-1 dan menilai pekerj
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg04/sampul.svg" alt="Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya." loading="lazy">
+<img src="../assets/img/mg04/sampul.svg" alt="Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya." loading="lazy">
 <figcaption markdown="span">Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya.</figcaption>
 </figure>
 
@@ -41,7 +41,7 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 Modul 1 menjawab empat pertanyaan pemilik usaha yang tertulis di tugas AFL-1. Gambar berikut meringkas topik tiap bab dan bagian laporan yang memakainya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/peta-konsep.svg" alt="Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya." loading="lazy">
+<img src="../assets/img/mg04/peta-konsep.svg" alt="Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.1</b> Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya.</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ Sebelum presentasi, salin tabel di atas dan ganti kolom "Pertanyaan bisnis" deng
 ### Tiga kriteria yang dinilai
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/kriteria-bobot.svg" alt="Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing." loading="lazy">
+<img src="../assets/img/mg04/kriteria-bobot.svg" alt="Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.2</b> Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing.</figcaption>
 </figure>
 
@@ -105,7 +105,7 @@ Definisinya benar, tetapi disalin dari buku, tidak menyebut usaha sama sekali, d
 ### Mengapa versi kuat dinilai tinggi
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/pola-bukti.svg" alt="Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha." loading="lazy">
+<img src="../assets/img/mg04/pola-bukti.svg" alt="Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.3</b> Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha.</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ Untuk jenjang A pada kriteria bukti, bagian 3 perlu menambahkan perbandingan dua
 Kesalahan berikut sering ditemukan pada laporan profil infrastruktur. Periksa draf Anda satu per satu; empat yang paling sering ada di gambar.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/kesalahan-umum.svg" alt="Empat kesalahan yang paling sering muncul di laporan dan perbaikannya." loading="lazy">
+<img src="../assets/img/mg04/kesalahan-umum.svg" alt="Empat kesalahan yang paling sering muncul di laporan dan perbaikannya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.4</b> Empat kesalahan yang paling sering muncul di laporan dan perbaikannya.</figcaption>
 </figure>
 
@@ -158,7 +158,7 @@ Kalimat kedua memuat angka dengan sumber, faktor selain harga, dan keputusan yan
 Soal berikut mencampur topik bab 1–3. Kerjakan tanpa membuka bab lain dulu; buka hanya bila petunjuk muncul.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/campur-bab.svg" alt="Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu." loading="lazy">
+<img src="../assets/img/mg04/campur-bab.svg" alt="Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.5</b> Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu.</figcaption>
 </figure>
 
@@ -226,7 +226,7 @@ Hotel memakai aplikasi reservasi SaaS. Seorang resepsionis yang sudah berhenti b
 Soal berikut meminta Anda membaca keluaran dan menghitung, seperti di laporan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/bukti-keputusan.svg" alt="Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan." loading="lazy">
+<img src="../assets/img/mg04/bukti-keputusan.svg" alt="Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.6</b> Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan.</figcaption>
 </figure>
 
@@ -316,7 +316,7 @@ Tugas ini memakai AI level 3: AI boleh merapikan bahasa tulisan Anda sendiri, te
 ### Video (maks. 5 menit)
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg04/video-timeline.svg" alt="Susunan video lima menit yang bekerja baik." loading="lazy">
+<img src="../assets/img/mg04/video-timeline.svg" alt="Susunan video lima menit yang bekerja baik." loading="lazy">
 <figcaption markdown="span"><b>Gambar 4.7</b> Susunan video lima menit yang bekerja baik.</figcaption>
 </figure>
 

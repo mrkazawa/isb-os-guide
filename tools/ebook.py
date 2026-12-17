@@ -89,7 +89,7 @@ def render(src, prefix, rubric_src):
 
     def fig(mo):
         kind, fn, cap = mo.group(1), mo.group(2), mo.group(3).strip()
-        src_ = f"../../assets/img/{prefix}/{fn}"
+        src_ = f"../assets/img/{prefix}/{fn}"
         alt = html.escape(re.sub(r"[*_`]", "", cap), quote=True)
         if kind == "gambar":
             nf[0] += 1

@@ -7,7 +7,7 @@ Bayangkan setiap aplikasi boleh menulis langsung ke disk. Satu aplikasi kasir ya
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg02/sampul.svg" alt="Aplikasi antre di loket system call; hanya kernel yang boleh masuk ke ruang mesin, sementara Dewi memikirkan SO dan lisensinya." loading="lazy">
+<img src="../assets/img/mg02/sampul.svg" alt="Aplikasi antre di loket system call; hanya kernel yang boleh masuk ke ruang mesin, sementara Dewi memikirkan SO dan lisensinya." loading="lazy">
 <figcaption markdown="span">Aplikasi antre di loket system call; hanya kernel yang boleh masuk ke ruang mesin, sementara Dewi memikirkan SO dan lisensinya.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Bab 1 menyebut SO sebagai pengelola sumber daya. Dari sisi aplikasi, pengelolaan
 ### Daftar layanan dan contohnya di usaha
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/layanan-so.svg" alt="Sembilan layanan SO dengan contohnya di Sinar Jaya. Perlindungan berarti SO memeriksa identitas pengguna dan hak aksesnya." loading="lazy">
+<img src="../assets/img/mg02/layanan-so.svg" alt="Sembilan layanan SO dengan contohnya di Sinar Jaya. Perlindungan berarti SO memeriksa identitas pengguna dan hak aksesnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.1</b> Sembilan layanan SO dengan contohnya di Sinar Jaya. Perlindungan berarti SO memeriksa identitas pengguna dan hak aksesnya.</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ Dua baris ini menjawab pertanyaan pemilik "jam berapa POS siap tadi pagi?" denga
 PC kasir membutuhkan GUI karena kasir bukan orang TI. Server sebaliknya umumnya dipasang tanpa GUI (*headless*): GUI memakan memori dan CPU yang lebih baik dipakai basis data, dan menambah perangkat lunak yang harus diperbarui (dan bisa diserang).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/gui-cli.svg" alt="Kasir memakai GUI; server tanpa GUI diatur dari jauh lewat SSH dengan CLI, shell yang sama dengan yang Anda pakai di LK1." loading="lazy">
+<img src="../assets/img/mg02/gui-cli.svg" alt="Kasir memakai GUI; server tanpa GUI diatur dari jauh lewat SSH dengan CLI, shell yang sama dengan yang Anda pakai di LK1." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.2</b> Kasir memakai GUI; server tanpa GUI diatur dari jauh lewat SSH dengan CLI, shell yang sama dengan yang Anda pakai di LK1.</figcaption>
 </figure>
 
@@ -102,7 +102,7 @@ Bab 1 menjelaskan bahwa aplikasi berjalan di mode pengguna dan tidak boleh menye
 Misalkan aplikasi kasir ingin menulis satu baris transaksi ke berkas. Urutannya:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/syscall-alur.svg" alt="Lima langkah satu system call. Perpindahan ke mode kernel disebut trap." loading="lazy">
+<img src="../assets/img/mg02/syscall-alur.svg" alt="Lima langkah satu system call. Perpindahan ke mode kernel disebut trap." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.3</b> Lima langkah satu system call. Perpindahan ke mode kernel disebut trap.</figcaption>
 </figure>
 
@@ -129,7 +129,7 @@ Linux punya ratusan system call. Untuk analis, cukup mengenali kategorinya dan b
 Programmer jarang memanggil system call secara langsung. Ia memakai fungsi bahasa pemrograman, misalnya `open()` dan `write()` di Python, yang disebut **API** (*application programming interface*). Fungsi itu kemudian memanggil pustaka sistem (di Linux, pustaka C `glibc`), dan pustaka itulah yang memanggil system call.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/api-syscall.svg" alt="Dari API ke system call. Python menampung data di memori (buffer) dan baru menulis saat penampungnya penuh atau berkas ditutup." loading="lazy">
+<img src="../assets/img/mg02/api-syscall.svg" alt="Dari API ke system call. Python menampung data di memori (buffer) dan baru menulis saat penampungnya penuh atau berkas ditutup." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.4</b> Dari API ke system call. Python menampung data di memori (*buffer*) dan baru menulis saat penampungnya penuh atau berkas ditutup.</figcaption>
 </figure>
 
@@ -216,14 +216,14 @@ openat(AT_FDCWD, "data/transaksi.csv", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0666
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/strace-baris.svg" alt="Membedah satu baris strace: OWRONLY berarti ditulis, OCREAT dibuat bila belum ada, OAPPEND ditambahkan di akhir." loading="lazy">
+<img src="../assets/img/mg02/strace-baris.svg" alt="Membedah satu baris strace: OWRONLY berarti ditulis, OCREAT dibuat bila belum ada, OAPPEND ditambahkan di akhir." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.5</b> Membedah satu baris strace: `O_WRONLY` berarti ditulis, `O_CREAT` dibuat bila belum ada, `O_APPEND` ditambahkan di akhir.</figcaption>
 </figure>
 
 Kernel menjawab `3`: nomor **deskriptor berkas** (*file descriptor*), semacam nomor tiket yang dipakai program untuk berkas itu pada system call berikutnya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/fd-tiket.svg" alt="Nomor 0, 1 dan 2 sudah terpakai sejak program mulai, jadi berkas pertama yang dibuka biasanya mendapat 3." loading="lazy">
+<img src="../assets/img/mg02/fd-tiket.svg" alt="Nomor 0, 1 dan 2 sudah terpakai sejak program mulai, jadi berkas pertama yang dibuka biasanya mendapat 3." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.6</b> Nomor 0, 1 dan 2 sudah terpakai sejak program mulai, jadi berkas pertama yang dibuka biasanya mendapat 3.</figcaption>
 </figure>
 
@@ -332,7 +332,7 @@ Tidak ada satu SO untuk semua perangkat. Setiap jenis dirancang untuk tujuan yan
 ### Empat jenis utama
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/jenis-so.svg" alt="Empat jenis SO, contohnya, dan ciri utamanya. RHEL adalah Red Hat Enterprise Linux." loading="lazy">
+<img src="../assets/img/mg02/jenis-so.svg" alt="Empat jenis SO, contohnya, dan ciri utamanya. RHEL adalah Red Hat Enterprise Linux." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.7</b> Empat jenis SO, contohnya, dan ciri utamanya. RHEL adalah Red Hat Enterprise Linux.</figcaption>
 </figure>
 
@@ -366,7 +366,7 @@ Server yang disewa di cloud pun tetap menjalankan SO server. Saat kafe menyewa m
 Saat menyarankan SO untuk satu perangkat usaha, jawab pertanyaan berikut secara berurutan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/kriteria-so.svg" alt="Enam kriteria memilih SO. Dua yang teratas bisa langsung menggugurkan pilihan; biaya total (subbab terakhir bab ini) baru dibandingkan di akhir." loading="lazy">
+<img src="../assets/img/mg02/kriteria-so.svg" alt="Enam kriteria memilih SO. Dua yang teratas bisa langsung menggugurkan pilihan; biaya total (subbab terakhir bab ini) baru dibandingkan di akhir." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.8</b> Enam kriteria memilih SO. Dua yang teratas bisa langsung menggugurkan pilihan; biaya total (subbab terakhir bab ini) baru dibandingkan di akhir.</figcaption>
 </figure>
 
@@ -406,7 +406,7 @@ Setiap SO datang dengan **lisensi** (*license*): perjanjian hukum yang mengatur 
 ### Dua keluarga lisensi open source
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/lisensi-keluarga.svg" alt="Proprietary dibandingkan dua keluarga open source. Pada copyleft (kernel Linux memakai GPL versi 2), versi ubahan yang dibagikan harus tetap terbuka dengan lisensi yang sama; pada permisif, versi ubahan boleh dijadikan produk tertutup." loading="lazy">
+<img src="../assets/img/mg02/lisensi-keluarga.svg" alt="Proprietary dibandingkan dua keluarga open source. Pada copyleft (kernel Linux memakai GPL versi 2), versi ubahan yang dibagikan harus tetap terbuka dengan lisensi yang sama; pada permisif, versi ubahan boleh dijadikan produk tertutup." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.9</b> Proprietary dibandingkan dua keluarga open source. Pada **copyleft** (kernel Linux memakai GPL versi 2), versi ubahan yang dibagikan harus tetap terbuka dengan lisensi yang sama; pada **permisif**, versi ubahan boleh dijadikan produk tertutup.</figcaption>
 </figure>
 
@@ -473,7 +473,7 @@ Harga lisensi hanyalah sebagian biaya. Dua hal lain sering menentukan: berapa la
 Setiap versi SO punya **siklus dukungan** (*support lifecycle*): selama periode tertentu vendor mengirim pembaruan keamanan dan perbaikan. Setelah periode itu, versi tersebut mencapai **akhir masa dukungan** (*end of life*, EOL). SO tetap menyala, tetapi celah keamanan baru tidak lagi ditambal.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/siklus-dukungan.svg" alt="Siklus dukungan empat SO. Ubuntu LTS terbit setiap April tahun genap; setelah EOL, Windows 10 hanya mendapat program pembaruan keamanan berbayar." loading="lazy">
+<img src="../assets/img/mg02/siklus-dukungan.svg" alt="Siklus dukungan empat SO. Ubuntu LTS terbit setiap April tahun genap; setelah EOL, Windows 10 hanya mendapat program pembaruan keamanan berbayar." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.10</b> Siklus dukungan empat SO. Ubuntu LTS terbit setiap April tahun genap; setelah EOL, Windows 10 hanya mendapat program pembaruan keamanan berbayar.</figcaption>
 </figure>
 
@@ -499,7 +499,7 @@ Kata `noble-security` berarti versi baru itu berasal dari saluran pembaruan keam
 **Total biaya kepemilikan** (*total cost of ownership*, TCO) adalah seluruh biaya memakai suatu pilihan selama periode tertentu, bukan hanya harga beli.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg02/tco-gunung-es.svg" alt="TCO seperti gunung es: lisensi (termasuk CAL) hanya puncaknya; dukungan teknis dari vendor, konsultan atau gaji staf, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawahnya." loading="lazy">
+<img src="../assets/img/mg02/tco-gunung-es.svg" alt="TCO seperti gunung es: lisensi (termasuk CAL) hanya puncaknya; dukungan teknis dari vendor, konsultan atau gaji staf, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawahnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 2.11</b> TCO seperti gunung es: lisensi (termasuk CAL) hanya puncaknya; dukungan teknis dari vendor, konsultan atau gaji staf, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawahnya.</figcaption>
 </figure>
 

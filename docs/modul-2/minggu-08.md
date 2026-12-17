@@ -7,7 +7,7 @@ Tidak ada materi baru minggu ini. Anda mempresentasikan rekomendasi kebijakan be
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg08/sampul.svg" alt="Hari presentasi: staf TI menunjukkan data respons kasir, Dewi langsung bertanya berapa harganya" loading="lazy">
+<img src="../assets/img/mg08/sampul.svg" alt="Hari presentasi: staf TI menunjukkan data respons kasir, Dewi langsung bertanya berapa harganya" loading="lazy">
 <figcaption markdown="span">Hari presentasi: staf TI menunjukkan data respons kasir, Dewi langsung bertanya berapa harganya</figcaption>
 </figure>
 
@@ -53,7 +53,7 @@ Modul 2 menjawab satu pertanyaan pemilik usaha: **"Mengapa kasir lambat dan stok
 Laporan yang baik terasa seperti satu cerita. Peta proses menghasilkan dua hal: **job mix** (pekerjaan yang berebut CPU) dan **data bersama** (yang disentuh beberapa pekerjaan). Keduanya diuji di jalur masing-masing, dan rekomendasi di akhir merujuk kembali ke angka-angkanya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/alur-modul2.svg" alt="Dua jalur analisis Modul 2 yang berawal dari peta proses dan bermuara pada rekomendasi." loading="lazy">
+<img src="../assets/img/mg08/alur-modul2.svg" alt="Dua jalur analisis Modul 2 yang berawal dari peta proses dan bermuara pada rekomendasi." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.1</b> Dua jalur analisis Modul 2 yang berawal dari peta proses dan bermuara pada rekomendasi.</figcaption>
 </figure>
 
@@ -97,7 +97,7 @@ Job mix jam 17.00: Kasir-1 (datang 0, durasi 2), Laporan (0, 6), Kasir-2 (1, 2),
 | FCFS + laporan dan backup digeser | 0,3 | Laporan selesai di 12, bukan 8; backup selesai di 16, bukan 14 |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/opsi-respons.svg" alt="Respons kasir pada lima opsi. Menggeser laporan dan backup memberi respons terpendek tanpa mengganti algoritme." loading="lazy">
+<img src="../assets/img/mg08/opsi-respons.svg" alt="Respons kasir pada lima opsi. Menggeser laporan dan backup memberi respons terpendek tanpa mengganti algoritme." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.2</b> Respons kasir pada lima opsi. Menggeser laporan dan backup memberi respons terpendek tanpa mengganti algoritme.</figcaption>
 </figure>
 
@@ -132,7 +132,7 @@ Uji race (stok awal 5000, dua kasir × 1000 penjualan, 5 percobaan): rata-rata 4
 Lima opsi dibandingkan dalam satu tabel, bukan hanya satu pilihan. Setiap rekomendasi memuat empat unsur:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/rekomendasi-anatomi.svg" alt="Empat unsur rekomendasi, dengan contoh lemah dan contoh kuat dari R1." loading="lazy">
+<img src="../assets/img/mg08/rekomendasi-anatomi.svg" alt="Empat unsur rekomendasi, dengan contoh lemah dan contoh kuat dari R1." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.3</b> Empat unsur rekomendasi, dengan contoh lemah dan contoh kuat dari R1.</figcaption>
 </figure>
 
@@ -182,7 +182,7 @@ Periksa draf Anda terhadap kesalahan umum berikut.
 | Keluaran yang tidak dijalankan sendiri | Dianggap pemalsuan | Semua keluaran dari server yang Anda pakai |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/graf-panah.svg" alt="Kesalahan lain: graf deadlock tanpa arah panah. Bedakan panah &quot;dipegang&quot; dan &quot;meminta&quot; agar siklusnya terbaca." loading="lazy">
+<img src="../assets/img/mg08/graf-panah.svg" alt="Kesalahan lain: graf deadlock tanpa arah panah. Bedakan panah &quot;dipegang&quot; dan &quot;meminta&quot; agar siklusnya terbaca." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.4</b> Kesalahan lain: graf deadlock tanpa arah panah. Bedakan panah "dipegang" dan "meminta" agar siklusnya terbaca.</figcaption>
 </figure>
 
@@ -230,7 +230,7 @@ Job mix klinik pagi (satuan waktu bebas), aturan seri: urutan tabel.
 FCFS: Daftar-1 0–1, Rekap 1–6, Daftar-2 6–7.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/gantt-klinik.svg" alt="Gantt chart FCFS klinik pagi. Segitiga menandai waktu datang." loading="lazy">
+<img src="../assets/img/mg08/gantt-klinik.svg" alt="Gantt chart FCFS klinik pagi. Segitiga menandai waktu datang." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.5</b> Gantt chart FCFS klinik pagi. Segitiga menandai waktu datang.</figcaption>
 </figure>
 
@@ -292,7 +292,7 @@ Hotel mengatur: "transaksi yang menunggu kunci lebih dari 5 detik dibatalkan, me
 Ikuti susunan dan alokasi halaman di brief AFL-2. Gantt chart lengkap dan keluaran panjang boleh masuk lampiran, asal dirujuk.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg08/laporan-halaman.svg" alt="Alokasi halaman laporan AFL-2. Analisis penjadwalan paling panjang karena memuat hitungan, simulator dan eksperimen." loading="lazy">
+<img src="../assets/img/mg08/laporan-halaman.svg" alt="Alokasi halaman laporan AFL-2. Analisis penjadwalan paling panjang karena memuat hitungan, simulator dan eksperimen." loading="lazy">
 <figcaption markdown="span"><b>Gambar 8.6</b> Alokasi halaman laporan AFL-2. Analisis penjadwalan paling panjang karena memuat hitungan, simulator dan eksperimen.</figcaption>
 </figure>
 

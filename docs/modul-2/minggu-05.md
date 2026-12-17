@@ -7,7 +7,7 @@ Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi `ps` menampilkan lebih
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg05/sampul.svg" alt="Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server" loading="lazy">
+<img src="../assets/img/mg05/sampul.svg" alt="Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server" loading="lazy">
 <figcaption markdown="span">Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server</figcaption>
 </figure>
 
@@ -47,7 +47,7 @@ Perbandingan sederhananya: program adalah resep, proses adalah kegiatan memasak 
 Agar bisa mengatur ratusan proses, SO menyimpan catatan untuk setiap proses yang disebut **PCB** (*process control block*). Isinya muncul lagi di `ps` dan `top`: PID untuk memantau atau menghentikan proses, PPID untuk tahu siapa yang menjalankannya, pemilik untuk hak akses, memori untuk perencanaan RAM (Modul 3), dan prioritas untuk bagian CPU (bab 6).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/program-proses.svg" alt="Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB." loading="lazy">
+<img src="../assets/img/mg05/program-proses.svg" alt="Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.1</b> Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB.</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ Aplikasi bisnis jarang terdiri dari satu proses. Sistem kasir berbasis web biasa
 Ikuti satu klik "Bayar" dari kasir ani pada gambar berikut. Di dalam `mariadbd`, satu thread khusus melayani koneksi ani.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/satu-transaksi.svg" alt="Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur." loading="lazy">
+<img src="../assets/img/mg05/satu-transaksi.svg" alt="Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.2</b> Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur.</figcaption>
 </figure>
 
@@ -136,7 +136,7 @@ Aturan terpenting: **satu CPU hanya menjalankan satu proses pada satu waktu**. R
 ### Perpindahan antarstatus
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/status-proses.svg" alt="Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain." loading="lazy">
+<img src="../assets/img/mg05/status-proses.svg" alt="Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.3</b> Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain.</figcaption>
 </figure>
 
@@ -156,7 +156,7 @@ Server Sinar Jaya disederhanakan menjadi 1 CPU. Pukul 17.00 laporan harian sedan
 | 13 | Berjalan → Selesai | Siap → Berjalan | Struk terkirim ke kasir |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/perjalanan-kasir.svg" alt="Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre." loading="lazy">
+<img src="../assets/img/mg05/perjalanan-kasir.svg" alt="Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.4</b> Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre.</figcaption>
 </figure>
 
@@ -249,7 +249,7 @@ Setiap proses di Linux dibuat oleh proses lain. Proses pembuat disebut **induk**
 Linux membuat proses baru dalam dua langkah: **fork** (induk membuat salinan dirinya) lalu **exec** (anak mengganti isinya dengan program lain). Contoh: dewi mengetik `python3 laporan_harian.py` di terminal.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy">
+<img src="../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.5</b> Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3.</figcaption>
 </figure>
 
@@ -262,7 +262,7 @@ Bagi usaha, PPID menunjukkan **siapa** yang menjalankan proses berat: terminal S
 Saat anak selesai, ia menyisakan kode keluarnya (berhasil atau gagal) dan menunggu induk membacanya. Selama belum dibaca, anak berstatus **zombie** (`Z`, ditandai `<defunct>`). Kebalikannya adalah **proses yatim** (*orphan*): induknya berakhir lebih dulu ketika anak masih berjalan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy">
+<img src="../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.6</b> Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd.</figcaption>
 </figure>
 
@@ -334,7 +334,7 @@ Bayangkan database Sinar Jaya harus melayani 3 kasir, 1 staf gudang dan 1 lapora
 Semua thread dalam satu proses **berbagi** memori dan berkas yang dibuka proses itu. Setiap thread hanya punya miliknya sendiri: posisi instruksi, register, *stack* (catatan pemanggilan fungsi), dan status. Di Linux, setiap thread dijadwalkan kernel secara terpisah, seperti proses kecil, sehingga disebut **LWP** (*light-weight process*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/proses-thread.svg" alt="Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori." loading="lazy">
+<img src="../assets/img/mg05/proses-thread.svg" alt="Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.7</b> Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori.</figcaption>
 </figure>
 
@@ -355,7 +355,7 @@ MariaDB secara bawaan membuat satu thread untuk setiap koneksi klien, ditambah t
 **Konkuren** (*concurrent*) berarti beberapa pekerjaan berlangsung dalam rentang waktu yang sama, walaupun bergantian di satu CPU. **Paralel** (*parallel*) berarti benar-benar dikerjakan pada saat yang sama di CPU yang berbeda.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/konkuren-paralel.svg" alt="Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan)." loading="lazy">
+<img src="../assets/img/mg05/konkuren-paralel.svg" alt="Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.8</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
 </figure>
 
@@ -430,7 +430,7 @@ $ jobs
 `[1]` adalah nomor *job* di shell itu dan `3120` adalah PID-nya. `jobs` menampilkan job di shell ini; kendali lainnya ada pada gambar.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/job-control.svg" alt="Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan." loading="lazy">
+<img src="../assets/img/mg05/job-control.svg" alt="Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.9</b> Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan.</figcaption>
 </figure>
 
@@ -548,14 +548,14 @@ Urutan yang aman untuk menghentikan proses adalah **TERM dulu, tunggu, baru KILL
 STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi proses yang dibekukan tetap memegang semua sumber dayanya, termasuk memori dan kunci data. Hubungan ini akan Anda lihat lagi di bab 7.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/stop-kunci.svg" alt="Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu." loading="lazy">
+<img src="../assets/img/mg05/stop-kunci.svg" alt="Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.10</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
 </figure>
 
 `sudo systemctl reload nginx` meminta nginx membaca ulang konfigurasinya tanpa berhenti, dengan mengirim sinyal ke proses master; `restart` menghentikan lalu menyalakan ulang layanan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy">
+<img src="../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy">
 <figcaption markdown="span"><b>Gambar 5.11</b> Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar.</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ Kasir Toko Bangunan Sinar Jaya menekan **Simpan**. Dalam 0,3 detik, belasan piha
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg01/sampul.svg" alt="Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel." loading="lazy">
+<img src="../assets/img/mg01/sampul.svg" alt="Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel." loading="lazy">
 <figcaption markdown="span">Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 Sebagai analis sistem informasi, Anda akan sering diminta menggambar komponen itu untuk pemilik usaha. Bagi Toko Bangunan Sinar Jaya, petanya kira-kira seperti ini:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/komponen-si.svg" alt="Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem." loading="lazy">
+<img src="../assets/img/mg01/komponen-si.svg" alt="Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.1</b> Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem.</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ Perangkat lunak terbagi dua. **Perangkat lunak aplikasi** (*application software
 Hal yang sering terlewat di laporan mahasiswa: usaha kecil pun menjalankan banyak SO sekaligus. Setiap perangkat yang punya prosesor dan menjalankan program biasanya punya SO sendiri.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/banyak-so.svg" alt="Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri." loading="lazy">
+<img src="../assets/img/mg01/banyak-so.svg" alt="Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.2</b> Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri.</figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ Kalau Anda memegang kartu kasus klinik pratama, perangkatnya berbeda (komputer p
 Cara paling ringkas membayangkan letak SO adalah sebagai lapisan. Pengguna memakai aplikasi, aplikasi meminta tolong SO, dan hanya SO yang langsung mengatur perangkat keras.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/lapisan.svg" alt="Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali." loading="lazy">
+<img src="../assets/img/mg01/lapisan.svg" alt="Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.3</b> Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali.</figcaption>
 </figure>
 
@@ -103,7 +103,7 @@ SO juga punya peran kedua: menyembunyikan kerumitan perangkat keras. Programmer 
 ### Enam hal yang dikelola SO
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/enam-manajer.svg" alt="Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal." loading="lazy">
+<img src="../assets/img/mg01/enam-manajer.svg" alt="Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.4</b> Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal.</figcaption>
 </figure>
 
@@ -114,7 +114,7 @@ Modul-modul berikutnya membahas setiap baris tabel ini secara mendalam: proses d
 Bayangkan aplikasi kasir dan aplikasi laporan sama-sama boleh menulis langsung ke disk. Bila keduanya menulis ke tempat yang sama di saat yang sama, data saling menimpa. Bila aplikasi laporan punya kesalahan program, ia bisa merusak data milik aplikasi kasir. SO mencegahnya dengan satu aturan: **hanya SO yang boleh menyentuh perangkat keras**. Aplikasi harus meminta, dan SO yang memutuskan dan mengerjakannya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/langsung-vs-so.svg" alt="Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan." loading="lazy">
+<img src="../assets/img/mg01/langsung-vs-so.svg" alt="Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.5</b> Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan.</figcaption>
 </figure>
 
@@ -174,7 +174,7 @@ Kernel berjalan di mode kernel. Semua aplikasi, termasuk aplikasi kasir, berjala
 Analogi bank membantu. Teller memeriksa hak nasabah, mengerjakan permintaannya, lalu mengembalikan hasilnya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/analogi-bank.svg" alt="Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri." loading="lazy">
+<img src="../assets/img/mg01/analogi-bank.svg" alt="Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.6</b> Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri.</figcaption>
 </figure>
 
@@ -205,7 +205,7 @@ Perintah `top` menunjukkan berapa persen waktu CPU dipakai di setiap mode. Baris
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/top-cpu.svg" alt="Empat kolom terpenting baris %Cpu: us (user), sy (system), id (idle) dan wa (wait)." loading="lazy">
+<img src="../assets/img/mg01/top-cpu.svg" alt="Empat kolom terpenting baris %Cpu: us (user), sy (system), id (idle) dan wa (wait)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.7</b> Empat kolom terpenting baris %Cpu: us (*user*), sy (*system*), id (*idle*) dan wa (*wait*).</figcaption>
 </figure>
 
@@ -251,7 +251,7 @@ Pada **mikrokernel** (*microkernel*), kernel dibuat sekecil mungkin: hanya penga
 **Kernel hibrida** (*hybrid kernel*) mengambil jalan tengah: strukturnya dirancang modular, tetapi sebagian besar layanan tetap berjalan di mode kernel demi kecepatan. Windows (keluarga NT) dan macOS (kernel XNU) biasanya digolongkan di sini.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy">
+<img src="../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.8</b> Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna.</figcaption>
 </figure>
 
@@ -305,7 +305,7 @@ Setelah listrik padam, pemilik Sinar Jaya bertanya: "Berapa lama sampai kasir bi
 ### Urutan booting di server Linux
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/booting.svg" alt="Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login." loading="lazy">
+<img src="../assets/img/mg01/booting.svg" alt="Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.9</b> Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login.</figcaption>
 </figure>
 
@@ -396,7 +396,7 @@ ID_LIKE=debian
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/distro-kernel.svg" alt="Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan." loading="lazy">
+<img src="../assets/img/mg01/distro-kernel.svg" alt="Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.10</b> Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan.</figcaption>
 </figure>
 
@@ -447,7 +447,7 @@ vda                       253:0    0   40G  0 disk
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/lsblk-disk.svg" alt="Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas." loading="lazy">
+<img src="../assets/img/mg01/lsblk-disk.svg" alt="Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.11</b> Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas.</figcaption>
 </figure>
 
@@ -568,7 +568,7 @@ systemd(1)-+-cron(702)
 Nama dalam kurung kurawal, seperti `{mariadbd}(931)`, adalah **thread**: alur kerja di dalam satu proses yang berbagi memori dengan prosesnya (Modul 2). Baris `sshd` memperlihatkan perjalanan login Anda sampai `pstree`: perintah yang Anda ketik pun menjadi proses.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg01/pohon-proses.svg" alt="Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd." loading="lazy">
+<img src="../assets/img/mg01/pohon-proses.svg" alt="Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd." loading="lazy">
 <figcaption markdown="span"><b>Gambar 1.12</b> Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd.</figcaption>
 </figure>
 

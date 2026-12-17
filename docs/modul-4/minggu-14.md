@@ -7,7 +7,7 @@ Dua keluhan dalam satu hari. Pukul 17.00: "Kasir lambat sekali setiap laporan ha
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg14/sampul.svg" alt="Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00" loading="lazy">
+<img src="../assets/img/mg14/sampul.svg" alt="Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00" loading="lazy">
 <figcaption markdown="span">Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00</figcaption>
 </figure>
 
@@ -56,7 +56,7 @@ Nilai nice berkisar dari −20 (paling diutamakan) sampai 19 (paling mengalah), 
 Bila dua proses berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/jatah-cpu.svg" alt="Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya." loading="lazy">
+<img src="../assets/img/mg14/jatah-cpu.svg" alt="Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.1</b> Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya.</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ Di modul 2 Anda mengenal **sinyal** (*signal*): pesan singkat dari kernel atau p
 | `SIGSTOP` | 19 | Jeda proses | Tidak |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/sinyal.svg" alt="SIGTERM memberi proses kesempatan membereskan pekerjaannya; SIGKILL memotongnya di tengah jalan." loading="lazy">
+<img src="../assets/img/mg14/sinyal.svg" alt="SIGTERM memberi proses kesempatan membereskan pekerjaannya; SIGKILL memotongnya di tengah jalan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.2</b> `SIGTERM` memberi proses kesempatan membereskan pekerjaannya; `SIGKILL` memotongnya di tengah jalan.</figcaption>
 </figure>
 
@@ -197,7 +197,7 @@ cat /etc/systemd/system/pos.service
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/unit-anotasi.svg" alt="Isi pos.service dan arti setiap barisnya." loading="lazy">
+<img src="../assets/img/mg14/unit-anotasi.svg" alt="Isi pos.service dan arti setiap barisnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.3</b> Isi `pos.service` dan arti setiap barisnya.</figcaption>
 </figure>
 
@@ -225,7 +225,7 @@ Nice=-5
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/drop-in.svg" alt="Drop-in menimpa sebagian berkas unit. systemctl cat menampilkan keduanya, dengan baris # sebagai penunjuk lokasi." loading="lazy">
+<img src="../assets/img/mg14/drop-in.svg" alt="Drop-in menimpa sebagian berkas unit. systemctl cat menampilkan keduanya, dengan baris # sebagai penunjuk lokasi." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.4</b> Drop-in menimpa sebagian berkas unit. `systemctl cat` menampilkan keduanya, dengan baris `#` sebagai penunjuk lokasi.</figcaption>
 </figure>
 
@@ -236,7 +236,7 @@ Berkas di `/etc/systemd/system/` selalu menang atas `/usr/lib/systemd/system/`.
 systemd menempatkan semua proses satu layanan dalam satu **cgroup** (*control group*), misalnya `/system.slice/pos.service` (lihat baris `CGroup:` di `systemctl status`). Kernel bisa mengukur dan membatasi CPU, memori dan I/O per cgroup; inilah dasar `CPUQuota` dan `MemoryMax` di subbab berikutnya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/cgroup.svg" alt="Setiap layanan punya cgroup sendiri. systemd-cgtop menampilkan pemakaian per kelompok, mirip top." loading="lazy">
+<img src="../assets/img/mg14/cgroup.svg" alt="Setiap layanan punya cgroup sendiri. systemd-cgtop menampilkan pemakaian per kelompok, mirip top." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.5</b> Setiap layanan punya cgroup sendiri. `systemd-cgtop` menampilkan pemakaian per kelompok, mirip `top`.</figcaption>
 </figure>
 
@@ -276,7 +276,7 @@ Layanan sinkron-stok berjalan sekarang, tetapi setiap kali server di-restart, la
 **CPUQuota** adalah batas atas mutlak, dalam persen satu inti. `CPUQuota=30%` berarti layanan paling banyak memakai 0,3 inti, `CPUQuota=200%` berarti 2 inti, **walaupun CPU sedang menganggur**. Batas ini pasti, tetapi ada harganya: pekerjaan berat menjadi jauh lebih lama.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/weight-vs-quota.svg" alt="Perilaku CPUWeight=20 dan CPUQuota=30% pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar." loading="lazy">
+<img src="../assets/img/mg14/weight-vs-quota.svg" alt="Perilaku CPUWeight=20 dan CPUQuota=30% pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.6</b> Perilaku `CPUWeight=20` dan `CPUQuota=30%` pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar.</figcaption>
 </figure>
 
@@ -305,7 +305,7 @@ CPUQuotaPerSecUSec=300ms
 Misalkan laporan harian Sinar Jaya biasanya memakai sekitar 3,4 inti (340%) selama 40 menit, jadi butuh 3,4 × 40 = 136 menit-inti. Dengan `CPUQuota=100%`, laporan selesai dalam 136 menit; dengan `CPUQuota=30%`, sekitar 453 menit.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/harga-kuota.svg" alt="Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik." loading="lazy">
+<img src="../assets/img/mg14/harga-kuota.svg" alt="Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.7</b> Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik.</figcaption>
 </figure>
 
@@ -361,7 +361,7 @@ Hotel kecil menjalankan laporan okupansi yang berat. Siang hari laporan itu tida
 Masalah memori jarang datang sebagai "server lambat" saja; keluhan khasnya justru "aplikasi mati sendiri". Ikuti apa yang dilakukan kernel ketika memori makin penuh.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/tahap-memori.svg" alt="Lima tahap ketika memori makin penuh, beserta tandanya di Linux." loading="lazy">
+<img src="../assets/img/mg14/tahap-memori.svg" alt="Lima tahap ketika memori makin penuh, beserta tandanya di Linux." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.8</b> Lima tahap ketika memori makin penuh, beserta tandanya di Linux.</figcaption>
 </figure>
 
@@ -376,7 +376,7 @@ Skor bisa digeser dengan **oom_score_adj** (−1000 sampai 1000). Nilai negatif 
 **Kebocoran memori** (*memory leak*) terjadi ketika program terus meminta memori dan tidak pernah melepaskannya, misalnya cache yang tidak pernah dikosongkan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/kebocoran.svg" alt="Pola memori proses yang sehat dibandingkan proses yang bocor." loading="lazy">
+<img src="../assets/img/mg14/kebocoran.svg" alt="Pola memori proses yang sehat dibandingkan proses yang bocor." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.9</b> Pola memori proses yang sehat dibandingkan proses yang bocor.</figcaption>
 </figure>
 
@@ -439,7 +439,7 @@ Solusi yang tepat untuk layanan yang bocor bukan melindungi korban satu per satu
 Nilai ditulis dengan satuan `K`, `M`, `G` (misalnya `512M`) atau persen dari RAM.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/kurungan.svg" alt="Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan MemoryMax, kebocoran terkurung di layanannya sendiri." loading="lazy">
+<img src="../assets/img/mg14/kurungan.svg" alt="Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan MemoryMax, kebocoran terkurung di layanannya sendiri." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.10</b> Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan `MemoryMax`, kebocoran terkurung di layanannya sendiri.</figcaption>
 </figure>
 
@@ -456,7 +456,7 @@ Jangan memasang `MemoryMax` kecil pada aplikasi kasir yang sehat. Kasir yang nor
 Kedua batas sering dipasang berpasangan, misalnya `MemoryHigh=400M` dan `MemoryMax=512M`.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/high-max.svg" alt="Lewat MemoryHigh, layanan ditekan dan melambat; baru di MemoryMax ia dimatikan di dalam cgroup-nya." loading="lazy">
+<img src="../assets/img/mg14/high-max.svg" alt="Lewat MemoryHigh, layanan ditekan dan melambat; baru di MemoryMax ia dimatikan di dalam cgroup-nya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.11</b> Lewat `MemoryHigh`, layanan ditekan dan melambat; baru di `MemoryMax` ia dimatikan di dalam cgroup-nya.</figcaption>
 </figure>
 
@@ -532,7 +532,7 @@ Setiap insiden biasanya punya beberapa tindakan yang "berhasil". Rubrik ALP memb
 | Memperbaiki penyebab | Jadwal laporan dipindah, query diperbaiki | Vendor memperbaiki kebocoran | Jangka menengah | Butuh pihak lain dan waktu |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg14/urutan-tindakan.svg" alt="Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya." loading="lazy">
+<img src="../assets/img/mg14/urutan-tindakan.svg" alt="Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.12</b> Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya.</figcaption>
 </figure>
 

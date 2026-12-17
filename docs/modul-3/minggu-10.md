@@ -7,7 +7,7 @@ Sinar Jaya akan membuka cabang kedua. Pemilik bertanya tiga hal: "Perlu tambah R
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg10/sampul.svg" alt="Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis" loading="lazy">
+<img src="../assets/img/mg10/sampul.svg" alt="Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis" loading="lazy">
 <figcaption markdown="span">Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis</figcaption>
 </figure>
 
@@ -45,7 +45,7 @@ Untuk mempelajarinya, akses memori sebuah proses ditulis sebagai deretan nomor p
 ### Tiga algoritma
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/tiga-algoritma.svg" alt="Tiga algoritma penggantian halaman: FIFO (first in, first out), LRU (least recently used), dan OPT (optimal)." loading="lazy">
+<img src="../assets/img/mg10/tiga-algoritma.svg" alt="Tiga algoritma penggantian halaman: FIFO (first in, first out), LRU (least recently used), dan OPT (optimal)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.1</b> Tiga algoritma penggantian halaman: **FIFO** (*first in, first out*), **LRU** (*least recently used*), dan **OPT** (optimal).</figcaption>
 </figure>
 
@@ -54,7 +54,7 @@ OPT tidak mungkin dipakai SO sungguhan, karena SO tidak tahu akses berikutnya. G
 ### Contoh terhitung: FIFO dengan 3 frame
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/fifo-trace.svg" alt="FIFO dengan 3 frame untuk reference string 1 2 3 1 4 1 2." loading="lazy">
+<img src="../assets/img/mg10/fifo-trace.svg" alt="FIFO dengan 3 frame untuk reference string 1 2 3 1 4 1 2." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.2</b> FIFO dengan 3 frame untuk reference string `1 2 3 1 4 1 2`.</figcaption>
 </figure>
 
@@ -116,7 +116,7 @@ Lebih banyak RAM biasanya berarti lebih sedikit page fault, tetapi tidak selalu 
 Jika jumlah working set semua proses yang aktif lebih besar daripada RAM, setiap proses terus kehilangan page yang masih ia butuhkan: dikeluarkan, sebentar kemudian diminta lagi. Keadaan ini disebut **thrashing**. Server menghabiskan hampir seluruh waktunya memindahkan page antara RAM dan swap.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/working-set.svg" alt="Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM." loading="lazy">
+<img src="../assets/img/mg10/working-set.svg" alt="Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.3</b> Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM.</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ Di `vmstat`, thrashing terlihat sebagai `si` dan `so` yang besar di setiap baris
 Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Menambah RAM setelah titik datar itu tidak lagi menurunkan page fault, jadi uangnya terbuang. Untuk FIFO, menambah frame kadang malah **menambah** page fault: **anomali Belady**.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy">
+<img src="../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.4</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
 </figure>
 
@@ -197,7 +197,7 @@ Sebuah **berkas** (*file*) terdiri dari dua bagian: **isi** (data, misalnya bari
 Yang menarik: nama berkas **tidak** disimpan di inode. **Direktori** (*directory*) adalah berkas khusus yang isinya daftar pasangan "nama → nomor inode".
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/inode.svg" alt="Direktori, inode, dan blok isi untuk penjualan.csv. Angka metadata diambil dari keluaran stat di bawah." loading="lazy">
+<img src="../assets/img/mg10/inode.svg" alt="Direktori, inode, dan blok isi untuk penjualan.csv. Angka metadata diambil dari keluaran stat di bawah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.5</b> Direktori, inode, dan blok isi untuk `penjualan.csv`. Angka metadata diambil dari keluaran `stat` di bawah.</figcaption>
 </figure>
 
@@ -262,7 +262,7 @@ Windows memberi huruf untuk setiap disk (C:, D:). Linux memakai **satu pohon dir
 ### Direktori penting
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/pohon-mount.svg" alt="Pohon direktori server Sinar Jaya. /boot dan /srv adalah mount point untuk partisi dan disk lain." loading="lazy">
+<img src="../assets/img/mg10/pohon-mount.svg" alt="Pohon direktori server Sinar Jaya. /boot dan /srv adalah mount point untuk partisi dan disk lain." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.6</b> Pohon direktori server Sinar Jaya. `/boot` dan `/srv` adalah mount point untuk partisi dan disk lain.</figcaption>
 </figure>
 
@@ -372,7 +372,7 @@ Kebutuhan disk satu tahun dihitung dari tiga komponen yang tumbuh dengan cara be
 Rumusnya: **kebutuhan disk = (data bulan ke-12 + backup) ÷ (1 − cadangan)**.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB." loading="lazy">
+<img src="../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.7</b> Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB.</figcaption>
 </figure>
 
@@ -396,7 +396,7 @@ Jika disk data penuh, database tidak bisa menulis transaksi baru: kasir tidak bi
 Hitungannya sederhana: **sisa ruang ÷ pertumbuhan per bulan**. Dengan begitu pembelian disk baru bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup)." loading="lazy">
+<img src="../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup)." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.8</b> Ruang kosong `/srv` Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup).</figcaption>
 </figure>
 
@@ -452,7 +452,7 @@ Ganti paling sedikit dua angka di simulator dengan perkiraan usaha kasus Anda (m
 Pola yang umum di usaha kecil: full setiap Minggu malam, lalu inkremental atau diferensial setiap malam hari kerja.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/jenis-backup.svg" alt="Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00." loading="lazy">
+<img src="../assets/img/mg10/jenis-backup.svg" alt="Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.9</b> Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00.</figcaption>
 </figure>
 
@@ -463,7 +463,7 @@ Rantai inkremental juga rapuh: jika satu set di tengah rusak, set sesudahnya tid
 Dua pertanyaan menentukan strategi backup, dan keduanya pertanyaan bisnis, bukan teknis:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/rpo-rto.svg" alt="RPO (recovery point objective) dan RTO (recovery time objective) pada satu garis waktu." loading="lazy">
+<img src="../assets/img/mg10/rpo-rto.svg" alt="RPO (recovery point objective) dan RTO (recovery time objective) pada satu garis waktu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.10</b> **RPO** (*recovery point objective*) dan **RTO** (*recovery time objective*) pada satu garis waktu.</figcaption>
 </figure>
 
@@ -474,7 +474,7 @@ Toko yang masih punya nota kertas mungkin bisa menerima RPO 24 jam; kafe dengan 
 Aturan praktis yang banyak dipakai: simpan **3** salinan data (data asli + 2 backup), di **2** jenis media berbeda, dengan **1** salinan di luar lokasi. Backup di disk yang sama dengan data tidak melindungi dari disk rusak.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/aturan-321.svg" alt="Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung." loading="lazy">
+<img src="../assets/img/mg10/aturan-321.svg" alt="Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.11</b> Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung.</figcaption>
 </figure>
 
@@ -492,7 +492,7 @@ diff -r /srv/kasus/data ~/pulih/data && echo "Pemulihan identik"
 Opsi `-c` membuat arsip, `-x` mengekstrak, `-t` menampilkan isi, `-z` memakai kompresi gzip, `-f` menyebut nama berkas arsip, dan `-C` pindah ke direktori itu dulu. `diff -r` membandingkan dua pohon direktori; jika tidak ada perbedaan, ia tidak menampilkan apa-apa dan pesan "Pemulihan identik" muncul. `diff` hanya membandingkan isi. Backup inkremental dengan `tar` memakai opsi `--listed-incremental` (lihat `man tar`).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg10/uji-pulih.svg" alt="Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai." loading="lazy">
+<img src="../assets/img/mg10/uji-pulih.svg" alt="Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai." loading="lazy">
 <figcaption markdown="span"><b>Gambar 10.12</b> Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai.</figcaption>
 </figure>
 

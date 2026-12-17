@@ -7,7 +7,7 @@ Akuntan tidak bisa membuat laporan bulanan: "No space left on device". Disk penu
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg15/sampul.svg" alt="Satu minggu di Sinar Jaya: akuntan gagal membuat laporan karena disk penuh, dan staf yang sudah keluar masih bisa masuk ke server." loading="lazy">
+<img src="../assets/img/mg15/sampul.svg" alt="Satu minggu di Sinar Jaya: akuntan gagal membuat laporan karena disk penuh, dan staf yang sudah keluar masih bisa masuk ke server." loading="lazy">
 <figcaption markdown="span">Satu minggu di Sinar Jaya: akuntan gagal membuat laporan karena disk penuh, dan staf yang sudah keluar masih bisa masuk ke server.</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ sudo du -xh --max-depth=1 / | sort -h
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/telusur-du.svg" alt="Keluaran du untuk / sebagai batang. /var jauh paling besar, jadi penelusuran berlanjut di sana." loading="lazy">
+<img src="../assets/img/mg15/telusur-du.svg" alt="Keluaran du untuk / sebagai batang. /var jauh paling besar, jadi penelusuran berlanjut di sana." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.1</b> Keluaran `du` untuk `/` sebagai batang. `/var` jauh paling besar, jadi penelusuran berlanjut di sana.</figcaption>
 </figure>
 
@@ -115,7 +115,7 @@ pos     1312  pos    5w   REG    8,2 7516192768     0 524311 /var/log/app/debug.
 Ruang 7 GB itu baru kembali setelah layanan `pos` di-restart. Untuk mengosongkan log yang **sedang ditulis**, lebih aman memotong isinya: `sudo truncate -s 0 /var/log/app/debug.log`.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/lsof-deleted.svg" alt="Menghapus nama berkas yang masih dibuka tidak membebaskan ruang; memotong isinya membebaskan ruang tanpa mengganggu proses." loading="lazy">
+<img src="../assets/img/mg15/lsof-deleted.svg" alt="Menghapus nama berkas yang masih dibuka tidak membebaskan ruang; memotong isinya membebaskan ruang tanpa mengganggu proses." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.2</b> Menghapus nama berkas yang masih dibuka tidak membebaskan ruang; memotong isinya membebaskan ruang tanpa mengganggu proses.</figcaption>
 </figure>
 
@@ -159,7 +159,7 @@ Log adalah bukti, jadi tidak boleh dimatikan, tetapi ia tumbuh tanpa batas. Jala
 Di Ubuntu, rotasi berkas log dikerjakan `logrotate`, yang dijalankan sekali sehari oleh `logrotate.timer`. Aturan umumnya di `/etc/logrotate.conf`, dan setiap aplikasi menaruh aturannya sendiri di `/etc/logrotate.d/`. Contoh untuk log aplikasi kasir Sinar Jaya:
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/logrotate-anotasi.svg" alt="Aturan /etc/logrotate.d/app untuk log aplikasi kasir dan arti setiap barisnya." loading="lazy">
+<img src="../assets/img/mg15/logrotate-anotasi.svg" alt="Aturan /etc/logrotate.d/app untuk log aplikasi kasir dan arti setiap barisnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.3</b> Aturan `/etc/logrotate.d/app` untuk log aplikasi kasir dan arti setiap barisnya.</figcaption>
 </figure>
 
@@ -177,7 +177,7 @@ systemctl list-timers logrotate.timer
 Opsi `-d` (*debug*) hanya menampilkan apa yang **akan** dilakukan tanpa mengubah apa pun: pakai untuk menguji aturan baru. Opsi `-f` memaksa rotasi sekarang juga, berguna saat disk sudah penuh.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/rotasi.svg" alt="Isi folder log setelah beberapa hari: debug.log hari ini, lalu debug.log.1.gz sampai debug.log.7.gz. Ruangnya bisa dihitung di depan." loading="lazy">
+<img src="../assets/img/mg15/rotasi.svg" alt="Isi folder log setelah beberapa hari: debug.log hari ini, lalu debug.log.1.gz sampai debug.log.7.gz. Ruangnya bisa dihitung di depan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.4</b> Isi folder log setelah beberapa hari: `debug.log` hari ini, lalu `debug.log.1.gz` sampai `debug.log.7.gz`. Ruangnya bisa dihitung di depan.</figcaption>
 </figure>
 
@@ -258,7 +258,7 @@ Pemilik kafe ingin journal **tidak pernah** melebihi 500 MB. Cara mana yang tepa
 ### Dua pertanyaan bisnis: RPO dan RTO
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/rpo-rto.svg" alt="RPO (recovery point objective): paling banyak berapa lama data boleh hilang. RTO (recovery time objective): paling lama berapa lama layanan boleh mati. Di Sinar Jaya transaksi sehari bisa diketik ulang dari struk kertas." loading="lazy">
+<img src="../assets/img/mg15/rpo-rto.svg" alt="RPO (recovery point objective): paling banyak berapa lama data boleh hilang. RTO (recovery time objective): paling lama berapa lama layanan boleh mati. Di Sinar Jaya transaksi sehari bisa diketik ulang dari struk kertas." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.5</b> **RPO** (*recovery point objective*): paling banyak berapa lama data boleh hilang. **RTO** (*recovery time objective*): paling lama berapa lama layanan boleh mati. Di Sinar Jaya transaksi sehari bisa diketik ulang dari struk kertas.</figcaption>
 </figure>
 
@@ -269,7 +269,7 @@ RPO menentukan **seberapa sering** backup dibuat; RTO menentukan **seberapa cepa
 Pedoman yang banyak dipakai: **3** salinan data, di **2** jenis media berbeda, dengan **1** salinan di luar lokasi (*off-site*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/aturan-321.svg" alt="Aturan 3-2-1 dengan perangkat Sinar Jaya. Backup di /var/backups pada subbab pertama melanggarnya." loading="lazy">
+<img src="../assets/img/mg15/aturan-321.svg" alt="Aturan 3-2-1 dengan perangkat Sinar Jaya. Backup di /var/backups pada subbab pertama melanggarnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.6</b> Aturan 3-2-1 dengan perangkat Sinar Jaya. Backup di `/var/backups` pada subbab pertama melanggarnya.</figcaption>
 </figure>
 
@@ -349,7 +349,7 @@ Izin berkas dari modul 3 hanya aman bila **akun** dan **grup** dikelola dengan b
 Siklus hidup akun punya tiga peristiwa: **masuk** (*joiner*), **pindah** (*mover*) dan **keluar** (*leaver*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/siklus-akun.svg" alt="Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar. Perintah untuk keluar dibahas di bawah." loading="lazy">
+<img src="../assets/img/mg15/siklus-akun.svg" alt="Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar. Perintah untuk keluar dibahas di bawah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.7</b> Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar. Perintah untuk keluar dibahas di bawah.</figcaption>
 </figure>
 
@@ -374,7 +374,7 @@ kasir:x:1101:ani,eko
 Grup dirancang dari **peran** dalam usaha, bukan dari orang. Akuntan baru cukup dimasukkan ke grup keuangan; izin berkas tidak perlu diubah satu per satu.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/peran-grup.svg" alt="Di Sinar Jaya orang dimasukkan ke grup sesuai peran, dan grup itulah yang diberi izin atas data." loading="lazy">
+<img src="../assets/img/mg15/peran-grup.svg" alt="Di Sinar Jaya orang dimasukkan ke grup sesuai peran, dan grup itulah yang diberi izin atas data." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.8</b> Di Sinar Jaya orang dimasukkan ke grup sesuai peran, dan grup itulah yang diberi izin atas data.</figcaption>
 </figure>
 
@@ -443,7 +443,7 @@ Admin menjalankan `sudo usermod -aG keuangan citra` ketika Citra sedang login. K
 Insiden akses datang dalam dua arah, **terlalu terbuka** dan **terlalu tertutup**, dan keduanya diperiksa dengan alat yang sama.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/terbuka-tertutup.svg" alt="Terlalu terbuka: yang tidak berhak bisa membaca, dan tidak ada yang merasa. Terlalu tertutup: yang berhak ditolak, dan pekerjaannya terhenti." loading="lazy">
+<img src="../assets/img/mg15/terbuka-tertutup.svg" alt="Terlalu terbuka: yang tidak berhak bisa membaca, dan tidak ada yang merasa. Terlalu tertutup: yang berhak ditolak, dan pekerjaannya terhenti." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.9</b> Terlalu terbuka: yang tidak berhak bisa membaca, dan tidak ada yang merasa. Terlalu tertutup: yang berhak ditolak, dan pekerjaannya terhenti.</figcaption>
 </figure>
 
@@ -480,7 +480,7 @@ Citra anggota grup keuangan dan berkasnya boleh dibaca grup keuangan. Tetapi fol
 Perbaikan satu berkas (`chgrp keuangan`, `chmod 640`) menyelesaikan insiden hari ini. Agar berkas **baru** juga benar, folder bersama diberi grup bagiannya dan izin `2770`: angka `2` adalah bit **setgid** (terlihat sebagai `s` pada `drwxrws---` di atas).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/setgid.svg" alt="Bit setgid membuat setiap berkas baru di folder ikut grup folder, bukan grup pribadi pembuatnya." loading="lazy">
+<img src="../assets/img/mg15/setgid.svg" alt="Bit setgid membuat setiap berkas baru di folder ikut grup folder, bukan grup pribadi pembuatnya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.10</b> Bit setgid membuat setiap berkas baru di folder ikut grup folder, bukan grup pribadi pembuatnya.</figcaption>
 </figure>
 
@@ -566,7 +566,7 @@ df -h
 Bila keluhannya tentang data atau izin, tambahkan `ls -l`, `id` dan uji `sudo -u`.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/lima-menit.svg" alt="Dari lima menit pertama ke satu dugaan (hipotesis), misalnya &quot;kasir lambat karena layanan X memakai CPU&quot;, yang diuji dengan data sebelum bertindak." loading="lazy">
+<img src="../assets/img/mg15/lima-menit.svg" alt="Dari lima menit pertama ke satu dugaan (hipotesis), misalnya &quot;kasir lambat karena layanan X memakai CPU&quot;, yang diuji dengan data sebelum bertindak." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.11</b> Dari lima menit pertama ke satu **dugaan** (*hipotesis*), misalnya "kasir lambat karena layanan X memakai CPU", yang diuji dengan data sebelum bertindak.</figcaption>
 </figure>
 
@@ -585,7 +585,7 @@ Bila keluhannya tentang data atau izin, tambahkan `ls -l`, `id` dan uji `sudo -u
 ### Contoh penalaran
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg15/eliminasi.svg" alt="Keluhan di server kafe. Semua angka beban normal, jadi dugaan CPU dan memori gugur; pesan di journal lalu menunjuk arah yang benar." loading="lazy">
+<img src="../assets/img/mg15/eliminasi.svg" alt="Keluhan di server kafe. Semua angka beban normal, jadi dugaan CPU dan memori gugur; pesan di journal lalu menunjuk arah yang benar." loading="lazy">
 <figcaption markdown="span"><b>Gambar 15.12</b> Keluhan di server kafe. Semua angka beban normal, jadi dugaan CPU dan memori gugur; pesan di journal lalu menunjuk arah yang benar.</figcaption>
 </figure>
 

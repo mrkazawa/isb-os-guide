@@ -7,7 +7,7 @@ Pemilik Sinar Jaya mau membuka toko online. Pilihannya: beli server kedua, menum
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg03/sampul.svg" alt="Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda." loading="lazy">
+<img src="../assets/img/mg03/sampul.svg" alt="Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda." loading="lazy">
 <figcaption markdown="span">Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Dulu setiap aplikasi penting mendapat server fisik sendiri, supaya masalah di sa
 **Virtualisasi** (*virtualization*) memecahkan masalah itu. Satu server fisik dibagi menjadi beberapa **mesin virtual** (*virtual machine*, VM): komputer tiruan yang masing-masing punya CPU virtual, memori, disk dan SO sendiri. Bagi SO di dalamnya, VM terlihat seperti komputer sungguhan. Server `kasir-srv` di bab 1 ternyata VM.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/konsolidasi.svg" alt="Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik." loading="lazy">
+<img src="../assets/img/mg03/konsolidasi.svg" alt="Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.1</b> Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik.</figcaption>
 </figure>
 
@@ -52,7 +52,7 @@ Dulu setiap aplikasi penting mendapat server fisik sendiri, supaya masalah di sa
 **Host** adalah komputer fisiknya, **guest** adalah SO di dalam VM, dan **hypervisor** adalah perangkat lunak yang membuat VM dan membagi sumber daya host. **vCPU** adalah CPU virtual yang dijadwalkan hypervisor ke inti fisik. **Snapshot** adalah salinan keadaan VM pada satu titik waktu yang bisa dikembalikan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/istilah-vm.svg" alt="Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot." loading="lazy">
+<img src="../assets/img/mg03/istilah-vm.svg" alt="Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.2</b> Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot.</figcaption>
 </figure>
 
@@ -102,7 +102,7 @@ Vendor akan memasang pembaruan aplikasi reservasi hotel malam ini. Manajer takut
 **Hypervisor tipe 2** (*hosted*) berjalan sebagai aplikasi di atas SO biasa, misalnya VirtualBox di laptop Windows yang menjalankan Ubuntu. Setiap permintaan VM harus melewati SO host, sehingga lebih lambat, tetapi mudah dipasang. Bila SO host bermasalah, semua VM-nya ikut terganggu.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/tipe-hypervisor.svg" alt="Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host." loading="lazy">
+<img src="../assets/img/mg03/tipe-hypervisor.svg" alt="Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.3</b> Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host.</figcaption>
 </figure>
 
@@ -144,7 +144,7 @@ Anda memasang VirtualBox di laptop Windows untuk mencoba Ubuntu Server sebelum L
 Hypervisor bisa membuat VM sebanyak yang Anda mau, tetapi sumber daya fisik tetap terbatas. Cara setiap sumber daya dibagi berbeda, dan perbedaan ini menentukan apa yang aman dan apa yang berbahaya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/overcommit.svg" alt="vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan." loading="lazy">
+<img src="../assets/img/mg03/overcommit.svg" alt="vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.4</b> vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan.</figcaption>
 </figure>
 
@@ -169,7 +169,7 @@ Disk VM berupa berkas di disk host. Hypervisor bisa membuat disk "tipis" (*thin 
 Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 3 vCPU, 6 GB RAM dan 70 GB disk. Toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/sisa-host.svg" alt="Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa." loading="lazy">
+<img src="../assets/img/mg03/sisa-host.svg" alt="Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.5</b> Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa.</figcaption>
 </figure>
 
@@ -221,7 +221,7 @@ Mesin virtual bukan satu-satunya cara memisahkan aplikasi. Cara yang makin serin
 Setiap VM membawa SO lengkap, termasuk kernelnya sendiri. Kontainer tidak: semua kontainer di satu host **memakai kernel host yang sama**. Kernel Linux memisahkan mereka dengan dua fitur. **Namespace** membatasi apa yang dilihat kontainer: proses, jaringan dan berkasnya sendiri saja. **Cgroup** (*control group*) membatasi berapa banyak CPU dan memori yang boleh dipakainya. Jadi kontainer adalah layanan SO, bukan hypervisor.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/vm-vs-kontainer.svg" alt="Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host." loading="lazy">
+<img src="../assets/img/mg03/vm-vs-kontainer.svg" alt="Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.6</b> Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host.</figcaption>
 </figure>
 
@@ -255,7 +255,7 @@ root        4120    4098  0 Feb07 ?        00:01:12 python app.py
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/kontainer-proses.svg" alt="Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1." loading="lazy">
+<img src="../assets/img/mg03/kontainer-proses.svg" alt="Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.7</b> Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1.</figcaption>
 </figure>
 
@@ -309,7 +309,7 @@ Perbedaan model layanan adalah **seberapa banyak lapisan yang diurus penyedia**.
 | **SaaS** (*Software as a Service*) | aplikasi jadi lewat browser | email dan dokumen kantor online, aplikasi akuntansi online, LMS online |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/model-layanan.svg" alt="Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha." loading="lazy">
+<img src="../assets/img/mg03/model-layanan.svg" alt="Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.8</b> Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha.</figcaption>
 </figure>
 
@@ -387,7 +387,7 @@ Dengan dua VM awal (total 3 vCPU, 6 GB RAM, 70 GB disk), biaya cloud per bulan a
 Biaya server sendiri **tetap**, berapa pun VM yang diisikan. Biaya cloud **naik** setiap kali Anda menambah vCPU, RAM atau disk. Titik ketika keduanya sama disebut **titik impas** (*break-even point*).
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/titik-impas.svg" alt="Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah." loading="lazy">
+<img src="../assets/img/mg03/titik-impas.svg" alt="Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.9</b> Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah.</figcaption>
 </figure>
 
@@ -488,7 +488,7 @@ Filesystem                         Size  Used Avail Use% Mounted on
 Tafsirannya: PC lab menampilkan baris `Virtualization: AMD-V`, artinya prosesornya **mampu menjadi host** VM. `kasir-srv` menampilkan `Hypervisor vendor: KVM`, artinya ia **adalah** VM. Nama model `Intel Xeon Processor (Icelake)` tanpa nomor seri juga khas CPU virtual.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg03/jatah-vm.svg" alt="Dari dalam kasir-srv hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya." loading="lazy">
+<img src="../assets/img/mg03/jatah-vm.svg" alt="Dari dalam kasir-srv hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.10</b> Dari dalam `kasir-srv` hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya.</figcaption>
 </figure>
 

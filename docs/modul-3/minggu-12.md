@@ -7,7 +7,7 @@ Tidak ada materi baru minggu ini. Hari ini rekan Anda akan mencoba membuka data 
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg12/sampul.svg" alt="Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya" loading="lazy">
+<img src="../assets/img/mg12/sampul.svg" alt="Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya" loading="lazy">
 <figcaption markdown="span">Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya</figcaption>
 </figure>
 
@@ -40,7 +40,7 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 AFL-3 menjawab empat pertanyaan pemilik usaha. Setiap pertanyaan dijawab dengan konsep tertentu, alat tertentu, dan bukti tertentu di laporan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/peta-konsep.svg" alt="Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya." loading="lazy">
+<img src="../assets/img/mg12/peta-konsep.svg" alt="Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.1</b> Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya.</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ Contoh berikut memperlihatkan bentuk bagian 1 dan 2 laporan yang mencapai jenjan
 **Simulasi.** Pada reference string kelas, LRU menghasilkan 13, 11, 9, 6 fault untuk 1, 2, 3, 4 frame dan tetap 6 setelahnya.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/lru-kurva.svg" alt="Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame." loading="lazy">
+<img src="../assets/img/mg12/lru-kurva.svg" alt="Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.2</b> Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame.</figcaption>
 </figure>
 
@@ -91,7 +91,7 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 **Pertumbuhan.** `du -sh /srv/kasus/data` pada 16 November 9,5G dan 16 Desember 11G: tumbuh 1,5 GB per bulan untuk satu cabang. Dengan dua cabang diperkirakan 3 GB per bulan per cabang (termasuk foto bukti terima barang yang mulai disimpan). Kalkulator: data bulan ke-12 112 GB, 7 backup terkompresi 50% 392 GB, cadangan 20%, kebutuhan 630 GB. Disk data 200 GB sekarang tidak cukup; pada laju 10 GB per bulan sisa 140 GB habis dalam sekitar 14 bulan.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan." loading="lazy">
+<img src="../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan.</figcaption>
 </figure>
 
@@ -121,7 +121,7 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 <summary><span class="sub-no">12.3</span> Kesalahan yang sering muncul di laporan</summary>
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/kesalahan.svg" alt="Empat kesalahan yang paling sering, beserta perbaikannya." loading="lazy">
+<img src="../assets/img/mg12/kesalahan.svg" alt="Empat kesalahan yang paling sering, beserta perbaikannya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.4</b> Empat kesalahan yang paling sering, beserta perbaikannya.</figcaption>
 </figure>
 
@@ -145,7 +145,7 @@ Kesalahan lain yang sering muncul:
 Uji silang membuktikan bahwa rekomendasi least privilege Anda bekerja ketika diuji oleh orang lain yang tidak tahu izinnya. Hasilnya dinilai di kriteria Kajian proteksi data.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/uji-silang.svg" alt="Tiga tahap uji silang. Rincian setiap tahap ada di bawah." loading="lazy">
+<img src="../assets/img/mg12/uji-silang.svg" alt="Tiga tahap uji silang. Rincian setiap tahap ada di bawah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.5</b> Tiga tahap uji silang. Rincian setiap tahap ada di bawah.</figcaption>
 </figure>
 
@@ -177,7 +177,7 @@ Perbaiki setiap temuan, minta rekan menjalankan uji yang sama lagi, lalu masukka
 Misi berikut mencampur semua topik Modul 3. Kerjakan tanpa membuka bab sebelumnya dulu; buka hanya jika petunjuk tidak cukup.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/latihan.svg" alt="Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup." loading="lazy">
+<img src="../assets/img/mg12/latihan.svg" alt="Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.6</b> Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup.</figcaption>
 </figure>
 
@@ -285,7 +285,7 @@ Setelah perbaikan, `gaji.csv` berizin `660`. Namun `ls -lh /srv/kasus/backup` me
 ### Susunan laporan (maksimal 6 halaman tanpa lampiran)
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg12/struktur-laporan.svg" alt="Lima bagian laporan AFL-3 dan jatah halamannya." loading="lazy">
+<img src="../assets/img/mg12/struktur-laporan.svg" alt="Lima bagian laporan AFL-3 dan jatah halamannya." loading="lazy">
 <figcaption markdown="span"><b>Gambar 12.7</b> Lima bagian laporan AFL-3 dan jatah halamannya.</figcaption>
 </figure>
 

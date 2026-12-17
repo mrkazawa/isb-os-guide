@@ -7,7 +7,7 @@ Minggu lalu Anda membuat stok Sinar Jaya hilang: dua kasir menjual dua sak semen
 </div>
 
 <figure class="ilustrasi" markdown="1">
-<img src="../../assets/img/mg07/sampul.svg" alt="Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu" loading="lazy">
+<img src="../assets/img/mg07/sampul.svg" alt="Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu" loading="lazy">
 <figcaption markdown="span">Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Ingat tiga langkah kasir di bab 6: baca stok, kurangi, tulis. Masalahnya adalah 
 Tidak semua bagian transaksi termasuk critical section. Menghitung total belanja memakai data milik transaksi itu sendiri; mencetak struk memakai printer kasir masing-masing. Yang kritis hanya bagian yang menyentuh data bersama: stok, nomor faktur berikutnya, saldo kas, atau status kamar. Batasnya harus tepat, karena makin besar bagian yang dikunci, makin lama pihak lain menunggu.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/critical-section.svg" alt="Contoh dari klinik: hanya langkah yang menyentuh nomor antrean bersama yang masuk critical section, diapit ambil kunci dan lepas kunci." loading="lazy">
+<img src="../assets/img/mg07/critical-section.svg" alt="Contoh dari klinik: hanya langkah yang menyentuh nomor antrean bersama yang masuk critical section, diapit ambil kunci dan lepas kunci." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.1</b> Contoh dari klinik: hanya langkah yang menyentuh **nomor antrean** bersama yang masuk critical section, diapit ambil kunci dan lepas kunci.</figcaption>
 </figure>
 
@@ -113,7 +113,7 @@ Pada jam sibuk, Kasir-1 dan Kasir-2 terus bergantian mendapat kunci stok, sedang
 - **Berputar** (*spinning*): proses terus memeriksa "sudah lepas belum?" sambil memakai CPU. Hanya masuk akal bila critical section sangat singkat, misalnya di dalam kernel.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/kunci-kasir.svg" alt="Dengan kunci, budi tidur sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat." loading="lazy">
+<img src="../assets/img/mg07/kunci-kasir.svg" alt="Dengan kunci, budi tidur sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.2</b> Dengan kunci, budi **tidur** sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat.</figcaption>
 </figure>
 
@@ -136,7 +136,7 @@ done
 Inilah `kasir-flock.sh` di aktivitas Uji kunci. Berkas `stok.lock` hanya "gagang pintu"; isinya tidak penting.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/flock-pilihan.svg" alt="Empat pilihan flock. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan." loading="lazy">
+<img src="../assets/img/mg07/flock-pilihan.svg" alt="Empat pilihan flock. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.3</b> Empat pilihan `flock`. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan.</figcaption>
 </figure>
 
@@ -236,7 +236,7 @@ COMMIT;                                              -- kunci dilepas
 Mesin penyimpanan InnoDB, bawaan MariaDB dan MySQL, mengunci **per baris**. Mesin lama seperti MyISAM, atau perintah `LOCK TABLES`, mengunci **seluruh tabel**. Makin kecil ukuran kunci, makin banyak transaksi yang bisa berjalan bersamaan, dengan pengelolaan kunci yang lebih rumit.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/granularitas.svg" alt="Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre." loading="lazy">
+<img src="../assets/img/mg07/granularitas.svg" alt="Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.4</b> Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre.</figcaption>
 </figure>
 
@@ -253,7 +253,7 @@ Bagi kasir, 50 detik sangat lama. Pesan ini biasanya tanda ada transaksi yang me
 Cara di atas disebut **penguncian pesimis** (*pessimistic locking*): kunci diambil dulu karena tabrakan dianggap mungkin. Untuk data yang diubah lewat formulir, banyak aplikasi web dan ERP memakai **penguncian optimis** (*optimistic locking*): setiap baris punya kolom versi, dan penyimpanan hanya berhasil bila versinya belum diubah orang lain.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/pesimis-optimis.svg" alt="Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak." loading="lazy">
+<img src="../assets/img/mg07/pesimis-optimis.svg" alt="Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.5</b> Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak.</figcaption>
 </figure>
 
@@ -304,7 +304,7 @@ Bagian yang dikunci menjadi berurutan (*serialized*): menambah CPU atau kasir ti
 Batas tadi turun drastis bila critical section ikut memuat pekerjaan lambat. Misalnya program kasir mengambil kunci stok, lalu mencetak struk (200 md) sebelum melepas kunci. Kunci dipegang 220 md per transaksi, sehingga batasnya menjadi 1000 ÷ 220 ≈ 4,5 transaksi per detik, dan semua kasir menunggu printer kasir lain. Lebih buruk lagi bila kunci dipegang sambil menunggu pelanggan memilih metode pembayaran. Aturannya: **ambil kunci sesingkat mungkin, lepas sebelum I/O lambat atau interaksi manusia**.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/pegang-kunci.svg" alt="Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama." loading="lazy">
+<img src="../assets/img/mg07/pegang-kunci.svg" alt="Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.6</b> Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama.</figcaption>
 </figure>
 
@@ -322,7 +322,7 @@ Mengambil dan melepas kunci juga butuh waktu. `kasir-flock.sh` menjalankan `floc
 | **Rata-rata** | | **4,20** | **3000** | **6,94** |
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/uji-kunci.svg" alt="Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu." loading="lazy">
+<img src="../assets/img/mg07/uji-kunci.svg" alt="Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.7</b> Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu.</figcaption>
 </figure>
 
@@ -379,7 +379,7 @@ Deadlock hanya bisa terjadi bila **keempat** syarat berikut terpenuhi sekaligus 
 - **Menunggu melingkar** (*circular wait*): setiap pihak menunggu pihak berikutnya dalam lingkaran.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/coffman.svg" alt="Keempat syarat Coffman pada T1 dan T2. Cukup patahkan satu untuk mencegah deadlock; itulah dasar strategi pencegahan." loading="lazy">
+<img src="../assets/img/mg07/coffman.svg" alt="Keempat syarat Coffman pada T1 dan T2. Cukup patahkan satu untuk mencegah deadlock; itulah dasar strategi pencegahan." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.8</b> Keempat syarat Coffman pada T1 dan T2. Cukup patahkan **satu** untuk mencegah deadlock; itulah dasar strategi pencegahan.</figcaption>
 </figure>
 
@@ -399,7 +399,7 @@ Deadlock jarang terjadi saat sepi, sehingga sering lolos dari uji coba dan baru 
 Deadlock paling mudah dilihat dengan **graf alokasi sumber daya** (*resource-allocation graph*): transaksi berupa lingkaran, sumber daya berupa kotak. Panah dari sumber daya ke transaksi berarti "dipegang oleh"; panah dari transaksi ke sumber daya berarti "sedang meminta".
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/deadlock-graf.svg" alt="Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1." loading="lazy">
+<img src="../assets/img/mg07/deadlock-graf.svg" alt="Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.9</b> Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1.</figcaption>
 </figure>
 
@@ -443,7 +443,7 @@ Aturan baru di distributor: "transaksi harus meminta **semua** kunci yang dibutu
 Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran** (*avoidance*), **deteksi dan pemulihan** (*detection and recovery*), atau **abaikan**. Pilihannya bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/strategi.svg" alt="Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga." loading="lazy">
+<img src="../assets/img/mg07/strategi.svg" alt="Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.10</b> Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga.</figcaption>
 </figure>
 
@@ -455,7 +455,7 @@ Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran
 - **Menunggu melingkar**: tetapkan **urutan penguncian** yang sama untuk semua transaksi, misalnya selalu Stok → Pesanan → Pembayaran. Jika semua mengunci Stok dulu, transaksi yang memegang Pesanan pasti sudah memegang Stok, sehingga lingkaran tidak mungkin terbentuk. Ini cara yang paling praktis dan paling murah.
 
 <figure class="gbr" markdown="1">
-<img src="../../assets/img/mg07/urutan-kunci.svg" alt="Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul." loading="lazy">
+<img src="../assets/img/mg07/urutan-kunci.svg" alt="Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul." loading="lazy">
 <figcaption markdown="span"><b>Gambar 7.11</b> Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul.</figcaption>
 </figure>
 
