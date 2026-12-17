@@ -70,7 +70,7 @@ for k, (m, c) in crit.items():
             cells += "<td class='c'>·</td>"
         else:
             cells += "<td></td>"
-    w(f"<tr><td><b>{k}</b> {E(c['aspek'])}</td><td class='c'>{c['ind']}</td>{cells}</tr>")
+    w(f"<tr><td><b>{E(m['nama'])} · {E(c['nama'])}</b> {E(c['aspek'])}</td><td class='c'>CPL-{c['ind']}</td>{cells}</tr>")
 w("</table><p class='note'>L = dilatih di minggu itu (umpan balik formatif pada check-in); A = dinilai. Setiap kriteria dilatih sebelum dinilai.</p>")
 
 w("<h3>3.3 Kontribusi tiap CPL dan indikator terhadap nilai akhir</h3><table><tr><th>CPL</th><th>Indikator</th>" + "".join(f"<th class='c'>{E(m['task'])}</th>" for m in MODULES) + "<th class='c'>Total</th></tr>")

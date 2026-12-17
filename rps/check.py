@@ -67,7 +67,7 @@ def run():
     practised = {k: [w["wk"] for w in WEEKS if k in w["builds"]] for k in crit}
     before = all(practised[k] and max(practised[k]) < crit[k][0]["weeks"][1] for k in crit)
     chk("Setiap kriteria rubrik dilatih sebelum minggu asesmen", "Constructive alignment; indikator mutu 6 dan 8", before,
-        "; ".join(f"{k}: mg {','.join(map(str, v))}" for k, v in practised.items()))
+        "; ".join(f"{crit[k][1]['nama']}: mg {','.join(map(str, v))}" for k, v in practised.items()))
     last = all(bool(w.get("assess")) == (w["wk"] == MODULES[w["mod"]-1]["weeks"][1]) for w in WEEKS)
     newtopic = all(not w.get("assess") or set(w["mat"]) <= {i for v in WEEKS if v["mod"] == w["mod"] and v["wk"] < w["wk"] for i in v["mat"]} for w in WEEKS)
     chk("Minggu asesmen = minggu terakhir modul dan tidak memperkenalkan materi baru", "Kurikulum Gambar 8; keadilan asesmen",
@@ -140,7 +140,7 @@ def run():
     chk("Aktivitas berada di minggu modulnya; minggu asesmen tidak dihitung sebagai latihan", "Kurikulum bag. 19", not outside, ", ".join(outside) or "sesuai")
     trained = {k: [a["kode"] for m, a in acts if learn(m, a) and k in a["links"]] for k in crit}
     chk("Setiap kriteria dilatih oleh ≥ 2 aktivitas sebelum dinilai", "AFL: latihan dan umpan balik sebelum asesmen",
-        all(len(v) >= 2 for v in trained.values()), ", ".join(f"{k}:{len(v)}" for k, v in trained.items()))
+        all(len(v) >= 2 for v in trained.values()), ", ".join(f"{crit[k][1]['nama']}: {len(v)}" for k, v in trained.items()))
     kt = [k for m in MODULES for k in (c["id"] for c in m["criteria"])
           if not (BRIEFS[m["task"]]["kaitan"].get(k, {}).get("alasan") and BRIEFS[m["task"]]["kaitan"][k].get("bukti"))]
     chk("Setiap kriteria menyatakan mengapa ia mengukur indikator CPL-nya dan di mana buktinya dinilai", "OBE: kriteria ↔ indikator CPL", not kt, ", ".join(kt) or f"{len(crit)} kriteria")
