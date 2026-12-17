@@ -42,7 +42,7 @@ def code(nim, week):
 
 
 ATTR = re.compile(r'(\w+)="([^"]*)"')
-MISI = re.compile(r"<misi([^>]*)>(.*?)</misi>", re.S)
+MISI = re.compile(r"<misi((?:\s+\w+=\"[^\"]*\")*)\s*>(.*?)</misi>", re.S)
 SIM = re.compile(r"\[\[sim (\w+)([^\]]*)\]\]")
 
 
@@ -85,3 +85,30 @@ def render(src, prefix, rubric_src):
     out = MISI.sub(misi, out)
     assert "<misi" not in out and "[[sim" not in out, prefix
     return out, n[0]
+
+
+TUJUAN = re.compile(r"<tujuan>(.*?)</tujuan>", re.S)
+
+
+def chapter(src, week, rubric_src):
+    """Split a chapter source into (hook, objectives_md, [(title, body_md, n_missions)], total_missions).
+    Every '## ' heading starts a collapsible subsection; missions are numbered across the whole chapter."""
+    prefix = f"mg{week:02d}"
+    body, n = render(src, prefix, rubric_src)
+    tj = TUJUAN.search(body)
+    tujuan = tj.group(1).strip() if tj else ""
+    if tj:
+        body = body.replace(tj.group(0), "")
+    parts = re.split(r"(?m)^## (.+)$", body)
+    head = parts[0].strip()
+    secs = []
+    for i in range(1, len(parts), 2):
+        txt = parts[i + 1].strip()
+        secs.append((parts[i].strip(), txt, txt.count('class="misi"')))
+    return head, tujuan, secs, n
+
+
+def words(md):
+    t = re.sub(r"```.*?```", " ", md, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return len(re.findall(r"[A-Za-zÀ-ÿ0-9]+", t))

@@ -134,6 +134,15 @@
         '<div class="progres-teks">' + n + " dari " + t + " misi selesai</div>";
     });
     document.querySelectorAll(".kode-selesai").forEach(function (k) { buildCode(k, n === ms.length && ms.length > 0); });
+    // per-subsection progress in the <summary> of each collapsible subsection
+    document.querySelectorAll("details.sub").forEach(function (d) {
+      var sp = d.querySelector(":scope > summary .sub-progres");
+      if (!sp) return;
+      var mm = d.querySelectorAll(".misi"), c = 0;
+      mm.forEach(function (x) { if (Ebook.isDone(x.dataset.id)) c++; });
+      sp.textContent = c + "/" + mm.length + " misi";
+      sp.classList.toggle("penuh", mm.length > 0 && c === mm.length);
+    });
     document.querySelectorAll(".bab-daftar [data-bab]").forEach(function (li) {
       var s = load(), pre = li.dataset.bab + "-", c = 0;
       Object.keys(s).forEach(function (key) { if (key.indexOf(pre) === 0) c++; });
@@ -154,7 +163,7 @@
       k.querySelector("button").onclick = function () {
         var nim = inp.value.trim();
         if (!/^\d{6,14}$/.test(nim)) { out.textContent = "Tulis NIM Anda (angka saja)."; return; }
-        out.innerHTML = 'Kode Anda: <code class="ks-kode">' + Ebook.code(nim, week) + "</code> · Masukkan kode ini di e-Learn sebelum kelas berakhir.";
+        out.innerHTML = 'Kode Anda: <code class="ks-kode">' + Ebook.code(nim, week) + "</code> · Masukkan kode ini di e-Learn sebelum kelas dimulai.";
       };
     }
     k.classList.toggle("terkunci", !unlocked);
@@ -162,8 +171,18 @@
     k.querySelectorAll("input,button").forEach(function (x) { x.disabled = !unlocked; });
   }
 
+  function openTarget() {
+    // open the collapsible subsection that holds the linked element
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    var t = id && document.getElementById(id);
+    for (var e = t; e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true;
+    if (t) t.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget);
+
   function start() {
     started = true;
+    openTarget();
     document.querySelectorAll(".misi").forEach(buildMission);
     mountWidgets();
     refresh();

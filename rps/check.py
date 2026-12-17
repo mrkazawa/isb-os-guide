@@ -151,14 +151,14 @@ def run():
 
     # ---- delivery
     online = sum(w["mode"] == "D" for w in WEEKS)
-    chk("Blended: 25–50% minggu daring, tidak di minggu asesmen", "Kurikulum bag. 18", 4 <= online <= 8 and not any(w["mode"] == "D" and w.get("assess") for w in WEEKS),
-        f"daring minggu {', '.join(str(w['wk']) for w in WEEKS if w['mode'] == 'D')} ({online/16*100:g}%)")
+    chk("Semua pertemuan luring (keputusan dosen); asesmen di kelas", "Keputusan dosen", online == 0,
+        "16 minggu luring" if online == 0 else f"daring minggu {', '.join(str(w['wk']) for w in WEEKS if w['mode'] == 'D')}")
     chk("Flipped: 2 aktivitas pra-kelas, 3–4 aktivitas sesi, 1 pendalaman", "Kurikulum bag. 20",
         all(len(w["pra"]) == 2 and 3 <= len(w["sesi"]) <= 4 and w["dalam"] for w in WEEKS), "16 minggu")
     acts = {w["wk"]: [a for a in BRIEFS[MODULES[w["mod"]-1]["task"]]["aktivitas"] if a["wk"] == w["wk"]] for w in WEEKS}
-    every = all(w.get("bab") and (w.get("assess") or any(a["kind"] == "Misi ebook" for a in acts[w["wk"]])) for w in WEEKS)
-    chk("Setiap minggu punya bab ebook interaktif; setiap minggu belajar punya misi ebook di kelas", "Permintaan dosen: aktivitas tiap minggu",
-        every, "16 bab; misi ebook di " + ", ".join(str(k) for k, v in acts.items() if any(a["kind"] == "Misi ebook" for a in v)))
+    every = all(w.get("bab") and (w.get("assess") or any(a["kind"] == "Belajar mandiri" for a in acts[w["wk"]])) for w in WEEKS)
+    chk("Flipped: setiap minggu punya bab ebook untuk belajar mandiri sebelum kelas dan aktivitas di kelas", "Kurikulum bag. 20; permintaan dosen",
+        every, "16 bab; misi ebook di " + ", ".join(str(k) for k, v in acts.items() if any(a["kind"] == "Belajar mandiri" for a in v)))
     weekly_tasks = [a["kode"] for v in acts.values() for a in v if a["kind"] in ("Kuis daring + koreksi", "Lembar kerja", "Pendalaman")]
     graded = [m["weeks"][1] for m in MODULES]
     chk("Tidak ada tugas mingguan terpisah: yang dinilai hanya satu tugas per modul", "Permintaan dosen; beban belajar wajar",

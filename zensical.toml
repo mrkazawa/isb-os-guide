@@ -8,41 +8,51 @@ copyright = "Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra
 
 nav = [
   { "Beranda" = "index.md" },
-  { "RPS" = "rps.md" },
-  { "Materi" = [
-    "materi/index.md",
-    { "Bab 1 · Di mana sistem operasi dalam bisnis Anda?" = "materi/mg-01.md" },
-    { "Bab 2 · Bagaimana aplikasi meminta tolong ke SO" = "materi/mg-02.md" },
-    { "Bab 3 · Satu server, banyak mesin: virtualisasi dan cloud" = "materi/mg-03.md" },
-    { "Bab 4 · Presentasi AFL-1 dan umpan balik rekan" = "materi/mg-04.md" },
-    { "Bab 5 · Proses: pekerja di balik aplikasi bisnis" = "materi/mg-05.md" },
-    { "Bab 6 · Siapa duluan? Penjadwalan CPU dan race condition" = "materi/mg-06.md" },
-    { "Bab 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock" = "materi/mg-07.md" },
-    { "Bab 8 · Presentasi AFL-2 dan umpan balik rekan" = "materi/mg-08.md" },
-    { "Bab 9 · RAM, swap, dan kenapa server tiba-tiba lambat" = "materi/mg-09.md" },
-    { "Bab 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?" = "materi/mg-10.md" },
-    { "Bab 11 · Siapa boleh membuka apa: hak akses per peran" = "materi/mg-11.md" },
-    { "Bab 12 · Uji silang hak akses dan presentasi AFL-3" = "materi/mg-12.md" },
-    { "Bab 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden" = "materi/mg-13.md" },
-    { "Bab 14 · Kasir lambat dan layanan mati: CPU dan memori" = "materi/mg-14.md" },
-    { "Bab 15 · Disk penuh dan akses salah" = "materi/mg-15.md" },
-    { "Bab 16 · Penanganan langsung: insiden baru" = "materi/mg-16.md" },
+  { "Cara belajar" = "belajar.md" },
+  { "Modul 1 · Konsep dasar SO dalam sistem informasi" = [
+    "modul-1/index.md",
+    { "Minggu 1 · Di mana sistem operasi dalam bisnis Anda?" = "modul-1/minggu-01.md" },
+    { "Minggu 2 · Bagaimana aplikasi meminta tolong ke SO" = "modul-1/minggu-02.md" },
+    { "Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud" = "modul-1/minggu-03.md" },
+    { "Minggu 4 · Presentasi AFL-1 dan umpan balik rekan" = "modul-1/minggu-04.md" },
+    { "Tugas AFL-1" = "tugas/afl-1.md" },
   ] },
-  { "Rencana 16 minggu" = "rencana.md" },
-  { "Tugas" = [
-    "tugas/index.md",
-    { "AFL-1 · Profil infrastruktur" = "tugas/afl-1.md" },
-    { "AFL-2 · Manajemen proses" = "tugas/afl-2.md" },
-    { "AFL-3 · Memori, penyimpanan, akses" = "tugas/afl-3.md" },
-    { "ALP · Penanganan insiden" = "tugas/alp.md" },
+  { "Modul 2 · Manajemen proses dan beban kerja" = [
+    "modul-2/index.md",
+    { "Minggu 5 · Proses: pekerja di balik aplikasi bisnis" = "modul-2/minggu-05.md" },
+    { "Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition" = "modul-2/minggu-06.md" },
+    { "Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock" = "modul-2/minggu-07.md" },
+    { "Minggu 8 · Presentasi AFL-2 dan umpan balik rekan" = "modul-2/minggu-08.md" },
+    { "Tugas AFL-2" = "tugas/afl-2.md" },
   ] },
-  { "Penggunaan AI" = "ai.md" },
-  { "Kartu kasus" = "kasus.md" },
-  { "Keselarasan OBE" = "keselarasan.md" },
+  { "Modul 3 · Memori, penyimpanan dan hak akses" = [
+    "modul-3/index.md",
+    { "Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat" = "modul-3/minggu-09.md" },
+    { "Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?" = "modul-3/minggu-10.md" },
+    { "Minggu 11 · Siapa boleh membuka apa: hak akses per peran" = "modul-3/minggu-11.md" },
+    { "Minggu 12 · Uji silang hak akses dan presentasi AFL-3" = "modul-3/minggu-12.md" },
+    { "Tugas AFL-3" = "tugas/afl-3.md" },
+  ] },
+  { "Modul 4 · Penanganan insiden sumber daya" = [
+    "modul-4/index.md",
+    { "Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden" = "modul-4/minggu-13.md" },
+    { "Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori" = "modul-4/minggu-14.md" },
+    { "Minggu 15 · Disk penuh dan akses salah" = "modul-4/minggu-15.md" },
+    { "Minggu 16 · Penanganan langsung: insiden baru" = "modul-4/minggu-16.md" },
+    { "Tugas ALP" = "tugas/alp.md" },
+  ] },
+  { "Perkuliahan" = [
+    { "RPS" = "rps.md" },
+    { "Rencana 16 minggu" = "rencana.md" },
+    { "Semua tugas" = "tugas/index.md" },
+    { "Penggunaan AI" = "ai.md" },
+    { "Kartu kasus" = "kasus.md" },
+    { "Keselarasan OBE" = "keselarasan.md" },
+  ] },
 ]
 
 extra_css = ["assets/site.css", "assets/ebook.css"]
-extra_javascript = ["assets/js/ebook.js", "assets/js/w-modul12.js", "assets/js/w-modul3.js", "assets/js/w-modul4.js"]
+extra_javascript = ["assets/js/ebook.js", "assets/js/w-teori-m3.js", "assets/js/w-modul12.js", "assets/js/w-modul3.js", "assets/js/w-modul4.js"]
 
 [project.theme]
 language = "id"

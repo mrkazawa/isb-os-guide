@@ -38,18 +38,18 @@ for m in MODULES:
       f"<td><ul>{''.join(f'<li><b>{E(c['nama'])}</b> ({c['w']}%) → CPL-{c['ind']} {E(IND[c['ind']][1])}: {E(c['aspek'])}</li>' for c in m['criteria'])}</ul></td></tr>")
 w("</table>")
 
-w("<h2 class='pg'>2. Rencana pembelajaran mingguan (flipped dan blended)</h2>")
-w("<p class='note'>Setiap minggu (3 sks = 510 menit): sesi interaktif 150 menit (50 × sks) berisi misi ebook dan praktik; 360 menit belajar terstruktur dan mandiri (120 × sks) "
-  "dipakai untuk pemanasan dan eksplorasi ebook serta mengerjakan satu tugas modul. Tidak ada tugas mingguan terpisah; hasil aktivitas kelas langsung menjadi bahan tugas modul. "
-  "Mode L = luring di lab; D = daring (sesi sinkron e-Learn/Zoom + kerja mandiri di server kelas). Baris kuning = minggu asesmen (tanpa materi baru); baris hijau = minggu daring. "
+w("<h2 class='pg'>2. Rencana pembelajaran mingguan (flipped, semua luring)</h2>")
+w("<p class='note'>Setiap minggu (3 sks): belajar mandiri sebelum kelas 180 menit (60 × sks) dengan bab ebook interaktif (teori, simulator, misi yang dicek otomatis, kode selesai di e-Learn sebelum kelas); "
+  "sesi tatap muka 150 menit (50 × sks) untuk kuis pembuka dan aktivitas praktik; setelah kelas 180 menit (60 × sks) untuk mengerjakan satu tugas modul. "
+  "Tidak ada tugas mingguan terpisah; hasil aktivitas kelas langsung menjadi bahan tugas modul. Semua pertemuan luring. Baris kuning = minggu asesmen (tanpa materi baru). "
   "Kolom ‘Melatih kriteria’ menunjukkan kriteria rubrik yang dilatih oleh aktivitas minggu itu.</p>")
-w("<table><tr><th>Mg</th><th>Mode</th><th>Modul</th><th style='width:13%'>Topik / bahan kajian</th><th style='width:17%'>Pemanasan ebook</th><th style='width:27%'>Sesi interaktif (150')</th><th style='width:14%'>Setelah kelas</th><th>Sumber belajar</th><th>Melatih kriteria</th></tr>")
+w("<table><tr><th>Mg</th><th>Modul</th><th style='width:13%'>Topik / bahan kajian</th><th style='width:17%'>Sebelum kelas (180')</th><th style='width:27%'>Sesi tatap muka (150')</th><th style='width:14%'>Setelah kelas (180')</th><th>Sumber belajar</th><th>Melatih kriteria</th></tr>")
 for x in WEEKS:
     m = MODULES[x["mod"] - 1]
     cls = " class='as'" if x.get("assess") else (" class='on'" if x["mode"] == "D" else "")
     mats = "; ".join(m["materi"][i] for i in x["mat"]) if not x.get("assess") else "Asesmen " + m["task"]
     tags = ", ".join(f"{crit[k][1]['nama']} (CPL-{crit[k][1]['ind']})" for k in x["builds"]) if x["builds"] else f"Asesmen {m['nama']}: " + ", ".join(c["nama"] for c in m["criteria"])
-    w(f"<tr{cls}><td class='c'><b>{x['wk']}</b></td><td class='c'>{x['mode']}</td><td>M{m['no']}<br><span class='tag'>{E(m['kognitif'].split(' (')[0])}</span></td>"
+    w(f"<tr{cls}><td class='c'><b>{x['wk']}</b></td><td>M{m['no']}<br><span class='tag'>{E(m['kognitif'].split(' (')[0])}</span></td>"
       f"<td><b>{E(x['topik'])}</b><br><span class='tag'>{E(mats)}</span></td><td><ul>{''.join('<li>'+E(a)+'</li>' for a in x['pra'])}</ul></td>"
       f"<td><ul>{''.join('<li>'+E(a)+'</li>' for a in x['sesi'])}</ul></td><td>{E(x['dalam'])}</td><td>{E(x['res'])}</td><td>{E(tags)}</td></tr>")
 w("</table>")

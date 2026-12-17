@@ -23,12 +23,12 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab berisi simulator dan misi yang dikerjakan di kelas. Angka dan bukti dari bab dan aktivitas kelasnya dipakai langsung di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
-- [Bab 9 · RAM, swap, dan kenapa server tiba-tiba lambat](../materi/mg-09.md) <span class="lbl wk">Mg 9</span> <span class="lbl mode-l">Luring</span>
-- [Bab 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?](../materi/mg-10.md) <span class="lbl wk">Mg 10</span> <span class="lbl mode-d">Daring</span>
-- [Bab 11 · Siapa boleh membuka apa: hak akses per peran](../materi/mg-11.md) <span class="lbl wk">Mg 11</span> <span class="lbl mode-l">Luring</span>
-- [Bab 12 · Uji silang hak akses dan presentasi AFL-3](../materi/mg-12.md) <span class="lbl wk">Mg 12</span> <span class="lbl mode-l">Luring</span>
+- [Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat](../modul-3/minggu-09.md)
+- [Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?](../modul-3/minggu-10.md)
+- [Minggu 11 · Siapa boleh membuka apa: hak akses per peran](../modul-3/minggu-11.md)
+- [Minggu 12 · Uji silang hak akses dan presentasi AFL-3](../modul-3/minggu-12.md)
 
 ## Keterkaitan dengan indikator CPL
 
@@ -54,13 +54,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
 | Minggu | Aktivitas | Jenis | Melatih |
 |---|---|---|---|
-| <span class="lbl wk">Mg 9</span> | Bab 9: Paging, page fault dan membaca free/vmstat | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
+| <span class="lbl wk">Mg 9</span> | Bab 9: Paging, page fault dan membaca free/vmstat | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
 | <span class="lbl wk">Mg 9</span> | LK6: Memori saat aplikasi diberi beban | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
 | <span class="lbl wk">Mg 9</span> | Cek AI: Menguji jawaban AI tentang memori | <span class="lbl kind">Latihan literasi</span> | <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital |
 | <span class="lbl wk">Mg 10</span> | Simulasi: Penggantian halaman FIFO dan LRU | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
-| <span class="lbl wk">Mg 10</span> | Bab 10: Penggantian halaman dan kapasitas 12 bulan | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
+| <span class="lbl wk">Mg 10</span> | Bab 10: Penggantian halaman dan kapasitas 12 bulan | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas |
 | <span class="lbl wk">Mg 10</span> | LK7: Penyimpanan, backup dan pemulihan | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas<br><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital |
-| <span class="lbl wk">Mg 11</span> | Bab 11: Memperbaiki izin sampai semua uji lolos | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data |
+| <span class="lbl wk">Mg 11</span> | Bab 11: Memperbaiki izin sampai semua uji lolos | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data |
 | <span class="lbl wk">Mg 11</span> | LK8: Hak akses per peran organisasi | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data |
 | <span class="lbl wk">Mg 11</span> | Check-in: Analisis kapasitas dan temuan hak akses | <span class="lbl kind">Check-in</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas<br><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital |
 | <span class="lbl wk">Mg 12</span> | Uji silang: Rekan menguji hak akses Anda | <span class="lbl kind">Bagian asesmen</span> | bagian asesmen |
@@ -68,13 +68,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 </div>
 
 ??? note "Minggu 9 · Bab 9: Paging, page fault dan membaca free/vmstat"
-    <span class="lbl wk">Mg 9</span> <span class="lbl kind">Misi ebook</span> Mengerti dari mana swap dan page fault muncul, lalu membacanya di keluaran perintah.
+    <span class="lbl wk">Mg 9</span> <span class="lbl kind">Belajar mandiri</span> Mengerti dari mana swap dan page fault muncul, lalu membacanya di keluaran perintah.
 
     1. Terjemahkan alamat di simulator paging sampai terjadi page fault dan segmentation fault.
     2. Buka penjelasan setiap kolom `free -m` dan `vmstat` di pembaca keluaran.
-    3. Selesaikan misi bab 9; jawaban dicek otomatis.
+    3. Pelajari teori Bab 9 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 9 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 9 (tidak dinilai).
 
     **Indikator yang dilatih:**
 
@@ -121,13 +121,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Simulasi penggantian halaman disebut langsung dalam kriteria ini.
 
 ??? note "Minggu 10 · Bab 10: Penggantian halaman dan kapasitas 12 bulan"
-    <span class="lbl wk">Mg 10</span> <span class="lbl kind">Misi ebook</span> Melihat efek jumlah frame pada page fault dan menghitung kebutuhan disk setahun.
+    <span class="lbl wk">Mg 10</span> <span class="lbl kind">Belajar mandiri</span> Melihat efek jumlah frame pada page fault dan menghitung kebutuhan disk setahun.
 
     1. Bandingkan FIFO, LRU dan OPT di simulator; temukan anomali Belady.
     2. Isi kalkulator kapasitas dengan angka usaha kasus Anda.
-    3. Selesaikan misi bab 10; jawaban dicek otomatis.
+    3. Pelajari teori Bab 10 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 10; angka kalkulator dipakai di bagian 2 AFL-3.
+    **Bukti:** Kode selesai Bab 10; angka kalkulator dipakai di bagian 2 AFL-3.
 
     **Indikator yang dilatih:**
 
@@ -151,13 +151,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital: Setiap opsi perintah dirujuk ke sumber resmi.
 
 ??? note "Minggu 11 · Bab 11: Memperbaiki izin sampai semua uji lolos"
-    <span class="lbl wk">Mg 11</span> <span class="lbl kind">Misi ebook</span> Berlatih membaca rwx dan menerapkan least privilege tanpa takut merusak server.
+    <span class="lbl wk">Mg 11</span> <span class="lbl kind">Belajar mandiri</span> Berlatih membaca rwx dan menerapkan least privilege tanpa takut merusak server.
 
     1. Uji akses beberapa staf di simulator hak akses.
     2. Ubah pemilik, grup dan izin sampai sembilan uji wajib lolos.
-    3. Selesaikan misi bab 11; jawaban dicek otomatis.
+    3. Pelajari teori Bab 11 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 11 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 11 (tidak dinilai).
 
     **Indikator yang dilatih:**
 

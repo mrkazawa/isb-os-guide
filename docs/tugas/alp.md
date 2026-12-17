@@ -23,12 +23,12 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab berisi simulator dan misi yang dikerjakan di kelas. Angka dan bukti dari bab dan aktivitas kelasnya dipakai langsung di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
-- [Bab 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden](../materi/mg-13.md) <span class="lbl wk">Mg 13</span> <span class="lbl mode-l">Luring</span>
-- [Bab 14 · Kasir lambat dan layanan mati: CPU dan memori](../materi/mg-14.md) <span class="lbl wk">Mg 14</span> <span class="lbl mode-d">Daring</span>
-- [Bab 15 · Disk penuh dan akses salah](../materi/mg-15.md) <span class="lbl wk">Mg 15</span> <span class="lbl mode-l">Luring</span>
-- [Bab 16 · Penanganan langsung: insiden baru](../materi/mg-16.md) <span class="lbl wk">Mg 16</span> <span class="lbl mode-l">Luring</span>
+- [Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden](../modul-4/minggu-13.md)
+- [Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori](../modul-4/minggu-14.md)
+- [Minggu 15 · Disk penuh dan akses salah](../modul-4/minggu-15.md)
+- [Minggu 16 · Penanganan langsung: insiden baru](../modul-4/minggu-16.md)
 
 ## Keterkaitan dengan indikator CPL
 
@@ -55,12 +55,12 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 | Minggu | Aktivitas | Jenis | Melatih |
 |---|---|---|---|
 | <span class="lbl wk">Mg 13</span> | Baseline: Menjalankan VM kasus dan merekam kondisi normal | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO |
-| <span class="lbl wk">Mg 13</span> | Bab 13: Tujuh langkah di simulator insiden | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO |
+| <span class="lbl wk">Mg 13</span> | Bab 13: Tujuh langkah di simulator insiden | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO |
 | <span class="lbl wk">Mg 13</span> | Log belajar: Memulai log belajar ALP | <span class="lbl kind">Latihan literasi</span> | <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
 | <span class="lbl wk">Mg 13</span> | Insiden 1: Insiden pertama di VM | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
-| <span class="lbl wk">Mg 14</span> | Bab 14: Insiden CPU dan memori di simulator | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO |
+| <span class="lbl wk">Mg 14</span> | Bab 14: Insiden CPU dan memori di simulator | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO |
 | <span class="lbl wk">Mg 14</span> | Insiden CPU/memori: Kasir lambat dan layanan mati | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
-| <span class="lbl wk">Mg 15</span> | Bab 15: Insiden disk dan akses, lalu gladi acak | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru |
+| <span class="lbl wk">Mg 15</span> | Bab 15: Insiden disk dan akses, lalu gladi acak | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru |
 | <span class="lbl wk">Mg 15</span> | Insiden disk/akses: Disk penuh dan akses salah | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
 | <span class="lbl wk">Mg 15</span> | Tukar skenario: Insiden buatan rekan | <span class="lbl kind">Latihan</span> | <span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
 | <span class="lbl wk">Mg 15</span> | Check-in: Laporan insiden dan log belajar | <span class="lbl kind">Check-in</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO<br><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri |
@@ -81,13 +81,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Tanpa baseline tidak ada data sebelum–sesudah; bukti sebelum–sesudah dinilai di kriteria ini.
 
 ??? note "Minggu 13 · Bab 13: Tujuh langkah di simulator insiden"
-    <span class="lbl wk">Mg 13</span> <span class="lbl kind">Misi ebook</span> Mencoba metode penanganan insiden tanpa risiko sebelum memakai VM kasus.
+    <span class="lbl wk">Mg 13</span> <span class="lbl kind">Belajar mandiri</span> Mencoba metode penanganan insiden tanpa risiko sebelum memakai VM kasus.
 
     1. Catat baseline di dasbor server simulasi.
     2. Tangani insiden akses di simulator sampai ketujuh langkah menyala.
     3. Salin laporan otomatisnya sebagai contoh bentuk laporan insiden.
 
-    **Bukti:** Kode selesai bab 13 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 13 (tidak dinilai).
 
     **Indikator yang dilatih:**
 
@@ -120,13 +120,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Entri log pertama untuk masalah nyata.
 
 ??? note "Minggu 14 · Bab 14: Insiden CPU dan memori di simulator"
-    <span class="lbl wk">Mg 14</span> <span class="lbl kind">Misi ebook</span> Membedakan prioritas (renice, CPUQuota) dari batas memori (MemoryMax) sebelum mencobanya di VM.
+    <span class="lbl wk">Mg 14</span> <span class="lbl kind">Belajar mandiri</span> Membedakan prioritas (renice, CPUQuota) dari batas memori (MemoryMax) sebelum mencobanya di VM.
 
     1. Tangani insiden CPU dan insiden memori di simulator.
     2. Bandingkan skor tindakan yang mencegah insiden terulang dengan yang hanya memadamkannya.
-    3. Selesaikan misi bab 14; jawaban dicek otomatis.
+    3. Pelajari teori Bab 14 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 14 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 14 (tidak dinilai).
 
     **Indikator yang dilatih:**
 
@@ -148,13 +148,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Cara baru yang Anda cari (mis. `systemd` resource control) dicatat dan diverifikasi di log.
 
 ??? note "Minggu 15 · Bab 15: Insiden disk dan akses, lalu gladi acak"
-    <span class="lbl wk">Mg 15</span> <span class="lbl kind">Misi ebook</span> Berlatih pencegahan (logrotate, grup) dan menghadapi insiden acak tanpa petunjuk.
+    <span class="lbl wk">Mg 15</span> <span class="lbl kind">Belajar mandiri</span> Berlatih pencegahan (logrotate, grup) dan menghadapi insiden acak tanpa petunjuk.
 
     1. Tangani insiden disk di simulator dengan pencegahan.
     2. Jalankan mode gladi: insiden acak, tanpa petunjuk, 30 menit.
-    3. Selesaikan misi bab 15; jawaban dicek otomatis.
+    3. Pelajari teori Bab 15 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 15 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 15 (tidak dinilai).
 
     **Indikator yang dilatih:**
 

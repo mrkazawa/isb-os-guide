@@ -23,12 +23,12 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab berisi simulator dan misi yang dikerjakan di kelas. Angka dan bukti dari bab dan aktivitas kelasnya dipakai langsung di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
-- [Bab 1 · Di mana sistem operasi dalam bisnis Anda?](../materi/mg-01.md) <span class="lbl wk">Mg 1</span> <span class="lbl mode-l">Luring</span>
-- [Bab 2 · Bagaimana aplikasi meminta tolong ke SO](../materi/mg-02.md) <span class="lbl wk">Mg 2</span> <span class="lbl mode-d">Daring</span>
-- [Bab 3 · Satu server, banyak mesin: virtualisasi dan cloud](../materi/mg-03.md) <span class="lbl wk">Mg 3</span> <span class="lbl mode-l">Luring</span>
-- [Bab 4 · Presentasi AFL-1 dan umpan balik rekan](../materi/mg-04.md) <span class="lbl wk">Mg 4</span> <span class="lbl mode-l">Luring</span>
+- [Minggu 1 · Di mana sistem operasi dalam bisnis Anda?](../modul-1/minggu-01.md)
+- [Minggu 2 · Bagaimana aplikasi meminta tolong ke SO](../modul-1/minggu-02.md)
+- [Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud](../modul-1/minggu-03.md)
+- [Minggu 4 · Presentasi AFL-1 dan umpan balik rekan](../modul-1/minggu-04.md)
 
 ## Keterkaitan dengan indikator CPL
 
@@ -56,10 +56,10 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 |---|---|---|---|
 | <span class="lbl wk">Mg 1</span> | LK1: Mengamati SO yang sedang bekerja | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
 | <span class="lbl wk">Mg 1</span> | Peta: Peta komponen sistem informasi kasus | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO |
-| <span class="lbl wk">Mg 1</span> | Bab 1: Satu transaksi, empat lapisan | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
-| <span class="lbl wk">Mg 2</span> | Bab 2: Mode pengguna, mode kernel dan system call | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO |
+| <span class="lbl wk">Mg 1</span> | Bab 1: Satu transaksi, empat lapisan | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
+| <span class="lbl wk">Mg 2</span> | Bab 2: Mode pengguna, mode kernel dan system call | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO |
 | <span class="lbl wk">Mg 2</span> | LK2: Melacak system call satu aksi aplikasi | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
-| <span class="lbl wk">Mg 3</span> | Bab 3: Membagi satu server menjadi beberapa VM | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
+| <span class="lbl wk">Mg 3</span> | Bab 3: Membagi satu server menjadi beberapa VM | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
 | <span class="lbl wk">Mg 3</span> | LK3: Mesin fisik vs mesin virtual | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux<br><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO<br><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi |
 | <span class="lbl wk">Mg 3</span> | Check-in: Draf profil infrastruktur | <span class="lbl kind">Check-in</span> | <span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi<br><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO |
 
@@ -95,13 +95,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Menjelaskan peran SO di tiap perangkat usaha adalah inti penjelasan konsep yang dinilai.
 
 ??? note "Minggu 1 · Bab 1: Satu transaksi, empat lapisan"
-    <span class="lbl wk">Mg 1</span> <span class="lbl kind">Misi ebook</span> Melihat sendiri di mana SO bekerja saat aplikasi usaha dipakai.
+    <span class="lbl wk">Mg 1</span> <span class="lbl kind">Belajar mandiri</span> Melihat sendiri di mana SO bekerja saat aplikasi usaha dipakai.
 
     1. Jalankan keempat aksi bisnis di simulator lapisan sistem.
-    2. Selesaikan misi bab 1; jawaban dicek otomatis dan misi berikutnya terbuka setelah yang sebelumnya benar.
-    3. Masukkan kode selesai ke e-Learn sebelum kelas berakhir.
+    2. Pelajari teori Bab 1 dan selesaikan misinya; misi berikutnya terbuka setelah yang sebelumnya benar.
+    3. Masukkan kode selesai ke e-Learn sebelum kelas minggu 2.
 
-    **Bukti:** Kode selesai bab 1 (tidak dinilai, dicatat sebagai keterlibatan).
+    **Bukti:** Kode selesai Bab 1 (tidak dinilai, dicatat sebagai keterlibatan).
 
     **Indikator yang dilatih:**
 
@@ -109,13 +109,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Kode selesai menunjukkan Anda menuntaskan eksplorasi minggu ini.
 
 ??? note "Minggu 2 · Bab 2: Mode pengguna, mode kernel dan system call"
-    <span class="lbl wk">Mg 2</span> <span class="lbl kind">Misi ebook</span> Mengerti kapan aplikasi harus meminta tolong SO, sebelum melacaknya dengan strace.
+    <span class="lbl wk">Mg 2</span> <span class="lbl kind">Belajar mandiri</span> Mengerti kapan aplikasi harus meminta tolong SO, sebelum melacaknya dengan strace.
 
     1. Susun urutan operasi di simulator system call dan jalankan.
-    2. Selesaikan misi bab 2 di awal sesi daring; jawaban dicek otomatis.
+    2. Selesaikan misi Bab 2 sebelum kelas; jawaban dicek otomatis.
     3. Untuk setiap misi yang salah, baca petunjuknya dan ulangi di simulator.
 
-    **Bukti:** Kode selesai bab 2 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 2 (tidak dinilai).
 
     **Indikator yang dilatih:**
 
@@ -138,13 +138,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Aktivitas diselesaikan sampai tuntas di sesi, bukan ditunda.
 
 ??? note "Minggu 3 · Bab 3: Membagi satu server menjadi beberapa VM"
-    <span class="lbl wk">Mg 3</span> <span class="lbl kind">Misi ebook</span> Merasakan batas sumber daya fisik dan menghitung biaya server sendiri vs cloud.
+    <span class="lbl wk">Mg 3</span> <span class="lbl kind">Belajar mandiri</span> Merasakan batas sumber daya fisik dan menghitung biaya server sendiri vs cloud.
 
     1. Tambah VM di simulator sampai RAM fisik habis, lalu cari susunan empat VM yang muat.
     2. Ganti harga contoh dengan harga resmi penyedia cloud pilihan Anda.
-    3. Selesaikan misi bab 3; jawaban dicek otomatis.
+    3. Pelajari teori Bab 3 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 3; perhitungan biaya dipakai di bagian 3 AFL-1.
+    **Bukti:** Kode selesai Bab 3; perhitungan biaya dipakai di bagian 3 AFL-1.
 
     **Indikator yang dilatih:**
 

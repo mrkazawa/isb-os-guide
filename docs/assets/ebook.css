@@ -83,3 +83,21 @@
 .md-typeset .ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; margin: 1em 0; }
 .md-typeset .ringkas > div { border: 1px solid var(--w-line); border-radius: .5rem; padding: .55rem .7rem; font-size: .72rem; }
 .md-typeset .ringkas > div strong { display: block; font-size: .76rem; margin-bottom: .15rem; }
+
+/* ---------------------------------------------------------------- book layout: collapsible subsections */
+.md-typeset details.sub { margin: .7em 0; }
+.md-typeset details.sub > summary { font-size: .8rem; font-weight: 700; }
+.md-typeset details.sub > summary .sub-no { color: var(--w-accent); margin-right: .3rem; font-variant-numeric: tabular-nums; }
+.md-typeset details.sub > summary .sub-progres { float: right; margin-right: 1.6rem; font-size: .64rem; font-weight: 600; color: var(--w-ink2); }
+.md-typeset details.sub > summary .sub-progres.penuh { color: var(--w-ok); }
+.md-typeset details.sub > summary .sub-progres.penuh::before { content: "✓ "; }
+.md-typeset details.sub.akhir > summary { font-weight: 600; }
+.md-typeset details.sub > :not(summary) { max-width: 46rem; }
+.md-typeset details.sub > .w, .md-typeset details.sub > .tw, .md-typeset details.sub > table { max-width: none; }
+.md-typeset .tujuan { border: 1px solid var(--w-line); border-radius: .6rem; padding: .3rem 1rem .5rem; margin: 1em 0; }
+.md-typeset .tujuan ul { margin-top: .2em; }
+.md-typeset details.sub { background: var(--md-default-bg-color); }
+.md-typeset details.sub > summary { background: transparent; padding-left: .9rem; }
+.md-typeset details.sub > summary::before { display: none; }
+.md-typeset details.sub[open] > summary { border-bottom: 1px solid var(--w-line); margin-bottom: .6rem; }
+.md-typeset details.sub.kelas > summary .sub-no { color: var(--task-viz, #b8326f); }

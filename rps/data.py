@@ -69,7 +69,7 @@ DESKRIPSI = ("Mata kuliah Sistem Operasi bertujuan untuk memberikan pemahaman ke
              "Proses pembelajaran mencakup teori, simulasi, dan praktik langsung menggunakan sistem operasi "
              "berbasis open-source atau virtualisasi.")
 
-METODE = ("Case-based Learning (Kurikulum 2025 bag. 18.2). Setiap mahasiswa memegang satu kasus bisnis (kartu kasus) dari minggu 1 sampai 16 dan berperan sebagai analis sistem informasi bagi organisasi tersebut: sistem operasi dipelajari sebagai lapisan infrastruktur TI dari sistem informasinya, dan setiap tugas diakhiri dengan rekomendasi atau tindakan bagi organisasi yang didukung data. Dilaksanakan dengan flipped classroom dan blended learning (4 dari 16 minggu daring).")
+METODE = ("Case-based Learning (Kurikulum 2025 bag. 18.2). Setiap mahasiswa memegang satu kasus bisnis (kartu kasus) dari minggu 1 sampai 16 dan berperan sebagai analis sistem informasi bagi organisasi tersebut: sistem operasi dipelajari sebagai lapisan infrastruktur TI dari sistem informasinya, dan setiap tugas diakhiri dengan rekomendasi atau tindakan bagi organisasi yang didukung data. Dilaksanakan dengan flipped classroom: teori dipelajari mandiri dari ebook interaktif sebelum kelas, dan seluruh 16 pertemuan luring dipakai untuk aktivitas praktik.")
 TEKNOLOGI = ["Chat GPT", "Perplexity", "Canva", "Turnitin",
              "Ubuntu Server LTS (server kelas dan VM mahasiswa)", "VirtualBox / UTM",
              "Simulator penjadwalan dan penggantian halaman (Python)", "Moodle e-Learn"]

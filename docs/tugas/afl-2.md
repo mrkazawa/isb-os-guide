@@ -23,12 +23,12 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab berisi simulator dan misi yang dikerjakan di kelas. Angka dan bukti dari bab dan aktivitas kelasnya dipakai langsung di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
-- [Bab 5 · Proses: pekerja di balik aplikasi bisnis](../materi/mg-05.md) <span class="lbl wk">Mg 5</span> <span class="lbl mode-l">Luring</span>
-- [Bab 6 · Siapa duluan? Penjadwalan CPU dan race condition](../materi/mg-06.md) <span class="lbl wk">Mg 6</span> <span class="lbl mode-d">Daring</span>
-- [Bab 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock](../materi/mg-07.md) <span class="lbl wk">Mg 7</span> <span class="lbl mode-l">Luring</span>
-- [Bab 8 · Presentasi AFL-2 dan umpan balik rekan](../materi/mg-08.md) <span class="lbl wk">Mg 8</span> <span class="lbl mode-l">Luring</span>
+- [Minggu 5 · Proses: pekerja di balik aplikasi bisnis](../modul-2/minggu-05.md)
+- [Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition](../modul-2/minggu-06.md)
+- [Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock](../modul-2/minggu-07.md)
+- [Minggu 8 · Presentasi AFL-2 dan umpan balik rekan](../modul-2/minggu-08.md)
 
 ## Keterkaitan dengan indikator CPL
 
@@ -53,12 +53,12 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
 | Minggu | Aktivitas | Jenis | Melatih |
 |---|---|---|---|
-| <span class="lbl wk">Mg 5</span> | Bab 5: Status proses dan kode STAT | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
+| <span class="lbl wk">Mg 5</span> | Bab 5: Status proses dan kode STAT | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
 | <span class="lbl wk">Mg 5</span> | LK4: Proses dan thread aplikasi bisnis | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
-| <span class="lbl wk">Mg 6</span> | Bab 6: Simulator penjadwalan: kasir vs laporan | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
+| <span class="lbl wk">Mg 6</span> | Bab 6: Simulator penjadwalan: kasir vs laporan | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
 | <span class="lbl wk">Mg 6</span> | LK5: Hitung, simulator dan Linux | <span class="lbl kind">Aktivitas kelas</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan |
 | <span class="lbl wk">Mg 6</span> | Uji race: Dua kasir, satu stok | <span class="lbl kind">Uji</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
-| <span class="lbl wk">Mg 7</span> | Bab 7: Lost update, kunci dan deadlock | <span class="lbl kind">Misi ebook</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
+| <span class="lbl wk">Mg 7</span> | Bab 7: Lost update, kunci dan deadlock | <span class="lbl kind">Belajar mandiri</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
 | <span class="lbl wk">Mg 7</span> | Uji kunci: Race dengan penguncian | <span class="lbl kind">Uji</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
 | <span class="lbl wk">Mg 7</span> | Graf: Graf alokasi sumber daya | <span class="lbl kind">Latihan</span> | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
 | <span class="lbl wk">Mg 7</span> | Check-in: Hitungan, eksperimen dan draf rekomendasi | <span class="lbl kind">Check-in</span> | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan<br><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan |
@@ -66,12 +66,12 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 </div>
 
 ??? note "Minggu 5 · Bab 5: Status proses dan kode STAT"
-    <span class="lbl wk">Mg 5</span> <span class="lbl kind">Misi ebook</span> Mengerti mengapa hanya satu proses yang berjalan per CPU dan apa arti R, S dan Z di `ps`.
+    <span class="lbl wk">Mg 5</span> <span class="lbl kind">Belajar mandiri</span> Mengerti mengapa hanya satu proses yang berjalan per CPU dan apa arti R, S dan Z di `ps`.
 
     1. Gerakkan proses di simulator status proses: dispatch, minta I/O, interupsi timer, selesai.
-    2. Selesaikan misi bab 5; jawaban dicek otomatis.
+    2. Pelajari teori Bab 5 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 5 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 5 (tidak dinilai).
 
     **Indikator yang dilatih:**
 
@@ -92,13 +92,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.
 
 ??? note "Minggu 6 · Bab 6: Simulator penjadwalan: kasir vs laporan"
-    <span class="lbl wk">Mg 6</span> <span class="lbl kind">Misi ebook</span> Melihat efek FCFS, SJF, RR dan Priority pada waktu respons kasir sebelum menghitung sendiri.
+    <span class="lbl wk">Mg 6</span> <span class="lbl kind">Belajar mandiri</span> Melihat efek FCFS, SJF, RR dan Priority pada waktu respons kasir sebelum menghitung sendiri.
 
     1. Jalankan keempat algoritme pada job mix contoh di simulator; perhatikan Gantt chart-nya.
     2. Selesaikan misi bab 6: angka waktu tunggu dan respons dicek otomatis.
     3. Ganti job mix dengan pekerjaan usaha kasus Anda dan cari kebijakan yang paling cepat untuk kasir.
 
-    **Bukti:** Kode selesai bab 6; job mix kasus Anda dipakai di bagian 2 AFL-2.
+    **Bukti:** Kode selesai Bab 6; job mix kasus Anda dipakai di bagian 2 AFL-2.
 
     **Indikator yang dilatih:**
 
@@ -133,13 +133,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     - <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.
 
 ??? note "Minggu 7 · Bab 7: Lost update, kunci dan deadlock"
-    <span class="lbl wk">Mg 7</span> <span class="lbl kind">Misi ebook</span> Membuat sendiri lost update dan deadlock, lalu mencegahnya.
+    <span class="lbl wk">Mg 7</span> <span class="lbl kind">Belajar mandiri</span> Membuat sendiri lost update dan deadlock, lalu mencegahnya.
 
     1. Atur urutan langkah dua kasir di simulator race sampai satu penjualan hilang, lalu ulangi dengan kunci.
     2. Buat deadlock di simulator graf alokasi, lalu cegah dengan aturan urutan penguncian.
-    3. Selesaikan misi bab 7; jawaban dicek otomatis.
+    3. Pelajari teori Bab 7 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
-    **Bukti:** Kode selesai bab 7 (tidak dinilai).
+    **Bukti:** Kode selesai Bab 7 (tidak dinilai).
 
     **Indikator yang dilatih:**
 

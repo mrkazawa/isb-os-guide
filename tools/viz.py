@@ -136,7 +136,7 @@ def timeline(rows, weeks, caption="", width=1000):
     out.append(f'<circle class="dot leg" cx="{left + 6}" cy="{ly - 4}" r="6"/><text class="ts" x="{left + 18}" y="{ly}">dilatih (besar = jumlah aktivitas)</text>'
                f'<rect class="asmt" x="{left + 250}" y="{ly - 10}" width="12" height="12" rx="2" transform="rotate(45 {left + 256} {ly - 4})"/>'
                f'<text class="ts" x="{left + 270}" y="{ly}">dinilai</text>'
-               f'<rect class="daring" x="{left + 340}" y="{ly - 11}" width="16" height="14"/><text class="ts" x="{left + 362}" y="{ly}">minggu daring</text>')
+               )
     svg = (f'<svg class="viz" viewBox="0 0 {width} {H}" role="img" aria-label="{escape(caption)}" '
            f'xmlns="http://www.w3.org/2000/svg">' + "".join(out) + "</svg>")
     cap = f"<figcaption>{caption}</figcaption>" if caption else ""
