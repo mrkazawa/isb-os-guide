@@ -25,5 +25,6 @@ Minggu 2, 6, 10 dan 14 daring. Check-in (umpan balik sebelum dinilai) di minggu 
 - [RPS](rps.md): isi RPS sesuai CEdX, dengan [PDF](files/RPS_ISB02503203_2026-2.pdf).
 - [Rencana 16 minggu](rencana.md): kegiatan sebelum kelas, di kelas dan setelah kelas.
 - [Tugas](tugas/index.md): AFL-1, AFL-2, AFL-3 dan ALP, dengan aktivitas, langkah dan rubrik.
+- [Penggunaan AI](ai.md): level AI per tugas sesuai Pedoman Gen AI UC.
 - [Kartu kasus](kasus.md): usaha yang Anda analisis sepanjang semester.
 - [Keselarasan OBE](keselarasan.md): CPL → CPMK → Sub-CPMK → tugas → kriteria → minggu.

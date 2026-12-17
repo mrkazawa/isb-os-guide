@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "rps"))
 from data import *                      # noqa: E402,F403
 from check import run, bobot, contributions  # noqa: E402
-from briefs import BRIEFS, KASUS        # noqa: E402
+from briefs import BRIEFS, KASUS, AI_LEVELS, AI_WAJIB, AI_PEDOMAN  # noqa: E402
 
 assert all(r[2] for r in run()), "OBE checks failed"
 DOCS = os.path.join(ROOT, "docs")
@@ -86,6 +86,7 @@ Minggu 2, 6, 10 dan 14 daring. Check-in (umpan balik sebelum dinilai) di minggu 
 - [RPS](rps.md): isi RPS sesuai CEdX, dengan [PDF](files/RPS_ISB02503203_2026-2.pdf).
 - [Rencana 16 minggu](rencana.md): kegiatan sebelum kelas, di kelas dan setelah kelas.
 - [Tugas](tugas/index.md): AFL-1, AFL-2, AFL-3 dan ALP, dengan aktivitas, langkah dan rubrik.
+- [Penggunaan AI](ai.md): level AI per tugas sesuai Pedoman Gen AI UC.
 - [Kartu kasus](kasus.md): usaha yang Anda analisis sepanjang semester.
 - [Keselarasan OBE](keselarasan.md): CPL → CPMK → Sub-CPMK → tugas → kriteria → minggu.
 """)
@@ -147,16 +148,35 @@ Isi halaman ini sama dengan yang tersimpan di CEdX (17 Desember 2026, status **R
 """)
 
 # ------------------------------------------------------------------ weekly plan
+def ind_of(k):
+    c = CRIT[k][1]
+    return f"`{k}` {c['ind']} {IND_ID[c['ind']]}"
+
+
+def acts_in_week(w):
+    m = MODULES[w["mod"] - 1]
+    return [a for a in BRIEFS[m["task"]]["aktivitas"] if a["wk"] == w["wk"]]
+
+
 over = []
 for w in WEEKS:
     m = MODULES[w["mod"] - 1]
     over.append([f"[{w['wk']}](#minggu-{w['wk']})", MODE[w["mode"]], w["mod"], w["topik"],
-                 "**" + m["nama"] + "**" if w.get("assess") else ", ".join(w["builds"])])
+                 "**Asesmen " + m["nama"] + "**" if w.get("assess") else ", ".join(f"{k} ({CRIT[k][1]['ind']})" for k in w["builds"])])
 det = []
 for w in WEEKS:
     m = MODULES[w["mod"] - 1]
     mat = "; ".join(m["materi"][i] for i in w["mat"])
-    crit = "".join(f"\n    - `{b}` {CRIT[b][1]['aspek']}" for b in w["builds"]) or " – (minggu asesmen " + tlink(m, "") + ")"
+    lines = []
+    for a in acts_in_week(w):
+        link = BRIEFS[m["task"]]["slug"]
+        if a["links"]:
+            sub = "".join(f"\n    - {ind_of(k)}: {why}" for k, why in a["links"].items())
+        else:
+            sub = "\n    - Bagian dari asesmen, tidak dihitung sebagai latihan."
+        lines.append(f"- **[{a['kode']}](tugas/{link}.md#aktivitas-yang-membangun-tugas-ini)** {a['judul']} *({a['kind']})*{sub}")
+    if w.get("assess"):
+        lines.insert(0, f"- **Asesmen {tlink(m)}**: dinilai dengan rubrik; tidak ada materi baru.")
     det.append(f"""### Minggu {w['wk']} {{ #minggu-{w['wk']} }}
 
 **{w['topik']}** · {MODE[w['mode']]} · Modul {w['mod']}{' · **Asesmen ' + m['nama'] + '**' if w.get('assess') else ''}
@@ -165,47 +185,94 @@ for w in WEEKS:
 
 - **Materi:** {mat}
 - **Sumber:** {w['res']}
-- **Kriteria yang dilatih:**{crit}
+
+**Aktivitas dan indikator yang dilatih**
+
+{chr(10).join(lines)}
 """)
 page("rencana.md", f"""
 # Rencana 16 minggu
 
 Kelas memakai pola *flipped*: baca atau tonton sebelum kelas, kerjakan di kelas, perdalam setelah kelas.
-Kode kriteria (`K1a` dst.) merujuk ke baris rubrik di halaman [Tugas](tugas/index.md). Setiap kriteria dilatih sebelum dinilai.
 
-{table(["Minggu", "Mode", "Modul", "Topik", "Melatih kriteria"], over)}
+Setiap aktivitas menyebut kriteria rubrik dan indikator CPL yang dilatihnya, beserta alasannya. Kolom "Melatih" di bawah diturunkan dari aktivitas minggu itu. Kode `K1a` dst. adalah baris rubrik di halaman [Tugas](tugas/index.md); angka dalam kurung adalah indikator CPL.
+
+{table(["Minggu", "Mode", "Modul", "Topik", "Melatih (indikator)"], over)}
 
 Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stallings, R6 Shotts (lihat [RPS](rps.md#referensi)).
 
 ## Rincian per minggu
 
 {chr(10).join(det)}
-""".replace("tugas/", "tugas/"))
+""")
+
+# ------------------------------------------------------------------ AI page
+LV = {n: (name, d) for n, name, d in AI_LEVELS}
+used = {}
+for m in MODULES:
+    used.setdefault(BRIEFS[m["task"]]["ai_level"], []).append(m["nama"])
+used.setdefault(1, []).append("ALP (penanganan langsung minggu 16)")
+page("ai.md", f"""
+# Penggunaan AI
+
+Mata kuliah ini mengikuti **{AI_PEDOMAN}**. Pedoman memakai lima level penggunaan Gen AI (Perkins dkk., 2024). Level bersifat kumulatif: level yang lebih tinggi juga mengizinkan semua yang ada di level di bawahnya.
+
+{table(["Level", "Nama", "Artinya (ringkas)", "Dipakai di"], [[n, name, d, ", ".join(used.get(n, [])) or "–"] for n, name, d in AI_LEVELS])}
+
+## Aturan untuk semua tugas
+
+{chr(10).join(f"{i}. {x}" for i, x in enumerate(AI_WAJIB, 1))}
+
+## Level per tugas dan alasannya
+
+{table(["Tugas", "Level", "Alasan"], [[tlink(m), f"{BRIEFS[m['task']]['ai_level']} · {m['ai_level']}", BRIEFS[m['task']]['ai_alasan']] for m in MODULES])}
+
+## Lampiran penggunaan AI
+
+Tempel tabel ini di akhir setiap laporan.
+
+{table(["Alat", "Tujuan", "Perintah (prompt) utama", "Bagian laporan yang terpengaruh", "Cara memverifikasi"], [["mis. ChatGPT", "mencari arti kolom `available` di `free`", "\"Apa arti kolom available ...\"", "tidak ada (hanya pemahaman)", "dibandingkan dengan `man free` dan keluaran `free -h`: jawaban benar"]])}
+
+Hubungan dengan penilaian: memverifikasi jawaban AI adalah bagian dari literasi digital, indikator **9.1**, yang dinilai di [AFL-3](tugas/afl-3.md) dan [ALP](tugas/alp.md).
+""")
 
 # ------------------------------------------------------------------ tasks
 trows = [[tlink(m, "../").replace("../tugas/", ""), BRIEFS[m["task"]]["judul"], f"{m['weeks'][0]}–{m['weeks'][1]}",
-          f"Minggu {m['weeks'][1] - 1}", f"Minggu {m['weeks'][1]}", m["ai_level"], f"{bobot(m):g}%"] for m in MODULES]
+          ", ".join(f"{c['ind']} ({c['w']}%)" for c in m["criteria"]),
+          f"L{BRIEFS[m['task']]['ai_level']} {m['ai_level']}", f"{bobot(m):g}%"] for m in MODULES]
 page("tugas/index.md", f"""
 # Tugas
 
 Empat tugas individu, masing-masing 25% nilai akhir. AFL-1 sampai AFL-3 adalah *assessment for learning*: ada check-in dengan umpan balik sebelum dinilai. ALP adalah *assessment of learning performance* di akhir semester.
 
-{table(["Tugas", "Judul", "Minggu", "Check-in", "Dikumpulkan", "Level AI", "Bobot"], trows)}
+{table(["Tugas", "Judul", "Minggu", "Indikator CPL dinilai (bobot)", "Level AI", "Bobot"], trows)}
+
+Setiap halaman tugas menjelaskan mengapa setiap kriteria mengukur indikator CPL-nya, di mana buktinya dinilai, dan aktivitas mana yang melatihnya.
 
 **Mastery = nilai 70.** Tugas di bawah 70 boleh diperbaiki satu kali dalam dua minggu setelah umpan balik, nilai maksimum 70.
 
-Semua tugas memakai usaha di [kartu kasus](../kasus.md) Anda.
+Semua tugas memakai usaha di [kartu kasus](../kasus.md) Anda. Aturan AI: [Penggunaan AI](../ai.md).
 """)
 
 for m in MODULES:
     b = BRIEFS[m["task"]]
     head = kv([["Sub-CPMK", f"**{LVL[m['level']]}** · {m['sub']}"], ["Bobot", f"{bobot(m):g}% nilai akhir"],
-                            ["Lama pengerjaan", f"Minggu {m['weeks'][0]}–{m['weeks'][1]} · check-in minggu {m['weeks'][1] - 1} · dikumpulkan minggu {m['weeks'][1]}"],
-                            ["Bentuk", "Individu, berbasis kasus"], ["Level AI", m["ai_level"]],
-                            ["Luaran (CEdX)", "; ".join(x.strip() for x in m["luaran"].split(";"))]])
+               ["Indikator CPL yang dinilai", ", ".join(f"{c['ind']} {IND_ID[c['ind']]} ({c['w']}%)" for c in m["criteria"])],
+               ["Lama pengerjaan", f"Minggu {m['weeks'][0]}–{m['weeks'][1]} · check-in minggu {m['weeks'][1] - 1} · dikumpulkan minggu {m['weeks'][1]}"],
+               ["Bentuk", "Individu, berbasis kasus"], ["Level AI", f"{b['ai_level']} · {m['ai_level']}"],
+               ["Luaran (CEdX)", "; ".join(x.strip() for x in m["luaran"].split(";"))]])
+    learn = [a for a in b["aktivitas"] if a["links"]]
+    kait = table(["Indikator CPL", "Kriteria (bobot)", "Mengapa kriteria ini mengukur indikator", "Bukti yang dinilai", "Dilatih di"],
+                 [[f"**{c['ind']}** {IND_ID[c['ind']]} (CPL {IND[c['ind']][0]})", f"`{c['id']}` {c['aspek']} (**{c['w']}%**)",
+                   b["kaitan"][c["id"]]["alasan"], b["kaitan"][c["id"]]["bukti"],
+                   ", ".join(f"{a['kode']} (mg {a['wk']})" for a in learn if c["id"] in a["links"])] for c in m["criteria"]])
     acts = []
     for a in b["aktivitas"]:
         steps = "\n".join(f"    {i}. {s}" for i, s in enumerate(a["langkah"], 1))
+        if a["links"]:
+            lk = "\n".join(f"    - {ind_of(k)}: {why}" for k, why in a["links"].items())
+        else:
+            lk = "    - Bagian dari asesmen minggu " + str(a["wk"]) + ", tidak dihitung sebagai latihan."
         acts.append(f"""??? note "Minggu {a['wk']} · {a['kode']}: {a['judul']}"
     *{a['kind']}.* {a['tujuan']}
 
@@ -213,9 +280,12 @@ for m in MODULES:
 
     **Bukti:** {a['bukti']}
 
-    **Melatih:** {', '.join('`' + x + '`' for x in a['builds'])}
+    **Indikator yang dilatih:**
+
+{lk}
 """)
-    act_tbl = table(["Minggu", "Aktivitas", "Jenis", "Melatih"], [[a["wk"], f"{a['kode']}: {a['judul']}", a["kind"], ", ".join(a["builds"])] for a in b["aktivitas"]])
+    act_tbl = table(["Minggu", "Aktivitas", "Jenis", "Indikator yang dilatih"],
+                    [[a["wk"], f"{a['kode']}: {a['judul']}", a["kind"], ", ".join(f"{k} ({CRIT[k][1]['ind']})" for k in a["links"]) or "bagian asesmen"] for a in b["aktivitas"]])
     extra = ""
     if "metode" in b:
         extra = ("\n## Metode penanganan insiden\n\n" + " → ".join(f"**{x}**" for x in b["metode"]) +
@@ -225,6 +295,7 @@ for m in MODULES:
         table(["Nilai", "Deskripsi"], [["D · 45–54,99", c["D"]], ["C · 55–69,99", c["C"]],
                                        ["**B · 70–84,99 (mastery)**", f"**{c['B']}**"], ["A · 85–100", c["A"]]])
         for c in m["criteria"])
+    lv_name, lv_desc = LV[b["ai_level"]]
     page(f"tugas/{b['slug']}.md", f"""
 # {m['nama']} · {b['judul']}
 
@@ -238,9 +309,15 @@ Pertanyaan yang harus Anda jawab:
 
 {chr(10).join('- ' + q for q in b['pertanyaan'])}
 
+## Keterkaitan dengan indikator CPL
+
+Tugas ini menilai {len(m['criteria'])} indikator CPL. Untuk setiap indikator: kriteria rubriknya, mengapa kriteria itu mengukur indikator tersebut, bagian hasil kerja yang dinilai, dan aktivitas yang melatihnya sebelum dinilai.
+
+{kait}
+
 ## Aktivitas yang membangun tugas ini
 
-Dikerjakan di minggu belajar. Hasilnya menjadi bahan laporan.
+Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihnya dan bagaimana. Hasilnya menjadi bahan laporan.
 
 {act_tbl}
 
@@ -260,7 +337,21 @@ Dikerjakan di minggu belajar. Hasilnya menjadi bahan laporan.
 
 ## Penggunaan AI
 
-{b['ai']}
+**Level {b['ai_level']} · {lv_name}.** {lv_desc}
+
+{b['ai_alasan']}
+
+**Boleh:**
+
+{chr(10).join('- ' + x for x in b['ai_boleh'])}
+
+**Tidak boleh:**
+
+{chr(10).join('- ' + x for x in b['ai_larang'])}
+
+**Wajib** (Pedoman Gen AI UC, [rincian](../ai.md)):
+
+{chr(10).join('- ' + x for x in AI_WAJIB)}
 
 ## Rubrik penilaian
 
@@ -323,6 +414,12 @@ Alur dari capaian lulusan sampai kegiatan mingguan. Semua tabel dibuat dari sumb
 {table(["Indikator", "CPL", "AFL-1", "AFL-2", "AFL-3", "ALP", "Total"], ind_rows)}
 
 Per CPL: {", ".join(f"CPL {k} **{v:g}%**" for k, v in sorted(cpl.items()))}.
+
+## Aktivitas → kriteria → indikator
+
+{table(["Minggu", "Tugas", "Aktivitas", "Kriteria dan indikator yang dilatih"], [[a["wk"], m["nama"], f"{a['kode']}: {a['judul']}", "<br>".join(f"{k} → {CRIT[k][1]['ind']} {IND_ID[CRIT[k][1]['ind']]}" for k in a["links"]) or "bagian asesmen"] for m in MODULES for a in BRIEFS[m["task"]]["aktivitas"]])}
+
+Alasan setiap tautan ada di kartu aktivitas pada halaman tugas.
 
 ## Kriteria × minggu
 

@@ -105,3 +105,10 @@ BANDS = [("D", "45 – 54,99 (D)"), ("C", "55 – 69,99 (C, C+)"), ("B", "MASTER
 for _m in MODULES:
     for _i, _c in enumerate(_m["criteria"]):
         _c["id"] = f"K{_m['no']}{'abc'[_i]}"
+
+# Criteria trained per week are derived from the activity links in briefs.py (one source, no hand-typed copy).
+from briefs import BRIEFS as _BRIEFS
+for _w in WEEKS:
+    if not _w.get("assess"):
+        _m = MODULES[_w["mod"] - 1]
+        _w["builds"] = sorted({k for _a in _BRIEFS[_m["task"]]["aktivitas"] if _a["wk"] == _w["wk"] for k in _a["links"]})

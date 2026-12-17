@@ -17,6 +17,7 @@ nav = [
     { "AFL-3 · Memori, penyimpanan, akses" = "tugas/afl-3.md" },
     { "ALP · Penanganan insiden" = "tugas/alp.md" },
   ] },
+  { "Penggunaan AI" = "ai.md" },
   { "Kartu kasus" = "kasus.md" },
   { "Keselarasan OBE" = "keselarasan.md" },
 ]

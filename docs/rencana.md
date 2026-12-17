@@ -1,26 +1,27 @@
 # Rencana 16 minggu
 
 Kelas memakai pola *flipped*: baca atau tonton sebelum kelas, kerjakan di kelas, perdalam setelah kelas.
-Kode kriteria (`K1a` dst.) merujuk ke baris rubrik di halaman [Tugas](tugas/index.md). Setiap kriteria dilatih sebelum dinilai.
 
-| Minggu | Mode | Modul | Topik | Melatih kriteria |
+Setiap aktivitas menyebut kriteria rubrik dan indikator CPL yang dilatihnya, beserta alasannya. Kolom "Melatih" di bawah diturunkan dari aktivitas minggu itu. Kode `K1a` dst. adalah baris rubrik di halaman [Tugas](tugas/index.md); angka dalam kurung adalah indikator CPL.
+
+| Minggu | Mode | Modul | Topik | Melatih (indikator) |
 |---|---|---|---|---|
-| [1](#minggu-1) | Luring | 1 | Kesepakatan belajar; peran dan struktur SO dalam sistem informasi | K1a, K1b, K1c |
-| [2](#minggu-2) | Daring | 1 | Layanan SO dan system call; jenis dan lisensi SO bagi organisasi | K1a, K1b, K1c |
-| [3](#minggu-3) | Luring | 1 | Virtualisasi dan cloud bagi organisasi | K1a, K1b, K1c |
-| [4](#minggu-4) | Luring | 1 | Asesmen AFL 1 dan konsolidasi konsep dasar SO | **AFL-1** |
-| [5](#minggu-5) | Luring | 2 | Proses dan thread pada aplikasi bisnis | K2a |
-| [6](#minggu-6) | Daring | 2 | Penjadwalan CPU, prioritas beban kerja dan race condition | K2a, K2b |
-| [7](#minggu-7) | Luring | 2 | Sinkronisasi dan deadlock pada sumber daya bersama | K2b |
-| [8](#minggu-8) | Luring | 2 | Asesmen AFL 2 dan konsolidasi manajemen proses | **AFL-2** |
-| [9](#minggu-9) | Luring | 3 | Manajemen memori dan memori virtual | K3a, K3c |
-| [10](#minggu-10) | Daring | 3 | Kapasitas memori dan penyimpanan; organisasi data dan backup | K3a, K3b, K3c |
-| [11](#minggu-11) | Luring | 3 | Proteksi data bisnis: otentikasi, otorisasi, least privilege | K3b, K3c |
-| [12](#minggu-12) | Luring | 3 | Asesmen AFL 3 dan konsolidasi memori dan sistem berkas | **AFL-3** |
-| [13](#minggu-13) | Luring | 4 | Pemantauan sumber daya dan metode penanganan insiden | K4a, K4b, K4c |
-| [14](#minggu-14) | Daring | 4 | Pengendalian CPU dan memori layanan | K4a, K4b, K4c |
-| [15](#minggu-15) | Luring | 4 | Pengelolaan penyimpanan, backup dan akses pengguna | K4a, K4b, K4c |
-| [16](#minggu-16) | Luring | 4 | Asesmen ALP: penanganan langsung insiden baru dan refleksi | **ALP** |
+| [1](#minggu-1) | Luring | 1 | Kesepakatan belajar; peran dan struktur SO dalam sistem informasi | K1a (3.1), K1b (3.2), K1c (2.1) |
+| [2](#minggu-2) | Daring | 1 | Layanan SO dan system call; jenis dan lisensi SO bagi organisasi | K1a (3.1), K1b (3.2), K1c (2.1) |
+| [3](#minggu-3) | Luring | 1 | Virtualisasi dan cloud bagi organisasi | K1a (3.1), K1b (3.2), K1c (2.1) |
+| [4](#minggu-4) | Luring | 1 | Asesmen AFL 1 dan konsolidasi konsep dasar SO | **Asesmen AFL-1** |
+| [5](#minggu-5) | Luring | 2 | Proses dan thread pada aplikasi bisnis | K2a (3.2) |
+| [6](#minggu-6) | Daring | 2 | Penjadwalan CPU, prioritas beban kerja dan race condition | K2a (3.2), K2b (3.3) |
+| [7](#minggu-7) | Luring | 2 | Sinkronisasi dan deadlock pada sumber daya bersama | K2a (3.2), K2b (3.3) |
+| [8](#minggu-8) | Luring | 2 | Asesmen AFL 2 dan konsolidasi manajemen proses | **Asesmen AFL-2** |
+| [9](#minggu-9) | Luring | 3 | Manajemen memori dan memori virtual | K3a (3.2), K3c (9.1) |
+| [10](#minggu-10) | Daring | 3 | Kapasitas memori dan penyimpanan; organisasi data dan backup | K3a (3.2), K3b (3.3), K3c (9.1) |
+| [11](#minggu-11) | Luring | 3 | Proteksi data bisnis: otentikasi, otorisasi, least privilege | K3a (3.2), K3b (3.3), K3c (9.1) |
+| [12](#minggu-12) | Luring | 3 | Asesmen AFL 3 dan konsolidasi memori dan sistem berkas | **Asesmen AFL-3** |
+| [13](#minggu-13) | Luring | 4 | Pemantauan sumber daya dan metode penanganan insiden | K4a (3.1), K4c (9.1) |
+| [14](#minggu-14) | Daring | 4 | Pengendalian CPU dan memori layanan | K4a (3.1), K4b (2.1), K4c (9.1) |
+| [15](#minggu-15) | Luring | 4 | Pengelolaan penyimpanan, backup dan akses pengguna | K4a (3.1), K4b (2.1), K4c (9.1) |
+| [16](#minggu-16) | Luring | 4 | Asesmen ALP: penanganan langsung insiden baru dan refleksi | **Asesmen ALP** |
 
 Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stallings, R6 Shotts (lihat [RPS](rps.md#referensi)).
 
@@ -36,10 +37,14 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Peran sistem operasi dalam sistem informasi organisasi sebagai pengelola sumber daya komputer; Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call
 - **Sumber:** Lembar Kerja 1; kartu kasus; server kelas
-- **Kriteria yang dilatih:**
-    - `K1a` Ketepatan penjelasan konsep dasar SO (peran, struktur, layanan dan system call, jenis dan lisensi SO, virtualisasi dan cloud) dalam konteks sistem informasi kasus bisnis
-    - `K1b` Akurasi bukti pengamatan dari sistem Linux yang mendukung setiap penjelasan
-    - `K1c` Inisiatif dan intensitas partisipasi dalam eksplorasi sistem Linux (lembar kerja dan diskusi kasus)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[LK1](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Mengamati SO yang sedang bekerja *(Lembar kerja)*
+    - `K1b` 3.2 Ketajaman analisis: Setiap keluaran harus ditafsirkan: latihan langsung untuk akurasi bukti.
+    - `K1c` 2.1 Inisiatif dan Intensitas keterlibatan: Lembar kerja lengkap dan langkah opsional yang Anda selidiki sendiri adalah bukti inisiatif.
+- **[Peta](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Peta komponen sistem informasi kasus *(Pendalaman)*
+    - `K1a` 3.1 Kualitas ide/gagasan: Menjelaskan peran SO di tiap perangkat usaha adalah inti penjelasan konsep yang dinilai.
 
 ### Minggu 2 { #minggu-2 }
 
@@ -51,10 +56,15 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call; Jenis sistem operasi bagi organisasi: desktop, server, mobile; open-source dan proprietary; lisensi
 - **Sumber:** Lembar Kerja 2; R1 bab 2; daftar harga lisensi
-- **Kriteria yang dilatih:**
-    - `K1a` Ketepatan penjelasan konsep dasar SO (peran, struktur, layanan dan system call, jenis dan lisensi SO, virtualisasi dan cloud) dalam konteks sistem informasi kasus bisnis
-    - `K1b` Akurasi bukti pengamatan dari sistem Linux yang mendukung setiap penjelasan
-    - `K1c` Inisiatif dan intensitas partisipasi dalam eksplorasi sistem Linux (lembar kerja dan diskusi kasus)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Kuis 1](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Layanan SO dan system call *(Kuis daring + koreksi)*
+    - `K1a` 3.1 Kualitas ide/gagasan: Koreksi memaksa Anda menjelaskan ulang konsep yang keliru dengan kata sendiri dan mengaitkannya ke kasus, persis yang dinilai di K1a.
+- **[LK2](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Melacak system call satu aksi aplikasi *(Lembar kerja)*
+    - `K1a` 3.1 Kualitas ide/gagasan: Perbandingan SO dan lisensi untuk usaha kasus adalah gagasan yang dinilai di K1a (jenjang A meminta alasan biaya, lisensi atau dukungan).
+    - `K1b` 3.2 Ketajaman analisis: Anda harus menunjuk baris `strace` yang membuktikan layanan SO yang Anda klaim.
+    - `K1c` 2.1 Inisiatif dan Intensitas keterlibatan: Lembar kerja kedua dikumpulkan tepat waktu.
 
 ### Minggu 3 { #minggu-3 }
 
@@ -66,10 +76,16 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Virtualisasi dan cloud: mesin virtual, kontainer, layanan IaaS
 - **Sumber:** Lembar Kerja 3 (virtualisasi); VirtualBox/UTM; R4 bab 18
-- **Kriteria yang dilatih:**
-    - `K1a` Ketepatan penjelasan konsep dasar SO (peran, struktur, layanan dan system call, jenis dan lisensi SO, virtualisasi dan cloud) dalam konteks sistem informasi kasus bisnis
-    - `K1b` Akurasi bukti pengamatan dari sistem Linux yang mendukung setiap penjelasan
-    - `K1c` Inisiatif dan intensitas partisipasi dalam eksplorasi sistem Linux (lembar kerja dan diskusi kasus)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[LK3](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Mesin fisik vs mesin virtual *(Lembar kerja)*
+    - `K1b` 3.2 Ketajaman analisis: Membandingkan bukti dua kondisi adalah jenjang A untuk K1b.
+    - `K1a` 3.1 Kualitas ide/gagasan: Implikasi VM dan cloud bagi usaha adalah bagian penjelasan konsep yang dinilai.
+    - `K1c` 2.1 Inisiatif dan Intensitas keterlibatan: Lembar kerja ketiga dikumpulkan tepat waktu.
+- **[Check-in](tugas/afl-1.md#aktivitas-yang-membangun-tugas-ini)** Draf profil infrastruktur *(Check-in)*
+    - `K1c` 2.1 Inisiatif dan Intensitas keterlibatan: Tindak lanjut umpan balik check-in adalah syarat jenjang B untuk K1c.
+    - `K1a` 3.1 Kualitas ide/gagasan: Umpan balik menunjukkan konsep yang masih keliru sebelum dinilai.
 
 ### Minggu 4 { #minggu-4 }
 
@@ -81,7 +97,10 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Peran sistem operasi dalam sistem informasi organisasi sebagai pengelola sumber daya komputer; Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call; Jenis sistem operasi bagi organisasi: desktop, server, mobile; open-source dan proprietary; lisensi; Virtualisasi dan cloud: mesin virtual, kontainer, layanan IaaS
 - **Sumber:** Rubrik AFL 1
-- **Kriteria yang dilatih:** – (minggu asesmen [AFL-1](tugas/afl-1.md))
+
+**Aktivitas dan indikator yang dilatih**
+
+- **Asesmen [AFL-1](tugas/afl-1.md)**: dinilai dengan rubrik; tidak ada materi baru.
 
 ### Minggu 5 { #minggu-5 }
 
@@ -93,8 +112,11 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Proses dan thread pada aplikasi bisnis (ERP, DBMS, layanan web)
 - **Sumber:** Lembar Kerja 4 (proses dan thread)
-- **Kriteria yang dilatih:**
-    - `K2a` Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[LK4](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Proses dan thread aplikasi bisnis *(Lembar kerja)*
+    - `K2a` 3.2 Ketajaman analisis: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.
 
 ### Minggu 6 { #minggu-6 }
 
@@ -106,9 +128,15 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Penjadwalan CPU dan kebijakan prioritas beban kerja: FCFS, SJF, Round Robin, Priority; nice dan CFS di Linux; Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian
 - **Sumber:** Simulator penjadwalan; Lembar Kerja 5 (nice); uji race stok
-- **Kriteria yang dilatih:**
-    - `K2a` Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)
-    - `K2b` Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Kuis 2](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Menghitung Gantt chart *(Kuis daring + koreksi)*
+    - `K2a` 3.2 Ketajaman analisis: Kesesuaian hitungan adalah bagian rubrik K2a; menemukan sendiri langkah yang keliru melatih ketelitian itu.
+- **[LK5](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Hitung, simulator dan Linux *(Lembar kerja)*
+    - `K2a` 3.2 Ketajaman analisis: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).
+- **[Uji race](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Dua kasir, satu stok *(Uji)*
+    - `K2b` 3.3 Kekritisan kajian: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B untuk K2b.
 
 ### Minggu 7 { #minggu-7 }
 
@@ -120,8 +148,16 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian; Deadlock pada sumber daya bersama: kondisi, pencegahan dan penanganan
 - **Sumber:** Uji race dengan penguncian (flock); latihan graf alokasi
-- **Kriteria yang dilatih:**
-    - `K2b` Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Uji kunci](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Race dengan penguncian *(Uji)*
+    - `K2b` 3.3 Kekritisan kajian: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.
+- **[Graf](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Graf alokasi sumber daya *(Latihan)*
+    - `K2b` 3.3 Kekritisan kajian: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A untuk K2b.
+- **[Check-in](tugas/afl-2.md#aktivitas-yang-membangun-tugas-ini)** Hitungan, eksperimen dan draf rekomendasi *(Check-in)*
+    - `K2a` 3.2 Ketajaman analisis: Umpan balik pada hitungan dan eksperimen sebelum dinilai.
+    - `K2b` 3.3 Kekritisan kajian: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.
 
 ### Minggu 8 { #minggu-8 }
 
@@ -133,7 +169,10 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Proses dan thread pada aplikasi bisnis (ERP, DBMS, layanan web); Penjadwalan CPU dan kebijakan prioritas beban kerja: FCFS, SJF, Round Robin, Priority; nice dan CFS di Linux; Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian; Deadlock pada sumber daya bersama: kondisi, pencegahan dan penanganan
 - **Sumber:** Rubrik AFL 2
-- **Kriteria yang dilatih:** – (minggu asesmen [AFL-2](tugas/afl-2.md))
+
+**Aktivitas dan indikator yang dilatih**
+
+- **Asesmen [AFL-2](tugas/afl-2.md)**: dinilai dengan rubrik; tidak ada materi baru.
 
 ### Minggu 9 { #minggu-9 }
 
@@ -145,9 +184,15 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Manajemen memori dan memori virtual: paging, swap, page fault
 - **Sumber:** Lembar Kerja 6 (memori)
-- **Kriteria yang dilatih:**
-    - `K3a` Ketepatan analisis memori dan kapasitas (perilaku memori virtual, simulasi penggantian halaman, tafsiran free/vmstat/df, kebutuhan RAM dan penyimpanan kasus)
-    - `K3c` Literasi digital dan strategi belajar (sumber terverifikasi seperti man page dan dokumentasi resmi, verifikasi jawaban AI, sitasi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Kuis 3](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Paging dan swap *(Kuis daring + koreksi)*
+    - `K3a` 3.2 Ketajaman analisis: Konsep paging dan swap dipakai untuk menafsirkan kolom `si`/`so` di LK6; tafsiran itu dinilai di K3a.
+- **[LK6](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Memori saat aplikasi diberi beban *(Lembar kerja)*
+    - `K3a` 3.2 Ketajaman analisis: Data pemantauan dan tafsirannya adalah bahan langsung analisis memori yang dinilai.
+- **[Cek AI](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Menguji jawaban AI tentang memori *(Latihan literasi)*
+    - `K3c` 9.1 Ketrampilan belajar sepanjang hayat: Ini persis perilaku yang dinilai di K3c: jawaban AI diuji dengan man page dan hasil perintah, lalu dicatat.
 
 ### Minggu 10 { #minggu-10 }
 
@@ -159,10 +204,15 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Kapasitas memori untuk beban kerja bisnis: simulasi penggantian halaman FIFO/LRU dan pemantauan; Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan
 - **Sumber:** Simulator penggantian halaman; Lembar Kerja 7
-- **Kriteria yang dilatih:**
-    - `K3a` Ketepatan analisis memori dan kapasitas (perilaku memori virtual, simulasi penggantian halaman, tafsiran free/vmstat/df, kebutuhan RAM dan penyimpanan kasus)
-    - `K3b` Kedalaman telaah kritis organisasi dan proteksi data bisnis (backup, hak akses per peran organisasi, uji akses, rekomendasi least privilege)
-    - `K3c` Literasi digital dan strategi belajar (sumber terverifikasi seperti man page dan dokumentasi resmi, verifikasi jawaban AI, sitasi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Simulasi](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Penggantian halaman FIFO dan LRU *(Latihan)*
+    - `K3a` 3.2 Ketajaman analisis: Simulasi penggantian halaman disebut langsung dalam kriteria K3a.
+- **[LK7](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Penyimpanan, backup dan pemulihan *(Lembar kerja)*
+    - `K3a` 3.2 Ketajaman analisis: Perkiraan kebutuhan penyimpanan 1 tahun ditarik dari data Anda.
+    - `K3b` 3.3 Kekritisan kajian: Backup diuji dengan pemulihan nyata, bukan diasumsikan berhasil.
+    - `K3c` 9.1 Ketrampilan belajar sepanjang hayat: Setiap opsi perintah dirujuk ke sumber resmi.
 
 ### Minggu 11 { #minggu-11 }
 
@@ -174,9 +224,15 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan; Proteksi data: identifikasi, otentikasi, otorisasi; pengguna, grup, izin, least privilege
 - **Sumber:** Lembar Kerja 8 (hak akses peran)
-- **Kriteria yang dilatih:**
-    - `K3b` Kedalaman telaah kritis organisasi dan proteksi data bisnis (backup, hak akses per peran organisasi, uji akses, rekomendasi least privilege)
-    - `K3c` Literasi digital dan strategi belajar (sumber terverifikasi seperti man page dan dokumentasi resmi, verifikasi jawaban AI, sitasi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[LK8](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Hak akses per peran organisasi *(Lembar kerja)*
+    - `K3b` 3.3 Kekritisan kajian: Akses berlebih ditemukan, diuji positif dan negatif, diperbaiki dan diuji ulang: jenjang B untuk K3b.
+- **[Check-in](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Analisis kapasitas dan temuan hak akses *(Check-in)*
+    - `K3a` 3.2 Ketajaman analisis: Umpan balik pada kesimpulan kapasitas.
+    - `K3b` 3.3 Kekritisan kajian: Umpan balik pada temuan dan uji hak akses.
+    - `K3c` 9.1 Ketrampilan belajar sepanjang hayat: Umpan balik pada sumber dan log verifikasi AI.
 
 ### Minggu 12 { #minggu-12 }
 
@@ -188,7 +244,12 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Manajemen memori dan memori virtual: paging, swap, page fault; Kapasitas memori untuk beban kerja bisnis: simulasi penggantian halaman FIFO/LRU dan pemantauan; Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan; Proteksi data: identifikasi, otentikasi, otorisasi; pengguna, grup, izin, least privilege
 - **Sumber:** Rubrik AFL 3
-- **Kriteria yang dilatih:** – (minggu asesmen [AFL-3](tugas/afl-3.md))
+
+**Aktivitas dan indikator yang dilatih**
+
+- **Asesmen [AFL-3](tugas/afl-3.md)**: dinilai dengan rubrik; tidak ada materi baru.
+- **[Uji silang](tugas/afl-3.md#aktivitas-yang-membangun-tugas-ini)** Rekan menguji hak akses Anda *(Bagian asesmen)*
+    - Bagian dari asesmen, tidak dihitung sebagai latihan.
 
 ### Minggu 13 { #minggu-13 }
 
@@ -200,10 +261,16 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Pemantauan sumber daya dan indikator layanan: CPU, memori, disk, log; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak
 - **Sumber:** VM kasus dari dosen; Panduan VM; templat log belajar
-- **Kriteria yang dilatih:**
-    - `K4a` Ketepatan penerapan prinsip dan mekanisme SO dalam menangani insiden layanan kasus (pilihan mekanisme, dasar konsep, bukti sebelum–sesudah, laporan dampak bagi organisasi)
-    - `K4b` Inisiatif dan adaptasi dalam menangani insiden baru secara mandiri (penanganan langsung minggu 16)
-    - `K4c` Strategi belajar mandiri (log belajar: sumber, verifikasi jawaban AI/online, masalah dan solusinya, refleksi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Baseline](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Menjalankan VM kasus dan merekam kondisi normal *(Lembar kerja)*
+    - `K4a` 3.1 Kualitas ide/gagasan: Tanpa baseline tidak ada data sebelum–sesudah; bukti sebelum–sesudah dinilai di K4a.
+- **[Log belajar](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Memulai log belajar ALP *(Latihan literasi)*
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Log belajar adalah bukti yang dinilai di K4c; mulai sejak minggu 13 agar berkala, bukan dibuat di akhir.
+- **[Insiden 1](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Insiden pertama di VM *(Latihan)*
+    - `K4a` 3.1 Kualitas ide/gagasan: Latihan lengkap: dari keluhan sampai bukti sebelum–sesudah dan dampak.
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Entri log pertama untuk masalah nyata.
 
 ### Minggu 14 { #minggu-14 }
 
@@ -215,10 +282,13 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Pengendalian CPU dan memori: prioritas, sinyal, batas sumber daya layanan (systemd)
 - **Sumber:** VM kasus; R3 bagian systemd resource control
-- **Kriteria yang dilatih:**
-    - `K4a` Ketepatan penerapan prinsip dan mekanisme SO dalam menangani insiden layanan kasus (pilihan mekanisme, dasar konsep, bukti sebelum–sesudah, laporan dampak bagi organisasi)
-    - `K4b` Inisiatif dan adaptasi dalam menangani insiden baru secara mandiri (penanganan langsung minggu 16)
-    - `K4c` Strategi belajar mandiri (log belajar: sumber, verifikasi jawaban AI/online, masalah dan solusinya, refleksi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Insiden CPU/memori](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Kasir lambat dan layanan mati *(Latihan)*
+    - `K4a` 3.1 Kualitas ide/gagasan: Memilih antara prioritas dan batas sumber daya, dan membuktikan hasilnya, adalah inti K4a.
+    - `K4b` 2.1 Inisiatif dan Intensitas keterlibatan: Insiden memori datang hanya sebagai keluhan: Anda menyusun langkah diagnosis sendiri, seperti di penanganan langsung.
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Cara baru yang Anda cari (mis. `systemd` resource control) dicatat dan diverifikasi di log.
 
 ### Minggu 15 { #minggu-15 }
 
@@ -230,10 +300,18 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Pengelolaan penyimpanan, backup, serta akun dan akses pengguna; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak
 - **Sumber:** VM kasus; skenario insiden latihan
-- **Kriteria yang dilatih:**
-    - `K4a` Ketepatan penerapan prinsip dan mekanisme SO dalam menangani insiden layanan kasus (pilihan mekanisme, dasar konsep, bukti sebelum–sesudah, laporan dampak bagi organisasi)
-    - `K4b` Inisiatif dan adaptasi dalam menangani insiden baru secara mandiri (penanganan langsung minggu 16)
-    - `K4c` Strategi belajar mandiri (log belajar: sumber, verifikasi jawaban AI/online, masalah dan solusinya, refleksi)
+
+**Aktivitas dan indikator yang dilatih**
+
+- **[Insiden disk/akses](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Disk penuh dan akses salah *(Latihan)*
+    - `K4a` 3.1 Kualitas ide/gagasan: Pencegahan yang diterapkan dan diuji adalah jenjang A untuk K4a.
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Entri log untuk masalah penyimpanan dan akses.
+- **[Tukar skenario](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Insiden buatan rekan *(Latihan)*
+    - `K4b` 2.1 Inisiatif dan Intensitas keterlibatan: Gladi untuk penanganan langsung minggu 16: insiden tak dikenal, mandiri, langkah runtut.
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Refleksi langkah yang tersendat.
+- **[Check-in](tugas/alp.md#aktivitas-yang-membangun-tugas-ini)** Laporan insiden dan log belajar *(Check-in)*
+    - `K4a` 3.1 Kualitas ide/gagasan: Umpan balik pada laporan insiden.
+    - `K4c` 9.1 Ketrampilan belajar sepanjang hayat: Umpan balik pada keteraturan dan isi log belajar.
 
 ### Minggu 16 { #minggu-16 }
 
@@ -245,4 +323,7 @@ Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stall
 
 - **Materi:** Pemantauan sumber daya dan indikator layanan: CPU, memori, disk, log; Pengendalian CPU dan memori: prioritas, sinyal, batas sumber daya layanan (systemd); Pengelolaan penyimpanan, backup, serta akun dan akses pengguna; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak
 - **Sumber:** Rubrik ALP; insiden baru per mahasiswa
-- **Kriteria yang dilatih:** – (minggu asesmen [ALP](tugas/alp.md))
+
+**Aktivitas dan indikator yang dilatih**
+
+- **Asesmen [ALP](tugas/alp.md)**: dinilai dengan rubrik; tidak ada materi baru.

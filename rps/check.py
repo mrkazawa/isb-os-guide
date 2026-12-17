@@ -125,6 +125,30 @@ def run():
     chk("Rubrik: aspek, standar mastery, deskripsi 4 jenjang; jenjang A dibangun di atas B", "Kurikulum bag. 21; indikator mutu 10, 16, 17",
         all(all(c.get(k) for k in ("aspek", "D", "C", "B", "A")) and c["A"].startswith("Seperti B") for _, c in crit.values()), f"{len(crit)} kriteria")
 
+    # ---- activity → criterion → indicator alignment (briefs.py)
+    from briefs import BRIEFS, AI_LEVELS
+    acts = [(m, a) for m in MODULES for a in BRIEFS[m["task"]]["aktivitas"]]
+    learn = lambda m, a: m["weeks"][0] <= a["wk"] < m["weeks"][1]
+    bad_link = [f"{m['nama']} {a['kode']}" for m, a in acts if learn(m, a) and not a["links"]]
+    chk("Setiap aktivitas minggu belajar menyebut kriteria rubrik yang dilatihnya", "OBE: aktivitas ↔ Sub-CPMK ↔ indikator",
+        not bad_link, "semua aktivitas bertaut" if not bad_link else "tanpa tautan: " + ", ".join(bad_link))
+    wrong = [f"{m['nama']} {a['kode']}→{k}" for m, a in acts for k in a["links"] if k not in {c["id"] for c in m["criteria"]}]
+    chk("Aktivitas hanya melatih kriteria tugas modulnya sendiri", "OBE: konstruktif alignment per modul", not wrong, ", ".join(wrong) or "sesuai")
+    why = [f"{m['nama']} {a['kode']}→{k}" for m, a in acts for k, v in a["links"].items() if len(v.strip()) < 25]
+    chk("Setiap tautan aktivitas–kriteria disertai alasan (bagaimana aktivitas melatih kriteria)", "OBE: bukti keterkaitan", not why, ", ".join(why) or f"{sum(len(a['links']) for _, a in acts)} tautan beralasan")
+    outside = [f"{m['nama']} {a['kode']} mg {a['wk']}" for m, a in acts if not (m["weeks"][0] <= a["wk"] <= m["weeks"][1]) or (a["wk"] == m["weeks"][1] and a["links"])]
+    chk("Aktivitas berada di minggu modulnya; minggu asesmen tidak dihitung sebagai latihan", "Kurikulum bag. 19", not outside, ", ".join(outside) or "sesuai")
+    trained = {k: [a["kode"] for m, a in acts if learn(m, a) and k in a["links"]] for k in crit}
+    chk("Setiap kriteria dilatih oleh ≥ 2 aktivitas sebelum dinilai", "AFL: latihan dan umpan balik sebelum asesmen",
+        all(len(v) >= 2 for v in trained.values()), ", ".join(f"{k}:{len(v)}" for k, v in trained.items()))
+    kt = [k for m in MODULES for k in (c["id"] for c in m["criteria"])
+          if not (BRIEFS[m["task"]]["kaitan"].get(k, {}).get("alasan") and BRIEFS[m["task"]]["kaitan"][k].get("bukti"))]
+    chk("Setiap kriteria menyatakan mengapa ia mengukur indikator CPL-nya dan di mana buktinya dinilai", "OBE: kriteria ↔ indikator CPL", not kt, ", ".join(kt) or f"{len(crit)} kriteria")
+    lvl = {n: name for n, name, _ in AI_LEVELS}
+    ai_ok = [m["nama"] for m in MODULES if lvl.get(BRIEFS[m["task"]]["ai_level"]) == m["ai_level"]]
+    chk("Level AI tiap tugas sesuai skala Pedoman Gen AI UC dan sama dengan CEdX", "UC/GUI/REC/18 Tabel 1; Form tugas CEdX",
+        len(ai_ok) == len(MODULES), ", ".join(f"{m['nama']} L{BRIEFS[m['task']]['ai_level']}" for m in MODULES))
+
     # ---- delivery
     online = sum(w["mode"] == "D" for w in WEEKS)
     chk("Blended: 25–50% minggu daring, tidak di minggu asesmen", "Kurikulum bag. 18", 4 <= online <= 8 and not any(w["mode"] == "D" and w.get("assess") for w in WEEKS),
