@@ -6,11 +6,16 @@
 Dua keluhan dalam satu hari. Pukul 17.00: "Kasir lambat sekali setiap laporan harian jalan." Pukul 13.00: "Aplikasi kasir mati sendiri, harus dibuka ulang." Yang pertama soal CPU, yang kedua soal memori. Obatnya berbeda, dan salah obat bisa membuat usaha tutup sementara atau kehilangan laporan yang ditunggu pemilik. Minggu ini Anda belajar mekanisme SO yang mengatur siapa didahulukan dan siapa dibatasi.
 </div>
 
-<div class="tw" style="--c1:34.5%;--c2:39.6%;--c3:26.0%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg14/sampul.svg" alt="Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00" loading="lazy">
+<figcaption markdown="span">Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00</figcaption>
+</figure>
+
+<div class="tw" style="--c1:34.9%;--c2:39.3%;--c3:25.8%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 14.1–14.7, jalankan simulatornya dan selesaikan 20 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 14<br>• Praktik di VM kasus: insiden CPU dan insiden memori, data sebelum–sesudah<br>• Mengisi log belajar | Tidak ada tugas baru: laporan insiden CPU dan memori dari sesi menjadi bagian 2–3 ALP |
+| • Pelajari subbab 14.1–14.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 14<br>• Praktik di VM kasus: insiden CPU dan insiden memori, data sebelum–sesudah<br>• Mengisi log belajar | Tidak ada tugas baru: laporan insiden CPU dan memori dari sesi menjadi bagian 2–3 ALP |
 
 </div>
 
@@ -28,7 +33,7 @@ Dua keluhan dalam satu hari. Pukul 17.00: "Kasir lambat sekali setiap laporan ha
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">14.1</span> Siapa didahulukan: prioritas proses <span class="sub-progres"></span></summary>
@@ -48,9 +53,14 @@ Nilai nice berkisar dari −20 (paling diutamakan) sampai 19 (paling mengalah), 
 
 ### Menghitung jatah
 
-Bila dua proses berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Kasir (nice 0, bobot 1.024) melawan laporan (nice 0, bobot 1.024) mendapat 50%:50%. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.
+Bila dua proses berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.
 
-Dua hal penting. Pertama, bobot hanya berlaku saat ada **perebutan**. Bila kasir sedang menganggur, laporan dengan nice 15 tetap boleh memakai CPU sepenuhnya; tidak ada waktu CPU yang terbuang. Kedua, nice mengatur CPU saja. Proses yang lambat karena disk atau memori tidak tertolong oleh nice.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/jatah-cpu.svg" alt="Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.1</b> Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya.</figcaption>
+</figure>
+
+Ingat juga: nice mengatur CPU saja. Proses yang lambat karena disk atau memori tidak tertolong oleh nice.
 
 ### Di Linux
 
@@ -72,9 +82,9 @@ renice: failed to set priority for 3150 (process ID): Permission denied
 
 Di `top`, nilai nice tampil di kolom `NI`, dan kolom `PR` berisi 20 + NI. Proses yang di-renice ke 15 tampil dengan `PR` 35 dan pemakaian CPU-nya pindah dari kolom `us` ke kolom `ni` di baris `%Cpu(s)`.
 
-Satu kelemahan `renice`: perubahan hanya berlaku untuk proses itu. Bila laporan berjalan lagi besok pukul 17.00 sebagai proses baru, nicenya kembali 0. Untuk membuatnya tetap, nice ditulis di berkas unit layanan (`Nice=15`) atau diganti dengan batas sumber daya systemd, yang dibahas di subbab berikutnya.
+Kelemahan `renice`: bila laporan berjalan lagi besok sebagai proses baru, nicenya kembali 0. Untuk membuatnya tetap, tulis `Nice=15` di berkas unit layanan atau pakai batas sumber daya systemd (subbab berikutnya).
 
-Contoh di kasus lain: di klinik, rekap klaim BPJS bulanan dijalankan pagi hari bersamaan dengan pendaftaran pasien. Menjalankan rekap dengan `nice -n 10` membuat pendaftaran tetap lancar, sementara rekap memakai sisa CPU.
+Di klinik, rekap klaim BPJS yang berjalan bersamaan dengan pendaftaran pagi bisa dijalankan dengan `nice -n 10`: pendaftaran tetap lancar, rekap memakai sisa CPU.
 
 <div class="misi" data-id="mg14-1" data-dec="1" data-h="3707825435" markdown="1">
 
@@ -116,7 +126,10 @@ Di modul 2 Anda mengenal **sinyal** (*signal*): pesan singkat dari kernel atau p
 | `SIGCONT` | 18 | Lanjutkan proses yang dijeda | Ya |
 | `SIGSTOP` | 19 | Jeda proses | Tidak |
 
-`SIGTERM` memberi proses kesempatan menyelesaikan transaksi yang sedang ditulis, menutup berkas dan koneksi database. `SIGKILL` memotong proses di tengah jalan: transaksi setengah tertulis bisa hilang atau merusak data. Urutan yang benar: kirim `SIGTERM`, tunggu beberapa detik, baru `SIGKILL` bila proses tidak merespons.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/sinyal.svg" alt="SIGTERM memberi proses kesempatan membereskan pekerjaannya; SIGKILL memotongnya di tengah jalan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.2</b> `SIGTERM` memberi proses kesempatan membereskan pekerjaannya; `SIGKILL` memotongnya di tengah jalan.</figcaption>
+</figure>
 
 ### Di Linux
 
@@ -132,7 +145,7 @@ Untuk layanan yang dikelola systemd, pakai `systemctl stop`, bukan `kill`. syste
 
 ### Mengapa kill bukan perbaikan
 
-Ketika kasir lambat karena laporan memakan CPU, mematikan laporan memang membuat kasir cepat dalam hitungan detik. Tetapi coba ukur dengan bahasa bisnis: laporan penjualan harian yang ditunggu pemilik pukul 18.00 tidak jadi, dan besok pukul 17.00 masalahnya terulang. Itu **memadamkan gejala**, bukan menyelesaikan insiden.
+Mematikan laporan yang memakan CPU memang membuat kasir cepat dalam hitungan detik. Tetapi dalam bahasa bisnis: laporan yang ditunggu pemilik pukul 18.00 tidak jadi, dan besok pukul 17.00 masalahnya terulang. Itu **memadamkan gejala**, bukan menyelesaikan insiden.
 
 Ada tiga alasan `kill` jarang menjadi jawaban yang benar:
 
@@ -144,9 +157,9 @@ Ada tiga alasan `kill` jarang menjadi jawaban yang benar:
 
 ### Sinyal yang jarang dipikirkan
 
-Tidak semua sinyal berarti "mati". `SIGSTOP` dan `SIGCONT` bisa menjeda lalu melanjutkan proses tanpa kehilangan pekerjaannya. Contohnya, ekspor data besar di server distributor yang mengganggu input pesanan sales pagi bisa dijeda dengan `kill -STOP <PID>` selama jam sibuk, lalu dilanjutkan dengan `kill -CONT <PID>` setelah pukul 10.00. Ini tindakan sementara yang harus dicatat, karena proses yang lupa dilanjutkan akan diam selamanya. Cara ini juga tidak cocok untuk proses yang memegang koneksi database terlalu lama, karena koneksinya bisa diputus.
+Tidak semua sinyal berarti "mati". Ekspor data besar yang mengganggu input pesanan pagi bisa dijeda dengan `kill -STOP <PID>`, lalu dilanjutkan dengan `kill -CONT <PID>` setelah jam sibuk, tanpa kehilangan pekerjaannya. Catat tindakan ini, karena proses yang lupa dilanjutkan akan diam selamanya; cara ini juga tidak cocok untuk proses yang memegang koneksi database lama.
 
-Ada juga proses yang tidak bisa dihentikan sama sekali untuk sementara. Proses berstatus `D` (menunggu disk) tidak menanggapi sinyal apa pun, termasuk `SIGKILL`, sampai operasi disknya selesai. Bila `kill -9` "tidak mempan", periksa status prosesnya di `ps` sebelum mencoba hal lain: masalahnya ada di disk atau penyimpanan jaringan, bukan di proses itu.
+Proses berstatus `D` (menunggu disk) tidak menanggapi sinyal apa pun, termasuk `SIGKILL`, sampai operasi disknya selesai. Bila `kill -9` "tidak mempan", periksa statusnya di `ps`: masalahnya ada di disk, bukan di proses itu.
 
 <div class="misi" data-id="mg14-4" data-pilihan="SIGKILL (9), agar pasti berhenti|SIGTERM (15), agar proses sempat menyelesaikan dan menutup datanya|SIGSTOP (19), agar proses berhenti selamanya" data-h="3270296925" markdown="1">
 
@@ -177,38 +190,18 @@ Layanan sinkronisasi stok memakai `Restart=always`. Staf menjalankan `sudo kill 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">14.3</span> Layanan systemd: unit dan konfigurasi <span class="sub-progres"></span></summary>
 
-Di Ubuntu Server, aplikasi bisnis yang harus selalu hidup dijalankan sebagai **layanan** (*service*) oleh systemd, proses pertama (PID 1) yang menyalakan semua layanan lain. Setiap layanan dijelaskan dalam **berkas unit** (*unit file*) berformat teks. Memahami berkas ini penting karena di sinilah batas sumber daya dan perilaku saat gagal ditetapkan.
+Di Ubuntu Server, aplikasi bisnis yang harus selalu hidup dijalankan sebagai **layanan** (*service*) oleh systemd, proses pertama (PID 1). Setiap layanan dijelaskan dalam **berkas unit** (*unit file*) berformat teks, tempat batas sumber daya dan perilaku saat gagal ditetapkan.
 
 ```bash
 cat /etc/systemd/system/pos.service
 ```
 
-```text
-[Unit]
-Description=Aplikasi kasir (POS)
-After=network.target mariadb.service
-Wants=mariadb.service
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/unit-anotasi.svg" alt="Isi pos.service dan arti setiap barisnya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.3</b> Isi `pos.service` dan arti setiap barisnya.</figcaption>
+</figure>
 
-[Service]
-User=pos
-ExecStart=/opt/pos/bin/pos --port 8080
-Restart=on-failure
-RestartSec=20
-
-[Install]
-WantedBy=multi-user.target
-```
-
-| Bagian | Baris | Arti |
-|---|---|---|
-| `[Unit]` | `After=`, `Wants=` | Urutan dan ketergantungan: kasir dinyalakan setelah database |
-| `[Service]` | `User=` | Akun yang menjalankan proses (bukan root, prinsip *least privilege*) |
-| | `ExecStart=` | Perintah yang dijalankan |
-| | `Restart=on-failure` | Nyalakan ulang bila proses gagal atau dimatikan sinyal tak wajar (misalnya `SIGKILL` dari OOM killer) |
-| | `RestartSec=20` | Tunggu 20 detik sebelum menyalakan ulang |
-| `[Install]` | `WantedBy=multi-user.target` | Ikut dinyalakan saat server boot, bila layanan di-*enable* |
-
-Pilihan `Restart=` yang umum: `no` (bawaan), `on-failure`, dan `always`. Dengan `on-failure`, layanan yang dihentikan rapi lewat `systemctl stop` atau berhenti normal **tidak** dinyalakan ulang. Inilah sebabnya di insiden memori nanti kasir "hidup lagi" 20 detik setelah dimatikan OOM killer: itu ulah systemd, dan transaksi yang sedang berjalan saat itu tetap hilang.
+Pilihan `Restart=` yang umum: `no` (bawaan), `on-failure`, dan `always`. Dengan `on-failure`, layanan dinyalakan ulang bila prosesnya gagal atau dimatikan sinyal tak wajar (misalnya `SIGKILL` dari OOM killer), tetapi **tidak** bila dihentikan rapi lewat `systemctl stop` atau berhenti normal. Itulah sebabnya di insiden memori nanti kasir "hidup lagi" 20 detik setelah dimatikan OOM killer, sementara transaksi yang sedang berjalan tetap hilang.
 
 ### Perintah pengelolaan
 
@@ -231,11 +224,21 @@ Berkas unit dari paket (di `/usr/lib/systemd/system/`) bisa tertimpa saat pembar
 Nice=-5
 ```
 
-Berkas di `/etc/systemd/system/` selalu menang atas `/usr/lib/systemd/system/`. Saat membaca keluaran `systemctl cat`, baris berawalan tanda pagar menunjukkan lokasi tiap berkas, sehingga Anda tahu pengaturan mana berasal dari mana.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/drop-in.svg" alt="Drop-in menimpa sebagian berkas unit. systemctl cat menampilkan keduanya, dengan baris # sebagai penunjuk lokasi." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.4</b> Drop-in menimpa sebagian berkas unit. `systemctl cat` menampilkan keduanya, dengan baris `#` sebagai penunjuk lokasi.</figcaption>
+</figure>
+
+Berkas di `/etc/systemd/system/` selalu menang atas `/usr/lib/systemd/system/`.
 
 ### Setiap layanan punya kelompok sendiri
 
-systemd menempatkan semua proses satu layanan dalam satu **cgroup** (*control group*), misalnya `/system.slice/pos.service` (lihat baris `CGroup:` di `systemctl status`). Kernel bisa mengukur dan membatasi CPU, memori dan I/O per cgroup. Itulah dasar `CPUQuota` dan `MemoryMax` di subbab berikutnya. Perintah `systemd-cgtop` menampilkan pemakaian sumber daya per layanan, mirip `top` tetapi per kelompok.
+systemd menempatkan semua proses satu layanan dalam satu **cgroup** (*control group*), misalnya `/system.slice/pos.service` (lihat baris `CGroup:` di `systemctl status`). Kernel bisa mengukur dan membatasi CPU, memori dan I/O per cgroup; inilah dasar `CPUQuota` dan `MemoryMax` di subbab berikutnya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/cgroup.svg" alt="Setiap layanan punya cgroup sendiri. systemd-cgtop menampilkan pemakaian per kelompok, mirip top." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.5</b> Setiap layanan punya cgroup sendiri. `systemd-cgtop` menampilkan pemakaian per kelompok, mirip `top`.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg14-7" data-h="2528953393,670234099,3002076746,4145890924,2743215709" markdown="1">
 
@@ -266,11 +269,16 @@ Layanan sinkron-stok berjalan sekarang, tetapi setiap kali server di-restart, la
 <details class="sub" markdown="1">
 <summary><span class="sub-no">14.4</span> Membatasi CPU layanan: CPUWeight dan CPUQuota <span class="sub-progres"></span></summary>
 
-`renice` mengatur satu proses dan hilang saat proses itu selesai. Untuk layanan, systemd menyediakan dua pengaturan CPU yang berlaku untuk seluruh cgroup layanan dan bisa disimpan permanen.
+`renice` hilang saat proses selesai. Untuk layanan, systemd menyediakan dua pengaturan CPU yang berlaku untuk seluruh cgroup layanan dan tersimpan permanen.
 
 **CPUWeight** adalah bobot relatif layanan, dari 1 sampai 10.000, dengan bawaan 100. Cara kerjanya mirip nice tetapi untuk kelompok: layanan dengan `CPUWeight=20` mendapat seperlima jatah layanan berbobot 100 **saat berebut**. Bila CPU sedang longgar, layanan berbobot kecil tetap boleh memakai semuanya.
 
 **CPUQuota** adalah batas atas mutlak, dalam persen satu inti. `CPUQuota=30%` berarti layanan paling banyak memakai 0,3 inti, `CPUQuota=200%` berarti 2 inti, **walaupun CPU sedang menganggur**. Batas ini pasti, tetapi ada harganya: pekerjaan berat menjadi jauh lebih lama.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/weight-vs-quota.svg" alt="Perilaku CPUWeight=20 dan CPUQuota=30% pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.6</b> Perilaku `CPUWeight=20` dan `CPUQuota=30%` pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar.</figcaption>
+</figure>
 
 | Mekanisme | Cakupan | Berlaku kapan | Tetap setelah restart? | Kelemahan |
 |---|---|---|---|---|
@@ -294,7 +302,14 @@ CPUQuotaPerSecUSec=300ms
 
 ### Harga sebuah kuota
 
-Misalkan laporan harian Sinar Jaya biasanya memakai sekitar 3,4 inti (340%) selama 40 menit, jadi butuh 3,4 × 40 = 136 menit-inti. Dengan `CPUQuota=100%`, laporan selesai dalam 136 menit. Dengan `CPUQuota=30%`, butuh sekitar 453 menit, lebih dari 7 jam. Kasir aman, tetapi laporan mungkin tidak siap pukul 18.00. Inilah pertimbangan yang harus Anda tulis di laporan: pilih kuota yang melindungi kasir dan masih memenuhi kebutuhan pemilik, atau pakai `CPUWeight` agar laporan tetap cepat saat toko sudah tutup.
+Misalkan laporan harian Sinar Jaya biasanya memakai sekitar 3,4 inti (340%) selama 40 menit, jadi butuh 3,4 × 40 = 136 menit-inti. Dengan `CPUQuota=100%`, laporan selesai dalam 136 menit; dengan `CPUQuota=30%`, sekitar 453 menit.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/harga-kuota.svg" alt="Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.7</b> Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik.</figcaption>
+</figure>
+
+Tulis pertimbangan ini di laporan: pilih kuota yang melindungi kasir dan masih memenuhi kebutuhan pemilik, atau pakai `CPUWeight` agar laporan tetap cepat saat toko sudah tutup.
 
 ### Contoh insiden CPU dengan tujuh langkah
 
@@ -343,15 +358,14 @@ Hotel kecil menjalankan laporan okupansi yang berat. Siang hari laporan itu tida
 <details class="sub" markdown="1">
 <summary><span class="sub-no">14.5</span> Memori habis: swap dan OOM killer <span class="sub-progres"></span></summary>
 
-Masalah memori jarang datang sebagai "server lambat" saja. Keluhan yang khas justru "aplikasi mati sendiri". Untuk memahaminya, ikuti apa yang dilakukan kernel ketika memori makin penuh.
+Masalah memori jarang datang sebagai "server lambat" saja; keluhan khasnya justru "aplikasi mati sendiri". Ikuti apa yang dilakukan kernel ketika memori makin penuh.
 
-| Tahap | Yang terjadi | Tanda di Linux |
-|---|---|---|
-| 1. Normal | Aplikasi memakai RAM, sisanya jadi cache disk | `available` besar |
-| 2. Cache diambil | Kernel membuang page cache untuk aplikasi | `buff/cache` mengecil |
-| 3. Swap | Halaman yang jarang dipakai dipindah ke disk | `swpd` naik, `si`/`so` sesekali |
-| 4. Thrashing | Halaman terus keluar-masuk swap | `si`/`so` terus tinggi, `wa` naik, `kswapd0` sibuk di `top`, respons melonjak |
-| 5. OOM | RAM dan swap habis, kernel memilih proses untuk dimatikan | `Out of memory: Killed process` di `journalctl -k` |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/tahap-memori.svg" alt="Lima tahap ketika memori makin penuh, beserta tandanya di Linux." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.8</b> Lima tahap ketika memori makin penuh, beserta tandanya di Linux.</figcaption>
+</figure>
+
+Pada tahap 4, `kswapd0` tampak sibuk di `top` dan waktu respons melonjak. Pesan tahap 5 dicari dengan `journalctl -k`.
 
 **OOM killer** (*out-of-memory killer*) adalah bagian kernel yang dipanggil ketika memori tidak bisa disediakan lagi. Ia tidak mencari proses yang "bersalah". Ia memberi setiap proses **skor** (`oom_score`, 0–1000) yang terutama bergantung pada besar memori yang dipakai proses itu, lalu mematikan proses dengan skor tertinggi memakai `SIGKILL`. Akibatnya, korban bisa saja aplikasi kasir yang besar dan sehat, sementara penyebabnya tetap hidup.
 
@@ -359,9 +373,14 @@ Skor bisa digeser dengan **oom_score_adj** (−1000 sampai 1000). Nilai negatif 
 
 ### Kebocoran memori
 
-**Kebocoran memori** (*memory leak*) terjadi ketika program terus meminta memori dan tidak pernah melepaskannya, misalnya cache yang tidak pernah dikosongkan. Tanda khasnya: pemakaian memori proses itu naik terus selama berjam-jam, tidak pernah turun, dan kembali kecil setelah restart lalu naik lagi.
+**Kebocoran memori** (*memory leak*) terjadi ketika program terus meminta memori dan tidak pernah melepaskannya, misalnya cache yang tidak pernah dikosongkan.
 
-Untuk membuktikan kebocoran, satu kali `ps` tidak cukup. Ukur beberapa kali dengan jeda, misalnya setiap menit, dan catat kolom `RSS` atau `%MEM` proses yang dicurigai. Proses yang sehat naik-turun di sekitar angka baseline-nya; proses yang bocor membentuk garis yang terus naik. Log aplikasi kadang ikut membantu, misalnya pesan jumlah entri cache yang terus bertambah.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/kebocoran.svg" alt="Pola memori proses yang sehat dibandingkan proses yang bocor." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.9</b> Pola memori proses yang sehat dibandingkan proses yang bocor.</figcaption>
+</figure>
+
+Untuk membuktikan kebocoran, satu kali `ps` tidak cukup. Ukur beberapa kali dengan jeda, misalnya setiap menit, dan catat kolom `RSS` atau `%MEM` proses yang dicurigai. Log aplikasi kadang ikut membantu, misalnya jumlah entri cache yang terus bertambah.
 
 ### Mengenali tahap 4 dari keluaran
 
@@ -417,7 +436,14 @@ Solusi yang tepat untuk layanan yang bocor bukan melindungi korban satu per satu
 | `MemorySwapMax=` | Membatasi swap yang boleh dipakai layanan | Mencegah satu layanan menghabiskan swap |
 | `OOMScoreAdjust=` | Mengubah peluang dipilih OOM killer global | Melindungi layanan penting (misalnya kasir) |
 
-Nilai ditulis dengan satuan `K`, `M`, `G` (misalnya `512M`) atau persen dari RAM. Dengan `MemoryMax`, ketika sinkron-stok melewati batas, log kernel berbunyi `Memory cgroup out of memory: Killed process ... (sinkron-stok)`. Yang mati adalah layanan yang bocor, bukan kasir, dan systemd menyalakannya ulang sesuai `Restart=`. Kebocorannya tetap ada dan harus diperbaiki vendor, tetapi sekarang kerusakannya terkurung.
+Nilai ditulis dengan satuan `K`, `M`, `G` (misalnya `512M`) atau persen dari RAM.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/kurungan.svg" alt="Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan MemoryMax, kebocoran terkurung di layanannya sendiri." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.10</b> Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan `MemoryMax`, kebocoran terkurung di layanannya sendiri.</figcaption>
+</figure>
+
+Saat sinkron-stok melewati batas, log kernel berbunyi `Memory cgroup out of memory: Killed process ... (sinkron-stok)`, lalu systemd menyalakannya ulang sesuai `Restart=`. Kebocorannya tetap harus diperbaiki vendor, tetapi kerusakannya terkurung.
 
 ### Memilih angka batas
 
@@ -427,9 +453,16 @@ Jangan memasang `MemoryMax` kecil pada aplikasi kasir yang sehat. Kasir yang nor
 
 ### MemoryHigh dan MemoryMax bersama-sama
 
-Kedua batas sering dipasang berpasangan, misalnya `MemoryHigh=400M` dan `MemoryMax=512M`. Begitu melewati 400M, layanan mulai ditekan: kernel merebut kembali halaman memorinya dan layanan melambat. Bila tekanan itu tidak cukup dan pemakaian tetap naik sampai 512M, barulah layanan dimatikan di dalam cgroup-nya. Bagi layanan latar seperti sinkronisasi stok, melambat sebentar jauh lebih baik daripada mati.
+Kedua batas sering dipasang berpasangan, misalnya `MemoryHigh=400M` dan `MemoryMax=512M`.
 
-Contoh di kasus lain: di hotel kecil, layanan pembuat laporan okupansi malam kadang membengkak saat membaca data setahun. Dengan `MemoryHigh` di bawah sisa RAM yang aman, laporan berjalan lebih lambat tetapi layanan reservasi tetap utuh. Di klinik, layanan antrean pasien sebaiknya justru diberi `OOMScoreAdjust` negatif agar terlindungi, karena antrean pagi adalah layanan paling penting bagi pasien.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/high-max.svg" alt="Lewat MemoryHigh, layanan ditekan dan melambat; baru di MemoryMax ia dimatikan di dalam cgroup-nya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.11</b> Lewat `MemoryHigh`, layanan ditekan dan melambat; baru di `MemoryMax` ia dimatikan di dalam cgroup-nya.</figcaption>
+</figure>
+
+Bagi layanan latar seperti sinkronisasi stok, melambat sebentar jauh lebih baik daripada mati.
+
+Di klinik, sebaliknya, layanan antrean pasien layak diberi `OOMScoreAdjust` negatif agar terlindungi, karena antrean pagi adalah layanan paling penting bagi pasien.
 
 ### Di Linux
 
@@ -452,7 +485,7 @@ Baris `Drop-In` membuktikan batas tersimpan permanen, dan baris `Memory` menunju
 
 ### Restart hanya menunda
 
-Pertolongan pertama yang wajar untuk layanan bocor adalah `sudo systemctl restart sinkron-stok`: memorinya kembali kecil dan RAM lega. Tetapi kebocorannya mulai lagi dari nol. Di simulator, RAM kembali kritis sekitar satu menit setelah restart; di server nyata bisa beberapa jam. Bila hanya restart yang dilaporkan, insiden itu belum dicegah.
+Pertolongan pertama yang wajar untuk layanan bocor adalah `sudo systemctl restart sinkron-stok`, tetapi kebocorannya mulai lagi dari nol. Di simulator, RAM kembali kritis sekitar satu menit setelah restart; di server nyata bisa beberapa jam. Bila hanya restart yang dilaporkan, insiden itu belum dicegah.
 
 ### Coba: kasir mati sendiri
 
@@ -498,7 +531,10 @@ Setiap insiden biasanya punya beberapa tindakan yang "berhasil". Rubrik ALP memb
 | Mencegah | `CPUQuota`/`CPUWeight` di layanan | `MemoryMax` di layanan bocor | Setelah akar masalah jelas | Batas salah ukur bisa memperlambat atau mematikan layanan |
 | Memperbaiki penyebab | Jadwal laporan dipindah, query diperbaiki | Vendor memperbaiki kebocoran | Jangka menengah | Butuh pihak lain dan waktu |
 
-Urutan yang matang sering memakai lebih dari satu baris: menahan dulu agar pelanggan terlayani, lalu mencegah dengan batas permanen, lalu meminta perbaikan penyebab kepada vendor. Laporan yang baik menyebut ketiganya dan alasan memilihnya.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg14/urutan-tindakan.svg" alt="Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 14.12</b> Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya.</figcaption>
+</figure>
 
 ### Menimbang risiko bagi layanan
 
@@ -517,7 +553,7 @@ Di lembaga bimbingan belajar, unggah tugas massal pukul 21.00 membuat LMS lambat
 
 Setiap pengaturan yang Anda ubah adalah perubahan pada server produksi. Catat perintah persisnya, jamnya, alasannya, dan cara membatalkannya. Untuk `set-property`, pembatalan cukup dengan memberi nilai kosong, misalnya `sudo systemctl set-property laporan.service CPUQuota=`, yang mengembalikan layanan ke tanpa kuota. Untuk drop-in yang ditulis dengan `systemctl edit`, hapus berkas `override.conf`-nya lalu jalankan `sudo systemctl daemon-reload`.
 
-Catatan ini berguna dua kali. Saat insiden, Anda bisa mundur dengan cepat bila tindakan ternyata memperburuk keadaan. Saat menulis laporan ALP, catatan itu menjadi bagian Tindakan yang lengkap dan bisa diperiksa dosen. Mengubah tiga pengaturan sekaligus tanpa catatan membuat Anda tidak tahu perubahan mana yang sebenarnya menolong.
+Dengan catatan ini Anda bisa mundur cepat bila tindakan memperburuk keadaan, dan bagian Tindakan di laporan ALP menjadi lengkap. Mengubah tiga pengaturan sekaligus tanpa catatan membuat Anda tidak tahu mana yang menolong.
 
 Kebiasaan ini juga yang dinilai saat penanganan langsung minggu 16: dosen ingin mendengar "saya bisa melakukan X atau Y; saya memilih Y karena..., risikonya..., dan saya sudah memeriksa bahwa...".
 

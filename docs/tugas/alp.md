@@ -23,7 +23,7 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, kuis). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
 - [Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden](../modul-4/minggu-13.md)
 - [Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori](../modul-4/minggu-14.md)

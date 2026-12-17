@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>RPO adalah jarak dari backup terakhir ke kerusakan (data yang boleh hilang), RTO adalah jarak dari kerusakan sampai layanan pulih</title>
+  <rect width="760" height="250" rx="18" fill="#ffffff"/>
+  <!-- axis -->
+  <path d="M40 120 H720" stroke="#cbd5e1" stroke-width="4"/>
+  <!-- backups -->
+  <circle cx="90" cy="120" r="10" fill="#2563eb"/>
+  <circle cx="270" cy="120" r="10" fill="#2563eb"/>
+  <text x="90" y="96" font-size="15" fill="#1e40af" text-anchor="middle">backup</text>
+  <text x="270" y="96" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">backup terakhir</text>
+  <!-- disaster -->
+  <path d="M470 90 l-12 30 h12 l-8 26 l22 -34 h-12 l8 -22z" fill="#e11d48"/>
+  <text x="470" y="78" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">disk rusak</text>
+  <!-- restored -->
+  <circle cx="630" cy="120" r="10" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+  <path d="M625 120 l4 4 l7 -8" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="630" y="96" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">layanan pulih</text>
+  <!-- RPO bracket -->
+  <path d="M270 146 v10 H470 v-10" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <text x="370" y="182" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">RPO</text>
+  <text x="370" y="204" font-size="14" fill="#92400e" text-anchor="middle">data yang boleh hilang</text>
+  <text x="370" y="226" font-size="14" fill="#6b7280" text-anchor="middle">Sinar Jaya: 24 jam</text>
+  <!-- RTO bracket -->
+  <path d="M470 146 v10 H630 v-10" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+  <text x="550" y="182" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">RTO</text>
+  <text x="550" y="204" font-size="14" fill="#9f1239" text-anchor="middle">lama layanan mati</text>
+  <text x="550" y="226" font-size="14" fill="#6b7280" text-anchor="middle">Sinar Jaya: 2 jam</text>
+  <text x="40" y="40" font-size="14" fill="#475569">RPO menentukan seberapa sering backup; RTO menentukan seberapa cepat pemulihan</text>
+</svg>

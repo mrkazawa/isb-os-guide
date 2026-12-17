@@ -354,7 +354,7 @@
       ".md-typeset .m12-msg{min-height:1.7rem;margin:.35rem 0}",
       ".md-typeset .m12-msg>div{margin:.15rem 0}",
       ".md-typeset .m12-kv{font-variant-numeric:tabular-nums}",
-      ".md-typeset .m12-kv b{font-size:.86rem}",
+      ".md-typeset .m12-kv b{font-size:.9rem}",
       ".md-typeset .m12-center{text-align:center}",
       ".md-typeset .m12-tokbtn{cursor:pointer}",
       "@media (prefers-reduced-motion: reduce){.md-typeset .m12 *{transition:none!important;animation:none!important}}"

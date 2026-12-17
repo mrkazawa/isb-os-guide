@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Metode tujuh langkah penanganan insiden, dari keluhan sampai dampak dan pencegahan, dengan langkah 2 dan 6 memakai perintah yang sama</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+    <marker id="tl2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <!-- row 1 -->
+  <rect x="20" y="30" width="162" height="64" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="101" y="57" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">1 Keluhan</text>
+  <text x="101" y="80" font-size="14" fill="#92400e" text-anchor="middle">kata-kata dan jam</text>
+  <rect x="206" y="30" width="162" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="287" y="57" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">2 Data</text>
+  <text x="287" y="80" font-size="14" fill="#1e40af" text-anchor="middle">ukur dulu</text>
+  <rect x="392" y="30" width="162" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="473" y="57" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">3 Akar masalah</text>
+  <text x="473" y="80" font-size="14" fill="#1e40af" text-anchor="middle">bukan sekadar gejala</text>
+  <rect x="578" y="30" width="162" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="659" y="57" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">4 Prinsip SO</text>
+  <text x="659" y="80" font-size="14" fill="#1e40af" text-anchor="middle">konsep kuliah</text>
+  <!-- row 2 -->
+  <rect x="578" y="196" width="162" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="659" y="223" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">5 Tindakan</text>
+  <text x="659" y="246" font-size="14" fill="#1e40af" text-anchor="middle">perintah dan jamnya</text>
+  <rect x="392" y="196" width="162" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="473" y="223" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">6 Verifikasi</text>
+  <text x="473" y="246" font-size="14" fill="#1e40af" text-anchor="middle">sebelum–sesudah</text>
+  <rect x="206" y="196" width="162" height="64" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="287" y="223" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">7 Dampak</text>
+  <text x="287" y="246" font-size="14" fill="#92400e" text-anchor="middle">dan pencegahan</text>
+  <rect x="20" y="196" width="162" height="64" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="101" y="223" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">Jangan bertindak</text>
+  <text x="101" y="245" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">sebelum mengukur</text>
+  <!-- arrows -->
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#tl)">
+    <path d="M184 62 H202"/><path d="M370 62 H388"/><path d="M556 62 H574"/>
+    <path d="M659 96 V192"/>
+    <path d="M576 228 H558"/><path d="M390 228 H372"/>
+  </g>
+  <path d="M287 98 C 287 150, 473 140, 473 192" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#tl2)"/>
+  <text x="296" y="168" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">perintah yang sama</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Istilah dasar virtualisasi di Sinar Jaya: host server Dell, hypervisor Proxmox VE, VM kasir-srv dengan guest Ubuntu dan vCPU, serta snapshot</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="iv-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+
+  <!-- VM 2 -->
+  <rect x="40" y="36" width="210" height="168" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="145" y="64" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">VM kedua</text>
+  <rect x="56" y="82" width="178" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="145" y="107" font-size="14" fill="#475569" text-anchor="middle">guest: SO sendiri</text>
+
+  <!-- VM kasir-srv -->
+  <rect x="270" y="36" width="210" height="168" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="375" y="64" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">VM kasir-srv</text>
+  <rect x="286" y="82" width="178" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="375" y="107" font-size="14" fill="#1e40af" text-anchor="middle">guest: Ubuntu Server</text>
+  <rect x="301" y="136" width="28" height="28" rx="4" fill="#2563eb"/>
+  <rect x="337" y="136" width="28" height="28" rx="4" fill="#2563eb"/>
+  <rect x="373" y="136" width="28" height="28" rx="4" fill="#2563eb"/>
+  <rect x="409" y="136" width="28" height="28" rx="4" fill="#2563eb"/>
+  <text x="375" y="190" font-size="14" fill="#1e40af" text-anchor="middle">4 vCPU</text>
+
+  <!-- hypervisor + host -->
+  <rect x="40" y="214" width="440" height="40" rx="10" fill="#2563eb"/>
+  <text x="260" y="239" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Hypervisor: Proxmox VE (KVM)</text>
+  <rect x="40" y="264" width="440" height="46" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="260" y="292" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">Host: server Dell di gudang</text>
+
+  <!-- snapshot -->
+  <path d="M482 120 H 514" stroke="#2563eb" stroke-width="2.5" marker-end="url(#iv-b)"/>
+  <rect x="520" y="36" width="220" height="168" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="606" y="62" width="48" height="34" rx="6" fill="#475569"/>
+  <rect x="618" y="56" width="20" height="8" rx="2" fill="#475569"/>
+  <circle cx="630" cy="79" r="11" fill="#dbeafe" stroke="#ffffff" stroke-width="2"/>
+  <text x="630" y="128" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">snapshot</text>
+  <text x="630" y="152" font-size="14" fill="#475569" text-anchor="middle">keadaan kasir-srv</text>
+  <text x="630" y="174" font-size="14" fill="#475569" text-anchor="middle">sebelum pembaruan</text>
+  <text x="630" y="240" font-size="14" fill="#6b7280" text-anchor="middle">dikembalikan bila</text>
+  <text x="630" y="260" font-size="14" fill="#6b7280" text-anchor="middle">pembaruan gagal</text>
+</svg>

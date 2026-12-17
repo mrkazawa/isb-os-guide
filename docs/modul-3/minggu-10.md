@@ -6,11 +6,16 @@
 Sinar Jaya akan membuka cabang kedua. Pemilik bertanya tiga hal: "Perlu tambah RAM berapa?", "Disk 500 GB cukup sampai tahun depan?", dan "Kalau server rusak, data kita kembali atau tidak?" Menjawab "kira-kira cukup" tidak boleh, karena salah hitung berarti kasir berhenti melayani atau data setahun hilang. Bab ini memberi Anda cara menghitungnya dari data: dari cara SO memilih page yang dikeluarkan dari RAM, sampai cara menguji bahwa backup benar-benar bisa dipulihkan.
 </div>
 
-<div class="tw" style="--c1:33.1%;--c2:39.5%;--c3:27.3%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg10/sampul.svg" alt="Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis" loading="lazy">
+<figcaption markdown="span">Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis</figcaption>
+</figure>
+
+<div class="tw" style="--c1:33.5%;--c2:39.3%;--c3:27.2%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 10.1–10.6, jalankan simulatornya dan selesaikan 22 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah | Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3 |
+| • Pelajari subbab 10.1–10.6, jalankan simulatornya dan kerjakan 22 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah | Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3 |
 
 </div>
 
@@ -28,7 +33,7 @@ Sinar Jaya akan membuka cabang kedua. Pemilik bertanya tiga hal: "Perlu tambah R
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">10.1</span> Penggantian halaman: FIFO, LRU, dan OPT <span class="sub-progres"></span></summary>
@@ -39,30 +44,25 @@ Untuk mempelajarinya, akses memori sebuah proses ditulis sebagai deretan nomor p
 
 ### Tiga algoritma
 
-| Algoritma | Page yang dikeluarkan | Kelebihan | Kekurangan |
-|---|---|---|---|
-| **FIFO** (*first in, first out*) | Yang paling lama berada di RAM | Sangat sederhana | Bisa mengeluarkan page yang paling sering dipakai |
-| **LRU** (*least recently used*) | Yang paling lama tidak dipakai | Mengikuti kebiasaan program: yang baru dipakai cenderung dipakai lagi | Perlu mencatat waktu pemakaian setiap page |
-| **OPT** (optimal) | Yang paling lama tidak akan dipakai lagi | Page fault paling sedikit yang mungkin | Perlu tahu masa depan, jadi tidak bisa diterapkan |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/tiga-algoritma.svg" alt="Tiga algoritma penggantian halaman: FIFO (first in, first out), LRU (least recently used), dan OPT (optimal)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.1</b> Tiga algoritma penggantian halaman: **FIFO** (*first in, first out*), **LRU** (*least recently used*), dan **OPT** (optimal).</figcaption>
+</figure>
 
 OPT tidak mungkin dipakai SO sungguhan, karena SO tidak tahu akses berikutnya. Gunanya sebagai **patokan**: jika LRU menghasilkan 9 page fault dan OPT 7, Anda tahu tidak ada algoritma yang bisa lebih baik dari 7 untuk string itu. Linux sendiri memakai pendekatan LRU yang disederhanakan: page dibagi ke daftar *active* dan *inactive*, dan page di daftar *inactive* yang menjadi calon dikeluarkan. Kedua daftar itu terlihat sebagai baris `Active` dan `Inactive` di `/proc/meminfo`.
 
 ### Contoh terhitung: FIFO dengan 3 frame
 
-Reference string `1 2 3 1 4 1 2`, RAM berisi 3 frame:
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/fifo-trace.svg" alt="FIFO dengan 3 frame untuk reference string 1 2 3 1 4 1 2." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.2</b> FIFO dengan 3 frame untuk reference string `1 2 3 1 4 1 2`.</figcaption>
+</figure>
 
-| Akses ke | 1 | 2 | 3 | 1 | 4 | 1 | 2 |
-|---|---|---|---|---|---|---|---|
-| Frame A | 1 | 1 | 1 | 1 | **4** | 4 | 4 |
-| Frame B | | 2 | 2 | 2 | 2 | **1** | 1 |
-| Frame C | | | 3 | 3 | 3 | 3 | **2** |
-| Hasil | fault | fault | fault | hit | fault | fault | fault |
-
-Tiga fault pertama tidak bisa dihindari karena RAM masih kosong. Pada akses ke-5 (page 4), FIFO mengeluarkan page 1 karena page 1 yang paling dulu masuk, padahal page 1 baru saja dipakai dan langsung dibutuhkan lagi. Hasilnya 6 fault dan 1 hit. LRU akan mengeluarkan page yang paling lama tidak dipakai, sehingga hasilnya berbeda. Hitunglah sendiri di misi pertama.
+Tiga fault pertama tidak bisa dihindari karena RAM masih kosong. Pada akses ke-5 (page 4), FIFO mengeluarkan page 1 karena paling dulu masuk, padahal page 1 baru saja dipakai dan langsung dibutuhkan lagi. LRU akan mengeluarkan page yang paling lama tidak dipakai, sehingga hasilnya berbeda. Hitunglah sendiri di misi pertama.
 
 ### Mengapa ini penting bagi usaha
 
-Algoritma yang dipakai kernel tidak bisa Anda ganti, tetapi pelajarannya bisa dipakai. Pola akses aplikasi bisnis biasanya punya **lokalitas**: data yang baru dipakai akan dipakai lagi (stok barang terlaris, pasien yang sedang dilayani, kamar yang sedang check-in). Selama RAM cukup untuk menampung data yang sedang aktif, LRU bekerja baik dan page fault jarang. Masalah muncul ketika data aktif lebih besar daripada RAM, topik subbab berikutnya.
+Pola akses aplikasi bisnis biasanya punya **lokalitas**: data yang baru dipakai akan dipakai lagi (stok barang terlaris, pasien yang sedang dilayani). Selama RAM cukup untuk data yang sedang aktif, LRU bekerja baik. Masalah muncul ketika data aktif lebih besar daripada RAM, topik subbab berikutnya.
 
 Simulator di bawah memakai reference string contoh kelas. Pilih algoritma dan jumlah frame, lalu putar langkah demi langkah. Jumlah fault hanya menghitung langkah yang sudah tampil, jadi putar sampai habis atau tekan **Tampilkan semua** sebelum membaca hasilnya.
 
@@ -105,23 +105,33 @@ String dan jumlah frame yang sama, algoritma **OPT**. Berapa page fault? Inilah 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">10.2</span> Working set, thrashing, dan kebutuhan RAM <span class="sub-progres"></span></summary>
 
-Lebih banyak frame (lebih banyak RAM) biasanya berarti lebih sedikit page fault. Biasanya, tetapi tidak selalu, dan tidak tanpa batas. Subbab ini menjelaskan berapa RAM yang sebenarnya dibutuhkan sebuah beban kerja.
+Lebih banyak RAM biasanya berarti lebih sedikit page fault, tetapi tidak selalu dan tidak tanpa batas.
 
 ### Working set
 
-**Working set** adalah kumpulan page yang dipakai proses dalam rentang waktu terakhir tertentu. Misalnya dengan jendela 5 akses terakhir, jika proses baru saja mengakses `5 1 5 5 8`, working set-nya adalah {1, 5, 8}: tiga page. Selama semua page di working set ada di RAM, proses berjalan hampir tanpa page fault. Working set berubah mengikuti pekerjaan: aplikasi kasir di jam biasa punya working set kecil, tetapi saat laporan akhir bulan membaca seluruh transaksi sebulan, working set-nya membengkak.
+**Working set** adalah kumpulan page yang dipakai proses dalam rentang waktu terakhir tertentu. Selama semua page di working set ada di RAM, proses berjalan hampir tanpa page fault. Working set berubah mengikuti pekerjaan: kecil di jam biasa, membengkak saat laporan akhir bulan membaca seluruh transaksi sebulan.
 
 ### Thrashing
 
-Jika jumlah working set semua proses yang aktif lebih besar daripada RAM, setiap proses terus kehilangan page yang masih ia butuhkan. Page dikeluarkan, sebentar kemudian diminta lagi, dikeluarkan lagi. Keadaan ini disebut **thrashing**. Server menghabiskan hampir seluruh waktunya untuk memindahkan page antara RAM dan swap, dan hampir tidak ada pekerjaan berguna yang selesai.
+Jika jumlah working set semua proses yang aktif lebih besar daripada RAM, setiap proses terus kehilangan page yang masih ia butuhkan: dikeluarkan, sebentar kemudian diminta lagi. Keadaan ini disebut **thrashing**. Server menghabiskan hampir seluruh waktunya memindahkan page antara RAM dan swap.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/working-set.svg" alt="Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.3</b> Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM.</figcaption>
+</figure>
 
 Di `vmstat`, thrashing terlihat sebagai `si` dan `so` yang besar di setiap baris, `wa` tinggi, `us` rendah, dan kolom `b` lebih dari 0. Ini persis skenario beban berat di bab 9. Bagi usaha, thrashing terasa sebagai server yang "hang" walaupun tidak mati. Menambah CPU tidak menolong; yang menolong adalah menambah RAM atau mengurangi pekerjaan yang berjalan bersamaan.
 
 ### Kurva fault dan anomali Belady
 
-Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Titik ketika kurva mulai datar menunjukkan RAM yang cukup untuk working set: menambah RAM setelah titik itu tidak lagi menurunkan page fault, jadi uangnya terbuang.
+Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Menambah RAM setelah titik datar itu tidak lagi menurunkan page fault, jadi uangnya terbuang. Untuk FIFO, menambah frame kadang malah **menambah** page fault: **anomali Belady**.
 
-Ada satu keanehan. Untuk FIFO, menambah frame kadang malah **menambah** page fault. Ini disebut **anomali Belady**. Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, dengan 4 frame 10 fault. LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.4</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
+</figure>
+
+Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, dengan 4 frame 10 fault. LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
 
 ### Memperkirakan kebutuhan RAM
 
@@ -178,13 +188,20 @@ Sebuah klinik mengukur puncak pemakaian RAM 2,4 GB. Beban diperkirakan naik 50% 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">10.3</span> Sistem berkas: berkas, direktori, dan metadata <span class="sub-progres"></span></summary>
 
-Setelah memori, sekarang penyimpanan permanen. Disk hanyalah deretan blok bernomor. Agar manusia dan aplikasi bisa bekerja dengan "berkas penjualan Desember", SO memakai **sistem berkas** (*file system*): aturan dan struktur data yang mengatur bagaimana berkas disimpan, dinamai, dicari, dan dilindungi di atas blok-blok itu.
+Disk hanyalah deretan blok bernomor. Agar orang bisa bekerja dengan "berkas penjualan Desember", SO memakai **sistem berkas** (*file system*): aturan dan struktur data untuk menyimpan, menamai, mencari, dan melindungi berkas di atas blok-blok itu.
 
 ### Berkas dan metadata
 
 Sebuah **berkas** (*file*) terdiri dari dua bagian: **isi** (data, misalnya baris-baris CSV) dan **metadata** (data tentang data): ukuran, pemilik, grup, izin, waktu diubah, dan letak blok isinya di disk. Di sistem berkas Linux seperti ext4, metadata satu berkas disimpan dalam struktur bernama **inode** (*index node*). Setiap inode punya nomor unik dalam sistem berkasnya.
 
-Yang menarik: nama berkas **tidak** disimpan di inode. **Direktori** (*directory*) adalah berkas khusus yang isinya daftar pasangan "nama → nomor inode". Akibatnya, memindahkan berkas di dalam disk yang sama hanya mengubah daftar di direktori, sehingga selesai seketika walaupun berkasnya berukuran puluhan GB. Menghapus berkas hanya menghapus namanya; blok datanya baru dibebaskan setelah tidak ada lagi nama yang menunjuk ke inode itu dan tidak ada proses yang masih membukanya. Inilah sebabnya berkas log yang dihapus saat masih dipakai program tidak langsung mengosongkan disk, kasus yang akan Anda temui di Modul 4.
+Yang menarik: nama berkas **tidak** disimpan di inode. **Direktori** (*directory*) adalah berkas khusus yang isinya daftar pasangan "nama → nomor inode".
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/inode.svg" alt="Direktori, inode, dan blok isi untuk penjualan.csv. Angka metadata diambil dari keluaran stat di bawah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.5</b> Direktori, inode, dan blok isi untuk `penjualan.csv`. Angka metadata diambil dari keluaran `stat` di bawah.</figcaption>
+</figure>
+
+Karena itu memindahkan berkas berukuran puluhan GB di disk yang sama selesai seketika. Berkas log yang dihapus saat masih dipakai program juga tidak langsung mengosongkan disk, kasus yang akan Anda temui di Modul 4.
 
 ### Di Linux: melihat metadata
 
@@ -244,21 +261,16 @@ Windows memberi huruf untuk setiap disk (C:, D:). Linux memakai **satu pohon dir
 
 ### Direktori penting
 
-| Direktori | Isi | Contoh di Sinar Jaya |
-|---|---|---|
-| `/etc` | Konfigurasi sistem dan layanan | `/etc/mysql/`, `/etc/passwd` |
-| `/var` | Data yang terus berubah: log, database, antrean | `/var/log/`, `/var/lib/mysql/` (isi database MariaDB) |
-| `/home` | Direktori pribadi pengguna | `/home/dewi`, `/home/ani` |
-| `/srv` | Data yang dilayani server untuk usaha | `/srv/kasus/data` (CSV penjualan, stok) |
-| `/opt` | Aplikasi tambahan di luar paket bawaan | `/opt/sinarjaya/pos` |
-| `/tmp` | Berkas sementara, boleh hilang | Berkas ekspor sementara |
-| `/boot` | Kernel dan berkas untuk menyalakan sistem | Jangan diisi data usaha |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/pohon-mount.svg" alt="Pohon direktori server Sinar Jaya. /boot dan /srv adalah mount point untuk partisi dan disk lain." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.6</b> Pohon direktori server Sinar Jaya. `/boot` dan `/srv` adalah mount point untuk partisi dan disk lain.</figcaption>
+</figure>
 
-Susunan ini mengikuti standar FHS (*Filesystem Hierarchy Standard*) yang dipakai hampir semua distribusi Linux. Mengetahuinya penting untuk tiga keputusan: apa yang harus di-backup (data di `/srv` dan `/var/lib/mysql`, konfigurasi di `/etc`), apa yang tidak perlu (`/tmp`, `/proc`), dan disk mana yang harus diawasi.
+Contoh isinya di Sinar Jaya: `/etc/mysql/` dan `/etc/passwd` (konfigurasi), `/var/log/` dan `/var/lib/mysql/` (log dan isi database MariaDB), `/home/dewi`, `/opt/sinarjaya/pos`, dan `/srv/kasus/data` (CSV penjualan, stok). `/tmp` boleh hilang, dan `/boot` jangan diisi data usaha. Susunan ini mengikuti standar FHS (*Filesystem Hierarchy Standard*) yang dipakai hampir semua distribusi Linux. Mengetahuinya penting untuk tiga keputusan: apa yang harus di-backup (data di `/srv` dan `/var/lib/mysql`, konfigurasi di `/etc`), apa yang tidak perlu (`/tmp`, `/proc`), dan disk mana yang harus diawasi.
 
 ### Organisasi data usaha
 
-Pohon direktori juga keputusan organisasi, bukan hanya teknis. Susunan folder data usaha menentukan seberapa mudah hak akses diatur (bab 11), apa yang di-backup, dan berapa lama data disimpan. Contoh susunan untuk Sinar Jaya:
+Susunan folder data usaha juga menentukan seberapa mudah hak akses diatur (bab 11) dan apa yang di-backup. Contoh untuk Sinar Jaya:
 
 ```text
 /srv/kasus/
@@ -268,7 +280,7 @@ Pohon direktori juga keputusan organisasi, bukan hanya teknis. Susunan folder da
 └── backup/        sebaiknya TIDAK di disk ini (lihat di bawah)
 ```
 
-Tiga prinsip yang bisa Anda pakai untuk kasus apa pun. Pisahkan data menurut **siapa yang boleh mengaksesnya**, sehingga satu folder cukup diberi satu grup. Pisahkan data **aktif** dari **arsip**, karena arsip tidak berubah dan tidak perlu di-backup setiap malam. Bedakan data **asli** dari data **turunan** (laporan, ekspor) yang bisa dibuat ulang; yang asli wajib di-backup, yang turunan boleh tidak. Klinik akan memisahkan rekam medis dari data antrean; hotel memisahkan data tamu (berisi nomor KTP) dari data okupansi kamar.
+Tiga prinsip untuk kasus apa pun: pisahkan data menurut **siapa yang boleh mengaksesnya** (satu folder, satu grup); pisahkan data **aktif** dari **arsip** yang tidak perlu di-backup setiap malam; bedakan data **asli** yang wajib di-backup dari data **turunan** (laporan, ekspor) yang bisa dibuat ulang. Klinik memisahkan rekam medis dari data antrean; hotel memisahkan data tamu (KTP) dari okupansi kamar.
 
 ### Di Linux: lsblk, df, du
 
@@ -301,7 +313,7 @@ TARGET SOURCE    FSTYPE OPTIONS
 
 Baris `fstab` berarti: sistem berkas dengan UUID itu dipasang di `/srv` sebagai XFS setiap kali server menyala. UUID dipakai, bukan nama `/dev/sdb1`, karena urutan nama disk bisa berubah ketika disk ditambah. `findmnt` memastikan pemasangan itu benar-benar aktif sekarang.
 
-Mengapa data usaha ditaruh di disk terpisah? Pertama, jika log atau data memenuhi disk, sistem operasi di `/` tetap punya ruang untuk bekerja; server yang disk akarnya penuh bisa gagal menjalankan layanan apa pun, termasuk login. Kedua, disk data bisa diperbesar atau dipindah ke server baru tanpa memasang ulang SO. Ketiga, kapasitas bisa dipantau per kebutuhan: `df` langsung menunjukkan berapa persen ruang data usaha yang terpakai. Untuk kasus Anda, catat di laporan disk mana berisi apa, karena itu dasar analisis kapasitas dan backup.
+Mengapa data usaha ditaruh di disk terpisah? Jika data memenuhi disk, SO di `/` tetap punya ruang bekerja (server yang disk akarnya penuh bisa gagal menjalankan layanan apa pun, termasuk login). Disk data juga bisa diperbesar atau dipindah tanpa memasang ulang SO, dan kapasitasnya bisa dipantau terpisah dengan `df`. Untuk kasus Anda, catat di laporan disk mana berisi apa.
 
 ```bash
 df -h -x tmpfs
@@ -349,7 +361,7 @@ Dari keluaran `du` di atas, backup disimpan di disk yang sama dengan data. Penil
 <details class="sub" markdown="1">
 <summary><span class="sub-no">10.5</span> Memperkirakan kapasitas penyimpanan <span class="sub-progres"></span></summary>
 
-Kebutuhan disk satu tahun bukan sekadar "data sekarang ditambah sedikit". Ada tiga komponen yang harus dihitung terpisah, karena masing-masing tumbuh dengan cara berbeda.
+Kebutuhan disk satu tahun dihitung dari tiga komponen yang tumbuh dengan cara berbeda.
 
 ### Tiga komponen
 
@@ -358,6 +370,11 @@ Kebutuhan disk satu tahun bukan sekadar "data sekarang ditambah sedikit". Ada ti
 3. **Ruang kosong cadangan**. Disk yang hampir penuh melambat, ext4 menyisakan 5% untuk root, dan pertumbuhan jarang persis sesuai rencana. Cadangan dinyatakan sebagai persen disk yang harus tetap kosong.
 
 Rumusnya: **kebutuhan disk = (data bulan ke-12 + backup) ÷ (1 − cadangan)**.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.7</b> Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB.</figcaption>
+</figure>
 
 ### Contoh terhitung: Sinar Jaya dengan dua cabang
 
@@ -370,13 +387,18 @@ Data sekarang 40 GB, pertumbuhan 3 GB per bulan per cabang, 2 cabang, 7 backup h
 | Kebutuhan | (112 + 392) ÷ (1 − 0,20) | 630 GB |
 | Disk standar | ukuran terkecil yang ≥ 630 GB dari 250/500/1000/2000/4000 | 1000 GB |
 
-Jawaban untuk pemilik: disk 500 GB **tidak cukup**. Perhatikan juga bahwa backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Simulator di bawah menjumlahkan data dan backup agar Anda melihat total ruang yang harus dibeli. Dalam rekomendasi, pisahkan keduanya: disk data di server dan disk atau lokasi backup di tempat lain, alasannya di subbab berikutnya.
+Jawaban untuk pemilik: disk 500 GB **tidak cukup**, dan backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Dalam rekomendasi, pisahkan disk data di server dari disk atau lokasi backup di tempat lain (alasannya di subbab berikutnya).
 
 ### Dampak bagi usaha jika salah hitung
 
-Jika disk data penuh, database tidak bisa menulis transaksi baru: kasir tidak bisa menyimpan penjualan, klinik tidak bisa mendaftarkan pasien, hotel tidak bisa mencatat check-in. Jika disk backup penuh, backup malam gagal diam-diam dan baru ketahuan saat dibutuhkan. Karena itu analisis kapasitas yang baik menyebut juga **kapan** disk sekarang akan penuh, bukan hanya angka akhir tahun.
+Jika disk data penuh, database tidak bisa menulis transaksi baru: kasir tidak bisa menyimpan penjualan, klinik tidak bisa mendaftarkan pasien. Jika disk backup penuh, backup malam gagal diam-diam. Karena itu analisis kapasitas yang baik menyebut juga **kapan** disk sekarang akan penuh.
 
-Hitungannya sederhana: **sisa ruang ÷ pertumbuhan per bulan**. Misalnya `/srv` Sinar Jaya masih punya 140 GB kosong dan isinya (data ditambah backup) bertambah 10 GB per bulan setelah cabang kedua buka. Disk itu penuh dalam sekitar 14 bulan, jadi pembelian disk baru bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.
+Hitungannya sederhana: **sisa ruang ÷ pertumbuhan per bulan**. Dengan begitu pembelian disk baru bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.8</b> Ruang kosong `/srv` Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup).</figcaption>
+</figure>
 
 Isi simulator dengan angka bawaan dulu dan cocokkan dengan tabel di atas, lalu ganti dengan perkiraan usaha kasus Anda.
 
@@ -427,20 +449,34 @@ Ganti paling sedikit dua angka di simulator dengan perkiraan usaha kasus Anda (m
 | **Inkremental** | Perubahan sejak backup **terakhir** (apa pun jenisnya) | Terkecil | Full terakhir + **semua** inkremental sesudahnya, berurutan |
 | **Diferensial** | Perubahan sejak **full** terakhir | Sedang, makin besar setiap hari | Full terakhir + diferensial terakhir saja |
 
-Pola yang umum di usaha kecil: full setiap Minggu malam, lalu inkremental atau diferensial setiap malam hari kerja. Inkremental hemat ruang tetapi rantainya panjang: jika satu set di tengah rusak, set sesudahnya tidak bisa dipakai. Diferensial lebih boros ruang tetapi pemulihannya hanya butuh dua set.
+Pola yang umum di usaha kecil: full setiap Minggu malam, lalu inkremental atau diferensial setiap malam hari kerja.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/jenis-backup.svg" alt="Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.9</b> Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00.</figcaption>
+</figure>
+
+Rantai inkremental juga rapuh: jika satu set di tengah rusak, set sesudahnya tidak bisa dipakai.
 
 ### RPO dan RTO: bahasa pemilik usaha
 
 Dua pertanyaan menentukan strategi backup, dan keduanya pertanyaan bisnis, bukan teknis:
 
-- **RPO** (*recovery point objective*): berapa lama data terakhir yang **boleh hilang**? Jika backup dibuat setiap pukul 23.00 dan server rusak pukul 15.00, transaksi 16 jam terakhir hilang. Toko yang masih punya nota kertas mungkin bisa menerima RPO 24 jam; kafe dengan pesanan online yang sudah dibayar pelanggan tidak.
-- **RTO** (*recovery time objective*): berapa lama layanan **boleh berhenti** sampai pulih? Hotel yang check-in-nya macet di sore hari mungkin hanya bisa menerima 2 jam.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/rpo-rto.svg" alt="RPO (recovery point objective) dan RTO (recovery time objective) pada satu garis waktu." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.10</b> **RPO** (*recovery point objective*) dan **RTO** (*recovery time objective*) pada satu garis waktu.</figcaption>
+</figure>
 
-RPO menentukan seberapa sering backup dibuat. RTO menentukan seberapa cepat pemulihan harus bisa dilakukan: jenis backup, kecepatan media, dan apakah prosedurnya sudah dilatih.
+Toko yang masih punya nota kertas mungkin bisa menerima RPO 24 jam; kafe dengan pesanan online yang sudah dibayar pelanggan tidak. Hotel yang check-in-nya macet di sore hari mungkin hanya bisa menerima RTO 2 jam. RTO dipengaruhi jenis backup, kecepatan media, dan apakah prosedurnya sudah dilatih.
 
 ### Aturan 3-2-1
 
-Aturan praktis yang banyak dipakai: simpan **3** salinan data (data asli + 2 backup), di **2** jenis media berbeda, dengan **1** salinan di luar lokasi. Backup di disk yang sama dengan data tidak melindungi dari disk rusak. Disk eksternal di toko tidak melindungi dari kebakaran, banjir, pencurian, atau ransomware yang ikut mengenkripsi disk yang tersambung. Salinan di luar lokasi (cloud atau disk yang dibawa pulang pemilik) melindungi dari semua itu, tetapi memulihkannya biasanya lebih lambat.
+Aturan praktis yang banyak dipakai: simpan **3** salinan data (data asli + 2 backup), di **2** jenis media berbeda, dengan **1** salinan di luar lokasi. Backup di disk yang sama dengan data tidak melindungi dari disk rusak.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/aturan-321.svg" alt="Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.11</b> Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung.</figcaption>
+</figure>
 
 ### Di Linux: backup dan uji pulih dengan tar
 
@@ -453,11 +489,16 @@ mkdir -p ~/pulih && tar -xzf backup-2026-12-16.tar.gz -C ~/pulih
 diff -r /srv/kasus/data ~/pulih/data && echo "Pemulihan identik"
 ```
 
-Opsi `-c` membuat arsip, `-x` mengekstrak, `-t` menampilkan isi, `-z` memakai kompresi gzip, `-f` menyebut nama berkas arsip, dan `-C` pindah ke direktori itu dulu. `diff -r` membandingkan dua pohon direktori; jika tidak ada perbedaan, ia tidak menampilkan apa-apa dan pesan "Pemulihan identik" muncul. Pemulihan dilakukan ke folder **lain**, bukan menimpa data asli, agar uji tidak merusak data yang sedang dipakai. `diff` hanya membandingkan isi; pemulihan sungguhan dijalankan dengan `sudo` agar pemilik dan izin berkas ikut kembali. Backup inkremental dengan `tar` memakai opsi `--listed-incremental` (lihat `man tar`).
+Opsi `-c` membuat arsip, `-x` mengekstrak, `-t` menampilkan isi, `-z` memakai kompresi gzip, `-f` menyebut nama berkas arsip, dan `-C` pindah ke direktori itu dulu. `diff -r` membandingkan dua pohon direktori; jika tidak ada perbedaan, ia tidak menampilkan apa-apa dan pesan "Pemulihan identik" muncul. `diff` hanya membandingkan isi. Backup inkremental dengan `tar` memakai opsi `--listed-incremental` (lihat `man tar`).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg10/uji-pulih.svg" alt="Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.12</b> Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai.</figcaption>
+</figure>
 
 ### Apa yang di-backup
 
-Backup harus mencakup semua yang dibutuhkan untuk menjalankan usaha lagi, bukan hanya folder yang terlihat. Untuk Sinar Jaya: data di `/srv/kasus`, isi database, dan konfigurasi di `/etc`. Database perlu perlakuan khusus. Menyalin folder `/var/lib/mysql` saat MariaDB sedang berjalan bisa menghasilkan salinan yang setengah jadi, karena database terus menulis. Cara yang aman adalah membuat *dump* (ekspor isi database ke berkas) dengan alat bawaan seperti `mariadb-dump`, lalu mem-backup berkas dump itu. Jadwalkan juga **uji pulih berkala**, misalnya sebulan sekali, dan catat hasilnya: tanggal, set yang dipulihkan, waktu yang dibutuhkan, dan hasil `diff`. Catatan seperti itulah bukti backup di laporan AFL-3.
+Backup harus mencakup semua yang dibutuhkan untuk menjalankan usaha lagi, bukan hanya folder yang terlihat. Untuk Sinar Jaya: data di `/srv/kasus`, isi database, dan konfigurasi di `/etc`. Database perlu perlakuan khusus. Menyalin folder `/var/lib/mysql` saat MariaDB sedang berjalan bisa menghasilkan salinan yang setengah jadi, karena database terus menulis. Cara yang aman adalah membuat *dump* (ekspor isi database ke berkas) dengan alat bawaan seperti `mariadb-dump`, lalu mem-backup berkas dump itu. Jadwalkan juga **uji pulih berkala** dan catat hasilnya seperti langkah terakhir gambar di atas.
 
 ### Coba: strategi backup
 

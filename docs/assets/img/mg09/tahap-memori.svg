@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat tahap kekurangan memori: RAM cukup, mulai sempit, kurang, dan RAM serta swap habis, beserta yang terjadi di server dan yang dirasakan usaha</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="tmA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <text x="20" y="28" font-size="15" fill="#475569">beban memori bertambah</text>
+  <path d="M226 23 H736" stroke="#64748b" stroke-width="2" marker-end="url(#tmA)"/>
+  <!-- card 1 -->
+  <rect x="20" y="42" width="170" height="272" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="70" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">RAM cukup</text>
+  <text x="34" y="98" font-size="14" fill="#1e40af">RAM</text>
+  <rect x="76" y="86" width="100" height="14" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/><rect x="76" y="86" width="45" height="14" rx="7" fill="#2563eb"/>
+  <text x="34" y="122" font-size="14" fill="#1e40af">swap</text>
+  <rect x="76" y="110" width="100" height="14" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="34" y="158" font-size="14" fill="#6b7280">di server</text>
+  <text x="34" y="180" font-size="15" fill="#1f2937">swap diam,</text>
+  <text x="34" y="200" font-size="15" fill="#1f2937">cache besar</text>
+  <text x="34" y="238" font-size="14" fill="#6b7280">dirasakan usaha</text>
+  <text x="34" y="260" font-size="15" font-weight="700" fill="#1e40af">transaksi</text>
+  <text x="34" y="280" font-size="15" font-weight="700" fill="#1e40af">cepat</text>
+  <!-- card 2 -->
+  <rect x="203" y="42" width="170" height="272" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="288" y="70" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Mulai sempit</text>
+  <text x="217" y="98" font-size="14" fill="#92400e">RAM</text>
+  <rect x="259" y="86" width="100" height="14" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/><rect x="259" y="86" width="80" height="14" rx="7" fill="#d97706"/>
+  <text x="217" y="122" font-size="14" fill="#92400e">swap</text>
+  <rect x="259" y="110" width="100" height="14" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/><rect x="259" y="110" width="14" height="14" rx="7" fill="#d97706"/>
+  <text x="217" y="158" font-size="14" fill="#6b7280">di server</text>
+  <text x="217" y="180" font-size="15" fill="#1f2937">cache mengecil,</text>
+  <text x="217" y="200" font-size="15" fill="#1f2937">sesekali swap out</text>
+  <text x="217" y="238" font-size="14" fill="#6b7280">dirasakan usaha</text>
+  <text x="217" y="260" font-size="15" font-weight="700" fill="#92400e">laporan sedikit</text>
+  <text x="217" y="280" font-size="15" font-weight="700" fill="#92400e">lebih lambat</text>
+  <!-- card 3 -->
+  <rect x="386" y="42" width="170" height="272" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="471" y="70" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">RAM kurang</text>
+  <text x="400" y="98" font-size="14" fill="#9f1239">RAM</text>
+  <rect x="442" y="86" width="100" height="14" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/><rect x="442" y="86" width="96" height="14" rx="7" fill="#e11d48"/>
+  <text x="400" y="122" font-size="14" fill="#9f1239">swap</text>
+  <rect x="442" y="110" width="100" height="14" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/><rect x="442" y="110" width="60" height="14" rx="7" fill="#e11d48"/>
+  <text x="400" y="158" font-size="14" fill="#6b7280">di server</text>
+  <text x="400" y="180" font-size="15" fill="#1f2937">swap in dan out</text>
+  <text x="400" y="200" font-size="15" fill="#1f2937">terus-menerus</text>
+  <text x="400" y="238" font-size="14" fill="#6b7280">dirasakan usaha</text>
+  <text x="400" y="260" font-size="15" font-weight="700" fill="#9f1239">kasir menunggu,</text>
+  <text x="400" y="280" font-size="15" font-weight="700" fill="#9f1239">antrean panjang</text>
+  <!-- card 4 -->
+  <rect x="569" y="42" width="170" height="272" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+  <text x="654" y="70" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">RAM+swap habis</text>
+  <text x="583" y="98" font-size="14" fill="#9f1239">RAM</text>
+  <rect x="625" y="86" width="100" height="14" rx="7" fill="#e11d48"/>
+  <text x="583" y="122" font-size="14" fill="#9f1239">swap</text>
+  <rect x="625" y="110" width="100" height="14" rx="7" fill="#e11d48"/>
+  <text x="583" y="158" font-size="14" fill="#6b7280">di server</text>
+  <text x="583" y="180" font-size="15" fill="#1f2937">OOM killer</text>
+  <text x="583" y="200" font-size="15" fill="#1f2937">mematikan proses</text>
+  <text x="583" y="238" font-size="14" fill="#6b7280">dirasakan usaha</text>
+  <text x="583" y="260" font-size="15" font-weight="700" fill="#9f1239">aplikasi mati,</text>
+  <text x="583" y="280" font-size="15" font-weight="700" fill="#9f1239">transaksi gagal</text>
+</svg>

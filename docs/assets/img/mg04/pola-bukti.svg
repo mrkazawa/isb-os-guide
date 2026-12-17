@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pola bukti yang kuat: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha; versi lemah hanya menempel tangkapan layar</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="pb-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="20" y="16" width="720" height="52" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="48" cy="42" r="12" fill="#e11d48"/>
+  <path d="M43 37 l10 10 M53 37 l-10 10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="72" y="48" font-size="15" fill="#9f1239"><tspan font-weight="700">Lemah:</tspan> definisi dari buku + tangkapan layar tanpa keterangan</text>
+
+  <text x="20" y="100" font-size="15" font-weight="700" fill="#1f2937">Kuat: empat langkah untuk setiap bukti</text>
+
+  <!-- 1 -->
+  <rect x="20" y="114" width="158" height="160" rx="12" fill="#1f2937"/>
+  <text x="99" y="142" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1. Baris bukti</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="34" y="182">openat(...,</text>
+    <text x="34" y="204">transaksi.csv,</text>
+    <text x="34" y="226">O_APPEND) = 3</text>
+  </g>
+  <path d="M180 194 H 198" stroke="#64748b" stroke-width="2.5" marker-end="url(#pb-s)"/>
+
+  <!-- 2 -->
+  <rect x="202" y="114" width="158" height="160" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="281" y="142" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">2. Artinya</text>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="281" y="182">berkas transaksi</text>
+    <text x="281" y="204">dibuka untuk</text>
+    <text x="281" y="226">ditambah</text>
+  </g>
+  <path d="M362 194 H 380" stroke="#64748b" stroke-width="2.5" marker-end="url(#pb-s)"/>
+
+  <!-- 3 -->
+  <rect x="384" y="114" width="158" height="160" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="463" y="142" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">3. Siapa</text>
+  <g font-size="14" fill="#1e40af" text-anchor="middle">
+    <text x="463" y="182">kernel yang</text>
+    <text x="463" y="204">mengerjakan,</text>
+    <text x="463" y="226">bukan aplikasi</text>
+  </g>
+  <path d="M544 194 H 562" stroke="#64748b" stroke-width="2.5" marker-end="url(#pb-s)"/>
+
+  <!-- 4 -->
+  <rect x="566" y="114" width="174" height="160" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="653" y="142" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">4. Akibat</text>
+  <g font-size="14" fill="#92400e" text-anchor="middle">
+    <text x="653" y="182">hak akses berkas</text>
+    <text x="653" y="204">menentukan siapa</text>
+    <text x="653" y="226">bisa menambah</text>
+    <text x="653" y="248">penjualan</text>
+  </g>
+</svg>

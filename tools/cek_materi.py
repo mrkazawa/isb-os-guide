@@ -25,10 +25,22 @@ for p in sys.argv[1:]:
         if "data-goal" not in m.group(1) and 'class="petunjuk"' not in m.group(2):
             errs.append("mission without petunjuk: " + re.sub(r"\s+", " ", m.group(2))[:60])
     theory = [(t, ebook.words(b), k) for t, b, k in secs if t not in ("Rangkuman", "Istilah penting", "Bacaan")]
+    # pictures: one scene illustration per chapter, at least one figure in every theory subsection, files must exist
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    figs = ebook.FIG.findall(src)
+    if not any(k == "ilustrasi" for k, _, _ in figs): errs.append("no [[ilustrasi ...]] (scene illustration)")
+    for k, fn, cap in figs:
+        if not os.path.exists(os.path.join(root, "docs", "assets", "img", f"mg{wk:02d}", fn)):
+            errs.append(f"image file missing: docs/assets/img/mg{wk:02d}/{fn}")
+        if k == "gambar" and not cap.strip(): errs.append(f"figure without caption: {fn}")
+    for t, b, _ in secs:
+        if t not in ("Rangkuman", "Istilah penting", "Bacaan") and 'class="gbr"' not in b:
+            errs.append(f"subsection without [[gambar]]: {t}")
     total = sum(w for _, w, _ in theory)
     print(f"{p}: {'OK' if not errs else 'PROBLEMS'} · {len(theory)} subbab teori · {total} kata teori · {n} misi")
     for t, w, k in theory:
         print(f"   {w:5d} kata  {k:2d} misi  {t}")
+    print(f"   gambar: {sum(1 for k, _, _ in figs if k == 'gambar')}, ilustrasi: {sum(1 for k, _, _ in figs if k == 'ilustrasi')}")
     for e in errs:
         print("   !", e)
     ok = ok and not errs

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Deskriptor berkas sebagai nomor tiket: 0 masukan standar, 1 keluaran standar, 2 keluaran kesalahan, 3 berkas transaksi yang baru dibuka</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="fd-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+    <marker id="fd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+
+  <rect x="20" y="100" width="190" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="115" y="134" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">proses</text>
+  <text x="115" y="162" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#92400e" text-anchor="middle">simpan_transaksi.py</text>
+
+  <path d="M212 145 C 232 145, 230 44, 252 44 M212 145 C 232 145, 232 104, 252 104 M212 145 C 232 145, 232 164, 252 164 M212 145 C 232 145, 230 228, 252 228" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+
+  <rect x="254" y="24" width="72" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="290" y="51" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">0</text>
+  <rect x="254" y="84" width="72" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="290" y="111" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="254" y="144" width="72" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="290" y="171" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="254" y="208" width="72" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="290" y="235" font-size="18" font-weight="700" fill="#1e40af" text-anchor="middle">3</text>
+
+  <path d="M328 44 H 380" stroke="#64748b" stroke-width="2" marker-end="url(#fd-s)"/>
+  <path d="M328 104 H 380" stroke="#64748b" stroke-width="2" marker-end="url(#fd-s)"/>
+  <path d="M328 164 H 380" stroke="#64748b" stroke-width="2" marker-end="url(#fd-s)"/>
+  <path d="M328 228 H 380" stroke="#2563eb" stroke-width="2.5" marker-end="url(#fd-b)"/>
+
+  <rect x="386" y="24" width="354" height="40" rx="10" fill="#f1f5f9"/>
+  <text x="404" y="49" font-size="15" fill="#1f2937">masukan standar (keyboard)</text>
+  <rect x="386" y="84" width="354" height="40" rx="10" fill="#f1f5f9"/>
+  <text x="404" y="109" font-size="15" fill="#1f2937">keluaran standar (layar)</text>
+  <rect x="386" y="144" width="354" height="40" rx="10" fill="#f1f5f9"/>
+  <text x="404" y="169" font-size="15" fill="#1f2937">keluaran kesalahan (layar)</text>
+  <rect x="386" y="208" width="354" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="404" y="233" font-size="15" font-weight="700" fill="#5b21b6">data/transaksi.csv</text>
+
+  <text x="563" y="278" font-size="14" fill="#1e40af" text-anchor="middle">nomor 3 diberikan kernel saat openat berhasil</text>
+</svg>

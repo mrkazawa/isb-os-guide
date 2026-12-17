@@ -6,11 +6,16 @@
 Mulai minggu ini Anda adalah penjaga server usaha kasus Anda. Keluhan datang dalam bahasa bisnis: "kasir lambat", "laporan gagal", "kasir bisa buka data keuangan". Orang yang panik langsung mencoba-coba perintah: restart di sini, hapus berkas di sana, sambil berharap masalahnya hilang. Penjaga server yang baik **mengukur dulu**, karena hanya dengan angka ia tahu apa yang tidak normal, apa penyebabnya, dan apakah perbaikannya benar-benar berhasil.
 </div>
 
-<div class="tw" style="--c1:35.3%;--c2:40.1%;--c3:24.7%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg13/sampul.svg" alt="Pukul 10.18 di Sinar Jaya: pembeli antre, kasir mengeluh, dan penjaga server mengukur dulu sebelum bertindak" loading="lazy">
+<figcaption markdown="span">Pukul 10.18 di Sinar Jaya: pembeli antre, kasir mengeluh, dan penjaga server mengukur dulu sebelum bertindak</figcaption>
+</figure>
+
+<div class="tw" style="--c1:35.7%;--c2:39.8%;--c3:24.5%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 13.1–13.7, jalankan simulatornya dan selesaikan 21 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 13<br>• Praktik di VM kasus: merekam baseline dan menangani insiden pertama<br>• Memulai log belajar ALP | Tidak ada tugas baru: laporan insiden pertama dari kelas menjadi bagian 2 ALP |
+| • Pelajari subbab 13.1–13.7, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 13<br>• Praktik di VM kasus: merekam baseline dan menangani insiden pertama<br>• Memulai log belajar ALP | Tidak ada tugas baru: laporan insiden pertama dari kelas menjadi bagian 2 ALP |
 
 </div>
 
@@ -28,26 +33,25 @@ Mulai minggu ini Anda adalah penjaga server usaha kasus Anda. Keluhan datang dal
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.1</span> Server sehat dari sudut pandang bisnis <span class="sub-progres"></span></summary>
 
-Pemilik Toko Bangunan Sinar Jaya tidak peduli berapa persen CPU servernya. Ia peduli apakah pembeli di depan kasir dilayani cepat, apakah laporan harian ada di mejanya pukul 18.00, dan apakah data keuangan tidak bocor. Karena itu penjaga server perlu dua bahasa: bahasa bisnis untuk menerima keluhan dan melapor, dan bahasa sistem operasi untuk mengukur dan memperbaiki.
+Pemilik Toko Bangunan Sinar Jaya tidak peduli berapa persen CPU servernya. Ia peduli pembeli dilayani cepat, laporan harian ada di mejanya pukul 18.00, dan data keuangan tidak bocor. Penjaga server perlu dua bahasa: bahasa bisnis untuk menerima keluhan dan melapor, bahasa SO untuk mengukur dan memperbaiki.
 
-Jembatan di antara keduanya disebut **indikator layanan** (*service indicator*): angka yang mengukur layanan dari sudut pandang pengguna. Tiga indikator paling umum adalah sebagai berikut.
+Jembatan di antara keduanya disebut **indikator layanan** (*service indicator*): angka yang mengukur layanan dari sudut pandang pengguna. Tiga yang paling umum adalah **waktu respons** (*response time*), **ketersediaan** (*availability*) dan **tingkat kesalahan** (*error rate*).
 
-| Indikator | Arti | Contoh di Sinar Jaya |
-|---|---|---|
-| **Waktu respons** (*response time*) | Lama satu permintaan dilayani, dari klik sampai hasil muncul | Simpan transaksi kasir sekitar 120 ms |
-| **Ketersediaan** (*availability*) | Persentase waktu layanan dapat dipakai | Kasir bisa dipakai 99,5% jam buka |
-| **Tingkat kesalahan** (*error rate*) | Persentase permintaan yang gagal | Struk gagal disimpan 0 dari 2.000 transaksi |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/indikator.svg" alt="Tiga indikator layanan beserta contohnya di server kasir Sinar Jaya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.1</b> Tiga indikator layanan beserta contohnya di server kasir Sinar Jaya.</figcaption>
+</figure>
 
-Indikator yang tepat bergantung pada usaha. Di klinik pratama, yang penting adalah pendaftaran pasien pagi tidak antre lama dan rekam medis selalu bisa dibuka. Di kafe dengan pesanan online, lonjakan jam makan siang menentukan: pesanan yang gagal masuk berarti omzet hilang. Di lembaga bimbingan belajar, LMS harus tersedia saat unggah tugas massal malam hari. Tentukan dua atau tiga indikator untuk kartu kasus Anda sendiri.
+Indikator yang tepat bergantung pada usaha. Di klinik pratama, pendaftaran pasien pagi tidak boleh antre lama. Di kafe dengan pesanan online, pesanan yang gagal masuk saat makan siang berarti omzet hilang. Di bimbel, LMS harus tersedia saat unggah tugas massal malam hari. Tentukan dua atau tiga indikator untuk kartu kasus Anda sendiri.
 
 ### Dari target ke SLA
 
-Target untuk sebuah indikator disebut **SLO** (*service level objective*), misalnya "95% transaksi kasir selesai di bawah 500 ms". Bila target itu dijanjikan secara tertulis kepada pelanggan, lengkap dengan konsekuensinya, namanya **SLA** (*service level agreement*). Penyedia cloud dan vendor aplikasi kasir biasanya mencantumkan SLA ketersediaan di kontraknya. Di modul ini Anda cukup memahami konsepnya: SLA menerjemahkan persentase menjadi waktu henti yang masih boleh terjadi.
+Target untuk sebuah indikator disebut **SLO** (*service level objective*), misalnya "95% transaksi kasir selesai di bawah 500 ms". Bila target itu dijanjikan secara tertulis kepada pelanggan, lengkap dengan konsekuensinya, namanya **SLA** (*service level agreement*), yang biasa ada di kontrak penyedia cloud dan vendor aplikasi. SLA menerjemahkan persentase menjadi waktu henti yang masih boleh terjadi.
 
 Hitungannya sederhana. Satu bulan 30 hari berisi 30 × 24 × 60 = 43.200 menit. Ketersediaan 99,5% berarti boleh tidak tersedia 0,5% dari waktu itu.
 
@@ -58,20 +62,18 @@ Hitungannya sederhana. Satu bulan 30 hari berisi 30 × 24 × 60 = 43.200 menit. 
 | 99,9% | 43,2 menit |
 | 99,99% | sekitar 4,3 menit |
 
-Tambahan satu angka 9 terlihat kecil, tetapi memotong waktu henti menjadi sepersepuluh. Setiap angka 9 tambahan berarti biaya lebih besar: server cadangan, pemantauan, staf siaga. Inilah keputusan bisnis, bukan keputusan teknis semata.
+Setiap angka 9 tambahan memotong waktu henti menjadi sepersepuluh, tetapi biayanya naik: server cadangan, pemantauan, staf siaga. Ini keputusan bisnis, bukan teknis semata.
 
 ### Dari indikator ke sumber daya
 
 Indikator layanan memburuk karena ada sumber daya SO yang bermasalah. Hubungan inilah yang akan Anda telusuri sepanjang modul.
 
-| Keluhan bisnis | Indikator yang memburuk | Sumber daya yang dicurigai |
-|---|---|---|
-| "Kasir lambat" | Waktu respons naik | CPU, memori (swap), I/O disk |
-| "Aplikasi mati sendiri" | Ketersediaan turun | Memori (OOM killer), layanan gagal |
-| "Laporan gagal dibuat" | Tingkat kesalahan naik | Ruang disk penuh |
-| "Staf melihat data yang bukan haknya" | Kerahasiaan terlanggar | Hak akses berkas dan akun |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/keluhan-sumber.svg" alt="Dari keluhan bisnis ke indikator yang memburuk, lalu ke sumber daya yang dicurigai." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.2</b> Dari keluhan bisnis ke indikator yang memburuk, lalu ke sumber daya yang dicurigai.</figcaption>
+</figure>
 
-Perhatikan baris terakhir: tidak semua insiden terlihat di grafik CPU atau memori. Insiden akses tidak membuat server lambat sama sekali, tetapi dampak bisnisnya bisa paling besar.
+Perhatikan baris terakhir: insiden akses tidak terlihat di grafik CPU atau memori dan tidak membuat server lambat, tetapi dampak bisnisnya bisa paling besar.
 
 <div class="misi" data-id="mg13-1" data-pilihan="Ketersediaan (availability)|Waktu respons (response time)|Tingkat kesalahan (error rate)" data-h="104942562" markdown="1">
 
@@ -102,7 +104,7 @@ Server reservasi hotel kecil mati total selama 2 jam dalam satu bulan 30 hari. B
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.2</span> CPU: utilisasi dan load average <span class="sub-progres"></span></summary>
 
-Di modul 2 Anda belajar bahwa penjadwal CPU membagi waktu prosesor di antara proses yang siap jalan. Saat memantau server, ada dua angka berbeda yang sering tertukar: seberapa sibuk CPU, dan berapa banyak proses yang antre.
+Saat memantau server, dua angka CPU sering tertukar: seberapa sibuk CPU, dan berapa banyak proses yang antre.
 
 **Utilisasi CPU** (*CPU utilization*) adalah persentase waktu CPU sedang mengerjakan sesuatu. `top` memecahnya menjadi beberapa kategori pada baris `%Cpu(s)`.
 
@@ -131,27 +133,23 @@ nproc
 4
 ```
 
-Pada server 4 inti, load 4 berarti semua inti terisi tanpa antrean. Load 5,84 berarti rata-rata ada sekitar 1,84 proses lebih banyak daripada inti yang tersedia, sehingga sebagian harus menunggu. Urutan tiga angkanya juga bercerita: 5,84 (1 menit) lebih besar daripada 2,66 (15 menit), jadi beban sedang **naik**. Bila urutannya terbalik, beban sedang turun.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/load-antrean.svg" alt="Load average dibaca terhadap jumlah inti: di bawahnya ada inti menganggur, di atasnya ada proses yang antre." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.3</b> Load average dibaca terhadap jumlah inti: di bawahnya ada inti menganggur, di atasnya ada proses yang antre.</figcaption>
+</figure>
+
+Load 5,84 pada 4 inti berarti rata-rata sekitar 1,84 proses lebih banyak daripada inti, sehingga sebagian menunggu. Urutan tiga angkanya juga bercerita: 5,84 (1 menit) lebih besar daripada 2,66 (15 menit), jadi beban sedang **naik**. Bila urutannya terbalik, beban sedang turun.
 
 ### Membaca top
 
-Berikut cuplikan `top` dari server kasir Sinar Jaya pada pukul 10.21, saat Ani mengeluh kasir lambat.
+Berikut cuplikan `top` dari server kasir Sinar Jaya pada pukul 10.21, saat Ani mengeluh kasir lambat (beberapa baris dan kolom dihilangkan).
 
-```text
-top - 10:21:40 up 12 days, 21:03,  1 user,  load average: 5.84, 4.97, 2.66
-Tasks: 151 total,   3 running, 148 sleeping,   0 stopped,   0 zombie
-%Cpu(s): 41.2 us,  6.8 sy,  0.0 ni, 22.5 id, 29.1 wa,  0.0 hi,  0.4 si,  0.0 st
-MiB Mem :   3936.0 total,    210.4 free,   1692.3 used,   2033.3 buff/cache
-MiB Swap:   2047.0 total,   2047.0 free,      0.0 used.   2243.7 avail Mem
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/top-anotasi.svg" alt="Cuplikan top pukul 10.21 dan cara membaca bagian-bagiannya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.4</b> Cuplikan `top` pukul 10.21 dan cara membaca bagian-bagiannya.</figcaption>
+</figure>
 
-    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
-   4120 root      20   0   10544   3712   2048 R  98.7   0.1  21:12.40 gzip
-   1312 pos       20   0 4821340 819200  41232 S  41.5  20.3 131:03.20 pos
-    902 mysql     20   0 1622340 460800  23810 S  22.1  11.4  88:41.07 mariadbd
-   4118 root      20   0   11280   4224   3456 D   9.3   0.1   2:04.18 tar
-```
-
-Ada tiga temuan. Pertama, `gzip` memakai hampir satu inti penuh dan sudah berjalan 21 menit, padahal biasanya pukul 10.00 tidak ada proses ini. Kedua, `wa` 29,1%: CPU sering menganggur karena menunggu disk, dan `tar` berstatus `D` (menunggu disk). Ketiga, CPU masih 22,5% menganggur, jadi kasir lambat **bukan** hanya karena CPU habis, melainkan karena berebut disk dengan `tar`. Load 5,84 tetap tinggi karena proses berstatus `D` ikut dihitung. Insiden ini dipakai sebagai contoh lengkap di subbab metode.
+Ada tiga temuan. Pertama, `gzip` memakai hampir satu inti penuh dan sudah berjalan 21 menit, padahal biasanya pukul 10.00 tidak ada proses ini. Kedua, `wa` 29,1% dan `tar` berstatus `D`: ada yang berebut disk. Ketiga, CPU masih 22,5% menganggur, jadi kasir lambat **bukan** hanya karena CPU habis, melainkan karena berebut disk dengan `tar`. Load 5,84 tetap tinggi karena proses berstatus `D` ikut dihitung. Insiden ini dibahas lengkap di subbab metode.
 
 ### Di Linux
 
@@ -192,7 +190,7 @@ Di server distributor, `top` menunjukkan proses rekap piutang dengan `%CPU` 340.
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.3</span> Memori dan disk: free, vmstat dan df <span class="sub-progres"></span></summary>
 
-Modul 3 menjelaskan memori virtual, swap dan sistem berkas. Minggu ini Anda memakai pengetahuan itu untuk menilai kesehatan server dengan cepat.
+Memori virtual, swap dan sistem berkas dari modul 3 kini dipakai untuk menilai kesehatan server dengan cepat.
 
 ### Memori dengan free
 
@@ -206,31 +204,25 @@ Mem:            3936        1650         420          45        1866        2180
 Swap:           2047           0        2047
 ```
 
-Kolom yang menentukan adalah **available**: perkiraan memori yang masih bisa dipakai aplikasi baru tanpa swap, termasuk *page cache* yang bisa dibuang. Kolom `free` yang kecil itu normal karena Linux sengaja memakai RAM kosong sebagai cache disk. Kolom `used`, `free` dan `buff/cache` berjumlah `total` (1650 + 420 + 1866 = 3936).
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/free-bar.svg" alt="Keluaran free -m di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.5</b> Keluaran `free -m` di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang.</figcaption>
+</figure>
 
-Swap yang terpakai sedikit dan tidak berubah bukan masalah. Yang berbahaya adalah swap yang **terus bergerak**: halaman dipindah keluar-masuk disk tanpa henti. Itu disebut *thrashing*, dan waktu respons bisa naik sepuluh kali lipat.
+Kolom yang menentukan adalah **available**: perkiraan memori yang masih bisa dipakai aplikasi baru tanpa swap. Kolom `free` yang kecil itu normal karena Linux sengaja memakai RAM kosong sebagai cache disk.
+
+Swap terpakai sedikit dan tidak berubah bukan masalah. Yang berbahaya adalah swap yang **terus bergerak** keluar-masuk disk (*thrashing*): waktu respons bisa naik sepuluh kali lipat.
 
 ### Gerak sistem dengan vmstat
 
 `vmstat 5 3` mencetak keadaan sistem setiap 5 detik sebanyak 3 kali. Baris pertama adalah rata-rata sejak server menyala, bukan keadaan sekarang, jadi baca baris kedua dan seterusnya.
 
-```text
-procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
- r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
- 1  0      0 430080  48120 1862400    0    0    15    42  260  490  6  2 91  1  0
- 3  2      0 215440  48120 2033880    0    0 48210  9120 2410 3980 41  7 23 29  0
- 4  2      0 213900  48120 2034020    0    0 47960  9300 2390 4010 42  7 22 29  0
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/vmstat-anotasi.svg" alt="Keluaran vmstat 5 3 pada pukul 10.21. Baris pertama (abu-abu) dilewati; kolom yang ditandai dijelaskan di tabel bawah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.6</b> Keluaran `vmstat 5 3` pada pukul 10.21. Baris pertama (abu-abu) dilewati; kolom yang ditandai dijelaskan di tabel bawah.</figcaption>
+</figure>
 
-| Kolom | Arti | Tanda bahaya |
-|---|---|---|
-| `r` | Proses yang siap jalan (antre CPU) | Terus lebih besar dari jumlah inti |
-| `b` | Proses yang tertahan menunggu I/O | Terus di atas 0 |
-| `si`, `so` | KiB per detik dari/ke swap | Terus di atas 0: memori kurang |
-| `bi`, `bo` | Blok dibaca dari/ditulis ke disk | Jauh di atas baseline |
-| `wa` | Persentase CPU menunggu I/O | Di atas 10–20% |
-
-Baris kedua dan ketiga di atas menunjukkan disk sibuk membaca (`bi` sekitar 48.000) dan `wa` 29%, sementara `si` dan `so` nol. Jadi masalahnya disk, bukan memori. Untuk melihat disk mana yang sibuk dan berapa lama antreannya, ada `iostat -x` dari paket `sysstat` (perlu dipasang dengan `sudo apt install sysstat`); kolom `%util` yang mendekati 100 berarti disk penuh pekerjaan.
+Untuk melihat disk mana yang sibuk, pakai `iostat -x` dari paket `sysstat` (`sudo apt install sysstat`); `%util` mendekati 100 berarti disk penuh pekerjaan.
 
 ### Ruang disk dengan df
 
@@ -243,9 +235,14 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/sda2        39G   35G  2.1G  95% /
 ```
 
-`Use%` di atas 90% adalah peringatan. Ketika mencapai 100%, aplikasi yang menulis akan gagal dengan pesan *No space left on device*: kasir tidak bisa menyimpan struk, database berhenti menulis, bahkan log tidak tercatat. Perhatikan bahwa 35G + 2,1G tidak sama dengan 39G. Sistem berkas ext4 menyisihkan sekitar 5% ruang sebagai **cadangan untuk root** (*reserved blocks*), agar layanan sistem masih bisa menulis ketika pengguna biasa sudah kehabisan ruang. Selain ruang, sistem berkas juga bisa kehabisan *inode* (jatah jumlah berkas): periksa dengan `df -i` bila ada jutaan berkas kecil.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/disk-penuh.svg" alt="Skala Use%: di atas 90% saatnya bertindak, pada 100% setiap penulisan gagal." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.7</b> Skala `Use%`: di atas 90% saatnya bertindak, pada 100% setiap penulisan gagal.</figcaption>
+</figure>
 
-Angka ruang disk paling berguna bila dilihat sebagai tren. Bila sisa ruang 7,0 GB dan log bertambah 0,5 GB per hari, disk penuh dalam 14 hari. Hitungan sederhana seperti ini memberi waktu pemilik usaha untuk memutuskan sebelum insiden terjadi.
+Perhatikan bahwa 35G + 2,1G tidak sama dengan 39G. Sistem berkas ext4 menyisihkan sekitar 5% ruang sebagai **cadangan untuk root** (*reserved blocks*), agar layanan sistem masih bisa menulis ketika pengguna biasa sudah kehabisan ruang. Sistem berkas juga bisa kehabisan *inode* (jatah jumlah berkas): periksa dengan `df -i`.
+
+Ruang disk paling berguna dilihat sebagai tren. Bila sisa ruang 7,0 GB dan log bertambah 0,5 GB per hari, disk penuh dalam 14 hari: pemilik punya waktu memutuskan sebelum insiden terjadi.
 
 <div class="misi" data-id="mg13-7" data-dec="1" data-h="1266652437" markdown="1">
 
@@ -294,28 +291,10 @@ Setiap layanan di server (kasir, database, laporan) dijalankan systemd sebagai *
 systemctl status pos
 ```
 
-```text
-● pos.service - Aplikasi kasir (POS)
-     Loaded: loaded (/etc/systemd/system/pos.service; enabled; preset: enabled)
-     Active: active (running) since Thu 2026-12-17 08:02:11 WIB; 2h 19min ago
-   Main PID: 1312 (pos)
-      Tasks: 9 (limit: 4558)
-     Memory: 812.4M (peak: 815.0M)
-        CPU: 2h 11min 3.204s
-     CGroup: /system.slice/pos.service
-             └─1312 /opt/pos/bin/pos --port 8080
-
-Dec 17 10:19:12 kasir-srv pos[1312]: WARN POST /api/transaksi selesai 2410 ms (batas 500 ms)
-Dec 17 10:19:40 kasir-srv pos[1312]: WARN POST /api/transaksi selesai 2288 ms (batas 500 ms)
-```
-
-| Baris | Yang dibaca |
-|---|---|
-| `Loaded` | Lokasi berkas unit; `enabled` berarti otomatis jalan saat server menyala |
-| `Active` | `active (running)`, `inactive (dead)` atau `failed`, beserta sejak kapan |
-| `Main PID` | Nomor proses utama, untuk dicocokkan dengan `top` |
-| `Memory`, `CPU` | Total pemakaian layanan (semua prosesnya) |
-| Baris log di bawah | Catatan terakhir layanan ini |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/status-anotasi.svg" alt="Keluaran systemctl status pos pukul 10.21 dan arti setiap baris. Ujung baris log dipotong; aslinya diakhiri (batas 500 ms)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.8</b> Keluaran `systemctl status pos` pukul 10.21 dan arti setiap baris. Ujung baris log dipotong; aslinya diakhiri `(batas 500 ms)`.</figcaption>
+</figure>
 
 Bila sebuah layanan mati karena kehabisan memori, `Active` akan berbunyi `failed (Result: oom-kill)`. Untuk melihat semua layanan yang gagal sekaligus: `systemctl --failed`. Untuk daftar layanan yang berjalan: `systemctl list-units --type=service --state=running`.
 
@@ -331,7 +310,7 @@ Bila sebuah layanan mati karena kehabisan memori, `Active` akan berbunyi `failed
 | `journalctl -f` | Ikuti log secara langsung (berhenti dengan Ctrl+C) |
 | `journalctl -k --grep=oom` | Pesan kernel yang memuat kata "oom" |
 
-Tingkat pesan (*priority*) ada delapan, dari 0 `emerg` sampai 7 `debug`; `err` adalah tingkat 3. Opsi `-p err` menampilkan tingkat 0 sampai 3. Selain journal, Ubuntu Server masih menulis beberapa berkas teks di `/var/log`, misalnya `/var/log/auth.log` untuk catatan login dan `sudo`. Log aplikasi buatan vendor sering ditulis ke foldernya sendiri, misalnya `/var/log/app/`.
+Tingkat pesan (*priority*) ada delapan, dari 0 `emerg` sampai 7 `debug`; `-p err` menampilkan tingkat 0 sampai 3. Selain journal, ada berkas teks di `/var/log`, misalnya `/var/log/auth.log` untuk login dan `sudo`, dan log aplikasi vendor seperti `/var/log/app/`.
 
 ### Menyusun garis waktu
 
@@ -347,11 +326,16 @@ Dec 17 10:00:02 kasir-srv backup-harian[4117]: mulai backup /srv/kasus dan dump 
 Dec 17 10:01:15 kasir-srv pos[1312]: WARN POST /api/transaksi selesai 1980 ms (batas 500 ms)
 ```
 
-Dalam 73 detik setelah backup dimulai, kasir mulai melambat. Urutan waktu seperti ini belum membuktikan sebab-akibat, tetapi memberi dugaan kuat yang bisa diuji.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/garis-waktu.svg" alt="Garis waktu insiden kasir lambat. Penyebab muncul jauh sebelum keluhan, jadi log dicari mundur dari jam keluhan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.9</b> Garis waktu insiden kasir lambat. Penyebab muncul jauh sebelum keluhan, jadi log dicari mundur dari jam keluhan.</figcaption>
+</figure>
 
-Tiga kebiasaan membuat garis waktu bisa dipercaya. Pertama, catat jam keluhan dari pengguna, lalu cari log beberapa menit **sebelum** jam itu, karena penyebab hampir selalu mendahului keluhan. Kedua, pastikan jam server benar (`timedatectl` menampilkan zona waktu dan status sinkronisasi); jam yang meleset 10 menit akan menyesatkan seluruh analisis. Ketiga, simpan cuplikan log yang Anda pakai sebagai bukti, misalnya dengan `journalctl -u pos --since "10:00" > bukti-pos.txt`, sebab log lama bisa terhapus otomatis bila ruangnya dibatasi.
+Urutan waktu seperti ini belum membuktikan sebab-akibat, tetapi memberi dugaan kuat yang bisa diuji.
 
-Kebiasaan yang sama berlaku di kasus lain. Di klinik, keluhan "rekam medis tidak bisa dibuka pukul 08.10" dicocokkan dengan `journalctl -u` layanan rekam medis dan database antara 08.00 dan 08.10. Di distributor, laporan "sinkron cabang gagal semalam" dicari dengan `journalctl -p err --since yesterday`.
+Dua kebiasaan lain membuat garis waktu bisa dipercaya. Pastikan jam server benar (`timedatectl`); jam yang meleset 10 menit menyesatkan seluruh analisis. Simpan cuplikan log sebagai bukti, misalnya `journalctl -u pos --since "10:00" > bukti-pos.txt`, sebab log lama bisa terhapus otomatis.
+
+Di kasus lain caranya sama: di distributor, "sinkron cabang gagal semalam" dicari dengan `journalctl -p err --since yesterday`.
 
 <div class="misi" data-id="mg13-11" data-h="1590525609,1636029557" markdown="1">
 
@@ -374,9 +358,9 @@ Anda ingin melihat **pesan kernel** saja di journal, misalnya catatan OOM killer
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.5</span> Baseline: merekam kondisi normal <span class="sub-progres"></span></summary>
 
-"CPU 60%" itu tinggi atau normal? Tidak ada jawaban umum. Bagi server kasir yang biasanya 20%, angka 60% patut dicurigai. Bagi server laporan yang setiap malam bekerja keras, 60% mungkin biasa. **Baseline** adalah rekaman angka kondisi normal sebuah server pada waktu tertentu, yang dipakai sebagai pembanding ketika ada keluhan.
+"CPU 60%" itu tinggi atau normal? Bagi server kasir yang biasanya 20%, angka itu patut dicurigai; bagi server laporan malam, mungkin biasa. **Baseline** adalah rekaman angka kondisi normal sebuah server pada waktu tertentu, yang dipakai sebagai pembanding ketika ada keluhan.
 
-Tanpa baseline, penanganan insiden menjadi tebak-tebakan. Anda melihat `wa` 5% dan tidak tahu apakah itu baru atau sudah sejak dulu. Anda juga tidak bisa menulis bukti sebelum–sesudah yang meyakinkan, karena tidak tahu angka normal yang menjadi tujuan perbaikan.
+Tanpa baseline, penanganan insiden menjadi tebak-tebakan, dan bukti sebelum–sesudah tidak punya angka normal sebagai tujuan.
 
 ### Apa yang direkam
 
@@ -388,7 +372,7 @@ Tanpa baseline, penanganan insiden menjadi tebak-tebakan. Anda melihat `wa` 5% d
 | Layanan | Status layanan penting, waktu respons | `systemctl`, skrip uji |
 | Akses | Pemilik, grup dan izin berkas data penting | `ls -l`, `id` |
 
-Rekam pada saat yang mewakili. Sinar Jaya punya dua pola: jam sibuk kasir (10.00–12.00) dan jam laporan (17.00). Baseline yang hanya diambil pukul 07.00 saat toko tutup akan membuat semua angka jam sibuk tampak tidak normal. Untuk kartu kasus Anda, lihat kolom pola beban di kartu: klinik sibuk pagi, hotel sibuk saat check-in sore, bimbel sibuk malam hari.
+Rekam pada saat yang mewakili. Sinar Jaya punya dua pola: jam sibuk kasir (10.00–12.00) dan jam laporan (17.00); baseline pukul 07.00 saat toko tutup membuat semua angka jam sibuk tampak tidak normal. Untuk kasus Anda, lihat kolom pola beban di kartu kasus.
 
 ### Di Linux
 
@@ -419,13 +403,18 @@ Ringkas hasil rekaman menjadi satu tabel. Contoh baseline server kasir Sinar Jay
 | I/O wait (`wa`) | 1% | 3% |
 | Waktu respons kasir | 120 ms | 180 ms |
 
-Dengan tabel ini, angka `wa` 29% dan respons 2.400 ms di subbab sebelumnya langsung terlihat sebagai penyimpangan besar. Baseline juga perlu diperbarui: setelah aplikasi diperbarui atau cabang bertambah, angka normal berubah.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/baseline-banding.svg" alt="Baseline jam sibuk (biru) dibandingkan keadaan pukul 10.21 (merah). Tanpa baseline, angka merah tidak punya pembanding." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.10</b> Baseline jam sibuk (biru) dibandingkan keadaan pukul 10.21 (merah). Tanpa baseline, angka merah tidak punya pembanding.</figcaption>
+</figure>
+
+Baseline juga perlu diperbarui: setelah aplikasi diperbarui atau cabang bertambah, angka normal berubah.
 
 ### Dari baseline ke ambang peringatan
 
 Baseline juga dipakai untuk menetapkan **ambang** (*threshold*): angka yang, bila terlewati, perlu diperiksa sebelum pengguna mengeluh. Aturan praktis yang mudah dijelaskan kepada pemilik: waspada bila sebuah angka dua kali lipat dari normalnya selama lebih dari beberapa menit, dan bertindak bila indikator layanan (misalnya respons kasir) melewati target SLO. Untuk ruang disk, ambangnya biasanya tetap, misalnya 80% waspada dan 90% bertindak, karena disk yang penuh tidak pulih sendiri.
 
-Alat pemantauan seperti Munin atau Nagios (dibahas di dokumentasi Ubuntu Server) melakukan ini secara otomatis dan mengirim peringatan. Usaha kecil sering belum memakainya. Di modul ini Anda melakukannya secara manual agar paham apa yang sebenarnya diukur alat-alat itu.
+Alat pemantauan seperti Munin atau Nagios melakukan ini otomatis. Di modul ini Anda melakukannya manual agar paham apa yang sebenarnya diukur alat-alat itu.
 
 ### Coba: catat kondisi normal
 
@@ -460,7 +449,7 @@ Mengapa baris data pertama `vmstat` sebaiknya tidak dipakai saat menghitung rata
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.6</span> Metode tujuh langkah <span class="sub-progres"></span></summary>
 
-**Insiden** (*incident*) adalah kejadian yang mengganggu layanan atau mengancam data. Menangani insiden secara acak berisiko: Anda bisa memperbaiki gejala yang salah, merusak layanan lain, dan tidak punya bukti apa pun untuk dilaporkan. Modul ini memakai metode tujuh langkah yang sama untuk setiap insiden, dan laporan ALP Anda disusun mengikuti langkah-langkah ini.
+**Insiden** (*incident*) adalah kejadian yang mengganggu layanan atau mengancam data. Menanganinya secara acak berisiko: gejala yang salah diperbaiki, layanan lain rusak, dan tidak ada bukti untuk dilaporkan. Modul ini memakai tujuh langkah yang sama untuk setiap insiden, dan laporan ALP Anda mengikuti langkah-langkah ini.
 
 | Langkah | Pertanyaan | Bukti yang dihasilkan |
 |---|---|---|
@@ -472,7 +461,12 @@ Mengapa baris data pertama `vmstat` sebaiknya tidak dipakai saat menghitung rata
 | 6. Verifikasi sebelum–sesudah | Apakah angka kembali ke normal? | Keluaran perintah yang sama **sesudah** tindakan |
 | 7. Dampak dan pencegahan | Apa arti insiden ini bagi usaha, dan bagaimana agar tidak terulang? | Paragraf untuk pemilik dan pencegahan yang diuji |
 
-Dua aturan utama. Pertama, jangan bertindak sebelum mengukur: tanpa data sebelum, langkah 6 tidak mungkin dilakukan. Kedua, verifikasi memakai **perintah yang sama** dengan pengukuran awal, supaya perbandingannya adil.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/tujuh-langkah.svg" alt="Tujuh langkah penanganan insiden. Langkah 2 dan 6 memakai perintah yang sama agar perbandingannya adil." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.11</b> Tujuh langkah penanganan insiden. Langkah 2 dan 6 memakai perintah yang sama agar perbandingannya adil.</figcaption>
+</figure>
+
+Tanpa data sebelum (langkah 2), langkah 6 tidak mungkin dilakukan.
 
 ### Contoh lengkap: kasir lambat di pagi hari
 
@@ -527,6 +521,11 @@ sudo systemctl restart backup-harian.timer
 
 **6. Verifikasi.** Pukul 10.31, dengan perintah yang sama: load 0,94, `wa` 1%, `bi` kembali puluhan, transaksi 118–131 ms. `systemctl list-timers backup-harian.timer` kini menunjukkan jadwal berikutnya pukul 22.00.
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/sebelum-sesudah.svg" alt="Bukti sebelum–sesudah insiden kasir lambat, diukur dengan perintah yang sama." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.12</b> Bukti sebelum–sesudah insiden kasir lambat, diukur dengan perintah yang sama.</figcaption>
+</figure>
+
 **7. Dampak dan pencegahan.** Kasir melambat sekitar 25 menit (10.00–10.25) pada jam sibuk; antrean memanjang, tidak ada transaksi yang hilang. Backup hari ini berjalan pukul 22.00. Pencegahan: jadwal backup dikembalikan ke 22.00 dan setiap perubahan jadwal server dicatat dan diperiksa orang kedua.
 
 ### Coba: insiden pertama
@@ -568,11 +567,16 @@ Nyalakan **ketujuh** langkah, termasuk menulis dampak bagi usaha, lalu salin lap
 <details class="sub" markdown="1">
 <summary><span class="sub-no">13.7</span> Melapor kepada pemilik dan log belajar <span class="sub-progres"></span></summary>
 
-Penanganan insiden belum selesai sebelum pemilik usaha memahami apa yang terjadi. Pemilik tidak membaca keluaran `top`; ia perlu tahu apa yang terganggu, berapa lama, berapa kerugiannya, apa yang sudah dilakukan dan apa yang perlu ia putuskan.
+Penanganan insiden belum selesai sebelum pemilik usaha memahami apa yang terjadi. Pemilik tidak membaca keluaran `top`.
 
 ### Menulis untuk pemilik usaha
 
 Bandingkan dua ringkasan untuk insiden backup di atas.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/dua-ringkasan.svg" alt="Ringkasan yang sama isinya, dua bahasa: yang teknis membuat pemilik bingung, yang berbahasa bisnis bisa langsung diputuskan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.13</b> Ringkasan yang sama isinya, dua bahasa: yang teknis membuat pemilik bingung, yang berbahasa bisnis bisa langsung diputuskan.</figcaption>
+</figure>
 
 > **Kurang tepat:** "Load average 5,84 dan iowait 29% karena gzip dan tar dari backup-harian.service dengan OnCalendar 10:00. Sudah di-stop dan timer di-override ke 22:00."
 
@@ -602,7 +606,14 @@ Contoh entri yang lemah dan yang kuat:
 | Lemah | "17/12. Belajar journalctl. Sumber: ChatGPT. Berhasil." |
 | Kuat | "17/12. Ingin mencari pesan OOM saja. AI menyarankan `journalctl --grep=oom`; hasilnya juga memuat log aplikasi yang menyebut kata oom. Saya cek `man journalctl`: opsi `-k` membatasi ke pesan kernel. `journalctl -k --grep=oom` di VM menampilkan 2 baris yang benar. Lain kali saya baca `man` dulu sebelum menyalin saran AI." |
 
-Entri yang kuat memperlihatkan sumber, verifikasi dan refleksi. Rubrik ALP menilainya sebagai berikut: log yang tidak ada atau dibuat sekaligus di akhir mendapat D; log yang ada tetapi tidak berkala atau tanpa verifikasi mendapat C; log berkala dengan setiap jawaban AI diverifikasi dan refleksi yang menyebut apa yang akan diubah mendapat B; jenjang A menambahkan evaluasi strategi belajar, misalnya membandingkan apakah membaca `man` lebih efektif daripada bertanya AI untuk jenis masalah tertentu. Log yang ditulis dalam satu malam mudah dikenali dari tanggal dan gaya tulisannya.
+Entri yang kuat memperlihatkan sumber, verifikasi dan refleksi. Rubrik ALP menilai log belajar seperti tangga berikut.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg13/log-belajar.svg" alt="Jenjang log belajar pada kriteria Strategi belajar mandiri." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.14</b> Jenjang log belajar pada kriteria Strategi belajar mandiri.</figcaption>
+</figure>
+
+Contoh evaluasi strategi untuk jenjang A: membandingkan apakah membaca `man` lebih efektif daripada bertanya AI untuk jenis masalah tertentu. Log yang ditulis dalam satu malam mudah dikenali dari tanggal dan gaya tulisannya.
 
 <div class="misi" data-id="mg13-20" data-pilihan="Proses pos mendapat SIGKILL dari kernel pada 12.41 dan 13.15|Pukul 12.41 dan 13.15 aplikasi kasir tertutup sendiri, dua transaksi hilang; penyebabnya program sinkron stok yang memakan memori, kini sudah dibatasi|RAM 99% dan swap 1.500 MiB sehingga OOM killer aktif" data-h="1938147300" markdown="1">
 

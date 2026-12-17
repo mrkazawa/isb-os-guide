@@ -23,7 +23,7 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, kuis). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
 - [Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat](../modul-3/minggu-09.md)
 - [Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?](../modul-3/minggu-10.md)

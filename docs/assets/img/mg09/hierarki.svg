@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Hierarki memori: register, cache, RAM, SSD, HDD dengan waktu akses, kapasitas, dan apakah isinya hilang saat listrik padam</title>
+  <rect width="760" height="390" rx="18" fill="#ffffff"/>
+  <!-- headers -->
+  <text x="200" y="30" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Tingkat</text>
+  <text x="390" y="30" font-size="15" font-weight="700" fill="#475569">Waktu akses</text>
+  <text x="560" y="30" font-size="15" font-weight="700" fill="#475569">Kapasitas</text>
+  <text x="714" y="30" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Padam</text>
+  <!-- pyramid rows -->
+  <path d="M150 44 h100 l12 52 h-124z" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="200" y="76" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">Register</text>
+  <path d="M136 104 h128 l14 52 h-156z" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="200" y="136" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">Cache L1–L3</text>
+  <path d="M120 164 h160 l16 52 h-192z" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="200" y="196" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">RAM</text>
+  <path d="M102 224 h196 l18 52 h-232z" fill="#e8edf4" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="200" y="256" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">SSD</text>
+  <path d="M82 284 h236 l20 52 h-276z" fill="#e8edf4" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="200" y="316" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">HDD</text>
+  <!-- row guides -->
+  <path d="M370 100 H740 M370 160 H740 M370 220 H740 M370 280 H740" stroke="#e8edf4" stroke-width="1.5"/>
+  <!-- values -->
+  <text x="390" y="76" font-size="15" fill="#1f2937">&lt; 1 ns</text>
+  <text x="560" y="76" font-size="15" fill="#475569">puluhan nilai</text>
+  <text x="390" y="136" font-size="15" fill="#1f2937">1–20 ns</text>
+  <text x="560" y="136" font-size="15" fill="#475569">KB–puluhan MB</text>
+  <text x="390" y="196" font-size="15" fill="#1f2937">± 100 ns</text>
+  <text x="560" y="196" font-size="15" fill="#475569">4–64 GB</text>
+  <text x="390" y="256" font-size="15" fill="#1f2937">puluhan–ratusan µs</text>
+  <text x="560" y="256" font-size="15" fill="#475569">ratusan GB–TB</text>
+  <text x="390" y="316" font-size="15" fill="#1f2937">5–10 ms</text>
+  <text x="560" y="316" font-size="15" fill="#475569">beberapa TB</text>
+  <!-- volatile markers -->
+  <rect x="682" y="58" width="64" height="26" rx="13" fill="#ffe4e6"/><text x="714" y="76" font-size="14" fill="#9f1239" text-anchor="middle">hilang</text>
+  <rect x="682" y="118" width="64" height="26" rx="13" fill="#ffe4e6"/><text x="714" y="136" font-size="14" fill="#9f1239" text-anchor="middle">hilang</text>
+  <rect x="682" y="178" width="64" height="26" rx="13" fill="#ffe4e6"/><text x="714" y="196" font-size="14" fill="#9f1239" text-anchor="middle">hilang</text>
+  <rect x="682" y="238" width="64" height="26" rx="13" fill="#dbeafe"/><text x="714" y="256" font-size="14" fill="#1e40af" text-anchor="middle">tetap</text>
+  <rect x="682" y="298" width="64" height="26" rx="13" fill="#dbeafe"/><text x="714" y="316" font-size="14" fill="#1e40af" text-anchor="middle">tetap</text>
+  <!-- side notes -->
+  <text x="24" y="66" font-size="14" fill="#5b21b6">lebih cepat,</text>
+  <text x="24" y="84" font-size="14" fill="#5b21b6">mahal per GB</text>
+  <path d="M60 270 V 100" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#hA)"/>
+  <text x="200" y="368" font-size="14" fill="#475569" text-anchor="middle">lebih lambat, lebih besar, murah per GB</text>
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#7c3aed"/></marker>
+  </defs>
+</svg>

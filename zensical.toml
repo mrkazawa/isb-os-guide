@@ -3,7 +3,6 @@ site_name = "Sistem Operasi · ISB"
 site_description = "RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra."
 site_author = "Yustus Eko Oktian"
 site_url = "https://mrkazawa.github.io/isb-os-guide/"
-repo_url = "https://github.com/mrkazawa/isb-os-guide"
 copyright = "Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2"
 
 nav = [
@@ -92,6 +91,7 @@ attr_list = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true
+toc.toc_depth = 2
 pymdownx.details = {}
 pymdownx.highlight = {}
 pymdownx.inlinehilite = {}

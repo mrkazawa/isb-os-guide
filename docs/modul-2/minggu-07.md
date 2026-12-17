@@ -6,11 +6,16 @@
 Minggu lalu Anda membuat stok Sinar Jaya hilang: dua kasir menjual dua sak semen, tetapi stok hanya turun satu. Solusinya terdengar mudah: pasang kunci. Tetapi kunci punya harga, karena kasir harus antre, dan bisa menimbulkan masalah baru: dua transaksi saling menunggu selamanya sampai kasir harus mengulang transaksi pelanggan. Bab ini membahas cara mengunci yang benar, mengukur harganya, lalu membuat dan mencegah *deadlock*.
 </div>
 
-<div class="tw" style="--c1:37.1%;--c2:43.3%;--c3:19.6%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg07/sampul.svg" alt="Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu" loading="lazy">
+<figcaption markdown="span">Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu</figcaption>
+</figure>
+
+<div class="tw" style="--c1:37.5%;--c2:43.0%;--c3:19.4%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 7.1–7.6, jalankan simulatornya dan selesaikan 19 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 7<br>• Praktik: uji race dengan flock, bandingkan hasil dan waktu<br>• Check-in AFL-2: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada draf AFL-2 |
+| • Pelajari subbab 7.1–7.6, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 7<br>• Praktik: uji race dengan flock, bandingkan hasil dan waktu<br>• Check-in AFL-2: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada draf AFL-2 |
 
 </div>
 
@@ -28,16 +33,21 @@ Minggu lalu Anda membuat stok Sinar Jaya hilang: dua kasir menjual dua sak semen
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.1</span> Critical section dan mutual exclusion <span class="sub-progres"></span></summary>
 
-Ingat tiga langkah kasir di bab 6: baca stok, kurangi, tulis. Masalahnya bukan pada langkah mana pun, tetapi pada kemungkinan kasir lain menyusup di antara langkah-langkah itu. Bagian program yang memakai data bersama dan tidak boleh dikerjakan lebih dari satu pihak pada saat yang sama disebut **critical section** (bagian kritis). Jaminan bahwa hanya satu pihak yang berada di critical section pada satu waktu disebut **mutual exclusion** (saling meniadakan).
+Ingat tiga langkah kasir di bab 6: baca stok, kurangi, tulis. Masalahnya adalah kasir lain bisa menyusup di antara langkah-langkah itu. Bagian program yang memakai data bersama dan tidak boleh dikerjakan lebih dari satu pihak pada saat yang sama disebut **critical section** (bagian kritis). Jaminan bahwa hanya satu pihak yang berada di critical section pada satu waktu disebut **mutual exclusion** (saling meniadakan).
 
-Tidak semua bagian transaksi termasuk critical section. Menghitung total belanja memakai data milik transaksi itu sendiri, sehingga aman dikerjakan bersamaan. Mencetak struk memakai printer kasir masing-masing. Yang kritis hanya bagian yang menyentuh data bersama: membaca dan mengubah stok, nomor faktur berikutnya, saldo kas, atau status kamar hotel. Menentukan batas critical section dengan tepat penting, karena makin besar bagian yang dikunci, makin lama kasir lain menunggu.
+Tidak semua bagian transaksi termasuk critical section. Menghitung total belanja memakai data milik transaksi itu sendiri; mencetak struk memakai printer kasir masing-masing. Yang kritis hanya bagian yang menyentuh data bersama: stok, nomor faktur berikutnya, saldo kas, atau status kamar. Batasnya harus tepat, karena makin besar bagian yang dikunci, makin lama pihak lain menunggu.
 
-Setiap kasus usaha punya critical section sendiri. Temukan yang ada di kasus Anda:
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/critical-section.svg" alt="Contoh dari klinik: hanya langkah yang menyentuh nomor antrean bersama yang masuk critical section, diapit ambil kunci dan lepas kunci." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.1</b> Contoh dari klinik: hanya langkah yang menyentuh **nomor antrean** bersama yang masuk critical section, diapit ambil kunci dan lepas kunci.</figcaption>
+</figure>
+
+Temukan critical section di kasus Anda:
 
 | Usaha | Data bersama | Critical section | Akibat bila tanpa kunci |
 |---|---|---|---|
@@ -50,7 +60,7 @@ Setiap kasus usaha punya critical section sendiri. Temukan yang ada di kasus And
 
 ### Tiga syarat solusi yang baik
 
-Buku SO menyebut tiga syarat yang harus dipenuhi solusi critical section. Terjemahannya bagi usaha:
+Solusi critical section harus memenuhi tiga syarat:
 
 | Syarat | Arti | Pelanggaran yang terasa di toko |
 |---|---|---|
@@ -60,15 +70,15 @@ Buku SO menyebut tiga syarat yang harus dipenuhi solusi critical section. Terjem
 
 ### Operasi atomik
 
-Tujuan penguncian adalah membuat baca-kurangi-tulis bersifat **atomik** (*atomic*): dari sudut pandang pihak lain, ketiga langkah itu terjadi sekaligus atau tidak sama sekali, tanpa keadaan setengah jadi yang bisa diintip. Perangkat keras menyediakan beberapa instruksi atomik kecil, dan SO serta database membangun kunci di atasnya. Anda tidak perlu tahu instruksinya; yang perlu Anda tahu adalah alat mana yang tersedia dan kapan memakainya.
+Tujuan penguncian adalah membuat baca-kurangi-tulis bersifat **atomik** (*atomic*): bagi pihak lain, ketiga langkah itu terjadi sekaligus atau tidak sama sekali, tanpa keadaan setengah jadi yang bisa diintip. Perangkat keras menyediakan instruksi atomik kecil, dan SO serta database membangun kunci di atasnya. Yang perlu Anda tahu adalah alat mana yang tersedia dan kapan memakainya.
 
 ### Coba: kasir dengan kunci
 
-Di simulator, nyalakan **Pakai kunci (flock)**. Sekarang setiap kasir punya lima langkah: ambil kunci, baca, kurangi, tulis, lepas kunci. Coba lagi urutan yang minggu lalu membuat stok hilang: jalankan "ambil kunci" Kasir A, lalu coba langkah Kasir B. Kasir B tidak bisa maju sampai A melepas kunci. Tekan juga **Jalankan acak 1000 kali** dengan dan tanpa kunci, lalu bandingkan jumlah penjualan yang hilang.
+Di simulator, nyalakan **Pakai kunci (flock)**: setiap kasir kini punya lima langkah, ambil kunci, baca, kurangi, tulis, lepas kunci. Jalankan "ambil kunci" Kasir A, lalu coba langkah Kasir B. Tekan juga **Jalankan acak 1000 kali** dengan dan tanpa kunci, lalu bandingkan penjualan yang hilang.
 
 <div class="w" data-widget="race"></div>
 
-Dengan kunci, urutan kebetulan tidak lagi menentukan hasil. Penjadwal tetap bebas menyela kasir A di tengah critical section, tetapi kasir B yang mendapat CPU hanya bisa menunggu kunci, bukan membaca stok yang belum selesai diubah.
+Dengan kunci, urutan kebetulan tidak lagi menentukan hasil. Penjadwal tetap bisa menyela kasir A di tengah critical section, tetapi kasir B hanya bisa menunggu kunci, bukan membaca stok setengah jadi.
 
 <div class="misi" data-id="mg07-1" data-goal="race-lock-ok" markdown="1">
 
@@ -97,14 +107,19 @@ Pada jam sibuk, Kasir-1 dan Kasir-2 terus bergantian mendapat kunci stok, sedang
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.2</span> Kunci dan flock di Linux <span class="sub-progres"></span></summary>
 
-**Kunci** (*lock*) adalah penanda kepemilikan sementara atas data bersama. Pihak yang ingin masuk critical section harus **mengambil** kunci (*acquire*); setelah selesai ia **melepas** kunci (*release*). Kunci untuk mutual exclusion sering disebut **mutex** (*mutual exclusion lock*). Jika kunci sedang dipegang pihak lain, ada dua cara menunggu:
+**Kunci** (*lock*) adalah penanda kepemilikan sementara atas data bersama: **ambil** (*acquire*) sebelum masuk critical section, **lepas** (*release*) setelah selesai. Kunci untuk mutual exclusion disebut **mutex**. Jika kunci sedang dipegang pihak lain, ada dua cara menunggu:
 
-- **Tidur** (*blocking*): proses masuk status Menunggu (`S` di `ps`) dan dibangunkan ketika kunci dilepas. CPU bebas dipakai proses lain. Ini cara yang dipakai aplikasi biasa.
+- **Tidur** (*blocking*): proses masuk status Menunggu (`S` di `ps`) dan dibangunkan ketika kunci dilepas; CPU bebas dipakai proses lain. Ini cara aplikasi biasa.
 - **Berputar** (*spinning*): proses terus memeriksa "sudah lepas belum?" sambil memakai CPU. Hanya masuk akal bila critical section sangat singkat, misalnya di dalam kernel.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/kunci-kasir.svg" alt="Dengan kunci, budi tidur sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.2</b> Dengan kunci, budi **tidur** sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat.</figcaption>
+</figure>
 
 ### `flock`: kunci berkas dari skrip
 
-Untuk skrip shell, Linux menyediakan perintah `flock`. Pola yang dianjurkan di manual `flock` adalah membuka berkas kunci pada nomor *file descriptor* tertentu, lalu menguncinya:
+Untuk skrip shell, Linux menyediakan perintah `flock`. Pola anjuran manualnya: buka berkas kunci pada nomor *file descriptor* tertentu, lalu kunci:
 
 ```bash
 #!/bin/bash
@@ -118,41 +133,41 @@ for i in $(seq "$1"); do
 done
 ```
 
-Inilah bentuk `kasir-flock.sh` di aktivitas Uji kunci. Berkas `stok.lock` hanya berfungsi sebagai "gagang pintu"; isinya tidak penting.
+Inilah `kasir-flock.sh` di aktivitas Uji kunci. Berkas `stok.lock` hanya "gagang pintu"; isinya tidak penting.
 
-| Pilihan `flock` | Arti | Kapan dipakai |
-|---|---|---|
-| `-x` | Kunci eksklusif (bawaan): satu pemegang | Mengubah stok |
-| `-s` | Kunci bersama: banyak pembaca boleh bersamaan, penulis harus menunggu | Laporan yang hanya membaca stok |
-| `-n` | Jangan menunggu; langsung gagal bila kunci dipegang | Pekerjaan yang lebih baik dilewati daripada antre, misalnya backup kedua yang terjadwal bertabrakan |
-| `-w 5` | Tunggu paling lama 5 detik, lalu gagal | Batas waktu agar tidak menunggu selamanya |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/flock-pilihan.svg" alt="Empat pilihan flock. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.3</b> Empat pilihan `flock`. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan.</figcaption>
+</figure>
 
-Contoh pemakaian `-n` untuk mencegah dua laporan berjalan bersamaan bila jadwal cron bertabrakan:
+Pakai `-x` (bawaan) untuk mengubah stok dan `-s` untuk laporan yang hanya membaca. `-n` langsung gagal bila kunci dipegang, cocok untuk pekerjaan yang lebih baik dilewati daripada antre, misalnya backup terjadwal yang bertabrakan. `-w 5` menunggu paling lama 5 detik lalu gagal.
+
+Contoh `-n` agar dua laporan cron tidak berjalan bersamaan:
 
 ```bash
 flock -n /var/lock/laporan.lock /opt/sinarjaya/laporan.sh || echo "Laporan masih berjalan, dilewati"
 ```
 
-Bila `flock -w` menyerah karena batas waktunya habis, ia keluar dengan kode status bukan nol dan perintah di belakangnya tidak dijalankan. Skrip harus memeriksa kode status itu, misalnya mencatat kegagalan ke log dan mencoba lagi nanti, bukan diam-diam melewatkan penjualan.
+Bila `flock -w` menyerah, ia keluar dengan kode status bukan nol dan perintah di belakangnya tidak dijalankan. Skrip harus memeriksa kode itu, mencatat kegagalan dan mencoba lagi, bukan diam-diam melewatkan penjualan.
 
 ### Siapa yang memegang kunci?
 
-Ketika kasir "macet menunggu", pertanyaan pertama adalah siapa yang memegang kunci. Perintah `lslocks` menampilkan kunci berkas yang sedang aktif beserta PID pemegangnya:
+Ketika kasir macet menunggu, cari pemegang kuncinya. `lslocks` menampilkan kunci berkas yang aktif beserta PID pemegangnya:
 
 ```text
 COMMAND           PID  TYPE SIZE MODE  M START END PATH
 bash             5120 FLOCK   0B WRITE 0     0   0 /home/ani/stok.lock
 ```
 
-Dengan PID itu Anda bisa memakai alat dari bab 5: `ps -o pid,stat,cmd -p 5120` untuk melihat apakah pemegangnya masih bekerja, tertidur, atau dibekukan (`T`).
+Lalu `ps -o pid,stat,cmd -p 5120` (bab 5) menunjukkan apakah pemegangnya masih bekerja, tertidur, atau dibekukan (`T`).
 
 ### Dua sifat penting
 
-Pertama, kunci `flock` **dilepas otomatis** ketika proses pemegangnya berakhir, termasuk bila proses itu dibunuh atau rusak. Ini kelebihan dibanding cara lama "buat berkas penanda, hapus setelah selesai": jika program mati sebelum menghapus penanda, semua kasir terkunci sampai ada orang yang menghapusnya.
+Pertama, kunci `flock` **dilepas otomatis** ketika proses pemegangnya berakhir, juga bila dibunuh atau rusak. Cara lama "buat berkas penanda, hapus setelah selesai" tidak begitu: jika program mati sebelum menghapus penanda, semua kasir terkunci.
 
-Kedua, kunci `flock` bersifat **advisory** (sukarela): ia hanya menghalangi program yang juga memakai `flock` pada berkas kunci yang sama. Skrip lain yang langsung menulis `stok.txt` tanpa `flock` tetap bisa menyusup. Artinya penguncian adalah **kebijakan bersama**: semua program yang menyentuh stok harus mengikuti aturan yang sama. Dalam rekomendasi AFL-2, sebutkan program mana saja yang wajib mengikuti aturan itu.
+Kedua, kunci `flock` bersifat **advisory** (sukarela): ia hanya menghalangi program yang juga memakai `flock` pada berkas kunci yang sama. Skrip lain yang langsung menulis `stok.txt` tetap bisa menyusup. Penguncian adalah **kebijakan bersama**; dalam rekomendasi AFL-2, sebutkan program mana saja yang wajib mengikutinya.
 
-Kembali ke peringatan di bab 5: jika proses yang sedang memegang kunci dibekukan dengan `kill -STOP`, kuncinya tetap dipegang dan semua kasir menunggu sampai proses itu dilanjutkan.
+Ingat bab 5: proses pemegang kunci yang dibekukan dengan `kill -STOP` tetap memegang kuncinya, dan semua kasir menunggu.
 
 <div class="misi" data-id="mg07-4" data-pilihan="Data stok jadi salah|Laporan tidak bisa dibuat|Kasir harus antre sehingga sedikit lebih lambat" data-h="3150191014" markdown="1">
 
@@ -183,11 +198,11 @@ Kasir memakai `kasir-flock.sh`, tetapi staf gudang memakai skrip lama `terima_ba
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.3</span> Kunci di database: transaksi dan penguncian baris <span class="sub-progres"></span></summary>
 
-Kebanyakan aplikasi bisnis tidak menyimpan stok di berkas teks, tetapi di database. Masalahnya tetap sama. Jika aplikasi membaca stok dengan `SELECT`, menghitung sisanya di program, lalu menulis angka hasil hitungannya dengan `UPDATE`, dua kasir bisa membaca angka yang sama dan lost update terjadi lagi. Database menyediakan alat yang lebih baik daripada `flock`: **transaksi** dan **kunci baris**.
+Aplikasi bisnis biasanya menyimpan stok di database, dan masalahnya tetap sama. Jika aplikasi membaca stok dengan `SELECT`, menghitung sisanya di program, lalu menulis hasilnya dengan `UPDATE`, dua kasir bisa membaca angka yang sama dan lost update terjadi lagi. Database menyediakan alat yang lebih baik: **transaksi** dan **kunci baris**.
 
 ### Transaksi dan ACID
 
-**Transaksi** (*transaction*) adalah sekumpulan perintah database yang diperlakukan sebagai satu kesatuan: semuanya berhasil (`COMMIT`) atau semuanya dibatalkan (`ROLLBACK`). Sifat yang dijamin database biasanya diringkas sebagai **ACID**:
+**Transaksi** (*transaction*) adalah sekumpulan perintah database yang semuanya berhasil (`COMMIT`) atau semuanya dibatalkan (`ROLLBACK`). Jaminannya diringkas sebagai **ACID**:
 
 | Sifat | Arti | Contoh penjualan semen |
 |---|---|---|
@@ -198,15 +213,15 @@ Kebanyakan aplikasi bisnis tidak menyimpan stok di berkas teks, tetapi di databa
 
 ### Dua cara aman mengurangi stok
 
-Cara pertama: biarkan database menghitung, dalam satu perintah. Database mengunci baris itu selama perintah berjalan, sehingga baca-kurangi-tulis menjadi atomik.
+Cara pertama: biarkan database menghitung dalam satu perintah. Baris itu dikunci selama perintah berjalan, sehingga baca-kurangi-tulis menjadi atomik.
 
 ```sql
 UPDATE barang SET stok = stok - 1 WHERE id = 17 AND stok >= 1;
 ```
 
-Jika hasilnya "0 rows affected", stok sudah habis dan aplikasi menolak penjualan. Tidak ada lost update dan tidak ada overselling.
+Jika hasilnya "0 rows affected", stok habis dan penjualan ditolak. Tidak ada lost update atau overselling.
 
-Cara kedua: kunci baris secara eksplisit di dalam transaksi, bila aplikasi perlu memeriksa beberapa hal sebelum mengubah:
+Cara kedua, bila aplikasi perlu memeriksa beberapa hal dulu: kunci baris secara eksplisit di dalam transaksi.
 
 ```sql
 START TRANSACTION;
@@ -218,26 +233,36 @@ COMMIT;                                              -- kunci dilepas
 
 ### Ukuran kunci (granularitas)
 
-Mesin penyimpanan InnoDB, bawaan MariaDB dan MySQL, mengunci **per baris**. Kasir yang menjual semen (baris 17) tidak menghalangi kasir yang menjual cat (baris 42). Mesin lama seperti MyISAM, atau perintah `LOCK TABLES`, mengunci **seluruh tabel**: semua kasir menunggu, apa pun barangnya. Makin kecil ukuran kunci, makin banyak transaksi yang bisa berjalan bersamaan, dengan harga pengelolaan kunci yang lebih rumit.
+Mesin penyimpanan InnoDB, bawaan MariaDB dan MySQL, mengunci **per baris**. Mesin lama seperti MyISAM, atau perintah `LOCK TABLES`, mengunci **seluruh tabel**. Makin kecil ukuran kunci, makin banyak transaksi yang bisa berjalan bersamaan, dengan pengelolaan kunci yang lebih rumit.
 
-Transaksi yang harus menunggu kunci baris tidak menunggu selamanya. InnoDB membatalkan penantian setelah `innodb_lock_wait_timeout` detik (bawaannya 50) dengan pesan:
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/granularitas.svg" alt="Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.4</b> Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre.</figcaption>
+</figure>
+
+Penantian kunci baris tidak selamanya. InnoDB membatalkannya setelah `innodb_lock_wait_timeout` detik (bawaannya 50) dengan pesan:
 
 ```text
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 ```
 
-Bagi kasir, 50 detik adalah waktu yang sangat lama. Pesan ini biasanya tanda ada transaksi yang memegang kunci terlalu lama, misalnya laporan yang membuka transaksi lalu lupa di-commit.
+Bagi kasir, 50 detik sangat lama. Pesan ini biasanya tanda ada transaksi yang memegang kunci terlalu lama, misalnya laporan yang lupa di-commit.
 
 ### Pesimis atau optimis
 
-Cara di atas disebut **penguncian pesimis** (*pessimistic locking*): kunci diambil dulu karena tabrakan dianggap mungkin terjadi. Banyak aplikasi web dan ERP juga memakai **penguncian optimis** (*optimistic locking*) untuk data yang diubah lewat formulir. Setiap baris punya kolom versi. Aplikasi membaca data beserta versinya tanpa mengunci, lalu saat menyimpan memakai syarat "hanya ubah bila versinya masih sama". Jika orang lain sudah menyimpan lebih dulu, versi berubah, penyimpanan ditolak, dan pengguna diminta memuat ulang.
+Cara di atas disebut **penguncian pesimis** (*pessimistic locking*): kunci diambil dulu karena tabrakan dianggap mungkin. Untuk data yang diubah lewat formulir, banyak aplikasi web dan ERP memakai **penguncian optimis** (*optimistic locking*): setiap baris punya kolom versi, dan penyimpanan hanya berhasil bila versinya belum diubah orang lain.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/pesimis-optimis.svg" alt="Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.5</b> Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak.</figcaption>
+</figure>
 
 | Cara | Cocok untuk | Harga |
 |---|---|---|
 | Pesimis (kunci dulu) | Data yang sering diperebutkan dan transaksi singkat: stok kasir | Pihak lain menunggu |
 | Optimis (periksa versi saat simpan) | Data yang jarang diperebutkan dan diedit lama oleh manusia: data pelanggan, harga khusus | Sesekali pengguna harus mengulang isian |
 
-Alasan memilih optimis untuk formulir sederhana: Anda tidak ingin kunci dipegang selama staf keuangan mengetik dan pergi makan siang.
+Optimis cocok untuk formulir: Anda tidak ingin kunci dipegang selama staf mengetik lalu pergi makan siang.
 
 <div class="misi" data-id="mg07-7" data-pilihan="Baca stok dengan SELECT, hitung sisa di aplikasi, lalu UPDATE stok = angka hasil hitungan|Satu perintah UPDATE yang menyuruh database sendiri mengurangi stok 1 bila stok masih ada|Kunci seluruh tabel barang dengan LOCK TABLES setiap transaksi" data-h="1655548575" markdown="1">
 
@@ -268,19 +293,24 @@ Saat penjualan dicatat, server mati setelah stok dikurangi tetapi sebelum baris 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.4</span> Harga penguncian <span class="sub-progres"></span></summary>
 
-Kunci membuat data benar, tetapi tidak gratis. Ada tiga harga yang perlu dinyatakan dalam setiap rekomendasi.
+Kunci membuat data benar, tetapi punya tiga harga yang perlu dinyatakan dalam setiap rekomendasi.
 
 ### Harga 1: pekerjaan menjadi berurutan
 
-Selama satu pihak memegang kunci, pihak lain yang butuh kunci yang sama menunggu. Bagian yang dikunci menjadi berurutan (*serialized*): menambah CPU atau kasir tidak mempercepatnya. Jika setiap transaksi memegang kunci stok selama 20 milidetik dan semua transaksi butuh kunci yang sama, paling banyak 1000 ÷ 20 = 50 transaksi per detik bisa melewati kunci itu. Bagi Sinar Jaya dengan 3 kasir, angka itu jauh di atas kebutuhan. Bagi toko online saat promo, angka itu bisa menjadi batas penjualan.
+Bagian yang dikunci menjadi berurutan (*serialized*): menambah CPU atau kasir tidak mempercepatnya. Jika setiap transaksi memegang kunci stok yang sama selama 20 milidetik, paling banyak 1000 ÷ 20 = 50 transaksi per detik bisa melewati kunci itu. Bagi 3 kasir Sinar Jaya angka itu jauh di atas kebutuhan; bagi toko online saat promo, itu bisa menjadi batas penjualan.
 
 ### Harga 2: kunci yang dipegang terlalu lama
 
-Batas tadi turun drastis bila critical section ikut memuat pekerjaan lambat. Misalnya program kasir mengambil kunci stok, lalu mencetak struk (200 md) sebelum melepas kunci. Kunci dipegang 220 md per transaksi, sehingga batasnya menjadi 1000 ÷ 220 ≈ 4,5 transaksi per detik, dan semua kasir menunggu printer kasir lain. Lebih buruk lagi bila kunci dipegang sambil menunggu manusia, misalnya menunggu pelanggan memilih metode pembayaran. Aturannya: **ambil kunci sesingkat mungkin, lepas sebelum I/O lambat atau interaksi manusia**.
+Batas tadi turun drastis bila critical section ikut memuat pekerjaan lambat. Misalnya program kasir mengambil kunci stok, lalu mencetak struk (200 md) sebelum melepas kunci. Kunci dipegang 220 md per transaksi, sehingga batasnya menjadi 1000 ÷ 220 ≈ 4,5 transaksi per detik, dan semua kasir menunggu printer kasir lain. Lebih buruk lagi bila kunci dipegang sambil menunggu pelanggan memilih metode pembayaran. Aturannya: **ambil kunci sesingkat mungkin, lepas sebelum I/O lambat atau interaksi manusia**.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/pegang-kunci.svg" alt="Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.6</b> Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama.</figcaption>
+</figure>
 
 ### Harga 3: biaya mengambil kunci itu sendiri
 
-Mengambil dan melepas kunci juga butuh waktu. Pada `kasir-flock.sh`, setiap penjualan membuka berkas kunci dan menjalankan perintah `flock` sebagai proses baru, sehingga 2000 penjualan terasa lebih lambat. Contoh hasil Uji kunci di server kelas (stok awal 5000, dua kasir × 1000 penjualan, seharusnya stok akhir 3000):
+Mengambil dan melepas kunci juga butuh waktu. `kasir-flock.sh` menjalankan `flock` sebagai proses baru di setiap penjualan. Contoh hasil Uji kunci di server kelas (stok awal 5000, dua kasir × 1000 penjualan, seharusnya stok akhir 3000):
 
 | Percobaan | Tanpa kunci: stok akhir | Tanpa kunci: waktu (s) | Dengan kunci: stok akhir | Dengan kunci: waktu (s) |
 |---|---|---|---|---|
@@ -291,20 +321,20 @@ Mengambil dan melepas kunci juga butuh waktu. Pada `kasir-flock.sh`, setiap penj
 | 5 | 3446 | 4,2 | 3000 | 6,9 |
 | **Rata-rata** | | **4,20** | **3000** | **6,94** |
 
-Cara menulis trade-off-nya: "Tanpa kunci rata-rata 408,8 dari 2000 penjualan hilang (20,4%). Dengan kunci tidak ada yang hilang, dan waktu naik dari 4,20 menjadi 6,94 detik untuk 2000 penjualan, atau sekitar 1,4 milidetik tambahan per penjualan. Bagi kasir yang melayani satu pelanggan per menit, tambahan itu tidak terasa." Kalimat seperti ini memuat bukti uji, harga, dan dampak pada layanan.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/uji-kunci.svg" alt="Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.7</b> Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu.</figcaption>
+</figure>
+
+Cara menulis trade-off-nya: "Tanpa kunci rata-rata 408,8 dari 2000 penjualan hilang (20,4%). Dengan kunci tidak ada yang hilang, dan waktu naik dari 4,20 menjadi 6,94 detik untuk 2000 penjualan, atau sekitar 1,4 milidetik tambahan per penjualan. Bagi kasir yang melayani satu pelanggan per menit, tambahan itu tidak terasa." Kalimat ini memuat bukti, harga, dan dampak pada layanan.
 
 ### Satu kunci besar atau banyak kunci kecil
 
-| Pilihan | Contoh | Kelebihan | Kekurangan |
-|---|---|---|---|
-| Satu kunci untuk seluruh stok | `stok.lock` untuk semua barang | Sederhana, mudah diperiksa | Kasir yang menjual barang berbeda pun saling menunggu |
-| Satu kunci per barang | Kunci baris InnoDB | Kasir hanya menunggu bila barangnya sama | Lebih banyak kunci; risiko deadlock bila satu transaksi mengunci beberapa barang |
-
-Pilihan kedua membuka jalan ke masalah berikutnya di bab ini: begitu satu transaksi memegang lebih dari satu kunci, deadlock menjadi mungkin.
+Satu kunci untuk seluruh stok (`stok.lock`) sederhana dan mudah diperiksa, tetapi kasir yang menjual barang berbeda pun saling menunggu. Satu kunci per barang (kunci baris InnoDB) membuat kasir hanya menunggu bila barangnya sama, tetapi membuka masalah berikutnya: begitu satu transaksi memegang lebih dari satu kunci, deadlock menjadi mungkin.
 
 ### Semaphore: kunci yang menghitung
 
-Kadang sumber daya boleh dipakai beberapa pihak sekaligus, tetapi dibatasi: paling banyak 3 ekspor laporan bersamaan, atau paling banyak 20 koneksi database. Alat untuk itu adalah **semaphore**, kunci yang berupa penghitung. Setiap pihak yang masuk mengurangi penghitung; jika penghitung nol, pihak berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.
+Kadang sumber daya boleh dipakai beberapa pihak sekaligus tetapi dibatasi, misalnya paling banyak 20 koneksi database. Alatnya adalah **semaphore**, kunci berupa penghitung. Setiap yang masuk mengurangi penghitung; bila nol, berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.
 
 <div class="misi" data-id="mg07-10" data-dec="0" data-h="2212577440" markdown="1">
 
@@ -335,22 +365,23 @@ Dari tabel Uji kunci, berapa persen waktu bertambah dengan kunci? Pakai rata-rat
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.5</span> Deadlock: empat syarat dan graf alokasi <span class="sub-progres"></span></summary>
 
-Sekarang aplikasi Sinar Jaya memakai dua kunci: **Stok** dan **Pesanan** (daftar pesanan pelanggan proyek). Transaksi T1 (penjualan dari pesanan) mengunci Stok dulu, lalu butuh Pesanan untuk menandai pesanan terkirim. Transaksi T2 (pembatalan pesanan) mengunci Pesanan dulu, lalu butuh Stok untuk mengembalikan barang. Jika keduanya berjalan bersamaan, T1 memegang Stok dan menunggu Pesanan, sementara T2 memegang Pesanan dan menunggu Stok. Tidak ada yang bisa maju, dan tidak ada yang akan melepas. Keadaan ini disebut **deadlock** (kebuntuan).
+Sekarang aplikasi Sinar Jaya memakai dua kunci: **Stok** dan **Pesanan** (pesanan pelanggan proyek). T1 (penjualan dari pesanan) mengunci Stok, lalu butuh Pesanan untuk menandai pesanan terkirim. T2 (pembatalan pesanan) mengunci Pesanan, lalu butuh Stok untuk mengembalikan barang. Bila berjalan bersamaan, T1 memegang Stok dan menunggu Pesanan, T2 memegang Pesanan dan menunggu Stok. Tidak ada yang bisa maju atau melepas. Keadaan ini disebut **deadlock** (kebuntuan).
 
-Deadlock berbeda dengan sekadar lambat. Antrean panjang di kasir akhirnya habis; deadlock tidak pernah selesai dengan sendirinya. Seseorang atau sesuatu harus membatalkan salah satu transaksi.
+Deadlock berbeda dengan lambat: antrean panjang akhirnya habis, deadlock tidak pernah selesai sendiri. Salah satu transaksi harus dibatalkan.
 
 ### Empat syarat Coffman
 
 Deadlock hanya bisa terjadi bila **keempat** syarat berikut terpenuhi sekaligus (Coffman dkk., 1971):
 
-| Syarat | Arti | Pada T1 dan T2 |
-|---|---|---|
-| **Saling eksklusif** (*mutual exclusion*) | Sumber daya hanya bisa dipegang satu pihak | Kunci Stok dan Pesanan eksklusif |
-| **Memegang sambil menunggu** (*hold and wait*) | Pihak yang memegang sumber daya meminta sumber daya lain tanpa melepas yang dipegang | T1 memegang Stok sambil meminta Pesanan |
-| **Tidak bisa direbut** (*no preemption*) | Sumber daya tidak bisa diambil paksa; hanya dilepas oleh pemegangnya | Kunci T2 tidak bisa diambil T1 |
-| **Menunggu melingkar** (*circular wait*) | Ada lingkaran: setiap pihak menunggu pihak berikutnya | T1 menunggu T2, T2 menunggu T1 |
+- **Saling eksklusif** (*mutual exclusion*): sumber daya hanya bisa dipegang satu pihak.
+- **Memegang sambil menunggu** (*hold and wait*): pihak yang memegang sumber daya meminta yang lain tanpa melepas yang dipegang.
+- **Tidak bisa direbut** (*no preemption*): sumber daya hanya dilepas oleh pemegangnya.
+- **Menunggu melingkar** (*circular wait*): setiap pihak menunggu pihak berikutnya dalam lingkaran.
 
-Karena keempatnya harus terpenuhi, cukup patahkan **satu** syarat untuk mencegah deadlock. Itulah dasar semua strategi pencegahan di subbab berikutnya.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/coffman.svg" alt="Keempat syarat Coffman pada T1 dan T2. Cukup patahkan satu untuk mencegah deadlock; itulah dasar strategi pencegahan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.8</b> Keempat syarat Coffman pada T1 dan T2. Cukup patahkan **satu** untuk mencegah deadlock; itulah dasar strategi pencegahan.</figcaption>
+</figure>
 
 Pola "A memegang X menunggu Y, B memegang Y menunggu X" muncul di banyak usaha:
 
@@ -361,29 +392,26 @@ Pola "A memegang X menunggu Y, B memegang Y menunggu X" muncul di banyak usaha:
 | Distributor | Pesanan sales: kunci plafon pelanggan, lalu kunci stok | Retur barang: kunci stok, lalu kunci plafon pelanggan |
 | Klinik | Resep: kunci stok obat, lalu kunci rekam medis | Koreksi rekam medis: kunci rekam medis, lalu kunci stok obat |
 
-Deadlock jarang terjadi saat sepi, karena kedua transaksi jarang berjalan pada detik yang sama. Itulah sebabnya ia sering lolos dari uji coba dan baru muncul di jam sibuk.
+Deadlock jarang terjadi saat sepi, sehingga sering lolos dari uji coba dan baru muncul di jam sibuk.
 
 ### Graf alokasi sumber daya
 
-Deadlock paling mudah dilihat dengan **graf alokasi sumber daya** (*resource-allocation graph*). Transaksi digambar sebagai lingkaran, sumber daya sebagai kotak. Panah dari sumber daya ke transaksi berarti "dipegang oleh"; panah dari transaksi ke sumber daya berarti "sedang meminta". Graf T1 dan T2:
+Deadlock paling mudah dilihat dengan **graf alokasi sumber daya** (*resource-allocation graph*): transaksi berupa lingkaran, sumber daya berupa kotak. Panah dari sumber daya ke transaksi berarti "dipegang oleh"; panah dari transaksi ke sumber daya berarti "sedang meminta".
 
-```text
-   T1 ───meminta───▶ [Pesanan]
-   ▲                     │
-   │ dipegang            │ dipegang
-   │                     ▼
-[Stok] ◀───meminta───   T2
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/deadlock-graf.svg" alt="Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.9</b> Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1.</figcaption>
+</figure>
 
-Ikuti panahnya: T1 → Pesanan → T2 → Stok → T1. Graf ini punya **siklus**. Jika setiap sumber daya hanya punya satu unit (seperti kunci), siklus berarti deadlock. Jika sumber daya punya beberapa unit, misalnya 3 printer struk yang setara, siklus belum tentu deadlock, karena unit lain mungkin dilepas oleh pihak di luar siklus.
+Graf ini punya **siklus**. Jika setiap sumber daya hanya satu unit (seperti kunci), siklus berarti deadlock. Jika ada beberapa unit, misalnya 3 printer struk setara, siklus belum tentu deadlock, karena unit lain mungkin dilepas pihak di luar siklus.
 
-Versi yang lebih ringkas adalah **graf tunggu** (*wait-for graph*): kotak sumber daya dihapus, tinggal panah "T1 menunggu T2" dan "T2 menunggu T1". Database memakai graf seperti ini untuk mendeteksi deadlock secara otomatis.
+Versi ringkasnya adalah **graf tunggu** (*wait-for graph*): kotak sumber daya dihapus, tinggal panah "T1 menunggu T2" dan "T2 menunggu T1". Database memakainya untuk mendeteksi deadlock otomatis.
 
-Buat deadlock sendiri di simulator: T1 mengunci Stok, T2 mengunci Pesanan, lalu masing-masing meminta yang dipegang lawannya. Perhatikan panah putus-putus (menunggu) membentuk lingkaran. Anda juga bisa menambah T3 dan Pembayaran untuk membuat lingkaran tiga transaksi.
+Buat deadlock sendiri di simulator dan perhatikan panah putus-putus (menunggu) membentuk lingkaran. Tambahkan T3 dan Pembayaran untuk lingkaran tiga transaksi.
 
 <div class="w" data-widget="deadlock"></div>
 
-Di aktivitas kelas "Graf", Anda menggambar graf seperti ini untuk transaksi kasus Anda sendiri dan menunjukkan keempat syarat padanya.
+Di aktivitas kelas "Graf", Anda menggambar graf ini untuk kasus Anda sendiri dan menunjukkan keempat syarat padanya.
 
 <div class="misi" data-id="mg07-13" data-goal="dl-cycle" markdown="1">
 
@@ -412,47 +440,50 @@ Aturan baru di distributor: "transaksi harus meminta **semua** kunci yang dibutu
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.6</span> Menangani deadlock: cegah, hindari, atau deteksi dan pulihkan <span class="sub-progres"></span></summary>
 
-Ada empat sikap terhadap deadlock. Pilihan yang tepat bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.
+Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran** (*avoidance*), **deteksi dan pemulihan** (*detection and recovery*), atau **abaikan**. Pilihannya bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.
 
-| Strategi | Cara | Contoh | Harga |
-|---|---|---|---|
-| **Pencegahan** (*prevention*) | Patahkan salah satu syarat sejak desain | Urutan penguncian tetap | Aturan harus dipatuhi semua program |
-| **Penghindaran** (*avoidance*) | Sebelum memberi sumber daya, periksa apakah keadaan tetap aman | Algoritme Banker | Kebutuhan maksimum harus diketahui di awal |
-| **Deteksi dan pemulihan** (*detection and recovery*) | Biarkan terjadi, deteksi siklus, batalkan satu korban | Database InnoDB | Satu transaksi dibatalkan dan harus diulang |
-| **Abaikan** | Anggap jarang terjadi; tangani manual | Kebanyakan SO umum untuk program pengguna | Bila terjadi, perlu restart atau campur tangan admin |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/strategi.svg" alt="Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.10</b> Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga.</figcaption>
+</figure>
 
 ### Pencegahan: mematahkan satu syarat
 
-- **Saling eksklusif** biasanya tidak bisa dipatahkan untuk data yang diubah. Untuk data yang hanya dibaca, kunci bersama (`flock -s`) menghindari eksklusivitas.
+- **Saling eksklusif** tidak bisa dipatahkan untuk data yang diubah; untuk data yang hanya dibaca, pakai kunci bersama (`flock -s`).
 - **Memegang sambil menunggu**: minta semua kunci sekaligus di awal. Harganya, kunci dipegang lebih lama daripada perlu.
-- **Tidak bisa direbut**: pakai batas waktu (`flock -w`, `innodb_lock_wait_timeout`). Transaksi yang menunggu terlalu lama menyerah, melepas semua kuncinya, dan mencoba lagi.
+- **Tidak bisa direbut**: pakai batas waktu (`flock -w`, `innodb_lock_wait_timeout`). Yang menunggu terlalu lama menyerah, melepas semua kuncinya, lalu mencoba lagi.
 - **Menunggu melingkar**: tetapkan **urutan penguncian** yang sama untuk semua transaksi, misalnya selalu Stok → Pesanan → Pembayaran. Jika semua mengunci Stok dulu, transaksi yang memegang Pesanan pasti sudah memegang Stok, sehingga lingkaran tidak mungkin terbentuk. Ini cara yang paling praktis dan paling murah.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg07/urutan-kunci.svg" alt="Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul." loading="lazy">
+<figcaption markdown="span"><b>Gambar 7.11</b> Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul.</figcaption>
+</figure>
 
 Nyalakan **Aturan: kunci selalu berurutan** di simulator di atas, lalu coba lagi membuat deadlock. Simulator menolak permintaan yang melanggar urutan.
 
 ### Penghindaran: algoritme Banker
 
-Penghindaran memberi sumber daya hanya bila setelahnya sistem masih dalam **keadaan aman** (*safe state*), yaitu masih ada urutan yang memungkinkan semua pihak selesai. Algoritme yang terkenal adalah **algoritme Banker**, dinamai dari bank yang tidak akan memberi kredit bila sisa dananya tidak cukup untuk memenuhi kebutuhan maksimum nasabah. Syaratnya berat: setiap transaksi harus menyatakan kebutuhan maksimumnya di awal. Karena itu algoritme ini jarang dipakai di aplikasi bisnis; cukup pahami gagasannya.
+Penghindaran memberi sumber daya hanya bila sistem tetap dalam **keadaan aman** (*safe state*): masih ada urutan yang memungkinkan semua pihak selesai. Algoritme terkenalnya, **algoritme Banker**, meniru bank yang tidak memberi kredit bila sisa dananya tidak cukup untuk kebutuhan maksimum nasabah. Syaratnya berat: setiap transaksi harus menyatakan kebutuhan maksimumnya di awal, sehingga jarang dipakai di aplikasi bisnis.
 
 ### Deteksi dan pemulihan di database
 
-InnoDB memeriksa graf tunggu setiap kali transaksi harus menunggu kunci. Jika ada siklus, InnoDB memilih satu transaksi sebagai **korban**, biasanya yang paling sedikit mengubah data, lalu membatalkannya (*rollback*) dan melepas kuncinya. Aplikasi korban menerima pesan:
+InnoDB memeriksa graf tunggu setiap kali transaksi harus menunggu kunci. Jika ada siklus, ia membatalkan (*rollback*) satu **korban**, biasanya yang paling sedikit mengubah data, dan melepas kuncinya. Aplikasi korban menerima pesan:
 
 ```text
 ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
 ```
 
-Transaksi lain jalan terus. Tugas aplikasi adalah **mengulang** transaksi korban, sebaiknya otomatis setelah jeda singkat, sehingga kasir hanya merasakan jeda kecil. Aplikasi yang tidak menangani pesan ini akan menampilkan galat dan kasir harus mengulang transaksi secara manual. Tombol "Batalkan (rollback)" di simulator meniru pemulihan ini.
+Transaksi lain jalan terus. Aplikasi harus **mengulang** transaksi korban, sebaiknya otomatis setelah jeda singkat; jika tidak, kasir melihat galat dan harus mengulang secara manual. Tombol "Batalkan (rollback)" di simulator meniru pemulihan ini.
 
 ### Masalah serupa: livelock dan starvation
 
-Batas waktu dan pengulangan bisa menimbulkan **livelock**: dua transaksi terus menyerah dan mencoba lagi pada saat yang sama, sehingga keduanya sibuk tetapi tidak ada yang selesai, seperti dua orang yang saling memberi jalan di lorong sempit. Jeda acak sebelum mengulang mengatasinya. Pemilihan korban yang selalu sama bisa menimbulkan **starvation**: transaksi yang sama terus dibatalkan.
+Batas waktu dan pengulangan bisa menimbulkan **livelock**: dua transaksi terus menyerah dan mencoba lagi bersamaan, seperti dua orang yang saling memberi jalan di lorong sempit. Jeda acak sebelum mengulang mengatasinya. Korban yang selalu sama mengalami **starvation**: terus dibatalkan.
 
 ### Batas kebijakan
 
-Urutan penguncian tidak berlaku bila Anda tidak bisa mengubah aplikasinya (aplikasi pihak ketiga), atau bila sumber daya yang dikunci baru diketahui saat transaksi berjalan. Untuk kasus terakhir, urutkan berdasarkan kunci data: pesanan berisi semen, cat dan paku dikunci menurut nomor barang dari kecil ke besar. Untuk aplikasi pihak ketiga, andalkan deteksi database dan pastikan aplikasi mengulang transaksi korban.
+Urutan penguncian tidak berlaku bila aplikasinya tidak bisa diubah (pihak ketiga), atau bila sumber daya yang dikunci baru diketahui saat transaksi berjalan. Untuk kasus terakhir, urutkan menurut kunci data: semen, cat dan paku dalam satu pesanan dikunci menurut nomor barang dari kecil ke besar. Untuk aplikasi pihak ketiga, andalkan deteksi database dan pastikan transaksi korban diulang.
 
-Contoh susunan kebijakan untuk Sinar Jaya, dalam bentuk yang bisa Anda tiru di laporan:
+Contoh kebijakan Sinar Jaya yang bisa Anda tiru di laporan:
 
 | Kebijakan | Syarat yang dipatahkan | Bukti | Tidak berlaku bila |
 |---|---|---|---|

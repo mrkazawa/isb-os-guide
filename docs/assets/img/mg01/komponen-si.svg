@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Enam komponen sistem informasi Toko Bangunan Sinar Jaya: orang, prosedur, data, perangkat lunak, perangkat keras, jaringan</title>
+  <rect width="760" height="400" rx="18" fill="#ffffff"/>
+  <text x="380" y="36" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">Sistem informasi Toko Sinar Jaya</text>
+
+  <!-- Orang -->
+  <rect x="20" y="58" width="230" height="155" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="52" cy="84" r="7" fill="#475569"/>
+  <path d="M40 104 a12 11 0 0 1 24 0z" fill="#475569"/>
+  <text x="76" y="98" font-size="17" font-weight="700" fill="#1f2937">Orang</text>
+  <text x="38" y="134" font-size="15" fill="#475569">Dewi (pemilik)</text>
+  <text x="38" y="158" font-size="15" fill="#475569">Ani, Budi (kasir)</text>
+  <text x="38" y="182" font-size="15" fill="#475569">staf gudang, akuntan</text>
+
+  <!-- Prosedur -->
+  <rect x="265" y="58" width="230" height="155" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="288" y="78" width="20" height="26" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="293" y="74" width="10" height="6" rx="2" fill="#475569"/>
+  <path d="M292 88 h12 M292 94 h12 M292 100 h8" stroke="#475569" stroke-width="1.5"/>
+  <text x="321" y="98" font-size="17" font-weight="700" fill="#1f2937">Prosedur</text>
+  <text x="283" y="134" font-size="15" fill="#475569">buka kasir, retur</text>
+  <text x="283" y="158" font-size="15" fill="#475569">stok opname</text>
+  <text x="283" y="182" font-size="15" fill="#475569">tutup kas, backup</text>
+
+  <!-- Data -->
+  <rect x="510" y="58" width="230" height="155" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M532 80 v20 a11 5 0 0 0 22 0 v-20" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <ellipse cx="543" cy="80" rx="11" ry="5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="566" y="98" font-size="17" font-weight="700" fill="#1f2937">Data</text>
+  <text x="528" y="134" font-size="15" fill="#475569">transaksi penjualan</text>
+  <text x="528" y="158" font-size="15" fill="#475569">stok, harga beli</text>
+  <text x="528" y="182" font-size="15" fill="#475569">data pemasok</text>
+
+  <!-- Perangkat lunak -->
+  <rect x="20" y="228" width="230" height="155" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="40" y="248" width="26" height="22" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="40" y="248" width="26" height="6" rx="2" fill="#d97706"/>
+  <text x="76" y="266" font-size="17" font-weight="700" fill="#92400e">Perangkat lunak</text>
+  <text x="38" y="302" font-size="15" fill="#92400e">aplikasi: POS, stok,</text>
+  <text x="38" y="326" font-size="15" fill="#92400e">laporan, email</text>
+  <rect x="32" y="340" width="206" height="32" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="135" y="361" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">sistem: SO, MariaDB</text>
+
+  <!-- Perangkat keras -->
+  <rect x="265" y="228" width="230" height="155" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="288" y="250" width="20" height="20" rx="3" fill="#7c3aed"/>
+  <path d="M292 246 v4 M298 246 v4 M304 246 v4 M292 270 v4 M298 270 v4 M304 270 v4 M284 254 h4 M284 260 h4 M284 266 h4 M308 254 h4 M308 260 h4 M308 266 h4" stroke="#7c3aed" stroke-width="2"/>
+  <text x="321" y="266" font-size="17" font-weight="700" fill="#5b21b6">Perangkat keras</text>
+  <text x="283" y="302" font-size="15" fill="#5b21b6">3 PC kasir, 1 server</text>
+  <text x="283" y="326" font-size="15" fill="#5b21b6">printer, pemindai</text>
+  <text x="283" y="350" font-size="15" fill="#5b21b6">2 ponsel pemilik</text>
+
+  <!-- Jaringan -->
+  <rect x="510" y="228" width="230" height="155" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M534 262 L548 250 L560 264 M534 262 L560 264" stroke="#475569" stroke-width="2" fill="none"/>
+  <circle cx="534" cy="262" r="5" fill="#475569"/><circle cx="548" cy="250" r="5" fill="#475569"/><circle cx="560" cy="264" r="5" fill="#475569"/>
+  <text x="576" y="266" font-size="17" font-weight="700" fill="#1f2937">Jaringan</text>
+  <text x="528" y="302" font-size="15" fill="#475569">switch toko</text>
+  <text x="528" y="326" font-size="15" fill="#475569">router</text>
+  <text x="528" y="350" font-size="15" fill="#475569">koneksi internet</text>
+</svg>

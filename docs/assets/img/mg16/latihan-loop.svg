@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, bila salah baca petunjuk lalu kembali ke bab yang relevan</title>
+  <rect width="760" height="240" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ll" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <g text-anchor="middle">
+    <rect x="20" y="40" width="160" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="100" y="74" font-size="16" font-weight="700" fill="#1e40af">Jawab dulu</text>
+    <text x="100" y="96" font-size="14" fill="#1e40af">tanpa membuka bab</text>
+    <rect x="220" y="40" width="140" height="80" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="290" y="86" font-size="16" font-weight="700" fill="#1f2937">Benar?</text>
+    <rect x="400" y="40" width="160" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="480" y="74" font-size="16" font-weight="700" fill="#92400e">Baca petunjuk</text>
+    <text x="480" y="96" font-size="14" fill="#92400e">bila salah</text>
+    <rect x="600" y="40" width="140" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="670" y="74" font-size="16" font-weight="700" fill="#5b21b6">Kembali</text>
+    <text x="670" y="96" font-size="14" fill="#5b21b6">ke bab 13–15</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M182 80 H216" marker-end="url(#ll)"/>
+    <path d="M362 80 H396" marker-end="url(#ll)"/>
+    <path d="M562 80 H596" marker-end="url(#ll)"/>
+    <path d="M670 122 C 670 214, 100 214, 100 126" marker-end="url(#ll)"/>
+    <path d="M290 122 V 134"/>
+  </g>
+  
+  <text x="379" y="66" font-size="14" fill="#9f1239" text-anchor="middle">tidak</text>
+  <text x="290" y="152" font-size="14" fill="#1e40af" text-anchor="middle">ya: misi berikutnya</text>
+  <text x="385" y="222" font-size="14" fill="#475569" text-anchor="middle">lalu coba lagi</text>
+</svg>

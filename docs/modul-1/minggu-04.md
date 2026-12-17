@@ -6,11 +6,16 @@
 Minggu ini tidak ada materi baru. Anda mempresentasikan AFL-1 dan menilai pekerjaan rekan dengan rubrik yang sama dengan yang dipakai dosen. Menilai orang lain adalah cara tercepat melihat kekurangan laporan sendiri. Bab ini merangkai bab 1–3 menjadi satu peta, memperlihatkan contoh jawaban yang kuat, dan menguji apakah Anda siap.
 </div>
 
-<div class="tw" style="--c1:37.6%;--c2:47.4%;--c3:15.1%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg04/sampul.svg" alt="Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya." loading="lazy">
+<figcaption markdown="span">Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya.</figcaption>
+</figure>
+
+<div class="tw" style="--c1:38.0%;--c2:47.0%;--c3:14.9%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 4.1–4.6, jalankan simulatornya dan selesaikan 16 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Presentasi AFL-1 bergilir per kelompok<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Kuis kilat kelas: satu aksi bisnis dari pengguna sampai perangkat keras | Mengumpulkan laporan dan video AFL-1 |
+| • Pelajari subbab 4.1–4.6, jalankan simulatornya dan kerjakan 16 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Presentasi AFL-1 bergilir per kelompok<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Kuis kilat kelas: satu aksi bisnis dari pengguna sampai perangkat keras | Mengumpulkan laporan dan video AFL-1 |
 
 </div>
 
@@ -28,12 +33,19 @@ Minggu ini tidak ada materi baru. Anda mempresentasikan AFL-1 dan menilai pekerj
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">4.1</span> Peta konsep Modul 1</summary>
 
-Modul 1 menjawab empat pertanyaan pemilik usaha yang tertulis di tugas AFL-1. Tabel berikut menghubungkan setiap topik dengan pertanyaan itu, bukti yang bisa Anda tunjukkan, dan tempatnya di laporan.
+Modul 1 menjawab empat pertanyaan pemilik usaha yang tertulis di tugas AFL-1. Gambar berikut meringkas topik tiap bab dan bagian laporan yang memakainya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/peta-konsep.svg" alt="Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.1</b> Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya.</figcaption>
+</figure>
+
+Tabel berikut merincinya dengan pertanyaan bisnis dan bukti yang bisa Anda tunjukkan.
 
 | Topik (bab) | Pertanyaan bisnis | Bukti atau alat | Bagian laporan |
 |---|---|---|---|
@@ -50,17 +62,18 @@ Modul 1 menjawab empat pertanyaan pemilik usaha yang tertulis di tugas AFL-1. Ta
 | CapEx, OpEx dan titik impas (3) | server sendiri atau cloud, mana yang lebih masuk akal? | panel biaya simulator dengan harga resmi | 3 |
 | Fisik dan VM (3) | apakah server saya mesin fisik atau VM, dan apa artinya? | LK3: `systemd-detect-virt`, `lscpu`, `free -h`, `df -h` di dua mesin | 2 dan 3 |
 
-Hubungan antartopik juga penting. Virtualisasi adalah pengelolaan sumber daya satu lapisan lebih rendah: hypervisor membagi komputer kepada SO, sebagaimana SO membagi komputer kepada proses. Cloud adalah virtualisasi yang disewakan. Lisensi dan TCO menentukan pilihan mana yang layak dari semua pilihan yang secara teknis bisa. Laporan yang kuat memperlihatkan alur ini, bukan sekadar daftar topik.
+Hubungan antartopik juga penting. Hypervisor membagi komputer kepada SO, sebagaimana SO membagi komputer kepada proses. Cloud adalah virtualisasi yang disewakan. Lisensi dan TCO menentukan pilihan mana yang layak dari semua yang secara teknis bisa. Laporan yang kuat memperlihatkan alur ini, bukan sekadar daftar topik.
 
-Sebelum presentasi, salin tabel di atas ke catatan Anda dan ganti kolom "Pertanyaan bisnis" dengan versi kasus Anda. Untuk kafe dengan pesanan online, misalnya, pertanyaan pada baris booting menjadi "apakah aplikasi pesanan menyala sendiri setelah listrik padam saat jam makan siang?", dan pada baris cloud menjadi "bila server pesanan di cloud, apa yang terjadi saat internet kafe putus?". Baris yang belum bisa Anda isi dengan bukti adalah bagian laporan yang masih lemah.
+Sebelum presentasi, salin tabel di atas dan ganti kolom "Pertanyaan bisnis" dengan versi kasus Anda. Untuk kafe dengan pesanan online, pertanyaan pada baris booting menjadi "apakah aplikasi pesanan menyala sendiri setelah listrik padam saat jam makan siang?". Baris yang belum bisa Anda isi dengan bukti adalah bagian laporan yang masih lemah.
 
 ### Tiga kriteria yang dinilai
 
-| Kriteria | Bobot | Yang dicari penilai |
-|---|---|---|
-| Penjelasan konsep SO | 50% | konsep benar, dengan kata sendiri, dikaitkan dengan kasus; untuk jenjang A, ada alasan biaya, lisensi atau dukungan |
-| Bukti pengamatan Linux | 30% | setiap klaim punya keluaran perintah yang tepat dan ditafsirkan; untuk jenjang A, bukti dibandingkan pada dua kondisi |
-| Keterlibatan dalam eksplorasi | 20% | lembar kerja lengkap, umpan balik check-in ditindaklanjuti; untuk jenjang A, eksplorasi di luar langkah wajib |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/kriteria-bobot.svg" alt="Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.2</b> Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing.</figcaption>
+</figure>
+
+Selain syarat jenjang A itu, penilai mencari konsep yang benar dengan kata sendiri dan dikaitkan dengan kasus, setiap klaim dengan keluaran perintah yang tepat dan ditafsirkan, serta lembar kerja lengkap dengan umpan balik check-in yang ditindaklanjuti.
 
 </details>
 
@@ -91,6 +104,11 @@ Definisinya benar, tetapi disalin dari buku, tidak menyebut usaha sama sekali, d
 
 ### Mengapa versi kuat dinilai tinggi
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/pola-bukti.svg" alt="Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.3</b> Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha.</figcaption>
+</figure>
+
 | Ciri | Kriteria yang terpenuhi |
 |---|---|
 | Setiap paragraf dimulai dari usaha (kasir, transaksi), bukan dari definisi | Penjelasan konsep: dikaitkan dengan kasus |
@@ -106,17 +124,18 @@ Untuk jenjang A pada kriteria bukti, bagian 3 perlu menambahkan perbandingan dua
 <details class="sub" markdown="1">
 <summary><span class="sub-no">4.3</span> Kesalahan yang sering muncul</summary>
 
-Daftar berikut berasal dari pola yang sering ditemukan pada laporan profil infrastruktur. Periksa draf Anda satu per satu.
+Kesalahan berikut sering ditemukan pada laporan profil infrastruktur. Periksa draf Anda satu per satu; empat yang paling sering ada di gambar.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/kesalahan-umum.svg" alt="Empat kesalahan yang paling sering muncul di laporan dan perbaikannya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.4</b> Empat kesalahan yang paling sering muncul di laporan dan perbaikannya.</figcaption>
+</figure>
 
 | Kesalahan | Mengapa salah | Perbaikan |
 |---|---|---|
 | Menempel keluaran tanpa tafsiran | penilai tidak tahu apa yang Anda pahami | setiap bukti: baris yang dikutip, artinya, akibatnya bagi usaha |
-| Menyamakan versi kernel dengan versi Ubuntu | `6.8.0-87-generic` adalah kernel, `24.04.3 LTS` adalah distribusi | sebut keduanya dengan perintah masing-masing |
-| Membaca kolom `free` sebagai sisa memori | Linux memakai memori menganggur untuk cache | pakai kolom `available` |
 | Menyebut bash sebagai kernel | shell adalah program di mode pengguna | kernel hanya Linux itu sendiri; bash, ps, pos berjalan di mode pengguna |
 | Menyalin daftar sembilan layanan SO | tidak menunjukkan layanan yang benar-benar dipakai | pilih layanan yang dipakai aksi bisnis kasus Anda, buktikan dengan strace |
-| Menempel ratusan baris strace | baris aksi bisnis tenggelam di antara baris pemuatan Python | saring dengan `-e trace=...` dan kutip 3 baris kunci |
-| Harga lisensi dari blog atau AI, tanpa tanggal | harga berubah dan sumbernya tidak bisa diperiksa | situs resmi, cantumkan tanggal akses |
 | "Open source berarti gratis dan tanpa dukungan" | dukungan bisa dibeli; ada biaya staf dan pelatihan | bandingkan dengan TCO, bukan hanya harga lisensi |
 | "Di cloud keamanannya urusan penyedia" | data dan hak akses selalu tanggung jawab usaha | sebut lapisan yang tetap Anda urus menurut model layanannya |
 | Membandingkan cloud dan server sendiri hanya per bulan | mengabaikan ketergantungan internet, keterampilan, lokasi data | tambahkan minimal dua faktor selain harga |
@@ -137,6 +156,11 @@ Kalimat kedua memuat angka dengan sumber, faktor selain harga, dan keputusan yan
 <summary><span class="sub-no">4.4</span> Latihan terpadu: konsep <span class="sub-progres"></span></summary>
 
 Soal berikut mencampur topik bab 1–3. Kerjakan tanpa membuka bab lain dulu; buka hanya bila petunjuk muncul.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/campur-bab.svg" alt="Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.5</b> Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg04-1" data-pilihan="Aplikasi → SO → perangkat keras|Aplikasi → perangkat keras → SO|SO → aplikasi → perangkat keras" data-h="553489342" markdown="1">
 
@@ -200,6 +224,11 @@ Hotel memakai aplikasi reservasi SaaS. Seorang resepsionis yang sudah berhenti b
 <summary><span class="sub-no">4.5</span> Latihan terpadu: bukti dan keputusan <span class="sub-progres"></span></summary>
 
 Soal berikut meminta Anda membaca keluaran dan menghitung, seperti di laporan.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/bukti-keputusan.svg" alt="Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.6</b> Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan.</figcaption>
+</figure>
 
 ```text
 $ pstree -p
@@ -286,7 +315,12 @@ Tugas ini memakai AI level 3: AI boleh merapikan bahasa tulisan Anda sendiri, te
 
 ### Video (maks. 5 menit)
 
-Susunan yang bekerja baik: 1 menit peta komponen, 2 menit satu bukti yang paling kuat (misalnya baris strace yang menulis data transaksi, atau perbandingan fisik dan VM), 1,5 menit pilihan SO atau cloud yang Anda sarankan beserta alasannya, dan 30 detik kesimpulan untuk pemilik usaha. Gunakan suara dan rekaman layar Anda sendiri.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg04/video-timeline.svg" alt="Susunan video lima menit yang bekerja baik." loading="lazy">
+<figcaption markdown="span"><b>Gambar 4.7</b> Susunan video lima menit yang bekerja baik.</figcaption>
+</figure>
+
+Gunakan suara dan rekaman layar Anda sendiri.
 
 ### Presentasi di kelas
 

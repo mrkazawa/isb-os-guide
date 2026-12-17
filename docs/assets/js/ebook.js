@@ -131,16 +131,18 @@
     document.querySelectorAll(".progres").forEach(function (p) {
       var t = ms.length;
       p.innerHTML = '<div class="progres-bar"><span style="width:' + (t ? n / t * 100 : 0) + '%"></span></div>' +
-        '<div class="progres-teks">' + n + " dari " + t + " misi selesai</div>";
+        '<div class="progres-teks">' + n + " dari " + t + " soal kuis selesai</div>";
     });
     document.querySelectorAll(".kode-selesai").forEach(function (k) { buildCode(k, n === ms.length && ms.length > 0); });
+    refreshQuizzes();
     // per-subsection progress in the <summary> of each collapsible subsection
     document.querySelectorAll("details.sub").forEach(function (d) {
       var sp = d.querySelector(":scope > summary .sub-progres");
       if (!sp) return;
-      var mm = d.querySelectorAll(".misi"), c = 0;
+      var mm = Array.prototype.slice.call(d.querySelectorAll(".misi")), c = 0;
+      quizzes.forEach(function (q) { if (d.contains(q.card)) mm = mm.concat(q.group); });  // missions live in the quiz dialogs
       mm.forEach(function (x) { if (Ebook.isDone(x.dataset.id)) c++; });
-      sp.textContent = c + "/" + mm.length + " misi";
+      sp.textContent = c + "/" + mm.length + " soal";
       sp.classList.toggle("penuh", mm.length > 0 && c === mm.length);
     });
     document.querySelectorAll(".bab-daftar [data-bab]").forEach(function (li) {
@@ -167,7 +169,7 @@
       };
     }
     k.classList.toggle("terkunci", !unlocked);
-    k.querySelector(".ks-info").textContent = unlocked ? "Semua misi selesai. Tulis NIM untuk membuat kode." : "Terbuka setelah semua misi di halaman ini selesai.";
+    k.querySelector(".ks-info").textContent = unlocked ? "Semua kuis selesai. Tulis NIM untuk membuat kode." : "Terbuka setelah semua kuis di halaman ini selesai.";
     k.querySelectorAll("input,button").forEach(function (x) { x.disabled = !unlocked; });
   }
 
@@ -180,10 +182,102 @@
   }
   window.addEventListener("hashchange", openTarget);
 
+  /* ---- quizzes in a pop-up: adjacent missions form one quiz card; the questions open in a <dialog>,
+     one question at a time, so the chapter page stays short. */
+  var quizzes = [];
+
+  function buildQuizzes() {
+    var seen = new Set(), k = 0;
+    document.querySelectorAll(".misi").forEach(function (first) {
+      if (seen.has(first)) return;
+      var group = [first], n = first.nextElementSibling;
+      while (n && n.classList.contains("misi")) { group.push(n); n = n.nextElementSibling; }
+      group.forEach(function (m) { seen.add(m); });
+      k++;
+      var sub = first.closest("details.sub"), no = sub && sub.querySelector(":scope > summary .sub-no");
+      var title = "Kuis" + (no ? " " + no.textContent.trim() : "");
+      var card = el("div", "kuis");
+      card.innerHTML = '<span class="kuis-ikon" aria-hidden="true"></span>' +
+        '<span class="kuis-teks"><b>' + title + "</b> · " + group.length + " soal<br><span class=\"kuis-status\"></span></span>";
+      var btn = el("button", "w-btn", "Kerjakan"); btn.type = "button";
+      card.appendChild(btn);
+      first.parentNode.insertBefore(card, first);
+
+      var dlg = el("dialog", "kuis-dialog");
+      dlg.setAttribute("aria-label", title);
+      var inner = el("div", "md-typeset kuis-isi");
+      inner.innerHTML = '<div class="kuis-kepala"><b>' + title + '</b><span class="kuis-titik"></span>' +
+        '<button type="button" class="kuis-tutup" aria-label="Tutup">×</button></div><div class="kuis-soal"></div>' +
+        '<div class="kuis-kaki"><button type="button" class="w-btn sek kuis-prev">Sebelumnya</button>' +
+        '<button type="button" class="w-btn kuis-next">Berikutnya</button></div>';
+      var body = inner.querySelector(".kuis-soal");
+      group.forEach(function (m) { body.appendChild(m); });
+      dlg.appendChild(inner);
+      document.body.appendChild(dlg);
+
+      var q = { card: card, btn: btn, dlg: dlg, group: group, idx: 0 };
+      quizzes.push(q);
+      btn.onclick = function () {
+        q.idx = firstOpen(q);
+        showQ(q);
+        dlg.showModal();
+      };
+      inner.querySelector(".kuis-tutup").onclick = function () { dlg.close(); };
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });  // click on backdrop
+      inner.querySelector(".kuis-prev").onclick = function () { if (q.idx > 0) { q.idx--; showQ(q); } };
+      inner.querySelector(".kuis-next").onclick = function () {
+        if (q.idx < group.length - 1) { q.idx++; showQ(q); } else dlg.close();
+      };
+    });
+  }
+
+  function firstOpen(q) {
+    for (var i = 0; i < q.group.length; i++) if (!Ebook.isDone(q.group[i].dataset.id)) return i;
+    return 0;
+  }
+
+  function showQ(q) {
+    q.group.forEach(function (m, i) { m.hidden = i !== q.idx; });
+    var m = q.group[q.idx], d = Ebook.isDone(m.dataset.id);
+    var dots = q.dlg.querySelector(".kuis-titik");
+    dots.innerHTML = q.group.map(function (x, i) {
+      var c = Ebook.isDone(x.dataset.id) ? "ok" : (x.classList.contains("terkunci") ? "kunci" : "buka");
+      return '<span class="t ' + c + (i === q.idx ? " kini" : "") + '" title="Soal ' + (i + 1) + '"></span>';
+    }).join("");
+    var prev = q.dlg.querySelector(".kuis-prev"), next = q.dlg.querySelector(".kuis-next");
+    prev.disabled = q.idx === 0;
+    var last = q.idx === q.group.length - 1;
+    if (m.dataset.goal && !d) { next.textContent = "Tutup, kerjakan di simulator"; next.disabled = false; }
+    else { next.textContent = last ? "Tutup" : "Berikutnya"; next.disabled = !d && !last ? true : false; }
+    if (m.dataset.goal && !d) next.onclick = function () { q.dlg.close(); };
+    else next.onclick = function () { if (!last) { q.idx++; showQ(q); } else q.dlg.close(); };
+    var st = m.querySelector(".misi-status");
+    if (st) st.textContent = (d ? "Benar · " : "") + "Soal " + (q.idx + 1) + " dari " + q.group.length;
+    var inp = m.querySelector("input.w-in:not(:disabled)");
+    if (inp && q.dlg.open) setTimeout(function () { inp.focus(); }, 30);
+  }
+
+  function refreshQuizzes() {
+    quizzes.forEach(function (q) {
+      var done = q.group.filter(function (m) { return Ebook.isDone(m.dataset.id); }).length;
+      var locked = q.group[0].classList.contains("terkunci");
+      var waitGoal = q.group.some(function (m) { return m.dataset.goal && !Ebook.isDone(m.dataset.id) && !m.classList.contains("terkunci"); });
+      q.card.classList.toggle("selesai", done === q.group.length);
+      q.card.classList.toggle("terkunci", locked);
+      q.card.querySelector(".kuis-status").textContent = done === q.group.length ? "Selesai" :
+        locked ? "Terkunci: selesaikan kuis sebelumnya dulu" :
+        done + " dari " + q.group.length + " soal benar" + (waitGoal ? " · ada soal yang dikerjakan di simulator" : "");
+      q.btn.disabled = locked;
+      q.btn.textContent = done === q.group.length ? "Lihat lagi" : done ? "Lanjutkan" : "Kerjakan";
+      if (q.dlg.open) showQ(q);
+    });
+  }
+
   function start() {
     started = true;
     openTarget();
     document.querySelectorAll(".misi").forEach(buildMission);
+    buildQuizzes();
     mountWidgets();
     refresh();
   }

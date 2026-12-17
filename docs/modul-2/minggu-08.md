@@ -6,11 +6,16 @@
 Tidak ada materi baru minggu ini. Anda mempresentasikan rekomendasi kebijakan beban kerja seolah kepada pemilik usaha: pekerjaan apa yang didahulukan, kapan laporan dan backup berjalan, dan bagaimana stok dijaga. Pemilik usaha tidak peduli istilah; ia peduli angka dan dampaknya. Bab ini merangkai bab 5–7 menjadi satu alur analisis, memberi contoh jawaban yang kuat, dan melatih Anda menilai draf sendiri dengan rubrik AFL-2.
 </div>
 
-<div class="tw" style="--c1:38.9%;--c2:45.6%;--c3:15.6%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg08/sampul.svg" alt="Hari presentasi: staf TI menunjukkan data respons kasir, Dewi langsung bertanya berapa harganya" loading="lazy">
+<figcaption markdown="span">Hari presentasi: staf TI menunjukkan data respons kasir, Dewi langsung bertanya berapa harganya</figcaption>
+</figure>
+
+<div class="tw" style="--c1:39.3%;--c2:45.3%;--c3:15.4%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 8.1–8.5, jalankan simulatornya dan selesaikan 16 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Presentasi AFL-2<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Diskusi kelas: kebijakan beban kerja siapa yang paling meyakinkan, dan mengapa | Mengumpulkan laporan dan video AFL-2 |
+| • Pelajari subbab 8.1–8.5, jalankan simulatornya dan kerjakan 16 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Presentasi AFL-2<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Diskusi kelas: kebijakan beban kerja siapa yang paling meyakinkan, dan mengapa | Mengumpulkan laporan dan video AFL-2 |
 
 </div>
 
@@ -27,29 +32,34 @@ Tidak ada materi baru minggu ini. Anda mempresentasikan rekomendasi kebijakan be
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">8.1</span> Peta konsep Modul 2 <span class="sub-progres"></span></summary>
 
-Modul 2 menjawab satu pertanyaan besar dari pemilik usaha: **"Mengapa kasir lambat dan stok tidak cocok, dan apa yang harus diubah?"** Setiap bab menyumbang satu bagian jawabannya.
+Modul 2 menjawab satu pertanyaan pemilik usaha: **"Mengapa kasir lambat dan stok tidak cocok, dan apa yang harus diubah?"** Setiap bab menyumbang sebagian jawabannya.
 
 | Bab | Konsep | Pertanyaan bisnis | Bukti di laporan | Alat |
 |---|---|---|---|---|
-| 5 | Proses, thread, status, sinyal, layanan | Proses apa yang melayani pelanggan, dan apa yang bekerja di belakang layar? | Bagian 1: peta proses dan thread | `ps -eLf`, `pstree -p`, `top -H`, `systemctl status` |
-| 6 | Metrik, FCFS, SJF, RR, Priority | Aturan antre mana yang membuat pelanggan cepat dilayani, dan berapa harganya? | Bagian 2: tabel hitungan dan Gantt chart | Hitung tangan, simulator ebook, `scheduler.py` OSTEP |
+| 5 | Proses, thread, status, sinyal, layanan | Proses apa yang melayani pelanggan, dan apa yang di belakang layar? | Bagian 1: peta proses dan thread | `ps -eLf`, `pstree -p`, `top -H`, `systemctl status` |
+| 6 | Metrik, FCFS, SJF, RR, Priority | Aturan antre mana yang paling cepat melayani pelanggan, dan berapa harganya? | Bagian 2: tabel hitungan dan Gantt chart | Hitung tangan, simulator, `scheduler.py` |
 | 6 | Nice, EEVDF/CFS | Bagaimana kebijakan itu diterapkan di server? | Bagian 2: tabel `time` dengan dan tanpa `nice` | `nice`, `renice`, `taskset`, `time` |
 | 6–7 | Race condition, critical section, kunci | Kapan stok bisa rusak, dan berapa harga mencegahnya? | Bagian 3: uji race tanpa dan dengan kunci | `kasir.sh`, `kasir-flock.sh`, `flock` |
-| 7 | Deadlock, syarat Coffman, graf | Bisakah transaksi saling menunggu selamanya, dan bagaimana mencegahnya? | Bagian 3: graf sebelum dan sesudah pencegahan | Simulator deadlock, gambar graf |
+| 7 | Deadlock, syarat Coffman, graf | Bisakah transaksi saling menunggu selamanya, dan bagaimana mencegahnya? | Bagian 3: graf sebelum dan sesudah pencegahan | Simulator deadlock |
 | 5–7 | Semua | Apa yang harus diubah, dengan harga apa, dan kapan saran ini tidak berlaku? | Bagian 4: rekomendasi | Semua data di atas |
 
 ### Satu alur, bukan potongan terpisah
 
-Laporan yang baik terasa seperti satu cerita. Peta proses (bab 5) menentukan **job mix**: pekerjaan pelanggan mana dan pekerjaan latar mana yang berebut CPU. Job mix itu dihitung dengan empat algoritme, dicocokkan dengan simulator, lalu diuji di Linux (bab 6). Peta proses juga menunjukkan **data bersama** yang disentuh beberapa pekerjaan; data itu diuji race dan diberi kunci (bab 6–7). Begitu satu transaksi memegang lebih dari satu kunci, risiko deadlock dianalisis (bab 7). Rekomendasi di akhir harus merujuk kembali ke angka-angka itu.
+Laporan yang baik terasa seperti satu cerita. Peta proses menghasilkan dua hal: **job mix** (pekerjaan yang berebut CPU) dan **data bersama** (yang disentuh beberapa pekerjaan). Keduanya diuji di jalur masing-masing, dan rekomendasi di akhir merujuk kembali ke angka-angkanya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/alur-modul2.svg" alt="Dua jalur analisis Modul 2 yang berawal dari peta proses dan bermuara pada rekomendasi." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.1</b> Dua jalur analisis Modul 2 yang berawal dari peta proses dan bermuara pada rekomendasi.</figcaption>
+</figure>
 
 ### Hubungan dengan rubrik
 
-Kriteria pertama (analisis penjadwalan, CPL 3.2, 50%) menilai ketepatan hitungan dan kecocokannya dengan simulator dan Linux. Jenjang A menuntut penjelasan **penyebab** perbedaan antara teori, simulator dan Linux. Kriteria kedua (kajian konkurensi dan kebijakan, CPL 3.3, 50%) menilai apakah masalah dibuktikan dengan uji, solusinya diuji ulang, dan rekomendasinya didukung data dengan trade-off dan dampak. Jenjang A menuntut alternatif dibandingkan dan **batasan** rekomendasi dinyatakan.
+Kriteria pertama (analisis penjadwalan, CPL 3.2, 50%) menilai ketepatan hitungan dan kecocokannya dengan simulator dan Linux. Jenjang A menjelaskan **penyebab** perbedaan teori, simulator dan Linux. Kriteria kedua (kajian konkurensi dan kebijakan, CPL 3.3, 50%) menilai apakah masalah dibuktikan dengan uji, solusi diuji ulang, dan rekomendasi didukung data, trade-off dan dampak. Jenjang A membandingkan alternatif dan menyatakan **batasan** rekomendasi.
 
 <div class="misi" data-id="mg08-1" data-pilihan="1. Peta proses dan thread|2. Analisis penjadwalan|3. Uji race dan analisis deadlock|4. Rekomendasi kebijakan" data-h="526232840" markdown="1">
 
@@ -72,11 +82,11 @@ Kriteria kedua AFL-2 (kajian konkurensi dan kebijakan) terutama menilai ...
 <details class="sub" markdown="1">
 <summary><span class="sub-no">8.2</span> Contoh jawaban kuat: rekomendasi untuk Sinar Jaya <span class="sub-progres"></span></summary>
 
-Contoh ini memakai Sinar Jaya dan job mix simulator, bukan kasus Anda. Tirulah susunannya, bukan angkanya.
+Contoh ini memakai Sinar Jaya dan job mix simulator. Tirulah susunannya, bukan angkanya.
 
 ### Data penjadwalan
 
-Job mix jam 17.00: Kasir-1 (datang 0, durasi 2), Laporan (0, 6), Kasir-2 (1, 2), Backup (2, 4), Kasir-3 (5, 1); prioritas kasir 1, laporan 3, backup 4. Selain empat algoritme, dicoba satu kebijakan jadwal: laporan dan backup tidak dimulai sebelum transaksi kasir pada jam sibuk selesai (di model: laporan datang 6, backup datang 12), dengan FCFS.
+Job mix jam 17.00: Kasir-1 (datang 0, durasi 2), Laporan (0, 6), Kasir-2 (1, 2), Backup (2, 4), Kasir-3 (5, 1); prioritas kasir 1, laporan 3, backup 4. Opsi kelima: FCFS, tetapi laporan dan backup baru dimulai setelah transaksi kasir jam sibuk selesai (di model: laporan datang 6, backup datang 12).
 
 | Opsi | Respons kasir | Harga yang dibayar |
 |---|---|---|
@@ -86,41 +96,45 @@ Job mix jam 17.00: Kasir-1 (datang 0, durasi 2), Laporan (0, 6), Kasir-2 (1, 2),
 | RR quantum 1 | 1,0 | 13 pergantian konteks; laporan baru selesai di 15 |
 | FCFS + laporan dan backup digeser | 0,3 | Laporan selesai di 12, bukan 8; backup selesai di 16, bukan 14 |
 
-Angka di tabel diperiksa dengan simulator. Hitungan tangan FCFS, SJF dan RR quantum 2 ada di lampiran beserta Gantt chart.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/opsi-respons.svg" alt="Respons kasir pada lima opsi. Menggeser laporan dan backup memberi respons terpendek tanpa mengganti algoritme." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.2</b> Respons kasir pada lima opsi. Menggeser laporan dan backup memberi respons terpendek tanpa mengganti algoritme.</figcaption>
+</figure>
+
+Angka di tabel diperiksa dengan simulator; hitungan tangan dan Gantt chart ada di lampiran.
 
 ### Data Linux
 
-Eksperimen di server kelas 4 CPU, tiga percobaan, rata-rata waktu `real` transaksi: sendirian 2,01 s; bersama laporan nice 0 di satu CPU 4,09 s; bersama laporan nice 19 di satu CPU 2,05 s; bersama laporan nice 0 tanpa dipaksa satu CPU 2,02 s.
+Server kelas 4 CPU, rata-rata `real` transaksi dari tiga percobaan: sendirian 2,01 s; dengan laporan nice 0 di satu CPU 4,09 s; dengan laporan nice 19 di satu CPU 2,05 s; dengan laporan nice 0 tanpa `taskset` 2,02 s.
 
-Penjelasan perbedaan: tanpa `taskset`, laporan dan transaksi mendapat CPU masing-masing sehingga nice tidak terlihat. Teori bobot memperkirakan 4,02 s (berbagi 50%) dan 2,04 s (transaksi mendapat 98,6%); hasil ukur sedikit lebih besar karena pergantian konteks dan proses lain di server. Simulator memakai satuan abstrak dan menganggap pergantian gratis, sehingga hanya urutannya yang bisa dibandingkan dengan Linux, bukan angkanya.
+Penjelasan: tanpa `taskset`, laporan dan transaksi mendapat CPU masing-masing sehingga nice tidak terlihat. Teori bobot memperkirakan 4,02 s (berbagi 50%) dan 2,04 s (98,6%); hasil ukur sedikit lebih besar karena pergantian konteks dan proses lain. Simulator memakai satuan abstrak dan pergantian gratis, jadi hanya urutannya yang sebanding dengan Linux.
 
 ### Data konkurensi
 
-Uji race (stok awal 5000, dua kasir × 1000 penjualan, 5 percobaan): rata-rata 408,8 penjualan hilang (20,4%). Dengan `flock`: 0 hilang di kelima percobaan; waktu naik dari 4,20 s menjadi 6,94 s untuk 2000 penjualan (+65,2%, sekitar 1,4 md per penjualan). Simulator deadlock: tanpa aturan urutan, T1 (Stok → Pesanan) dan T2 (Pesanan → Stok) membentuk siklus; dengan aturan Stok → Pesanan, keduanya selesai.
+Uji race (stok awal 5000, dua kasir × 1000 penjualan, 5 percobaan): rata-rata 408,8 penjualan hilang (20,4%). Dengan `flock`: 0 hilang di kelima percobaan; waktu naik dari 4,20 s menjadi 6,94 s untuk 2000 penjualan (+65,2%, sekitar 1,4 md per penjualan). Simulator deadlock: tanpa aturan urutan, T1 (Stok → Pesanan) dan T2 (Pesanan → Stok) membentuk siklus; dengan aturan, keduanya selesai.
 
 ### Rekomendasi
 
 **R1. Jalankan laporan harian dan backup setelah jam sibuk kasir** (timer systemd pukul 21.00, bukan 17.00).
-*Data:* pada model, respons kasir turun dari 5,3 menjadi 0,3 satuan waktu; ini opsi terbaik dari lima yang dibandingkan. *Trade-off:* laporan selesai lebih lambat (di model 4 satuan setelah keadaan sekarang; di toko, pemilik menerima laporan pukul 21.30, bukan 17.30). *Dampak:* pelanggan sore tidak antre lebih lama karena laporan. *Batas:* tidak berlaku pada hari tutup buku, ketika pemilik butuh laporan sebelum toko tutup; untuk hari itu pakai R2.
+*Data:* pada model, respons kasir turun dari 5,3 menjadi 0,3 satuan waktu, terbaik dari lima opsi. *Trade-off:* laporan selesai lebih lambat (di model 4 satuan; di toko, laporan diterima pukul 21.30, bukan 17.30). *Dampak:* pelanggan sore tidak antre lebih lama karena laporan. *Batas:* tidak berlaku pada hari tutup buku, ketika laporan dibutuhkan sebelum toko tutup; pakai R2.
 
 **R2. Bila laporan harus berjalan di jam buka, jalankan dengan `nice -n 19`.**
-*Data:* saat CPU penuh, waktu transaksi turun dari 4,09 s menjadi 2,05 s (hampir sama dengan sendirian, 2,01 s). *Trade-off:* laporan berjalan lebih lambat selama ada transaksi. *Dampak:* kasir hampir tidak merasakan laporan. *Batas:* tidak membantu bila yang lambat adalah disk (backup), dan tidak terlihat bila masih ada CPU yang menganggur.
+*Data:* saat CPU penuh, waktu transaksi turun dari 4,09 s menjadi 2,05 s (sendirian 2,01 s). *Trade-off:* laporan lebih lambat selama ada transaksi. *Dampak:* kasir hampir tidak merasakan laporan. *Batas:* tidak membantu bila yang lambat adalah disk (backup), dan tidak terlihat bila masih ada CPU yang menganggur.
 
 **R3. Semua program yang mengubah stok wajib memakai kunci yang sama** (di database: `UPDATE ... SET stok = stok - 1` dengan syarat stok masih ada; di skrip: `flock` pada `stok.lock`).
-*Data:* tanpa kunci 20,4% penjualan hilang dari catatan stok; dengan kunci 0%. *Trade-off:* sekitar 1,4 md tambahan per penjualan. *Dampak:* selisih stock opname tidak lagi berasal dari sistem, dan toko tidak menjual barang yang sudah habis. *Batas:* `flock` bersifat sukarela; skrip gudang lama yang tidak memakai kunci tetap bisa merusak stok, jadi skrip itu harus diganti.
+*Data:* tanpa kunci 20,4% penjualan hilang dari catatan stok; dengan kunci 0%. *Trade-off:* sekitar 1,4 md tambahan per penjualan. *Dampak:* selisih stock opname tidak lagi berasal dari sistem, dan barang habis tidak terjual. *Batas:* `flock` bersifat sukarela; skrip gudang lama tanpa kunci tetap bisa merusak stok dan harus diganti.
 
 **R4. Tetapkan urutan penguncian Stok → Pesanan → Pembayaran, dan aplikasi mengulang otomatis bila database melaporkan deadlock.**
-*Data:* dengan aturan urutan, siklus tidak terbentuk di simulator. *Trade-off:* pengembang harus mengubah urutan di transaksi pembatalan pesanan. *Dampak:* kasir tidak lagi melihat transaksi gagal di jam sibuk. *Batas:* tidak bisa diterapkan pada modul dari vendor yang kodenya tertutup; untuk modul itu yang tersisa hanyalah deteksi database dan pengulangan.
+*Data:* dengan aturan urutan, siklus tidak terbentuk di simulator. *Trade-off:* transaksi pembatalan pesanan harus diubah. *Dampak:* kasir tidak lagi melihat transaksi gagal di jam sibuk. *Batas:* tidak bisa diterapkan pada modul vendor yang kodenya tertutup; di sana hanya deteksi database dan pengulangan yang tersisa.
 
 ### Mengapa contoh ini kuat
 
-| Ciri | Rekomendasi lemah | Rekomendasi kuat (contoh di atas) |
-|---|---|---|
-| Data | "Kasir jadi lebih cepat" | "Respons kasir 5,3 → 0,3 satuan waktu" |
-| Alternatif | Hanya satu pilihan | Lima opsi dibandingkan dalam satu tabel |
-| Trade-off | Tidak disebut | "Laporan diterima 21.30, bukan 17.30" |
-| Dampak | Istilah teknis | Akibat bagi pelanggan, kasir dan pemilik |
-| Batas | Tidak ada | "Tidak berlaku pada hari tutup buku" |
+Lima opsi dibandingkan dalam satu tabel, bukan hanya satu pilihan. Setiap rekomendasi memuat empat unsur:
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/rekomendasi-anatomi.svg" alt="Empat unsur rekomendasi, dengan contoh lemah dan contoh kuat dari R1." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.3</b> Empat unsur rekomendasi, dengan contoh lemah dan contoh kuat dari R1.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg08-3" data-dec="0" data-h="822911587" markdown="1">
 
@@ -151,24 +165,28 @@ Pada R2, kalimat mana yang merupakan **batasan** rekomendasi (syarat jenjang A k
 <details class="sub" markdown="1">
 <summary><span class="sub-no">8.3</span> Kesalahan yang sering muncul <span class="sub-progres"></span></summary>
 
-Daftar ini disusun dari pola kesalahan yang umum pada laporan analisis penjadwalan dan konkurensi. Periksa draf Anda satu per satu.
+Periksa draf Anda terhadap kesalahan umum berikut.
 
 | Kesalahan | Mengapa salah | Perbaikan |
 |---|---|---|
-| Memakai job mix contoh, bukan job mix kasus | Rubrik jenjang D: "tidak memakai job mix kasus" | Turunkan job mix dari peta proses kasus Anda |
+| Memakai job mix contoh, bukan job mix kasus | Rubrik jenjang D | Turunkan job mix dari peta proses kasus Anda |
 | Hitungan tanpa Gantt chart | Penilai tidak bisa memeriksa langkah Anda | Gantt chart untuk setiap algoritme |
 | Waktu respons disamakan dengan waktu tunggu pada RR | Pada RR keduanya berbeda karena pekerjaan disela | Respons = mulai pertama − datang |
-| Aturan seri (dua pekerjaan datang bersamaan) tidak disebut | Hasil bisa berbeda dengan simulator | Tulis aturan seri yang Anda pakai |
+| Aturan seri tidak disebut | Hasil bisa berbeda dengan simulator | Tulis aturan seri yang Anda pakai |
 | Eksperimen `nice` di server 4 CPU tanpa `taskset`, lalu menyimpulkan "nice tidak berguna" | CPU tidak penuh, jadi tidak ada yang berebut | Paksa ke satu CPU, atau jalankan beban sebanyak jumlah CPU |
 | Hanya satu kali percobaan | Hasil Linux bervariasi | Minimal 3 percobaan dan rata-rata |
 | Membandingkan detik Linux langsung dengan satuan simulator | Satuannya berbeda | Bandingkan urutan dan perbandingan, lalu jelaskan |
-| Uji race tanpa stok awal dan stok seharusnya | Pembaca tidak bisa menghitung penjualan hilang | Tulis stok awal, seharusnya, dan hasil setiap percobaan |
+| Uji race tanpa stok awal dan stok seharusnya | Penjualan hilang tidak bisa dihitung | Tulis stok awal, seharusnya, dan hasil tiap percobaan |
 | Kunci diuji, tetapi waktunya tidak diukur | Trade-off tidak terbukti | Tabel sebelum-sesudah: stok akhir **dan** waktu |
-| Graf deadlock tanpa arah panah | Siklus tidak bisa dibaca | Bedakan panah "dipegang" dan "meminta" |
-| Rekomendasi "pakai SJF" untuk Linux | Linux tidak menyediakan pilihan SJF untuk proses biasa | Terjemahkan menjadi kebijakan yang bisa diterapkan: jadwal, nice, kunci |
-| Angka atau keluaran yang tidak dijalankan sendiri | Dianggap pemalsuan menurut aturan AI | Semua keluaran dari server yang benar-benar Anda pakai |
+| Rekomendasi "pakai SJF" untuk Linux | Linux tidak menyediakan SJF untuk proses biasa | Terjemahkan menjadi jadwal, nice, atau kunci |
+| Keluaran yang tidak dijalankan sendiri | Dianggap pemalsuan | Semua keluaran dari server yang Anda pakai |
 
-Kesalahan yang paling sering menurunkan nilai kriteria kedua adalah rekomendasi tanpa batasan. Biasakan menambah satu kalimat "Saran ini tidak berlaku bila ..." di setiap rekomendasi.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/graf-panah.svg" alt="Kesalahan lain: graf deadlock tanpa arah panah. Bedakan panah &quot;dipegang&quot; dan &quot;meminta&quot; agar siklusnya terbaca." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.4</b> Kesalahan lain: graf deadlock tanpa arah panah. Bedakan panah "dipegang" dan "meminta" agar siklusnya terbaca.</figcaption>
+</figure>
+
+Yang paling sering menurunkan nilai kriteria kedua adalah rekomendasi tanpa batasan. Tambahkan kalimat "Saran ini tidak berlaku bila ..." di setiap rekomendasi.
 
 <div class="misi" data-id="mg08-6" data-pilihan="Kesimpulannya benar; nice memang tidak berguna di server modern|CPU tidak penuh, jadi tidak ada persaingan; ulangi dengan taskset ke satu CPU atau beban sebanyak jumlah CPU|Eksperimen harus memakai nice −20, bukan 19" data-h="3599621467" markdown="1">
 
@@ -199,7 +217,7 @@ Pada tabel RR quantum 2, seorang mahasiswa mengisi kolom respons dengan angka ko
 <details class="sub" markdown="1">
 <summary><span class="sub-no">8.4</span> Latihan terpadu <span class="sub-progres"></span></summary>
 
-Misi berikut mencampur semua topik Modul 2. Kerjakan tanpa membuka bab sebelumnya dulu; buka hanya bila petunjuk muncul.
+Misi berikut mencampur semua topik Modul 2. Coba kerjakan tanpa membuka bab sebelumnya.
 
 Job mix klinik pagi (satuan waktu bebas), aturan seri: urutan tabel.
 
@@ -209,7 +227,12 @@ Job mix klinik pagi (satuan waktu bebas), aturan seri: urutan tabel.
 | Rekap BPJS | 0 | 5 |
 | Daftar-2 | 1 | 1 |
 
-Dengan FCFS: Daftar-1 berjalan 0–1, Rekap 1–6, Daftar-2 6–7.
+FCFS: Daftar-1 0–1, Rekap 1–6, Daftar-2 6–7.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/gantt-klinik.svg" alt="Gantt chart FCFS klinik pagi. Segitiga menandai waktu datang." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.5</b> Gantt chart FCFS klinik pagi. Segitiga menandai waktu datang.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg08-9" data-dec="1" data-h="723391356" markdown="1">
 
@@ -266,13 +289,18 @@ Hotel mengatur: "transaksi yang menunggu kunci lebih dari 5 detik dibatalkan, me
 
 ### Laporan (maks. 6 halaman)
 
-Ikuti susunan dan alokasi halaman di brief AFL-2: peta proses dan thread (0,5 halaman), analisis penjadwalan (2), uji race dan analisis deadlock (1,5), rekomendasi dan dampaknya (1,5), sumber (0,5), ditambah lampiran penggunaan AI dan hasil pendeteksi AI. Bagian 2 adalah yang terpanjang karena memuat tabel hitungan, keluaran simulator dan tabel eksperimen. Gantt chart lengkap dan keluaran perintah yang panjang boleh dipindah ke lampiran, asal bagian utama merujuknya.
+Ikuti susunan dan alokasi halaman di brief AFL-2. Gantt chart lengkap dan keluaran panjang boleh masuk lampiran, asal dirujuk.
 
-Sebelum mengumpulkan, baca kembali catatan umpan balik check-in minggu 7 dan tulis catatan tindak lanjut (maks. 1 halaman): umpan balik apa yang diterima, apa yang Anda ubah, dan di halaman berapa.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg08/laporan-halaman.svg" alt="Alokasi halaman laporan AFL-2. Analisis penjadwalan paling panjang karena memuat hitungan, simulator dan eksperimen." loading="lazy">
+<figcaption markdown="span"><b>Gambar 8.6</b> Alokasi halaman laporan AFL-2. Analisis penjadwalan paling panjang karena memuat hitungan, simulator dan eksperimen.</figcaption>
+</figure>
+
+Sebelum mengumpulkan, tulis catatan tindak lanjut umpan balik check-in minggu 7 (maks. 1 halaman): umpan balik yang diterima, apa yang diubah, dan di halaman berapa.
 
 ### Video (maks. 5 menit)
 
-Video ditujukan kepada pemilik usaha, bukan kepada dosen. Susunan yang efektif:
+Video ditujukan kepada pemilik usaha, bukan dosen. Susunan yang efektif:
 
 | Menit | Isi |
 |---|---|
@@ -281,15 +309,15 @@ Video ditujukan kepada pemilik usaha, bukan kepada dosen. Susunan yang efektif:
 | 3–4,5 | Rekomendasi: dua atau tiga kebijakan dengan trade-off dan dampaknya |
 | 4,5–5 | Batasan: kapan saran ini tidak berlaku |
 
-Pakai suara dan rekaman layar Anda sendiri. Tampilkan angka, bukan paragraf.
+Pakai suara dan rekaman layar sendiri. Tampilkan angka, bukan paragraf.
 
 ### Presentasi di kelas
 
-Siapkan jawaban untuk tiga pertanyaan yang hampir pasti muncul: "Mengapa hitungan Anda berbeda dengan hasil Linux?", "Berapa harga rekomendasi ini bagi pelanggan?", dan "Kapan rekomendasi ini tidak berlaku?". Jika ketiganya bisa Anda jawab dengan angka dari laporan, kedua kriteria sudah tersentuh.
+Siapkan jawaban berangka untuk tiga pertanyaan yang hampir pasti muncul: "Mengapa hitungan Anda berbeda dengan hasil Linux?", "Berapa harga rekomendasi ini bagi pelanggan?", dan "Kapan rekomendasi ini tidak berlaku?".
 
 ### Nilai draf Anda sendiri
 
-Pakai rubrik di bawah untuk menilai draf Anda sendiri atau draf rekan. Untuk setiap kriteria, pilih jenjang dan tulis komentar yang menunjuk bukti di laporan (halaman, tabel, atau angka).
+Nilai draf Anda atau rekan dengan rubrik di bawah: untuk setiap kriteria, pilih jenjang dan tunjuk buktinya di laporan (halaman, tabel, atau angka).
 
 <div class="w" data-widget="rubric" data-task="afl-2" data-src="../../assets/data/rubrik.json"></div>
 

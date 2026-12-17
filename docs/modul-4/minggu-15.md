@@ -6,11 +6,16 @@
 Akuntan tidak bisa membuat laporan bulanan: "No space left on device". Disk penuh oleh log yang tidak pernah dirotasi. Menghapus log menyelesaikannya hari ini, tetapi bulan depan disk penuh lagi. Di minggu yang sama, staf gudang yang sudah keluar ternyata masih bisa masuk ke server. Minggu ini Anda belajar membedakan **memadamkan** dan **mencegah** untuk penyimpanan dan akses, lalu berlatih menghadapi insiden yang tidak Anda ketahui jenisnya.
 </div>
 
-<div class="tw" style="--c1:37.9%;--c2:42.1%;--c3:20.0%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg15/sampul.svg" alt="Satu minggu di Sinar Jaya: akuntan gagal membuat laporan karena disk penuh, dan staf yang sudah keluar masih bisa masuk ke server." loading="lazy">
+<figcaption markdown="span">Satu minggu di Sinar Jaya: akuntan gagal membuat laporan karena disk penuh, dan staf yang sudah keluar masih bisa masuk ke server.</figcaption>
+</figure>
+
+<div class="tw" style="--c1:38.3%;--c2:41.8%;--c3:19.9%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 15.1–15.6, jalankan simulatornya dan selesaikan 19 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 15<br>• Tukar skenario: menangani insiden buatan rekan di VM<br>• Check-in ALP: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada laporan ALP |
+| • Pelajari subbab 15.1–15.6, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 15<br>• Tukar skenario: menangani insiden buatan rekan di VM<br>• Check-in ALP: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada laporan ALP |
 
 </div>
 
@@ -28,14 +33,14 @@ Akuntan tidak bisa membuat laporan bulanan: "No space left on device". Disk penu
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.1</span> Disk penuh: dari df ke berkas penyebab <span class="sub-progres"></span></summary>
 
-Disk yang penuh tidak membuat server lambat sedikit demi sedikit. Ia membuat operasi tulis gagal seketika: kasir tidak bisa menyimpan struk, database berhenti menerima transaksi, laporan gagal dibuat, dan log berhenti mencatat sehingga Anda kehilangan bukti. SO tidak menghapus apa pun sendiri. Selama ada program yang terus menulis tanpa ada yang membersihkan, disk pasti penuh suatu hari.
+Disk yang penuh membuat operasi tulis gagal seketika: kasir tidak bisa menyimpan struk, database menolak transaksi, laporan gagal dibuat, dan log berhenti mencatat sehingga bukti hilang. SO tidak menghapus apa pun sendiri; selama ada program yang terus menulis tanpa ada yang membersihkan, disk pasti penuh suatu hari.
 
-Penyebabnya di usaha kecil hampir selalu salah satu dari empat: log yang tidak dirotasi, backup lokal tanpa retensi, berkas unggahan atau laporan yang menumpuk (misalnya PDF laporan harian bertahun-tahun atau tugas siswa di LMS bimbel), dan berkas sementara yang lupa dihapus. Mengetahui empat tersangka ini mempercepat penelusuran, tetapi tetap buktikan dengan angka sebelum menghapus apa pun.
+Di usaha kecil tersangkanya hampir selalu satu dari empat: log yang tidak dirotasi, backup lokal tanpa retensi, unggahan atau laporan yang menumpuk, dan berkas sementara yang lupa dihapus. Tetap buktikan dengan angka sebelum menghapus apa pun.
 
 ### Langkah 1: sistem berkas mana yang penuh
 
@@ -60,17 +65,10 @@ Partisi `/` penuh. Perhatikan `Avail` 0 walaupun `Used` 37G dari 39G: sisa ruang
 sudo du -xh --max-depth=1 / | sort -h
 ```
 
-```text
-16K     /lost+found
-7.0M    /etc
-180M    /boot
-300M    /home
-1.2G    /opt
-4.1G    /usr
-6.2G    /srv
-25G     /var
-37G     /
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/telusur-du.svg" alt="Keluaran du untuk / sebagai batang. /var jauh paling besar, jadi penelusuran berlanjut di sana." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.1</b> Keluaran `du` untuk `/` sebagai batang. `/var` jauh paling besar, jadi penelusuran berlanjut di sana.</figcaption>
+</figure>
 
 ```bash
 sudo du -xh --max-depth=1 /var | sort -h
@@ -91,7 +89,7 @@ sudo du -xh --max-depth=1 /var | sort -h
 | `--max-depth=1` | Hanya satu tingkat folder di bawahnya |
 | `sort -h` | Urutkan dari kecil ke besar sesuai satuan |
 
-Jalankan dengan `sudo`, karena tanpa hak root beberapa folder tidak bisa dibaca dan totalnya keliru. Di Sinar Jaya, penyebabnya ternyata `/var/backups/toko`: skrip backup lokal menulis satu arsip setiap malam sejak awal November dan tidak pernah menghapus yang lama. Ironisnya, backup yang seharusnya melindungi data justru menghentikan kasir.
+Jalankan dengan `sudo`, karena tanpa hak root beberapa folder tidak terbaca dan totalnya keliru. Di Sinar Jaya, penyebabnya ternyata `/var/backups/toko`: skrip backup lokal menulis satu arsip setiap malam dan tidak pernah menghapus yang lama. Backup yang seharusnya melindungi data justru menghentikan kasir.
 
 Untuk mencari berkas tunggal yang besar di mana pun, pakai `find`:
 
@@ -99,7 +97,7 @@ Untuk mencari berkas tunggal yang besar di mana pun, pakai `find`:
 sudo find / -xdev -type f -size +1G -exec ls -lh {} \;
 ```
 
-Alat interaktif `ncdu` (pasang dengan `sudo apt install ncdu`, jalankan `sudo ncdu -x /`) menampilkan hal yang sama sebagai daftar yang bisa ditelusuri dengan panah, berguna bila foldernya bertingkat-tingkat.
+Alat interaktif `ncdu` (`sudo ncdu -x /`) menampilkan hal yang sama sebagai daftar yang bisa ditelusuri dengan panah.
 
 ### Jebakan: df penuh, du tidak
 
@@ -114,11 +112,16 @@ COMMAND  PID USER   FD   TYPE DEVICE   SIZE/OFF NLINK   NODE NAME
 pos     1312  pos    5w   REG    8,2 7516192768     0 524311 /var/log/app/debug.log (deleted)
 ```
 
-Ruang 7 GB itu baru kembali setelah layanan `pos` di-restart. Karena itu, untuk mengosongkan log yang **sedang ditulis**, lebih aman memotong isinya daripada menghapus berkasnya: `sudo truncate -s 0 /var/log/app/debug.log`. Berkasnya tetap ada, proses tetap menulis ke berkas yang sama, dan ruangnya langsung kembali.
+Ruang 7 GB itu baru kembali setelah layanan `pos` di-restart. Untuk mengosongkan log yang **sedang ditulis**, lebih aman memotong isinya: `sudo truncate -s 0 /var/log/app/debug.log`.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/lsof-deleted.svg" alt="Menghapus nama berkas yang masih dibuka tidak membebaskan ruang; memotong isinya membebaskan ruang tanpa mengganggu proses." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.2</b> Menghapus nama berkas yang masih dibuka tidak membebaskan ruang; memotong isinya membebaskan ruang tanpa mengganggu proses.</figcaption>
+</figure>
 
 ### Sebelum menghapus, tanyakan dulu
 
-Berkas besar belum tentu sampah. Arsip backup, berkas database (`/var/lib/mysql`) atau laporan pajak bisa sangat besar dan sangat penting. Sebelum menghapus, jawab tiga pertanyaan: berkas ini milik layanan apa (`ls -l` menunjukkan pemilik), apakah masih dipakai (`lsof` atau log layanan), dan apakah ada salinannya. Menghapus berkas database untuk "melegakan disk" adalah cara tercepat mengubah insiden ringan menjadi bencana. Bila ragu, pindahkan dulu ke disk lain atau mampatkan dengan `gzip`, lalu laporkan kepada pemilik.
+Berkas besar belum tentu sampah: arsip backup, berkas database (`/var/lib/mysql`) atau laporan pajak bisa sangat penting. Sebelum menghapus, jawab tiga pertanyaan: milik layanan apa (`ls -l`), masih dipakai atau tidak (`lsof`, log layanan), dan adakah salinannya. Bila ragu, pindahkan ke disk lain atau mampatkan dengan `gzip`, lalu laporkan kepada pemilik.
 
 <div class="misi" data-id="mg15-1" data-pilihan="/var/cache|/var/log|/var/lib|/var/backups" data-h="2561179859" markdown="1">
 
@@ -149,36 +152,18 @@ Log debug sebesar 9 GB masih terus ditulis oleh aplikasi kasir. Cara mana yang *
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.2</span> Log dan rotasi: logrotate dan batas journal <span class="sub-progres"></span></summary>
 
-Log adalah bukti, jadi tidak boleh dimatikan. Tetapi log juga tumbuh tanpa batas. Jalan tengahnya adalah **rotasi log** (*log rotation*): log yang sedang dipakai secara berkala diganti berkas baru, yang lama diberi nomor, dimampatkan, dan yang terlalu tua dihapus. Hasilnya, ruang yang dipakai log punya batas atas yang bisa dihitung.
+Log adalah bukti, jadi tidak boleh dimatikan, tetapi ia tumbuh tanpa batas. Jalan tengahnya adalah **rotasi log** (*log rotation*): log yang sedang dipakai berkala diganti berkas baru, yang lama diberi nomor, dimampatkan, dan yang terlalu tua dihapus, sehingga ruangnya punya batas atas.
 
 ### logrotate
 
 Di Ubuntu, rotasi berkas log dikerjakan `logrotate`, yang dijalankan sekali sehari oleh `logrotate.timer`. Aturan umumnya di `/etc/logrotate.conf`, dan setiap aplikasi menaruh aturannya sendiri di `/etc/logrotate.d/`. Contoh untuk log aplikasi kasir Sinar Jaya:
 
-```text
-/var/log/app/*.log {
-    daily
-    maxsize 500M
-    rotate 7
-    compress
-    missingok
-    notifempty
-    copytruncate
-}
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/logrotate-anotasi.svg" alt="Aturan /etc/logrotate.d/app untuk log aplikasi kasir dan arti setiap barisnya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.3</b> Aturan `/etc/logrotate.d/app` untuk log aplikasi kasir dan arti setiap barisnya.</figcaption>
+</figure>
 
-| Baris | Arti |
-|---|---|
-| `/var/log/app/*.log` | Berkas yang diatur: semua `.log` di folder itu |
-| `daily` | Rotasi setiap hari (alternatif: `weekly`, `monthly`) |
-| `maxsize 500M` | Rotasi lebih awal bila berkas melewati 500 MB, saat logrotate dijalankan |
-| `rotate 7` | Simpan 7 berkas lama; yang ke-8 dihapus |
-| `compress` | Mampatkan berkas lama dengan gzip (`debug.log.1.gz`) |
-| `missingok` | Jangan anggap kesalahan bila berkas tidak ada |
-| `notifempty` | Jangan rotasi berkas kosong |
-| `copytruncate` | Salin isi lalu kosongkan berkas asli, agar aplikasi tetap menulis ke berkas yang sama |
-
-`copytruncate` dipakai untuk aplikasi yang tidak bisa diminta membuka ulang berkas lognya. Risikonya kecil: baris yang ditulis tepat di antara penyalinan dan pengosongan bisa hilang. Aplikasi yang mendukung sinyal pembuka ulang (misalnya nginx) memakai `create` dan perintah `postrotate` sebagai gantinya. Karena logrotate bawaan hanya berjalan sekali sehari, `maxsize` baru bermakna bila log tumbuh pelan; untuk log yang bisa membengkak gigabyte dalam beberapa jam, jadwal logrotate dibuat lebih sering.
+`copytruncate` dipakai untuk aplikasi yang tidak bisa diminta membuka ulang berkas lognya; risikonya, baris yang ditulis tepat saat penyalinan bisa hilang. Aplikasi seperti nginx memakai `create` dan `postrotate` sebagai gantinya. Karena logrotate bawaan berjalan sekali sehari, log yang bisa membengkak gigabyte dalam beberapa jam perlu jadwal logrotate yang lebih sering.
 
 ### Di Linux
 
@@ -191,9 +176,12 @@ systemctl list-timers logrotate.timer
 
 Opsi `-d` (*debug*) hanya menampilkan apa yang **akan** dilakukan tanpa mengubah apa pun: pakai untuk menguji aturan baru. Opsi `-f` memaksa rotasi sekarang juga, berguna saat disk sudah penuh.
 
-Begini isi folder log setelah beberapa hari dengan aturan di atas: `debug.log` (hari ini, belum dimampatkan), `debug.log.1.gz` (kemarin), `debug.log.2.gz` (dua hari lalu), dan seterusnya sampai `debug.log.7.gz`. Pada rotasi berikutnya, `debug.log.7.gz` dihapus, setiap nomor naik satu, dan log hari ini menjadi `debug.log.1.gz`. Jumlah berkas tidak pernah bertambah, sehingga ruangnya bisa dihitung di depan.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/rotasi.svg" alt="Isi folder log setelah beberapa hari: debug.log hari ini, lalu debug.log.1.gz sampai debug.log.7.gz. Ruangnya bisa dihitung di depan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.4</b> Isi folder log setelah beberapa hari: `debug.log` hari ini, lalu `debug.log.1.gz` sampai `debug.log.7.gz`. Ruangnya bisa dihitung di depan.</figcaption>
+</figure>
 
-Berapa lama log perlu disimpan adalah keputusan bisnis, bukan teknis. Log transaksi kasir mungkin perlu disimpan cukup lama untuk mencocokkan selisih kas; log akses ke data pasien klinik mungkin perlu disimpan lebih lama untuk audit. Tanyakan kepada pemilik, lalu terjemahkan menjadi angka `rotate`.
+Berapa lama log disimpan adalah keputusan bisnis: log kasir untuk mencocokkan selisih kas, log akses data pasien klinik mungkin lebih lama untuk audit. Tanyakan kepada pemilik, lalu terjemahkan menjadi angka `rotate`.
 
 ### Batas journal
 
@@ -265,20 +253,25 @@ Pemilik kafe ingin journal **tidak pernah** melebihi 500 MB. Cara mana yang tepa
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.3</span> Backup sebagai pencegahan <span class="sub-progres"></span></summary>
 
-Rotasi log mencegah disk penuh. **Backup** mencegah jenis kerugian lain: data hilang karena disk rusak, terhapus tidak sengaja, diserang ransomware, atau server dicuri. Backup adalah salinan data di tempat lain yang bisa dipakai untuk **memulihkan** (*restore*) keadaan sebelumnya. Kata kuncinya memulihkan: backup yang belum pernah diuji pulih belum terbukti berguna.
+**Backup** mencegah kerugian lain: data hilang karena disk rusak, terhapus tidak sengaja, ransomware, atau server dicuri. Backup adalah salinan data di tempat lain untuk **memulihkan** (*restore*) keadaan sebelumnya; backup yang belum pernah diuji pulih belum terbukti berguna.
 
 ### Dua pertanyaan bisnis: RPO dan RTO
 
-| Istilah | Pertanyaan bisnis | Contoh Sinar Jaya |
-|---|---|---|
-| **RPO** (*recovery point objective*) | Paling banyak berapa lama data yang boleh hilang? | Transaksi 1 hari boleh diketik ulang dari struk kertas: RPO 24 jam |
-| **RTO** (*recovery time objective*) | Paling lama berapa lama layanan boleh mati sampai pulih? | Kasir harus pulih dalam 2 jam |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/rpo-rto.svg" alt="RPO (recovery point objective): paling banyak berapa lama data boleh hilang. RTO (recovery time objective): paling lama berapa lama layanan boleh mati. Di Sinar Jaya transaksi sehari bisa diketik ulang dari struk kertas." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.5</b> **RPO** (*recovery point objective*): paling banyak berapa lama data boleh hilang. **RTO** (*recovery time objective*): paling lama berapa lama layanan boleh mati. Di Sinar Jaya transaksi sehari bisa diketik ulang dari struk kertas.</figcaption>
+</figure>
 
 RPO menentukan **seberapa sering** backup dibuat; RTO menentukan **seberapa cepat** pemulihan harus bisa dilakukan. Bila backup dibuat setiap malam pukul 23.00 dan disk rusak pukul 16.00 keesokan harinya, data 17 jam terakhir hilang. Klinik yang menyimpan rekam medis mungkin tidak sanggup kehilangan 17 jam, sehingga butuh backup lebih sering atau replikasi database.
 
 ### Aturan 3-2-1
 
-Pedoman yang banyak dipakai: simpan **3** salinan data (data asli dan 2 backup), di **2** jenis media berbeda, dengan **1** salinan di luar lokasi (*off-site*). Kasus disk penuh di subbab pertama melanggar aturan ini: backup ditaruh di disk yang sama dengan data. Bila disk itu rusak, data dan backup hilang bersamaan.
+Pedoman yang banyak dipakai: **3** salinan data, di **2** jenis media berbeda, dengan **1** salinan di luar lokasi (*off-site*).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/aturan-321.svg" alt="Aturan 3-2-1 dengan perangkat Sinar Jaya. Backup di /var/backups pada subbab pertama melanggarnya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.6</b> Aturan 3-2-1 dengan perangkat Sinar Jaya. Backup di `/var/backups` pada subbab pertama melanggarnya.</figcaption>
+</figure>
 
 | Jenis backup | Isi | Kelebihan | Kekurangan |
 |---|---|---|---|
@@ -295,9 +288,7 @@ Pedoman yang banyak dipakai: simpan **3** salinan data (data asli dan 2 backup),
 | Konfigurasi (`/etc`, berkas unit, aturan logrotate) | Mempercepat membangun ulang server | Program dari paket (`/usr`), bisa dipasang ulang |
 | Daftar paket terpasang | Membangun ulang server yang sama | Log lama yang sudah melewati masa simpan |
 
-Memilih isi backup dengan cermat membuat backup lebih kecil, lebih cepat, dan lebih mudah diuji.
-
-Salinan cermin yang selalu disamakan (misalnya sinkronisasi folder ke cloud) **bukan** backup yang cukup: bila berkas terhapus atau terenkripsi ransomware, salinannya ikut berubah. Backup perlu menyimpan beberapa versi lama.
+Salinan cermin yang selalu disamakan (misalnya sinkronisasi folder ke cloud) **bukan** backup yang cukup: berkas yang terhapus atau terenkripsi ransomware ikut berubah di salinannya.
 
 ### Di Linux
 
@@ -308,7 +299,7 @@ rsync -a /mnt/backup/ backup@nas-gudang:/backup/sinar-jaya/
 sudo find /mnt/backup -name 'toko-*.tar.gz' -mtime +14 -delete
 ```
 
-Baris pertama mengarsipkan data dan konfigurasi ke disk backup yang terpisah (`/mnt/backup`). Baris kedua membuat salinan database yang konsisten. Baris ketiga menyalin ke perangkat lain di lokasi berbeda. Baris keempat menghapus arsip yang lebih tua dari 14 hari: inilah **retensi**, aturan berapa lama backup disimpan, yang tidak ada di skrip Sinar Jaya sehingga disk penuh. Jalankan semuanya terjadwal di luar jam sibuk (minggu lalu Anda melihat akibatnya bila tidak).
+Baris pertama mengarsipkan data dan konfigurasi ke disk backup terpisah, baris kedua membuat salinan database yang konsisten, baris ketiga menyalin ke perangkat di lokasi lain. Baris keempat menghapus arsip yang lebih tua dari 14 hari: inilah **retensi**, yang tidak ada di skrip Sinar Jaya sehingga disk penuh. Jadwalkan semuanya di luar jam sibuk.
 
 Uji pulih secara berkala, ke folder percobaan, bukan ke data asli:
 
@@ -322,7 +313,7 @@ Catat berapa menit pemulihan itu berlangsung: angka itulah bukti apakah RTO bisa
 
 ### Backup juga perlu dipantau
 
-Backup yang dijadwalkan dengan *timer* systemd (seperti `backup-harian.timer` di bab 13) bisa gagal diam-diam: disk backup penuh, NAS mati, kata sandi database berubah. Karena itu periksa hasilnya secara rutin, bukan hanya jadwalnya. `systemctl list-timers` menunjukkan kapan backup terakhir berjalan, `systemctl status backup-harian.service` menunjukkan apakah hasil terakhirnya berhasil, dan `ls -lt /mnt/backup | head` menunjukkan arsip terbaru beserta ukurannya. Arsip yang tiba-tiba jauh lebih kecil dari biasanya patut dicurigai. Baris `Persistent=true` di timer membuat backup yang terlewat karena server mati dijalankan segera setelah server menyala lagi.
+Backup terjadwal (seperti `backup-harian.timer` di bab 13) bisa gagal diam-diam: disk backup penuh, NAS mati, kata sandi database berubah. Periksa hasilnya, bukan hanya jadwalnya: `systemctl list-timers` (kapan terakhir berjalan), `systemctl status backup-harian.service` (berhasil atau tidak) dan `ls -lt /mnt/backup | head` (arsip terbaru dan ukurannya). Arsip yang tiba-tiba jauh lebih kecil patut dicurigai. `Persistent=true` di timer menjalankan backup yang terlewat segera setelah server menyala lagi.
 
 <div class="misi" data-id="mg15-8" data-dec="0" data-h="451618993" markdown="1">
 
@@ -353,15 +344,14 @@ Arsip backup harian Sinar Jaya berukuran 0,4 GB. Dengan retensi 14 hari (14 arsi
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.4</span> Akun pengguna: siklus hidup dari masuk sampai keluar <span class="sub-progres"></span></summary>
 
-Di modul 3 Anda mengatur izin berkas untuk pemilik, grup dan lainnya. Izin itu hanya aman bila **akun** dan **grup** dikelola dengan benar sepanjang masa kerja seseorang. Insiden akses yang paling sering di usaha kecil bukan peretasan canggih, melainkan akun mantan karyawan yang masih aktif, atau karyawan pindah bagian yang masih membawa hak lamanya.
+Izin berkas dari modul 3 hanya aman bila **akun** dan **grup** dikelola dengan benar sepanjang masa kerja seseorang. Insiden akses yang paling sering di usaha kecil bukan peretasan canggih, melainkan akun mantan karyawan yang masih aktif, atau karyawan pindah bagian yang masih membawa hak lamanya.
 
 Siklus hidup akun punya tiga peristiwa: **masuk** (*joiner*), **pindah** (*mover*) dan **keluar** (*leaver*).
 
-| Peristiwa | Yang dilakukan | Perintah |
-|---|---|---|
-| Masuk | Buat akun pribadi, masukkan ke grup sesuai peran | `sudo adduser eko`, `sudo usermod -aG kasir eko` |
-| Pindah | Tambah grup baru, **cabut** grup lama | `sudo usermod -aG gudang eko`, `sudo gpasswd -d eko kasir` |
-| Keluar | Kunci akun, hentikan sesi, alihkan berkas | `sudo usermod -L -e 1 eko`, `sudo pkill -KILL -u eko` |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/siklus-akun.svg" alt="Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar. Perintah untuk keluar dibahas di bawah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.7</b> Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar. Perintah untuk keluar dibahas di bawah.</figcaption>
+</figure>
 
 ### Membuat akun dan grup
 
@@ -377,17 +367,18 @@ uid=1005(eko) gid=1005(eko) groups=1005(eko),1101(kasir)
 kasir:x:1101:ani,eko
 ```
 
-`adduser` di Ubuntu membuat akun, folder rumah dan menanyakan kata sandi secara interaktif. Alternatifnya, `useradd -m -s /bin/bash eko` lalu `passwd eko`. Prinsipnya **satu orang satu akun**: akun bersama seperti "kasir1" membuat log tidak bisa menunjukkan siapa yang melakukan apa.
+`adduser` membuat akun dan folder rumah serta menanyakan kata sandi secara interaktif. Prinsipnya **satu orang satu akun**: akun bersama seperti "kasir1" membuat log tidak bisa menunjukkan siapa yang melakukan apa.
 
 ### Merancang grup dari peran
 
-Grup dirancang dari **peran** dalam usaha, bukan dari orang. Bila suatu hari ada akuntan baru, cukup masukkan ke grup keuangan; tidak perlu mengubah izin satu per satu berkas.
+Grup dirancang dari **peran** dalam usaha, bukan dari orang. Akuntan baru cukup dimasukkan ke grup keuangan; izin berkas tidak perlu diubah satu per satu.
 
-| Kasus | Peran | Grup | Data yang boleh dibuka |
-|---|---|---|---|
-| Toko bangunan | Kasir, staf gudang, akuntan | `kasir`, `gudang`, `keuangan` | Transaksi, stok, laba |
-| Klinik | Perawat, apoteker, administrasi | `medis`, `apotek`, `admin` | Rekam medis, obat, tagihan |
-| Hotel kecil | Resepsionis, keuangan | `resepsionis`, `keuangan` | Data tamu, tagihan |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/peran-grup.svg" alt="Di Sinar Jaya orang dimasukkan ke grup sesuai peran, dan grup itulah yang diberi izin atas data." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.8</b> Di Sinar Jaya orang dimasukkan ke grup sesuai peran, dan grup itulah yang diberi izin atas data.</figcaption>
+</figure>
+
+Pola yang sama berlaku di usaha lain: klinik memakai grup `medis`, `apotek` dan `admin`; hotel kecil `resepsionis` dan `keuangan`.
 
 Satu orang bisa punya beberapa peran (pemilik Sinar Jaya anggota `keuangan`), tetapi setiap tambahan grup sebaiknya punya alasan yang bisa dijelaskan.
 
@@ -449,7 +440,12 @@ Admin menjalankan `sudo usermod -aG keuangan citra` ketika Citra sedang login. K
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.5</span> Insiden akses: diagnosis dan perbaikan <span class="sub-progres"></span></summary>
 
-Insiden akses datang dalam dua arah. **Terlalu terbuka**: orang yang tidak berhak bisa membaca atau mengubah data, misalnya kasir membaca data laba. Ini tidak terasa oleh siapa pun sampai ada yang menyadarinya, sehingga bisa berlangsung berbulan-bulan. **Terlalu tertutup**: orang yang berhak ditolak dengan pesan *Permission denied*, sehingga pekerjaannya terhenti. Keduanya diperiksa dengan alat yang sama.
+Insiden akses datang dalam dua arah, **terlalu terbuka** dan **terlalu tertutup**, dan keduanya diperiksa dengan alat yang sama.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/terbuka-tertutup.svg" alt="Terlalu terbuka: yang tidak berhak bisa membaca, dan tidak ada yang merasa. Terlalu tertutup: yang berhak ditolak, dan pekerjaannya terhenti." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.9</b> Terlalu terbuka: yang tidak berhak bisa membaca, dan tidak ada yang merasa. Terlalu tertutup: yang berhak ditolak, dan pekerjaannya terhenti.</figcaption>
+</figure>
 
 ### Alat diagnosis
 
@@ -481,7 +477,14 @@ Citra anggota grup keuangan dan berkasnya boleh dibaca grup keuangan. Tetapi fol
 
 ### Perbaikan yang mencegah
 
-Perbaikan satu berkas (`chgrp keuangan`, `chmod 640`) menyelesaikan insiden hari ini. Agar berkas **baru** juga benar, atur foldernya. Folder bersama untuk satu bagian diberi grup bagian itu dan izin `2770`: angka `2` di depan adalah bit **setgid**, yang membuat setiap berkas baru di folder itu otomatis ikut grup folder (terlihat sebagai `s` pada `drwxrws---` di atas). Layanan yang menulis berkas data juga sebaiknya memakai `UMask=0027` di berkas unitnya, agar berkas barunya tidak terbaca pengguna lain.
+Perbaikan satu berkas (`chgrp keuangan`, `chmod 640`) menyelesaikan insiden hari ini. Agar berkas **baru** juga benar, folder bersama diberi grup bagiannya dan izin `2770`: angka `2` adalah bit **setgid** (terlihat sebagai `s` pada `drwxrws---` di atas).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/setgid.svg" alt="Bit setgid membuat setiap berkas baru di folder ikut grup folder, bukan grup pribadi pembuatnya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.10</b> Bit setgid membuat setiap berkas baru di folder ikut grup folder, bukan grup pribadi pembuatnya.</figcaption>
+</figure>
+
+Layanan yang menulis berkas data juga sebaiknya memakai `UMask=0027` di berkas unitnya, agar berkas barunya tidak terbaca pengguna lain.
 
 ```bash
 sudo chgrp keuangan /srv/kasus/data/keuangan.csv
@@ -504,9 +507,9 @@ bulan,omzet,hpp,laba_kotor,biaya_operasional,laba_bersih
 2026-09,412500000,301200000,111300000,52800000,58500000
 ```
 
-Dampak insiden akses ditulis dalam bahasa kerahasiaan: data apa, terbuka untuk siapa, sejak kapan (lihat waktu perubahan berkas dengan `ls -l` dan log), dan apakah ada tanda data sudah dibaca atau disalin. Di klinik, data yang terbuka adalah rekam medis pasien; di hotel, salinan KTP tamu. Kebocoran seperti ini bisa berujung pada kewajiban hukum perlindungan data pribadi, sehingga pemilik usaha harus diberi tahu.
+Dampak insiden akses ditulis dalam bahasa kerahasiaan: data apa, terbuka untuk siapa, sejak kapan, dan adakah tanda data sudah dibaca atau disalin. Di klinik datanya rekam medis, di hotel salinan KTP tamu; kebocoran seperti ini bisa berujung pada kewajiban hukum perlindungan data pribadi, jadi pemilik harus diberi tahu.
 
-Untuk mengetahui sejak kapan sebuah berkas terbuka, `stat` menampilkan tiga waktu: *Modify* (isi terakhir diubah), *Change* (pemilik atau izin terakhir diubah) dan *Access* (terakhir dibaca, walaupun di banyak server angka ini hanya diperbarui sesekali). Waktu *Change* yang cocok dengan catatan `sudo` di `/var/log/auth.log` sering menunjukkan siapa yang mengubah izin dan kapan. Tulis temuan seperti ini dengan hati-hati: log menunjukkan akun, bukan orang, dan itulah alasan lain mengapa akun bersama berbahaya.
+Untuk mengetahui sejak kapan berkas terbuka, `stat` menampilkan waktu *Modify* (isi diubah), *Change* (pemilik atau izin diubah) dan *Access* (terakhir dibaca, sering hanya diperbarui sesekali). Waktu *Change* yang cocok dengan catatan `sudo` di `/var/log/auth.log` sering menunjukkan siapa yang mengubah izin. Tulis dengan hati-hati: log menunjukkan akun, bukan orang.
 
 <div class="misi" data-id="mg15-14" data-dec="0" data-h="2158385173" markdown="1">
 
@@ -537,7 +540,7 @@ Setelah memperbaiki izin data keuangan, verifikasi mana yang lengkap?
 <details class="sub" markdown="1">
 <summary><span class="sub-no">15.6</span> Insiden yang belum dikenal: diagnosis sistematis <span class="sub-progres"></span></summary>
 
-Di minggu 16 Anda akan menerima insiden yang jenisnya tidak diberitahukan. Kunci menghadapinya bukan menghafal perintah, melainkan memeriksa **setiap sumber daya** secara berurutan sampai penyebabnya menyempit. Cara berpikir yang membantu: untuk setiap sumber daya, tanyakan tiga hal, yaitu **utilisasi** (seberapa terpakai), **saturasi** (apakah ada antrean) dan **kesalahan** (apakah ada pesan gagal).
+Di minggu 16 Anda menerima insiden yang jenisnya tidak diberitahukan. Kuncinya bukan menghafal perintah, melainkan memeriksa **setiap sumber daya** berurutan sampai penyebabnya menyempit. Untuk setiap sumber daya tanyakan **utilisasi** (seberapa terpakai), **saturasi** (adakah antrean) dan **kesalahan** (adakah pesan gagal).
 
 | Sumber daya | Utilisasi | Saturasi | Kesalahan |
 |---|---|---|---|
@@ -560,7 +563,12 @@ vmstat 1 5
 df -h
 ```
 
-Bila keluhannya tentang data atau izin, tambahkan `ls -l`, `id` dan uji `sudo -u`. Setelah lima menit, bandingkan setiap angka dengan baseline dan tuliskan satu **dugaan** (*hipotesis*): "kasir lambat karena layanan X memakai CPU". Lalu uji dugaan itu dengan data tambahan sebelum bertindak.
+Bila keluhannya tentang data atau izin, tambahkan `ls -l`, `id` dan uji `sudo -u`.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/lima-menit.svg" alt="Dari lima menit pertama ke satu dugaan (hipotesis), misalnya &quot;kasir lambat karena layanan X memakai CPU&quot;, yang diuji dengan data sebelum bertindak." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.11</b> Dari lima menit pertama ke satu **dugaan** (*hipotesis*), misalnya "kasir lambat karena layanan X memakai CPU", yang diuji dengan data sebelum bertindak.</figcaption>
+</figure>
 
 ### Pesan kesalahan adalah petunjuk terkuat
 
@@ -576,13 +584,18 @@ Bila keluhannya tentang data atau izin, tambahkan `ls -l`, `id` dan uji `sudo -u
 
 ### Contoh penalaran
 
-Keluhan di server kafe: "Pesanan online sering gagal sejak siang." Lima menit pertama: load 0,8 pada 4 inti (normal), `free` available 2,1 GB (normal), `wa` 1% (normal), tidak ada layanan `failed`. Semua grafik tampak sehat, jadi dugaan CPU dan memori gugur. `journalctl -p err --since "30 min ago"` menampilkan baris dari layanan pesanan: gagal menulis berkas antrean, *Permission denied*. `ls -l` menunjukkan folder antrean berganti pemilik menjadi `root` sejak pukul 11.52, dan `/var/log/auth.log` mencatat `sudo chown` oleh akun teknisi pada jam yang sama. Akar masalahnya akses, bukan beban. Perbaikannya mengembalikan pemilik folder ke akun layanan, lalu verifikasi dengan pesanan uji dan log yang kembali bersih.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg15/eliminasi.svg" alt="Keluhan di server kafe. Semua angka beban normal, jadi dugaan CPU dan memori gugur; pesan di journal lalu menunjuk arah yang benar." loading="lazy">
+<figcaption markdown="span"><b>Gambar 15.12</b> Keluhan di server kafe. Semua angka beban normal, jadi dugaan CPU dan memori gugur; pesan di journal lalu menunjuk arah yang benar.</figcaption>
+</figure>
+
+Perbaikannya mengembalikan pemilik folder antrean ke akun layanan, lalu verifikasi dengan pesanan uji dan log yang kembali bersih.
 
 Pelajarannya: urutan yang sama untuk semua keluhan mencegah Anda terpaku pada dugaan pertama, dan pesan kesalahan di journal sering lebih cepat menunjuk arah daripada grafik.
 
 ### Disiplin saat menangani
 
-Ubah **satu hal** setiap kali, lalu ukur ulang. Bila Anda mengubah tiga hal sekaligus dan masalah hilang, Anda tidak tahu mana yang menolong dan tidak bisa menjelaskannya dalam laporan. Catat setiap perintah dan jamnya. Batasi waktu: dalam penanganan 45 menit, sisihkan sekitar 10 menit untuk diagnosis, 15 menit untuk tindakan dan verifikasi, sisanya untuk pencegahan dan catatan laporan. Bila sebuah dugaan tidak terbukti setelah diuji, kembali ke tabel sumber daya dan periksa yang belum.
+Ubah **satu hal** setiap kali, lalu ukur ulang; bila tiga hal diubah sekaligus, Anda tidak tahu mana yang menolong. Catat setiap perintah dan jamnya. Batasi waktu: dalam penanganan 45 menit, sisihkan sekitar 10 menit untuk diagnosis, 15 menit untuk tindakan dan verifikasi, sisanya untuk pencegahan dan catatan laporan.
 
 ### Menyiapkan skenario untuk rekan
 

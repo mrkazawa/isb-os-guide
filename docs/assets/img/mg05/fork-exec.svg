@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pembuatan proses: bash milik dewi melakukan fork menjadi salinan, lalu salinan melakukan exec menjadi python3 laporan_harian.py</title>
+  <rect width="760" height="250" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="fe-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <!-- tags -->
+  <rect x="20" y="30" width="70" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="55" y="48" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">induk</text>
+  <rect x="280" y="30" width="70" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="315" y="48" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">anak</text>
+  <rect x="540" y="30" width="70" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="575" y="48" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">anak</text>
+  <!-- boxes -->
+  <rect x="20" y="66" width="200" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="120" y="102" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">bash</text>
+  <text x="120" y="128" font-size="15" fill="#92400e" text-anchor="middle">shell milik dewi</text>
+  <rect x="280" y="66" width="200" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="380" y="102" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">bash</text>
+  <text x="380" y="128" font-size="15" fill="#92400e" text-anchor="middle">salinan, PID baru</text>
+  <rect x="540" y="66" width="200" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="640" y="102" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">python3</text>
+  <text x="640" y="128" font-size="14" fill="#92400e" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">laporan_harian.py</text>
+  <!-- arrows -->
+  <path d="M224 109 H274" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#fe-a)"/>
+  <path d="M484 109 H534" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#fe-a)"/>
+  <text x="250" y="96" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">fork</text>
+  <text x="510" y="96" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">exec</text>
+  <!-- notes -->
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="120" y="184">PID-nya menjadi</text>
+    <text x="120" y="204">PPID anaknya</text>
+    <text x="380" y="184">induk menyalin dirinya;</text>
+    <text x="380" y="204">kini ada dua proses</text>
+    <text x="640" y="184">isi salinan diganti</text>
+    <text x="640" y="204">program lain, PID tetap</text>
+  </g>
+</svg>

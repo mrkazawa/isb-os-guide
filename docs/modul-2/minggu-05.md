@@ -6,11 +6,16 @@
 Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi `ps` menampilkan lebih dari 150 proses. Bagaimana mungkin semuanya "berjalan"? Jawabannya: sebagian besar sedang menunggu. Pukul 17.00 pemilik mengeluh kasir lambat, dan staf TI ingin "mematikan saja proses yang berat". Sebelum mematikan apa pun, Anda harus tahu proses mana yang melayani pelanggan, mana yang bekerja di belakang layar, dan apa akibatnya bila salah satunya dihentikan.
 </div>
 
-<div class="tw" style="--c1:31.1%;--c2:49.1%;--c3:19.8%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg05/sampul.svg" alt="Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server" loading="lazy">
+<figcaption markdown="span">Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server</figcaption>
+</figure>
+
+<div class="tw" style="--c1:31.5%;--c2:48.8%;--c3:19.7%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 5.1–5.6, jalankan simulatornya dan selesaikan 21 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang | Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2 |
+| • Pelajari subbab 5.1–5.6, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang | Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2 |
 
 </div>
 
@@ -28,7 +33,7 @@ Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi `ps` menampilkan lebih
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">5.1</span> Program, proses, dan apa yang dicatat sistem operasi <span class="sub-progres"></span></summary>
@@ -39,17 +44,12 @@ Perbandingan sederhananya: program adalah resep, proses adalah kegiatan memasak 
 
 ### Apa yang dicatat SO untuk setiap proses
 
-Agar bisa mengatur ratusan proses, SO menyimpan catatan untuk setiap proses yang disebut **PCB** (*process control block*). Anda tidak perlu tahu struktur datanya, tetapi isinya menjelaskan banyak hal yang nanti Anda lihat di `ps` dan `top`.
+Agar bisa mengatur ratusan proses, SO menyimpan catatan untuk setiap proses yang disebut **PCB** (*process control block*). Isinya muncul lagi di `ps` dan `top`: PID untuk memantau atau menghentikan proses, PPID untuk tahu siapa yang menjalankannya, pemilik untuk hak akses, memori untuk perencanaan RAM (Modul 3), dan prioritas untuk bagian CPU (bab 6).
 
-| Isi PCB | Contoh | Mengapa penting bagi usaha |
-|---|---|---|
-| PID (nomor proses) | 1312 | Nomor yang dipakai untuk memantau atau menghentikan proses |
-| PPID (nomor induk) | 1 | Menunjukkan siapa yang menjalankan proses itu |
-| Pemilik (user) | `pos`, `mysql`, `dewi` | Menentukan hak akses dan siapa yang bertanggung jawab |
-| Status | Berjalan, Menunggu | Membedakan proses yang sibuk dari yang sedang menunggu |
-| Memori yang dipakai | 88 MB | Dasar perencanaan RAM (Modul 3) |
-| Berkas yang dibuka | `penjualan.db` | Menjelaskan mengapa berkas "sedang dipakai" |
-| Prioritas | nice 0 | Menentukan seberapa besar bagian CPU yang didapat (bab 6) |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/program-proses.svg" alt="Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.1</b> Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB.</figcaption>
+</figure>
 
 ### Proses pada aplikasi bisnis
 
@@ -64,9 +64,14 @@ Aplikasi bisnis jarang terdiri dari satu proses. Sistem kasir berbasis web biasa
 
 ### Satu transaksi, banyak proses
 
-Ikuti satu transaksi kasir ani dari awal sampai akhir. Ani menekan tombol "Bayar" di peramban. Permintaan itu diterima oleh proses `nginx: worker`, yang meneruskannya ke proses aplikasi POS. Proses POS menghitung total dan meminta MariaDB menyimpan transaksi serta mengurangi stok; di dalam `mariadbd`, satu thread khusus melayani koneksi ani. Thread itu menulis ke disk, lalu jawaban kembali melalui jalur yang sama. Satu klik melibatkan minimal tiga proses. Jika salah satunya lambat, misalnya MariaDB sedang berebut CPU dengan laporan, ani merasakan seluruh transaksi lambat. Karena itu analisis kinerja selalu dimulai dengan peta proses: dari mana permintaan masuk, proses mana yang dilewati, dan proses lain mana yang berebut CPU dengan jalur itu.
+Ikuti satu klik "Bayar" dari kasir ani pada gambar berikut. Di dalam `mariadbd`, satu thread khusus melayani koneksi ani.
 
-Klinik pratama punya pola yang sama: aplikasi rekam medis, database pasien, dan proses rekap BPJS bulanan. Hotel kecil punya aplikasi reservasi, database tamu, dan laporan okupansi malam. Saat menganalisis kasus Anda, langkah pertama selalu sama: daftar proses mana yang melayani pelanggan secara langsung dan mana yang bekerja di belakang layar.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/satu-transaksi.svg" alt="Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.2</b> Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur.</figcaption>
+</figure>
+
+Jika salah satu proses di jalur itu lambat, ani merasakan seluruh transaksi lambat. Karena itu analisis kinerja selalu dimulai dengan peta proses: dari mana permintaan masuk, proses mana yang dilewati, dan proses lain mana yang berebut CPU dengan jalur itu. Klinik (rekam medis, database pasien, rekap BPJS) dan hotel (reservasi, database tamu, laporan okupansi) punya pola yang sama.
 
 ### Di Linux
 
@@ -116,7 +121,7 @@ Pada keluaran `ps` di atas, pengguna siapa yang menjalankan proses yang paling b
 <details class="sub" markdown="1">
 <summary><span class="sub-no">5.2</span> Status proses dan pergantian konteks <span class="sub-progres"></span></summary>
 
-Selama hidupnya, proses berpindah antara beberapa **status** (*process state*). Model lima status di bawah ini dipakai di hampir semua buku SO:
+Selama hidupnya, proses berpindah antara beberapa **status** (*process state*). Model lima status ini dipakai di hampir semua buku SO:
 
 | Status | Arti | Contoh di kasir |
 |---|---|---|
@@ -126,18 +131,14 @@ Selama hidupnya, proses berpindah antara beberapa **status** (*process state*). 
 | Menunggu (*Waiting/Blocked*) | Menunggu sesuatu selain CPU | Menunggu printer struk atau jawaban database |
 | Selesai (*Terminated*) | Sudah selesai, tinggal dibereskan | Aplikasi POS ditutup |
 
-Aturan terpenting: **satu CPU hanya menjalankan satu proses pada satu waktu**. Server 4 CPU paling banyak punya 4 proses berstatus Berjalan. Ratusan proses lain berada di Siap atau Menunggu. Itulah jawaban teka-teki di awal bab: sebagian besar dari 150 proses itu sedang Menunggu (menunggu permintaan pelanggan, menunggu disk, menunggu jaringan) dan tidak memakai CPU sama sekali.
+Aturan terpenting: **satu CPU hanya menjalankan satu proses pada satu waktu**. Ratusan proses lain berada di Siap atau Menunggu. Itulah jawaban teka-teki di awal bab: sebagian besar dari 150 proses itu sedang menunggu permintaan, disk atau jaringan, tanpa memakai CPU.
 
 ### Perpindahan antarstatus
 
-| Peristiwa | Dari → Ke | Contoh |
-|---|---|---|
-| Diterima | Baru → Siap | Proses POS selesai disiapkan |
-| *Dispatch* | Siap → Berjalan | Penjadwal memberi CPU ke proses kasir |
-| Interupsi timer | Berjalan → Siap | Jatah waktu habis, gantian dengan proses lain |
-| Minta I/O | Berjalan → Menunggu | Proses mengirim struk ke printer |
-| I/O selesai | Menunggu → Siap | Printer selesai; proses antre CPU lagi |
-| *Exit* | Berjalan → Selesai | Transaksi tersimpan, proses berakhir |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/status-proses.svg" alt="Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.3</b> Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain.</figcaption>
+</figure>
 
 Perhatikan bahwa proses yang I/O-nya selesai **tidak** langsung berjalan. Ia kembali ke Siap dan antre. Siapa yang mendapat CPU berikutnya ditentukan oleh **penjadwal** (*scheduler*), topik bab 6.
 
@@ -154,11 +155,16 @@ Server Sinar Jaya disederhanakan menjadi 1 CPU. Pukul 17.00 laporan harian sedan
 | 12 | Siap → Berjalan | Berjalan → Siap | Jatah laporan habis lagi |
 | 13 | Berjalan → Selesai | Siap → Berjalan | Struk terkirim ke kasir |
 
-Dari 13 milidetik, kasir hanya memakai CPU 2 milidetik. Sisanya habis untuk menunggu disk (4 md) dan antre di Siap (7 md). Waktu antre itulah yang membengkak ketika ada pekerjaan berat yang berebut CPU, dan itulah yang dikendalikan oleh kebijakan penjadwalan di bab 6.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/perjalanan-kasir.svg" alt="Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.4</b> Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre.</figcaption>
+</figure>
 
-Setiap kali CPU berpindah dari satu proses ke proses lain, SO menyimpan keadaan proses lama (isi register, posisi instruksi) ke PCB-nya dan memuat keadaan proses baru. Ini disebut **pergantian konteks** (*context switch*). Satu pergantian hanya butuh beberapa mikrodetik, tetapi terjadi ribuan kali per detik. Waktu itu tidak dipakai untuk pekerjaan pelanggan, sehingga terlalu sering berganti juga ada harganya.
+Dari 13 milidetik, kasir hanya memakai CPU 2 milidetik; sisanya menunggu disk dan antre di Siap. Waktu antre itulah yang membengkak ketika ada pekerjaan berat yang berebut CPU, dan itulah yang dikendalikan penjadwalan di bab 6.
 
-Coba gerakkan proses sendiri. Buat beberapa proses, lalu tekan tombol peristiwa. Tekan juga tombol yang *tidak sah* (misalnya I/O selesai untuk proses yang tidak sedang Menunggu) dan baca penjelasannya.
+Setiap segitiga merah pada gambar adalah **pergantian konteks** (*context switch*): SO menyimpan keadaan proses lama (isi register, posisi instruksi) ke PCB-nya dan memuat keadaan proses baru. Satu pergantian hanya butuh beberapa mikrodetik, tetapi terjadi ribuan kali per detik, sehingga terlalu sering berganti juga ada harganya.
+
+Coba sendiri: buat beberapa proses, lalu tekan tombol peristiwa, termasuk yang *tidak sah* (misalnya I/O selesai untuk proses yang tidak sedang Menunggu), dan baca penjelasannya.
 
 <div class="w" data-widget="procstate"></div>
 
@@ -240,22 +246,27 @@ Setiap proses di Linux dibuat oleh proses lain. Proses pembuat disebut **induk**
 
 ### Cara proses baru dibuat
 
-Di tingkat konsep, Linux membuat proses baru dalam dua langkah:
+Linux membuat proses baru dalam dua langkah: **fork** (induk membuat salinan dirinya) lalu **exec** (anak mengganti isinya dengan program lain). Contoh: dewi mengetik `python3 laporan_harian.py` di terminal.
 
-1. **fork**: induk membuat salinan dirinya. Sekarang ada dua proses yang hampir identik, induk dan anak, dengan PID berbeda.
-2. **exec**: anak mengganti isi dirinya dengan program lain.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.5</b> Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3.</figcaption>
+</figure>
 
-Contoh: dewi mengetik `python3 laporan_harian.py` di terminal. Shell `bash` milik dewi melakukan fork, lalu anaknya melakukan exec menjadi `python3`. Karena itu PPID proses laporan adalah PID `bash` milik dewi. Server web memakai pola yang mirip: proses `nginx: master` membuat beberapa anak `nginx: worker` yang benar-benar melayani permintaan.
+Karena itu PPID proses laporan adalah PID `bash` milik dewi. Server web memakai pola yang mirip: `nginx: master` membuat beberapa anak `nginx: worker` yang benar-benar melayani permintaan.
 
-Mengapa ini penting bagi usaha? Pertama, dengan menelusuri PPID Anda bisa tahu **siapa** yang menjalankan proses berat: dari terminal SSH pengguna tertentu, dari jadwal otomatis (`cron`), atau dari layanan. Kedua, menghentikan induk bisa berdampak pada anak-anaknya. Ketiga, layanan yang dijalankan systemd bisa dihidupkan ulang otomatis bila berhenti, sedangkan program yang dijalankan manual dari terminal tidak.
+Bagi usaha, PPID menunjukkan **siapa** yang menjalankan proses berat: terminal SSH seseorang, jadwal otomatis (`cron`), atau layanan. Menghentikan induk bisa berdampak pada anak-anaknya, dan hanya layanan systemd yang dihidupkan ulang otomatis bila berhenti.
 
 ### Zombie dan yatim
 
-Saat anak selesai, ia tidak langsung hilang. Ia menyisakan catatan kecil berisi kode keluarnya (berhasil atau gagal), menunggu induk membacanya. Selama belum dibaca, anak berstatus **zombie** (`Z`, ditandai `<defunct>`). Zombie tidak memakai CPU dan hampir tidak memakai memori; ia hanya menempati satu baris di tabel proses.
+Saat anak selesai, ia menyisakan kode keluarnya (berhasil atau gagal) dan menunggu induk membacanya. Selama belum dibaca, anak berstatus **zombie** (`Z`, ditandai `<defunct>`). Kebalikannya adalah **proses yatim** (*orphan*): induknya berakhir lebih dulu ketika anak masih berjalan.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.6</b> Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd.</figcaption>
+</figure>
 
 Satu-dua zombie tidak berbahaya. Ribuan zombie menandakan program induk yang buruk (tidak pernah membereskan anaknya) dan lama-lama bisa menghabiskan jatah PID sehingga proses baru gagal dibuat. Zombie **tidak bisa dibunuh**, karena ia memang sudah mati. Yang harus diperbaiki atau dijalankan ulang adalah induknya. Bila induk berhenti, zombie diadopsi oleh systemd yang lalu membereskannya.
-
-Kebalikannya adalah **proses yatim** (*orphan*): induknya berakhir lebih dulu ketika anak masih berjalan. Anak tidak ikut mati; ia diadopsi oleh systemd dan PPID-nya berubah.
 
 ### Di Linux
 
@@ -287,7 +298,7 @@ Nama dalam kurung kurawal, misalnya `{mariadbd}(905)`, adalah thread, bukan pros
 
 ### Contoh: siapa yang menjalankan laporan berat?
 
-Perhatikan bahwa induk `laporan_harian.py` (PID 2280) adalah PID 1, bukan shell milik seseorang. Artinya laporan itu dijalankan oleh systemd, misalnya sebagai layanan atau timer terjadwal, atau dijalankan dari terminal yang sudah ditutup sehingga prosesnya menjadi yatim dan diadopsi PID 1. Untuk memastikan, periksa layanan pemilik proses dengan `systemctl status 2280`; perintah ini menerima PID dan menampilkan unit yang memuat proses itu. Jika ternyata laporan dijalankan manual oleh seseorang, rantai `pstree -p` akan menunjukkan `sshd───bash───python3`. Informasi ini menentukan kebijakan: pekerjaan terjadwal bisa dipindah jamnya, sedangkan pekerjaan manual perlu aturan bagi staf.
+Induk `laporan_harian.py` (PID 2280) adalah PID 1, bukan shell seseorang. Artinya laporan dijalankan systemd (layanan atau timer), atau dari terminal yang sudah ditutup sehingga menjadi yatim. `systemctl status 2280` menampilkan unit yang memuat proses itu. Laporan yang dijalankan manual akan tampil di `pstree -p` sebagai `sshd───bash───python3`. Pekerjaan terjadwal bisa dipindah jamnya; pekerjaan manual perlu aturan bagi staf.
 
 <div class="misi" data-id="mg05-10" data-dec="0" data-h="2998149653" markdown="1">
 
@@ -320,7 +331,12 @@ Staf TI menjalankan `sudo kill -9 2301` untuk membuang zombie tadi. Apa yang ter
 
 Bayangkan database Sinar Jaya harus melayani 3 kasir, 1 staf gudang dan 1 laporan sekaligus. Jika database hanya punya satu jalur kerja, permintaan kasir kedua harus menunggu permintaan pertama selesai, termasuk saat permintaan pertama sedang menunggu disk. Solusinya adalah **thread**: jalur eksekusi di dalam satu proses. Satu proses bisa punya banyak thread yang bekerja bergantian atau, di server multi-CPU, benar-benar bersamaan.
 
-Semua thread dalam satu proses **berbagi** memori dan berkas yang dibuka proses itu. Setiap thread hanya punya miliknya sendiri: posisi instruksi, register, *stack* (catatan pemanggilan fungsi), dan status. Di Linux, setiap thread dijadwalkan kernel secara terpisah, seperti proses kecil. Karena itu Linux menyebut thread sebagai **LWP** (*light-weight process*).
+Semua thread dalam satu proses **berbagi** memori dan berkas yang dibuka proses itu. Setiap thread hanya punya miliknya sendiri: posisi instruksi, register, *stack* (catatan pemanggilan fungsi), dan status. Di Linux, setiap thread dijadwalkan kernel secara terpisah, seperti proses kecil, sehingga disebut **LWP** (*light-weight process*).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/proses-thread.svg" alt="Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.7</b> Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori.</figcaption>
+</figure>
 
 ### Proses atau thread?
 
@@ -332,15 +348,22 @@ Semua thread dalam satu proses **berbagi** memori dan berkas yang dibuka proses 
 | Jika satu rusak (*crash*) | Yang lain tetap hidup | Seluruh proses ikut berhenti |
 | Risiko data bersama | Kecil | Besar: perlu penguncian (bab 7) |
 
-Perangkat lunak bisnis memilih model sesuai kebutuhannya. MariaDB dan MySQL memakai satu proses dengan banyak thread: secara bawaan satu thread untuk setiap koneksi klien, ditambah thread latar untuk menulis data ke disk. Nginx memakai beberapa proses *worker* yang masing-masing melayani banyak koneksi; bila satu worker rusak, master membuat penggantinya dan pelanggan lain tidak terganggu. PHP-FPM menjalankan sekumpulan proses PHP yang siap melayani permintaan. Aplikasi ERP berbasis Java biasanya satu proses JVM dengan puluhan sampai ratusan thread.
+MariaDB secara bawaan membuat satu thread untuk setiap koneksi klien, ditambah thread latar untuk menulis ke disk. Bila satu worker nginx rusak, master membuat penggantinya dan pelanggan lain tidak terganggu. PHP-FPM juga memakai sekumpulan proses; aplikasi ERP berbasis Java biasanya satu proses JVM dengan puluhan sampai ratusan thread.
 
 ### Konkuren dan paralel
 
-Dua istilah ini sering tertukar. **Konkuren** (*concurrent*) berarti beberapa pekerjaan sedang berlangsung dalam rentang waktu yang sama, walaupun bisa jadi bergantian di satu CPU. **Paralel** (*parallel*) berarti benar-benar dikerjakan pada saat yang sama di CPU yang berbeda. MariaDB dengan 9 thread di server 4 CPU menjalankan 9 thread secara konkuren, tetapi paling banyak 4 yang berjalan paralel pada satu saat.
+**Konkuren** (*concurrent*) berarti beberapa pekerjaan berlangsung dalam rentang waktu yang sama, walaupun bergantian di satu CPU. **Paralel** (*parallel*) berarti benar-benar dikerjakan pada saat yang sama di CPU yang berbeda.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/konkuren-paralel.svg" alt="Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.8</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
+</figure>
+
+MariaDB dengan 9 thread di server 4 CPU menjalankan 9 thread secara konkuren, tetapi jumlah yang berjalan paralel pada satu saat dibatasi jumlah CPU.
 
 ### Thread dan batas koneksi
 
-Karena MariaDB secara bawaan membuat satu thread untuk setiap koneksi, jumlah koneksi menentukan jumlah thread, dan setiap thread memakai sedikit memori. MariaDB membatasi jumlah koneksi dengan pengaturan `max_connections` (bawaannya 151). Bagi usaha kecil angka itu jauh di atas kebutuhan 3 kasir. Masalah muncul ketika aplikasi membuka koneksi baru untuk setiap permintaan tanpa menutupnya: thread menumpuk, memori habis, dan kasir mendapat pesan *Too many connections*. Saat memetakan kasus Anda, catat berapa pengguna yang terhubung bersamaan pada jam sibuk; angka itu memperkirakan jumlah thread database.
+Karena satu koneksi berarti satu thread, jumlah koneksi menentukan jumlah thread dan memorinya. MariaDB membatasinya dengan `max_connections` (bawaan 151), jauh di atas kebutuhan 3 kasir. Masalah muncul bila aplikasi membuka koneksi baru untuk setiap permintaan tanpa menutupnya: thread menumpuk dan kasir mendapat pesan *Too many connections*. Catat berapa pengguna terhubung bersamaan pada jam sibuk kasus Anda; angka itu memperkirakan jumlah thread database.
 
 Harga dari berbagi memori adalah risiko. Jika dua thread mengubah data yang sama pada saat yang sama, hasilnya bisa salah: stok berkurang satu padahal terjual dua. Masalah ini disebut *race condition*; Anda akan membuatnya sendiri di bab 6, lalu mencegahnya di bab 7.
 
@@ -404,15 +427,12 @@ $ jobs
 [1]+  Running                 ./laporan.sh &
 ```
 
-`[1]` adalah nomor *job* di shell itu dan `3120` adalah PID-nya. Beberapa kendali yang berguna:
+`[1]` adalah nomor *job* di shell itu dan `3120` adalah PID-nya. `jobs` menampilkan job di shell ini; kendali lainnya ada pada gambar.
 
-| Tindakan | Akibat |
-|---|---|
-| `Ctrl+C` | Menghentikan perintah latar depan (mengirim sinyal INT) |
-| `Ctrl+Z` | Membekukan perintah latar depan (status `T`) |
-| `bg` | Melanjutkan job yang dibekukan di latar belakang |
-| `fg` | Membawa job ke latar depan |
-| `jobs` | Menampilkan job di shell ini |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/job-control.svg" alt="Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.9</b> Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan.</figcaption>
+</figure>
 
 ### Jebakan: menutup terminal
 
@@ -457,9 +477,7 @@ Pekerjaan rutin seperti laporan harian dan backup sebaiknya dijalankan oleh penj
 0 21 * * * /opt/sinarjaya/laporan.sh
 ```
 
-Alternatif modern adalah *timer* systemd, yang mencatat hasil setiap eksekusi di `journalctl` dan bisa dibatasi CPU-nya seperti layanan lain. Keduanya menjawab pertanyaan bisnis yang sama: **kapan** pekerjaan berat dijalankan agar tidak berebut CPU dengan pelanggan. Pertanyaan itu akan Anda hitung secara kuantitatif di bab 6.
-
-Bandingkan dengan kasus lain: di lembaga bimbel, LMS dan database adalah layanan yang harus menyala terus. Unggah tugas massal malam hari ditangani oleh worker layanan web, bukan oleh terminal siapa pun.
+Alternatif modern adalah *timer* systemd, yang mencatat setiap eksekusi di `journalctl` dan bisa dibatasi CPU-nya. Keduanya menjawab pertanyaan bisnis yang sama: **kapan** pekerjaan berat dijalankan agar tidak berebut CPU dengan pelanggan. Bab 6 menghitungnya secara kuantitatif.
 
 <div class="misi" data-id="mg05-16" data-dec="0" data-h="3754612698" markdown="1">
 
@@ -527,9 +545,19 @@ $ kill -TERM 4211
 
 Urutan yang aman untuk menghentikan proses adalah **TERM dulu, tunggu, baru KILL**. TERM memberi kesempatan program menyimpan pekerjaannya. KILL menghentikan seketika: transaksi yang setengah jalan dibatalkan, berkas sementara tertinggal, dan database harus memulihkan diri dari log saat dinyalakan lagi, yang bisa memakan waktu di jam buka toko. `systemctl stop` sudah mengikuti urutan ini: ia mengirim TERM, menunggu (bawaan 90 detik), lalu mengirim KILL bila layanan belum berhenti.
 
-STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi ada risiko: proses yang dibekukan tetap memegang semua sumber dayanya, termasuk memori dan kunci data. Jika laporan sedang memegang kunci tabel stok saat dibekukan, semua kasir yang butuh stok ikut menunggu. Hubungan ini akan Anda lihat lagi di bab 7.
+STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi proses yang dibekukan tetap memegang semua sumber dayanya, termasuk memori dan kunci data. Hubungan ini akan Anda lihat lagi di bab 7.
 
-HUP dipakai banyak layanan untuk membaca ulang konfigurasi. `sudo systemctl reload nginx` mengirim HUP ke master nginx: worker lama menyelesaikan permintaan yang sedang dilayani, worker baru memakai konfigurasi baru, dan pelanggan tidak merasakan gangguan. Bandingkan dengan `restart`, yang memutus semua koneksi sebentar.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/stop-kunci.svg" alt="Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.10</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
+</figure>
+
+HUP dipakai banyak layanan untuk membaca ulang konfigurasi. `sudo systemctl reload nginx` mengirim HUP ke master nginx; `restart` menghentikan lalu menyalakan ulang layanan.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.11</b> Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar.</figcaption>
+</figure>
 
 ### Ringkasan keputusan
 

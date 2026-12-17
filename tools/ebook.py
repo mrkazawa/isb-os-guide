@@ -7,6 +7,8 @@ Source shorthand (only in materi/*.md):
   <misi jawab="systemd|init"> ... </misi>                                  text answer, alternatives with |
   <misi pilihan="A|B|C" jawab="B"> ... </misi>                             multiple choice
   <misi goal="race-lost"> ... </misi>                                       done when a simulator reports the goal
+  [[gambar gantt-fcfs.svg Keterangan gambar]]    numbered figure from docs/assets/img/mgXX/
+  [[ilustrasi sampul.svg Keterangan]]            unnumbered illustration (scene) from the same folder
 Answers are stored only as FNV-1a hashes (same normalisation as docs/assets/js/ebook.js), so they are not
 readable in the page source. This is a speed bump, not security."""
 import html, re
@@ -44,6 +46,7 @@ def code(nim, week):
 ATTR = re.compile(r'(\w+)="([^"]*)"')
 MISI = re.compile(r"<misi((?:\s+\w+=\"[^\"]*\")*)\s*>(.*?)</misi>", re.S)
 SIM = re.compile(r"\[\[sim (\w+)([^\]]*)\]\]")
+FIG = re.compile(r"\[\[(gambar|ilustrasi) ([\w.-]+\.(?:svg|png|jpg|webp))\s*([^\]]*)\]\]")
 
 
 def render(src, prefix, rubric_src):
@@ -81,9 +84,26 @@ def render(src, prefix, rubric_src):
             data += ' data-h="' + ",".join(str(fnv(norm(x))) for x in ans) + '"'
         return f'<div class="misi" {data} markdown="1">\n\n{body.strip()}\n{hint}\n</div>'
 
-    out = SIM.sub(sim, src)
+    nf = [0]
+    week = prefix[2:] if prefix.startswith("mg") else prefix
+
+    def fig(mo):
+        kind, fn, cap = mo.group(1), mo.group(2), mo.group(3).strip()
+        src_ = f"../../assets/img/{prefix}/{fn}"
+        alt = html.escape(re.sub(r"[*_`]", "", cap), quote=True)
+        if kind == "gambar":
+            nf[0] += 1
+            label = f"Gambar {int(week) if week.isdigit() else week}.{nf[0]}"
+            return (f'<figure class="gbr" markdown="1">\n<img src="{src_}" alt="{alt}" loading="lazy">\n'
+                    f'<figcaption markdown="span"><b>{label}</b> {cap}</figcaption>\n</figure>')
+        return (f'<figure class="ilustrasi" markdown="1">\n<img src="{src_}" alt="{alt}" loading="lazy">\n'
+                + (f'<figcaption markdown="span">{cap}</figcaption>\n' if cap else "") + '</figure>')
+
+    out = FIG.sub(fig, src)
+    out = SIM.sub(sim, out)
     out = MISI.sub(misi, out)
-    assert "<misi" not in out and "[[sim" not in out, prefix
+    for left in ("<misi", "[[sim", "[[gambar", "[[ilustrasi"):
+        assert left not in out, (prefix, left, out[out.find(left):out.find(left) + 80])
     return out, n[0]
 
 

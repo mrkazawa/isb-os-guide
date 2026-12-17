@@ -6,11 +6,16 @@
 Hari ini Anda menerima satu insiden baru di VM kasus, tanpa AI dan tanpa petunjuk, selama 45 menit. Setelah itu Anda melapor 5 menit kepada "pemilik usaha" (dosen). Tidak ada materi baru di bab ini. Isinya peta seluruh modul, contoh laporan insiden yang kuat, kesalahan yang sering muncul, latihan terpadu, gladi terakhir dan penilai rubrik ALP.
 </div>
 
-<div class="tw" style="--c1:35.0%;--c2:44.2%;--c3:20.8%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg16/sampul.svg" alt="Hari asesmen: satu insiden baru di VM selama 45 menit tanpa AI, lalu laporan lisan 5 menit kepada dosen sebagai pemilik usaha." loading="lazy">
+<figcaption markdown="span">Hari asesmen: satu insiden baru di VM selama 45 menit tanpa AI, lalu laporan lisan 5 menit kepada dosen sebagai pemilik usaha.</figcaption>
+</figure>
+
+<div class="tw" style="--c1:35.4%;--c2:43.9%;--c3:20.7%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 16.1–16.7, jalankan simulatornya dan selesaikan 15 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Penanganan langsung satu insiden baru pada VM kasus (dinilai, tanpa AI)<br>• Laporan singkat temuan dan dampaknya kepada “pemilik usaha”<br>• Refleksi kelas dan survei akhir | Mengumpulkan laporan penanganan insiden, video dan log belajar |
+| • Pelajari subbab 16.1–16.7, jalankan simulatornya dan kerjakan 15 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Penanganan langsung satu insiden baru pada VM kasus (dinilai, tanpa AI)<br>• Laporan singkat temuan dan dampaknya kepada “pemilik usaha”<br>• Refleksi kelas dan survei akhir | Mengumpulkan laporan penanganan insiden, video dan log belajar |
 
 </div>
 
@@ -28,12 +33,12 @@ Hari ini Anda menerima satu insiden baru di VM kasus, tanpa AI dan tanpa petunju
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.1</span> Peta konsep modul 4 <span class="sub-progres"></span></summary>
 
-Seluruh modul ini menjawab satu pertanyaan: ketika layanan usaha terganggu, mekanisme SO mana yang terlibat dan bagaimana memperbaikinya dengan bukti. Tabel berikut merangkum hubungan yang perlu Anda kuasai.
+Seluruh modul ini menjawab satu pertanyaan: ketika layanan usaha terganggu, mekanisme SO mana yang terlibat dan bagaimana memperbaikinya dengan bukti.
 
 | Keluhan bisnis | Sumber daya | Ukur dengan | Mekanisme SO | Memadamkan | Mencegah | Bab |
 |---|---|---|---|---|---|---|
@@ -46,9 +51,16 @@ Seluruh modul ini menjawab satu pertanyaan: ketika layanan usaha terganggu, meka
 
 ### Sumber daya saling memengaruhi
 
-Peta di atas rapi, tetapi insiden nyata sering menyamar. Memori yang habis membuat `kswapd0` sibuk dan load naik, sehingga tampak seperti masalah CPU; kuncinya ada di `si`/`so`. Disk yang sibuk karena swap membuat `wa` naik, sehingga tampak seperti masalah disk. Disk yang penuh bisa menghentikan layanan dan membuatnya tampak seperti insiden memori atau aplikasi rusak, padahal lognya berkata *No space left on device*. Insiden akses justru tidak terlihat sama sekali di grafik. Karena itu periksa semua sumber daya sebelum memutuskan, dan bedakan gejala yang muncul paling awal dari gejala ikutan.
+Peta di atas rapi, tetapi insiden nyata sering menyamar.
 
-Dua hal menyatukan semua baris. Pertama, **ukur dulu** dan simpan angkanya, karena tanpa data sebelum tidak ada bukti. Kedua, bedakan tindakan yang **memadamkan** dari yang **mencegah**; jenjang A di kriteria penerapan mekanisme SO menuntut pencegahan yang diterapkan dan diuji.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/saling-memengaruhi.svg" alt="Insiden yang menyamar sebagai masalah lain, dan petunjuk yang membedakannya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.1</b> Insiden yang menyamar sebagai masalah lain, dan petunjuk yang membedakannya.</figcaption>
+</figure>
+
+Karena itu periksa semua sumber daya sebelum memutuskan, dan bedakan gejala yang muncul paling awal dari gejala ikutan.
+
+Dua hal menyatukan semua baris: **ukur dulu** dan simpan angkanya, lalu bedakan tindakan yang **memadamkan** dari yang **mencegah**. Jenjang A kriteria penerapan mekanisme SO menuntut pencegahan yang diterapkan dan diuji.
 
 <div class="misi" data-id="mg16-1" data-pilihan="CPU|Memori|Penyimpanan|Akses" data-h="2460605151" markdown="1">
 
@@ -63,7 +75,12 @@ Akuntan distributor melapor: "Rekap piutang tidak bisa disimpan, muncul pesan No
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.2</span> Contoh laporan insiden yang kuat <span class="sub-progres"></span></summary>
 
-Berikut contoh satu bagian laporan ALP (laporan per insiden) yang memenuhi jenjang A, untuk insiden memori di Toko Bangunan Sinar Jaya. Bacalah sebagai contoh bentuk, bukan untuk disalin: laporan Anda harus berisi data dari VM kasus Anda sendiri.
+Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden memori di Sinar Jaya. Bacalah sebagai contoh bentuk: laporan Anda harus berisi data dari VM kasus Anda sendiri.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/laporan-timeline.svg" alt="Urutan waktu insiden dalam contoh laporan. Setiap langkah di bawah punya jam." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.2</b> Urutan waktu insiden dalam contoh laporan. Setiap langkah di bawah punya jam.</figcaption>
+</figure>
 
 > **Insiden 2: Aplikasi kasir mati sendiri (Kamis, 17 Desember 2026)**
 >
@@ -75,11 +92,11 @@ Berikut contoh satu bagian laporan ALP (laporan per insiden) yang memenuhi jenja
 >
 > **4. Prinsip SO.** Saat memori tidak bisa disediakan, kernel mematikan proses dengan skor OOM tertinggi, bukan proses penyebabnya. Batas memori per cgroup layanan (`MemoryMax`) mengurung kebocoran di layanannya sendiri.
 >
-> **5. Tindakan.** 13.26 `sudo systemctl restart sinkron-stok` sebagai pertolongan pertama (memori langsung lega). 13.27 `sudo systemctl set-property sinkron-stok.service MemoryMax=512M` sebagai pencegahan; angka 512M dari puncak normal layanan di baseline (340 MiB) dikali 1,5. Alternatif yang dipertimbangkan: hanya restart (ditolak karena kebocoran kembali dalam hitungan menit) dan menambah swap (ditolak karena hanya menunda dan membuat server makin lambat).
+> **5. Tindakan.** 13.26 `sudo systemctl restart sinkron-stok` sebagai pertolongan pertama. 13.27 `sudo systemctl set-property sinkron-stok.service MemoryMax=512M` sebagai pencegahan; 512M dari puncak normal layanan di baseline (340 MiB) dikali 1,5. Alternatif: hanya restart (ditolak, kebocoran kembali dalam hitungan menit) dan menambah swap (ditolak, hanya menunda dan membuat server makin lambat).
 >
 > **6. Data sesudah (13.40).** `free -m`: available 2.050 MiB, swap terpakai 120 MiB. `vmstat 1 5`: `si`/`so` 0, `wa` 0–1. Kasir berjalan tanpa henti selama 13 menit pengamatan; tidak ada baris OOM baru untuk `pos`. Uji pencegahan: `journalctl -k` mencatat `Memory cgroup out of memory: Killed process ... (sinkron-stok)` pukul 13.38, artinya batasnya bekerja dan yang dihentikan adalah layanan yang bocor, bukan kasir. `systemctl status sinkron-stok` menunjukkan drop-in `50-MemoryMax.conf` dan layanan kembali berjalan.
 >
-> **7. Dampak dan pencegahan.** Aplikasi kasir mati dua kali (12.41 dan 13.15), masing-masing sekitar 20 detik; dua transaksi harus diketik ulang dan antrean sempat memanjang. Sejak 13.27 kasir terlindungi. Risiko yang tersisa: sinkronisasi stok kini di-restart oleh systemd setiap kali menyentuh batas, sehingga data stok di kasir bisa terlambat beberapa detik. Saran untuk pemilik: minta vendor memperbaiki kebocoran dan mencabut `OOMScoreAdjust=-900`; sampai itu terjadi, batas memori dipertahankan dan diperiksa setiap minggu.
+> **7. Dampak dan pencegahan.** Aplikasi kasir mati dua kali (12.41 dan 13.15), masing-masing sekitar 20 detik; dua transaksi diketik ulang dan antrean sempat memanjang. Sejak 13.27 kasir terlindungi. Risiko tersisa: sinkronisasi stok di-restart systemd setiap kali menyentuh batas, sehingga data stok di kasir bisa terlambat beberapa detik. Saran: minta vendor memperbaiki kebocoran dan mencabut `OOMScoreAdjust=-900`; sampai itu terjadi, batas memori dipertahankan dan diperiksa setiap minggu.
 
 ### Mengapa contoh ini kuat
 
@@ -113,20 +130,20 @@ Berdasarkan contoh, berapa **MiB** kenaikan memori available dari data sebelum k
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.3</span> Kesalahan yang sering muncul <span class="sub-progres"></span></summary>
 
-Kesalahan berikut paling sering membuat laporan insiden turun ke jenjang C atau penanganan langsung tidak runtut.
+Kesalahan berikut paling sering membuat laporan turun ke jenjang C atau penanganan tidak runtut.
 
 | Kesalahan | Mengapa salah | Yang benar |
 |---|---|---|
-| Bertindak sebelum mengukur | Tidak ada data sebelum, verifikasi tidak mungkin | Jalankan urutan lima menit pertama dan simpan keluarannya |
-| Data sebelum dan sesudah memakai perintah berbeda | Tidak bisa dibandingkan dengan adil | Pakai perintah yang sama, catat jamnya |
-| Menulis gejala sebagai akar masalah ("RAM penuh") | Tidak menjawab mengapa RAM penuh | Tunjuk proses atau konfigurasi penyebabnya dengan bukti |
+| Bertindak sebelum mengukur | Tanpa data sebelum, verifikasi tidak mungkin | Lima menit pertama, simpan keluarannya |
+| Perintah sebelum dan sesudah berbeda | Tidak bisa dibandingkan dengan adil | Perintah yang sama, catat jamnya |
+| Gejala ditulis sebagai akar masalah ("RAM penuh") | Tidak menjawab mengapa | Tunjuk proses atau konfigurasi penyebab dengan bukti |
 | `kill` atau restart dilaporkan sebagai solusi | Pekerjaan hilang, insiden kembali | Sebut sebagai pertolongan pertama, lalu tambah pencegahan |
-| Pencegahan hanya ditulis sebagai saran | Jenjang A meminta diterapkan dan diuji | Pasang, lalu tunjukkan bukti bahwa pencegahan bekerja |
+| Pencegahan hanya ditulis sebagai saran | Jenjang A meminta diterapkan dan diuji | Pasang, lalu buktikan pencegahan bekerja |
 | Verifikasi akses satu arah saja | Bisa saja yang berhak ikut ditolak | Uji yang tidak berhak (ditolak) dan yang berhak (berhasil) |
-| Paragraf dampak penuh istilah teknis | Pemilik tidak bisa memutuskan apa pun | Tulis waktu, transaksi, pelanggan, data dan keputusan yang diminta |
+| Paragraf dampak penuh istilah teknis | Pemilik tidak bisa memutuskan | Waktu, transaksi, pelanggan, data, keputusan yang diminta |
 | Mengubah beberapa hal sekaligus | Tidak tahu mana yang menolong | Satu perubahan, ukur ulang, baru berikutnya |
-| Keluaran perintah disalin dari AI atau teman | Dianggap pemalsuan data | Hanya keluaran dari perintah yang Anda jalankan sendiri |
-| Log belajar ditulis semalam sebelum pengumpulan | Kriteria strategi belajar mandiri jatuh ke D | Isi setiap kali menangani insiden, sejak minggu 13 |
+| Keluaran disalin dari AI atau teman | Dianggap pemalsuan data | Hanya keluaran perintah yang Anda jalankan sendiri |
+| Log belajar ditulis semalam sebelum pengumpulan | Kriteria strategi belajar mandiri jatuh ke D | Isi setiap kali menangani insiden |
 
 ### Contoh memperbaiki satu paragraf
 
@@ -134,11 +151,14 @@ Paragraf lemah dari sebuah draf laporan insiden disk:
 
 > "Disk penuh. Saya hapus log lalu disk jadi normal. Sebaiknya log dirotasi."
 
-Paragraf itu tidak punya angka, tidak menyebut berkas mana, tidak membuktikan apa pun, dan pencegahannya hanya saran. Versi yang memenuhi jenjang A:
+Versi yang memenuhi jenjang A:
 
 > "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 14 GB karena aplikasi kasir menulis log debug tanpa rotasi. Saya memilih `logrotate -f` dengan aturan harian, 7 salinan dan kompresi, bukan `rm`, karena `rm` tidak mencegah berkas tumbuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: log debug lebih dari 7 hari tidak tersedia lagi."
 
-Perhatikan polanya: angka dengan jam, berkas penyebab, alasan memilih, bukti sesudah dengan perintah yang sama, bukti pencegahan, dan risiko yang tersisa.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/pola-paragraf.svg" alt="Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.3</b> Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg16-4" data-pilihan="Sebelum: top. Sesudah: kasir terasa cepat menurut Ani.|Sebelum: free -m pukul 13.24. Sesudah: free -m pukul 13.40.|Sebelum: tidak diukur. Sesudah: free -m menunjukkan normal." data-h="92999505" markdown="1">
 
@@ -153,7 +173,12 @@ Pasangan bukti mana yang sah sebagai verifikasi sebelum–sesudah?
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.4</span> Latihan terpadu <span class="sub-progres"></span></summary>
 
-Misi-misi berikut mencampur semua topik modul. Kerjakan tanpa membuka bab sebelumnya dulu; bila salah, baru baca petunjuknya dan kembali ke bab yang relevan.
+Misi-misi berikut mencampur semua topik modul.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/latihan-loop.svg" alt="Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, baru baca petunjuk dan kembali ke bab bila salah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.4</b> Cara mengerjakan latihan terpadu: jawab dulu tanpa membuka bab, baru baca petunjuk dan kembali ke bab bila salah.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg16-5" data-dec="1" data-h="2313458520" markdown="1">
 
@@ -216,7 +241,12 @@ Pernyataan lisan mana yang menunjukkan jenjang **A** kriteria inisiatif pada ins
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.5</span> Gladi terakhir <span class="sub-progres"></span></summary>
 
-Gladi ini sama dengan bentuk penanganan langsung: jenis insiden dirahasiakan, tanpa tombol perintah, tanpa petunjuk, 30 menit. Kerjakan seolah-olah ujian: mulai dengan lima menit pertama, simpan data sebelum, ubah satu hal setiap kali, verifikasi dengan perintah yang sama, lalu tulis dampaknya. Ulangi beberapa kali sampai keempat jenis insiden pernah Anda temui; skor di akhir menunjukkan bagian mana yang masih lemah (langkah metode, waktu, pencegahan).
+Gladi ini sama dengan bentuk penanganan langsung: jenis insiden dirahasiakan, tanpa tombol perintah dan petunjuk, 30 menit. Kerjakan seperti ujian: lima menit pertama, simpan data sebelum, ubah satu hal setiap kali, verifikasi dengan perintah yang sama, lalu tulis dampaknya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/gladi-empat.svg" alt="Ulangi gladi sampai keempat jenis insiden pernah Anda temui. Skor di akhir menunjukkan bagian yang masih lemah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.5</b> Ulangi gladi sampai keempat jenis insiden pernah Anda temui. Skor di akhir menunjukkan bagian yang masih lemah.</figcaption>
+</figure>
 
 <div class="w" data-widget="incident" data-scenario="acak" data-mode="gladi"></div>
 
@@ -241,31 +271,28 @@ Laporan lisan 5 menit kepada pemilik usaha sebaiknya berisi ...
 
 ### Sebelum hari asesmen
 
-- VM kasus Anda menyala dan bisa diakses; Anda ingat akun dan kata sandinya.
-- Berkas baseline (`baseline-vmstat.txt`, `baseline-df.txt`, `baseline-free.txt`) dan catatan waktu respons normal ada di VM dan bisa Anda temukan cepat.
-- Anda hafal urutan lima menit pertama dan tabel pesan kesalahan dari bab 15.
-- Anda pernah menangani keempat jenis insiden (CPU, memori, disk, akses) di VM, bukan hanya di simulator.
-- Log belajar sudah berisi entri dari minggu 13, 14 dan 15, dengan tanggal yang sesuai.
+- VM kasus menyala dan bisa diakses dengan akun Anda.
+- Berkas baseline (`baseline-vmstat.txt`, `baseline-df.txt`, `baseline-free.txt`) dan waktu respons normal mudah ditemukan di VM.
+- Anda hafal urutan lima menit pertama dan tabel pesan kesalahan bab 15.
+- Keempat jenis insiden pernah Anda tangani di VM, bukan hanya di simulator.
+- Log belajar berisi entri bertanggal dari minggu 13, 14 dan 15.
 
 ### Selama 45 menit
 
-| Menit | Kegiatan |
-|---|---|
-| 0–2 | Baca keluhan, catat jam dan kata-katanya |
-| 2–12 | Lima menit pertama, bandingkan dengan baseline, tulis satu dugaan dan uji |
-| 12–27 | Tindakan satu per satu, ukur ulang setelah setiap tindakan |
-| 27–37 | Pasang pencegahan dan uji bahwa pencegahan bekerja |
-| 37–45 | Catat dampak dan siapkan poin laporan lisan |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/jadwal-45.svg" alt="Pembagian 45 menit penanganan langsung. Tindakan dan pencegahan mendapat waktu paling banyak, tetapi baru dimulai setelah ada data dan dugaan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.6</b> Pembagian 45 menit penanganan langsung. Tindakan dan pencegahan mendapat waktu paling banyak, tetapi baru dimulai setelah ada data dan dugaan.</figcaption>
+</figure>
 
-Penanganan langsung dilakukan **tanpa AI** (level 1). Yang dinilai adalah kemandirian dan keruntutan Anda, bukan kecepatan mengetik. Bila sebuah dugaan gugur, katakan dan kembali ke tabel sumber daya; itu tanda langkah yang runtut, bukan kegagalan.
+Penanganan langsung dilakukan **tanpa AI** (level 1). Yang dinilai adalah kemandirian dan keruntutan, bukan kecepatan mengetik. Dugaan yang gugur bukan kegagalan: katakan, lalu kembali ke tabel sumber daya.
 
 ### Laporan lisan 5 menit
 
-Susun seperti ringkasan untuk pemilik di bab 13: apa yang terganggu dan sejak kapan; penyebab dalam satu kalimat; apa yang sudah dilakukan dan buktinya (angka sebelum–sesudah); risiko yang tersisa; saran pencegahan atau keputusan yang diminta. Sebutkan juga alternatif yang Anda pertimbangkan dan mengapa tidak dipilih.
+Susun seperti ringkasan untuk pemilik di bab 13: apa yang terganggu dan sejak kapan; penyebab dalam satu kalimat; tindakan dan buktinya (angka sebelum–sesudah); risiko yang tersisa; saran atau keputusan yang diminta. Sebutkan juga alternatif yang Anda pertimbangkan dan mengapa tidak dipilih.
 
 ### Laporan tertulis, video dan log
 
-Laporan PDF 6–8 halaman tanpa lampiran: ringkasan untuk pemilik (setengah halaman), laporan per insiden dengan tujuh langkah (4–5 halaman), pencegahan yang diterapkan beserta hasil ujinya (1 halaman), dan refleksi strategi belajar (setengah sampai satu halaman). Lampiran berisi penggunaan AI (alat, tujuan, prompt utama, bagian yang terpengaruh, cara verifikasi, atau "Tidak memakai AI"), hasil pendeteksi AI (teks AI paling banyak 30%), dan log belajar. Video paling lama 8 menit memperlihatkan satu insiden dari keluhan sampai bukti sesudah, dengan suara dan rekaman layar Anda sendiri.
+Laporan PDF 6–8 halaman tanpa lampiran: ringkasan untuk pemilik (setengah halaman), laporan per insiden dengan tujuh langkah (4–5 halaman), pencegahan yang diterapkan beserta hasil ujinya (1 halaman), dan refleksi strategi belajar (setengah sampai satu halaman). Lampiran berisi penggunaan AI (alat, tujuan, prompt utama, bagian terpengaruh, cara verifikasi, atau "Tidak memakai AI"), hasil pendeteksi AI (teks AI paling banyak 30%), dan log belajar. Video paling lama 8 menit memperlihatkan satu insiden dari keluhan sampai bukti sesudah, dengan suara dan layar Anda sendiri.
 
 <div class="misi" data-id="mg16-14" data-pilihan="Boleh, asalkan dicantumkan di lampiran AI|Tidak boleh: penanganan langsung minggu 16 adalah level 1, tanpa AI|Boleh hanya untuk mencari perintah, bukan untuk menulis" data-h="2200876584" markdown="1">
 
@@ -280,7 +307,12 @@ Selama penanganan langsung minggu 16, bolehkah Anda bertanya kepada AI perintah 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">16.7</span> Nilai laporan ALP Anda <span class="sub-progres"></span></summary>
 
-Pakai penilai di bawah untuk menilai draf laporan dan log belajar Anda sendiri sebelum mengumpulkan. Untuk setiap kriteria, pilih jenjang yang jujur dan tulis bukti dari laporan Anda: halaman, insiden, atau entri log yang membuktikan jenjang itu. Bila buktinya tidak bisa Anda tunjuk, jenjangnya belum tercapai.
+Pakai penilai di bawah untuk menilai draf laporan dan log belajar Anda sendiri sebelum mengumpulkan.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg16/rubrik-bukti.svg" alt="Untuk setiap kriteria, pilih jenjang dengan jujur dan tunjuk buktinya. Bila bukti tidak bisa ditunjuk, jenjangnya belum tercapai." loading="lazy">
+<figcaption markdown="span"><b>Gambar 16.7</b> Untuk setiap kriteria, pilih jenjang dengan jujur dan tunjuk buktinya. Bila bukti tidak bisa ditunjuk, jenjangnya belum tercapai.</figcaption>
+</figure>
 
 <div class="w" data-widget="rubric" data-task="alp" data-src="../../assets/data/rubrik.json"></div>
 
@@ -290,7 +322,7 @@ Isi penilaian diri untuk ALP: setiap kriteria punya jenjang dan komentar bukti (
 
 </div>
 
-Setelah itu tulis tiga kalimat refleksi di log belajar: satu hal tentang SO yang sekarang Anda pahami dan sebelumnya tidak, satu cara belajar yang berhasil, dan satu yang akan Anda ubah di mata kuliah berikutnya.
+Setelah itu tulis tiga kalimat refleksi di log belajar: satu hal tentang SO yang kini Anda pahami, satu cara belajar yang berhasil, dan satu yang akan Anda ubah di mata kuliah berikutnya.
 
 </details>
 

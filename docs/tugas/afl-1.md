@@ -23,7 +23,7 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, kuis). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
 - [Minggu 1 · Di mana sistem operasi dalam bisnis Anda?](../modul-1/minggu-01.md)
 - [Minggu 2 · Bagaimana aplikasi meminta tolong ke SO](../modul-1/minggu-02.md)

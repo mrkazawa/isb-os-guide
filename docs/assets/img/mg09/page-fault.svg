@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Lima langkah penanganan page fault, dan perbedaan page fault ringan dan berat</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="pfA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <!-- cards -->
+  <rect x="20" y="50" width="124" height="124" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="82" y="96" font-size="14" fill="#92400e" text-anchor="middle">Proses</text>
+  <text x="82" y="116" font-size="14" fill="#92400e" text-anchor="middle">mengakses</text>
+  <text x="82" y="136" font-size="14" fill="#92400e" text-anchor="middle">sebuah page</text>
+  <rect x="168" y="50" width="124" height="124" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230" y="96" font-size="14" fill="#1e40af" text-anchor="middle">MMU: page</text>
+  <text x="230" y="116" font-size="14" fill="#1e40af" text-anchor="middle">tidak di RAM,</text>
+  <text x="230" y="136" font-size="14" fill="#1e40af" text-anchor="middle">kendali ke SO</text>
+  <rect x="316" y="50" width="124" height="124" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="378" y="96" font-size="14" fill="#1e40af" text-anchor="middle">SO mencari</text>
+  <text x="378" y="116" font-size="14" fill="#1e40af" text-anchor="middle">frame</text>
+  <text x="378" y="136" font-size="14" fill="#1e40af" text-anchor="middle">kosong</text>
+  <rect x="464" y="50" width="124" height="124" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+  <text x="526" y="88" font-size="14" fill="#9f1239" text-anchor="middle">Muat page</text>
+  <text x="526" y="108" font-size="14" fill="#9f1239" text-anchor="middle">dari disk,</text>
+  <text x="526" y="128" font-size="14" fill="#9f1239" text-anchor="middle">perbarui</text>
+  <text x="526" y="148" font-size="14" fill="#9f1239" text-anchor="middle">page table</text>
+  <rect x="612" y="50" width="124" height="124" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="674" y="96" font-size="14" fill="#92400e" text-anchor="middle">Ulangi</text>
+  <text x="674" y="116" font-size="14" fill="#92400e" text-anchor="middle">instruksi</text>
+  <text x="674" y="136" font-size="14" fill="#92400e" text-anchor="middle">yang gagal</text>
+  <!-- badges -->
+  <circle cx="40" cy="50" r="14" fill="#d97706"/><text x="40" y="55" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <circle cx="188" cy="50" r="14" fill="#2563eb"/><text x="188" y="55" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <circle cx="336" cy="50" r="14" fill="#2563eb"/><text x="336" y="55" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <circle cx="484" cy="50" r="14" fill="#e11d48"/><text x="484" y="55" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <circle cx="632" cy="50" r="14" fill="#d97706"/><text x="632" y="55" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <!-- arrows -->
+  <path d="M145 112 H165" stroke="#64748b" stroke-width="2.5" marker-end="url(#pfA)"/><path d="M293 112 H313" stroke="#64748b" stroke-width="2.5" marker-end="url(#pfA)"/><path d="M441 112 H461" stroke="#64748b" stroke-width="2.5" marker-end="url(#pfA)"/><path d="M589 112 H609" stroke="#64748b" stroke-width="2.5" marker-end="url(#pfA)"/>
+  <text x="526" y="30" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">bagian mahal</text>
+  <text x="380" y="200" font-size="14" fill="#6b7280" text-anchor="middle">Proses tidak tahu apa-apa; ia hanya merasakan satu akses yang sangat lama.</text>
+  <!-- minor vs major -->
+  <rect x="20" y="218" width="350" height="86" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="38" y="245" font-size="16" font-weight="700" fill="#1e40af">Ringan (minor)</text>
+  <text x="38" y="268" font-size="15" fill="#1e40af">page sudah ada di RAM; cukup</text>
+  <text x="38" y="289" font-size="15" fill="#1e40af">ubah page table. Murah.</text>
+  <rect x="390" y="218" width="350" height="86" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="408" y="245" font-size="16" font-weight="700" fill="#9f1239">Berat (major)</text>
+  <text x="408" y="268" font-size="15" fill="#9f1239">page dibaca dari disk: ribuan</text>
+  <text x="408" y="289" font-size="15" fill="#9f1239">kali lebih lambat. Mahal.</text>
+</svg>

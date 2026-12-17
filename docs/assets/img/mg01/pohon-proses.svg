@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua keluarga proses di server kasir: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd</title>
+  <rect width="760" height="360" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="pp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="pp-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="20" y="16" width="720" height="40" rx="10" fill="#2563eb"/>
+  <text x="380" y="42" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Kernel Linux menjalankan dua proses awal</text>
+
+  <!-- user space panel -->
+  <rect x="20" y="70" width="562" height="272" rx="14" fill="#f1f5f9"/>
+  <text x="36" y="326" font-size="14" fill="#6b7280">mode pengguna</text>
+  <path d="M96 58 V 186" stroke="#2563eb" stroke-width="2.5" marker-end="url(#pp-b)"/>
+  <rect x="36" y="190" width="120" height="36" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="96" y="213" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">systemd</text>
+
+  <path d="M156 208 H 190 M190 96 V 304" stroke="#64748b" stroke-width="2" fill="none"/>
+  <path d="M190 96 H 216 M190 140 H 216 M190 184 H 216 M190 228 H 216 M190 272 H 216 M190 304 H 216" stroke="#64748b" stroke-width="2" fill="none"/>
+
+  <rect x="218" y="82" width="110" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="273" y="101" font-size="14" fill="#1f2937" text-anchor="middle">cron</text>
+  <rect x="218" y="126" width="110" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="273" y="145" font-size="14" fill="#92400e" text-anchor="middle">mariadbd</text>
+  <rect x="218" y="170" width="110" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="273" y="189" font-size="14" fill="#92400e" text-anchor="middle">nginx</text>
+  <rect x="218" y="214" width="110" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="273" y="233" font-size="14" fill="#92400e" text-anchor="middle">pos</text>
+  <rect x="218" y="258" width="110" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="273" y="277" font-size="14" fill="#1f2937" text-anchor="middle">sshd</text>
+  <rect x="218" y="292" width="110" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="273" y="311" font-size="14" fill="#1f2937" text-anchor="middle">journald</text>
+
+  <!-- threads of mariadbd -->
+  <path d="M330 140 H 350" stroke="#d97706" stroke-width="2"/>
+  <rect x="352" y="128" width="66" height="24" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="385" y="145" font-size="14" fill="#92400e" text-anchor="middle">thread</text>
+  <rect x="424" y="128" width="66" height="24" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="457" y="145" font-size="14" fill="#92400e" text-anchor="middle">thread</text>
+  <rect x="496" y="128" width="66" height="24" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="529" y="145" font-size="14" fill="#92400e" text-anchor="middle">thread</text>
+
+  <!-- ssh login chain -->
+  <path d="M330 272 H 350" stroke="#64748b" stroke-width="2" marker-end="url(#pp-s)"/>
+  <rect x="354" y="258" width="62" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="385" y="277" font-size="14" fill="#1f2937" text-anchor="middle">sshd</text>
+  <path d="M418 272 H 432" stroke="#64748b" stroke-width="2" marker-end="url(#pp-s)"/>
+  <rect x="436" y="258" width="56" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="464" y="277" font-size="14" fill="#1f2937" text-anchor="middle">bash</text>
+  <path d="M494 272 H 506" stroke="#64748b" stroke-width="2" marker-end="url(#pp-s)"/>
+  <rect x="510" y="258" width="64" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="542" y="277" font-size="14" fill="#1f2937" text-anchor="middle">pstree</text>
+  <text x="464" y="310" font-size="14" fill="#6b7280" text-anchor="middle">sesi login Anda</text>
+
+  <!-- kernel threads panel -->
+  <rect x="594" y="70" width="146" height="272" rx="14" fill="#dbeafe"/>
+  <text x="667" y="326" font-size="14" fill="#1e40af" text-anchor="middle">di dalam kernel</text>
+  <path d="M667 58 V 86" stroke="#2563eb" stroke-width="2.5" marker-end="url(#pp-b)"/>
+  <rect x="606" y="90" width="122" height="34" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="667" y="112" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">[kthreadd]</text>
+  <path d="M620 126 V 216 M620 166 H 632 M620 216 H 632" stroke="#2563eb" stroke-width="2" fill="none"/>
+  <rect x="632" y="152" width="102" height="28" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="683" y="171" font-size="14" fill="#1e40af" text-anchor="middle">[ksoftirqd]</text>
+  <rect x="632" y="202" width="102" height="28" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="683" y="221" font-size="14" fill="#1e40af" text-anchor="middle">[ ... ]</text>
+</svg>

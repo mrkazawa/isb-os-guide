@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pagi hari di Toko Bangunan Sinar Jaya: pembeli antre di depan kasir yang lambat, sementara penjaga server mengukur kondisi server sebelum bertindak</title>
+  <rect width="760" height="300" rx="18" fill="#f5f7fa"/>
+  <!-- wall clock 10.18 -->
+  <g transform="translate(300 60)">
+    <circle r="24" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+    <path d="M0 0 L-8.5 -6.9 M0 0 L16 5.3" stroke="#1f2937" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle r="3" fill="#1f2937"/>
+  </g>
+  <text x="300" y="104" font-size="15" fill="#475569" text-anchor="middle">10.18</text>
+  <!-- queue of customers -->
+  <g transform="translate(60 150)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="96" rx="22" fill="#475569"/>
+  </g>
+  <g transform="translate(118 150)">
+    <circle r="20" fill="#f2c7a5"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="96" rx="22" fill="#64748b"/>
+  </g>
+  <g transform="translate(176 150)">
+    <circle r="20" fill="#c98b5e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="96" rx="22" fill="#f59e0b"/>
+  </g>
+  <!-- customer bubble -->
+  <rect x="104" y="50" width="132" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M168 91 L178 91 L178 116z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="169" y="88" width="8" height="5" fill="#ffffff"/>
+  <text x="170" y="77" font-size="15" fill="#1f2937" text-anchor="middle">Kok lama?</text>
+  <!-- counter -->
+  <rect x="222" y="196" width="190" height="74" rx="10" fill="#cbd5e1"/>
+  <rect x="222" y="196" width="190" height="14" rx="6" fill="#64748b"/>
+  <!-- POS monitor with hourglass -->
+  <rect x="272" y="134" width="88" height="58" rx="8" fill="#1f2937"/>
+  <rect x="279" y="141" width="74" height="44" rx="4" fill="#dbeafe"/>
+  <path d="M306 148 h20 l-10 15 l10 15 h-20 l10 -15z" fill="#d97706"/>
+  <rect x="310" y="192" width="12" height="6" fill="#1f2937"/>
+  <!-- cashier Ani -->
+  <g transform="translate(452 150)">
+    <circle r="20" fill="#f2c7a5"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="96" rx="22" fill="#2563eb"/>
+    <text y="78" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  </g>
+  <rect x="376" y="30" width="142" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M440 71 L452 71 L450 100z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="441" y="68" width="10" height="5" fill="#ffffff"/>
+  <text x="447" y="57" font-size="15" fill="#1f2937" text-anchor="middle">Kasir lambat!</text>
+  <!-- network line -->
+  <path d="M360 152 C 420 110, 500 112, 556 128" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <!-- server room -->
+  <rect x="540" y="28" width="196" height="242" rx="14" fill="#e8edf4"/>
+  <text x="638" y="54" font-size="15" fill="#6b7280" text-anchor="middle">ruang server</text>
+  <rect x="556" y="76" width="76" height="170" rx="10" fill="#334155"/>
+  <rect x="566" y="88" width="56" height="28" rx="5" fill="#475569"/>
+  <rect x="566" y="124" width="56" height="28" rx="5" fill="#475569"/>
+  <rect x="566" y="160" width="56" height="28" rx="5" fill="#475569"/>
+  <circle cx="577" cy="102" r="4" fill="#fbbf24"/><circle cx="589" cy="102" r="4" fill="#fbbf24"/>
+  <circle cx="577" cy="138" r="4" fill="#fbbf24"/><circle cx="577" cy="174" r="4" fill="#e11d48"/>
+  <rect x="598" y="98" width="18" height="8" rx="2" fill="#64748b"/><rect x="598" y="134" width="18" height="8" rx="2" fill="#64748b"/><rect x="598" y="170" width="18" height="8" rx="2" fill="#64748b"/>
+  <text x="594" y="230" font-size="14" fill="#e2e8f0" text-anchor="middle">Ubuntu</text>
+  <!-- analyst -->
+  <text x="690" y="112" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">ukur dulu</text>
+  <g transform="translate(690 150)">
+    <circle r="20" fill="#c98b5e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="96" rx="22" fill="#7c3aed"/>
+    <text x="6" y="96" font-size="14" fill="#ffffff" text-anchor="middle">Anda</text>
+  </g>
+  <rect x="640" y="186" width="38" height="48" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="647" y="216" width="6" height="12" fill="#2563eb"/>
+  <rect x="656" y="208" width="6" height="20" fill="#2563eb"/>
+  <rect x="665" y="198" width="6" height="30" fill="#e11d48"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Kasir baru Sinar Jaya membuka folder bersama dan ternyata bisa membuka gaji.csv; pemilik bertanya siapa lagi yang bisa membuka apa</title>
+  <rect width="760" height="310" rx="18" fill="#f5f7fa"/>
+  <!-- desk and monitor -->
+  <rect x="20" y="246" width="320" height="44" rx="8" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="150" y="224" width="24" height="24" fill="#1f2937"/>
+  <rect x="30" y="56" width="264" height="172" rx="12" fill="#1f2937"/>
+  <rect x="42" y="68" width="240" height="148" rx="6" fill="#f1f5f9"/>
+  <rect x="42" y="68" width="240" height="28" rx="6" fill="#dbeafe"/>
+  <text x="54" y="88" font-size="14" fill="#1e40af">/srv/kasus/data</text>
+  <rect x="54" y="104" width="16" height="20" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="120" font-size="14" fill="#1f2937">penjualan.csv</text>
+  <rect x="54" y="134" width="16" height="20" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="150" font-size="14" fill="#1f2937">stok.csv</text>
+  <rect x="48" y="162" width="228" height="34" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <rect x="54" y="169" width="16" height="20" rx="3" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="80" y="185" font-size="14" font-weight="700" fill="#9f1239">gaji.csv</text>
+  <!-- open padlock -->
+  <path d="M236 176 v-8 a9 9 0 0 1 18 0" fill="none" stroke="#e11d48" stroke-width="3"/>
+  <rect x="222" y="176" width="22" height="16" rx="3" fill="#e11d48"/>
+  <!-- cashier -->
+  <circle cx="372" cy="172" r="20" fill="#f2c7a5"/>
+  <path d="M352 170 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="338" y="196" width="68" height="94" rx="22" fill="#2563eb"/>
+  <text x="372" y="244" font-size="14" fill="#ffffff" text-anchor="middle">Kasir</text>
+  <text x="372" y="262" font-size="14" fill="#ffffff" text-anchor="middle">baru</text>
+  <!-- owner -->
+  <circle cx="570" cy="172" r="20" fill="#e0ac7e"/>
+  <path d="M550 170 a20 20 0 0 1 40 0 v14 h-6 v-16 a14 10 0 0 0 -28 0 v16 h-6z" fill="#3b2f2f"/>
+  <rect x="542" y="196" width="56" height="94" rx="22" fill="#d97706"/>
+  <text x="570" y="248" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  <!-- server -->
+  <rect x="650" y="150" width="76" height="140" rx="10" fill="#334155"/>
+  <rect x="661" y="164" width="54" height="24" rx="5" fill="#475569"/><rect x="661" y="196" width="54" height="24" rx="5" fill="#475569"/><rect x="661" y="228" width="54" height="24" rx="5" fill="#475569"/>
+  <circle cx="672" cy="176" r="4" fill="#38bdf8"/><circle cx="672" cy="208" r="4" fill="#38bdf8"/><circle cx="672" cy="240" r="4" fill="#38bdf8"/>
+  <!-- bubbles -->
+  <rect x="296" y="84" width="180" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="386" y="109" font-size="15" fill="#1f2937" text-anchor="middle">Lho, kok bisa?</text>
+  <path d="M370 124 l2 22 l14 -22z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="371" y="121" width="14" height="5" fill="#ffffff"/>
+  <rect x="484" y="92" width="256" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="612" y="117" font-size="15" fill="#1f2937" text-anchor="middle">"Siapa lagi bisa buka apa?"</text>
+  <path d="M556 132 l8 16 l8 -16z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="557" y="129" width="14" height="5" fill="#ffffff"/>
+</svg>

@@ -1,5 +1,5 @@
 /* Tables: column widths come from their content (set per table by gen_site.py) */
-.md-typeset table:not([class]) { font-size: .68rem; }
+.md-typeset table:not([class]) { font-size: .72rem; }
 .md-typeset table:not([class]) td { vertical-align: top; }
 .md-typeset .md-typeset__table { width: 100%; }
 .md-typeset .md-typeset__table table { display: table; width: 100%; }
@@ -96,13 +96,13 @@
 [data-md-color-scheme="slate"] .md-typeset .lbl.band.B { background: rgba(10,172,35,.22); color: #a6e6b0; }
 
 /* legend */
-.md-typeset .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .45rem 1.4rem; font-size: .72rem; margin: .8em 0 1.2em; }
+.md-typeset .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .45rem 1.4rem; font-size: .76rem; margin: .8em 0 1.2em; }
 .md-typeset .legend > div { display: flex; gap: .6rem; align-items: baseline; }
 .md-typeset .legend > div > span:first-child { flex: 0 0 auto; }
 
 /* ------------------------------------------------------------------ diagrams */
 .md-typeset .viz-fig { margin: 1em 0 1.6em; max-width: 100%; display: block; }
-.md-typeset .viz-fig figcaption { font-size: .68rem; color: var(--md-default-fg-color--light); max-width: none; margin-top: .3em; text-align: left; font-style: normal; }
+.md-typeset .viz-fig figcaption { font-size: .72rem; color: var(--md-default-fg-color--light); max-width: none; margin-top: .3em; text-align: left; font-style: normal; }
 svg.viz { width: 100%; height: auto; font-family: var(--md-text-font-family, sans-serif); }
 svg.viz .tl { font-size: 14px; font-weight: 600; fill: var(--viz-text); paint-order: stroke; stroke: var(--md-default-bg-color); stroke-width: 3px; stroke-linejoin: round; }
 svg.viz .ts { font-size: 12px; fill: var(--viz-text2); paint-order: stroke; stroke: var(--md-default-bg-color); stroke-width: 3px; stroke-linejoin: round; }

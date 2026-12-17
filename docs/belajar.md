@@ -2,9 +2,9 @@
 
 Kelas ini memakai pola *flipped*: teori dipelajari sendiri dari ebook sebelum kelas, dan waktu di kelas dipakai untuk praktik di server, diskusi kasus dan umpan balik. Semua pertemuan luring.
 
-- **Sebelum kelas (± 180 menit).** Buka bab minggu itu. Setiap bab terdiri atas beberapa subbab yang bisa dibuka satu per satu: teori, contoh dari usaha, keluaran perintah Linux, simulator yang Anda gerakkan sendiri, dan misi.
-- **Misi dicek otomatis.** Misi terbuka berurutan. Jawaban salah membuka petunjuk. Kemajuan tersimpan di browser ini; jika berganti perangkat, misi harus diulang.
-- **Kode selesai.** Setelah semua misi satu bab selesai, tulis NIM Anda untuk mendapat kode dan masukkan di e-Learn **sebelum kelas dimulai**. Dosen mencatat kode setiap minggu sebagai bukti keterlibatan.
+- **Sebelum kelas (± 180 menit).** Buka bab minggu itu. Setiap bab terdiri atas beberapa subbab yang bisa dibuka satu per satu: teori, contoh dari usaha, keluaran perintah Linux, gambar, simulator yang Anda gerakkan sendiri, dan misi.
+- **Kuis dicek otomatis.** Kuis muncul sebagai jendela kecil (popup), satu soal setiap kali. Kuis terbuka berurutan dan jawaban salah memunculkan petunjuk. Kemajuan tersimpan di browser ini; jika berganti perangkat, kuis harus diulang.
+- **Kode selesai.** Setelah semua kuis satu bab selesai, tulis NIM Anda untuk mendapat kode dan masukkan di e-Learn **sebelum kelas dimulai**. Dosen mencatat kode setiap minggu sebagai bukti keterlibatan.
 - **Di kelas (150 menit).** Kuis pembuka singkat, lalu langsung aktivitas. Mahasiswa yang belum belajar di rumah akan tertinggal di aktivitas.
 - **Tidak ada tugas mingguan.** Angka, tangkapan layar dan catatan dari aktivitas kelas langsung dipakai di satu tugas per modul (minggu 4, 8, 12 dan 16).
 

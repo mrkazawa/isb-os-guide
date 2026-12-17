@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Isi berkas unit pos.service dengan keterangan setiap baris</title>
+  <rect width="760" height="384" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="368" height="352" rx="12" fill="#1f2937"/>
+  <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="30" y="64" fill="#38bdf8">[Unit]</text>
+    <text x="30" y="88">Description=Aplikasi kasir (POS)</text>
+    <text x="30" y="112">After=network.target mariadb.service</text>
+    <text x="30" y="136">Wants=mariadb.service</text>
+    <text x="30" y="184" fill="#38bdf8">[Service]</text>
+    <text x="30" y="208">User=pos</text>
+    <text x="30" y="232">ExecStart=/opt/pos/bin/pos --port 8080</text>
+    <text x="30" y="256">Restart=on-failure</text>
+    <text x="30" y="280">RestartSec=20</text>
+    <text x="30" y="328" fill="#38bdf8">[Install]</text>
+    <text x="30" y="352">WantedBy=multi-user.target</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <path d="M366 100 H376 V140 H366 M376 120 H396"/>
+    <path d="M110 203 H 396"/>
+    <path d="M372 227 H 396"/>
+    <path d="M190 251 H 396"/>
+    <path d="M148 275 H 396"/>
+    <path d="M254 347 H 396"/>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="406" y="112"><tspan font-weight="700">After, Wants</tspan>: nyala setelah</text>
+    <text x="406" y="132">database, dan ikut menariknya</text>
+    <text x="406" y="208"><tspan font-weight="700">User</tspan>: akun bukan root</text>
+    <text x="406" y="232"><tspan font-weight="700">ExecStart</tspan>: perintah yang dijalankan</text>
+    <text x="406" y="256" fill="#9f1239"><tspan font-weight="700">Restart</tspan>: nyalakan ulang bila gagal</text>
+    <text x="406" y="280"><tspan font-weight="700">RestartSec</tspan>: tunggu 20 detik dulu</text>
+    <text x="406" y="352"><tspan font-weight="700">WantedBy</tspan>: ikut menyala saat boot</text>
+    <text x="406" y="372" font-size="14" fill="#6b7280">bila layanan di-enable</text>
+  </g>
+</svg>

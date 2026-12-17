@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Izin berkas baru: umask 022 mencabut bit dari 666 dan 777; setgid membuat berkas baru di folder bersama mewarisi grup folder</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <defs><marker id="bb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <!-- umask panel -->
+  <rect x="20" y="20" width="350" height="282" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="50" font-size="17" font-weight="700" fill="#1f2937">umask: bit yang dicabut</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="18" text-anchor="middle">
+    <text x="100" y="98" fill="#6b7280">berkas</text><text x="270" y="98" fill="#6b7280">direktori</text>
+    <text x="100" y="134" fill="#1f2937">666</text><text x="270" y="134" fill="#1f2937">777</text>
+    <text x="100" y="166" fill="#9f1239">− 022</text><text x="270" y="166" fill="#9f1239">− 022</text>
+  </g>
+  <path d="M60 180 H140 M230 180 H310" stroke="#475569" stroke-width="2"/>
+  <rect x="55" y="190" width="90" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="225" y="190" width="90" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="20" font-weight="700" fill="#1e40af" text-anchor="middle">
+    <text x="100" y="217">644</text><text x="270" y="217">755</text>
+  </g>
+  <text x="40" y="264" font-size="14" fill="#475569">Lainnya tetap bisa membaca berkas baru.</text>
+  <text x="40" y="284" font-size="14" fill="#475569">Cek umask Anda dengan perintah umask.</text>
+  <!-- setgid panel -->
+  <rect x="390" y="20" width="350" height="282" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="410" y="50" font-size="17" font-weight="700" fill="#1f2937">setgid pada folder bersama</text>
+  <path d="M410 72 h34 l8 8 h66 v48 h-108z" fill="#2563eb"/>
+  <text x="464" y="112" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">penjualan</text>
+  <text x="530" y="94" font-size="14" fill="#1e40af">grup: kasir</text>
+  <text x="530" y="114" font-size="14" fill="#1e40af" font-family="'DejaVu Sans Mono', Consolas, monospace">drwxrws---</text>
+  <text x="530" y="140" font-size="14" fill="#475569">ani membuat berkas baru:</text>
+  <!-- without -->
+  <rect x="410" y="156" width="150" height="74" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="485" y="180" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">tanpa setgid</text>
+  <text x="485" y="200" font-size="14" fill="#9f1239" text-anchor="middle">grup: ani</text>
+  <text x="485" y="218" font-size="14" fill="#9f1239" text-anchor="middle">kasir lain ditolak</text>
+  <!-- with -->
+  <rect x="572" y="156" width="150" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="647" y="180" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">dengan setgid</text>
+  <text x="647" y="200" font-size="14" fill="#1e40af" text-anchor="middle">grup: kasir</text>
+  <text x="647" y="218" font-size="14" fill="#1e40af" text-anchor="middle">kasir lain bisa</text>
+  <text x="410" y="264" font-size="14" fill="#475569">Huruf s menggantikan x di set grup.</text>
+  <text x="410" y="284" font-size="14" fill="#475569">Pasang dengan: sudo chmod 2770 folder</text>
+</svg>

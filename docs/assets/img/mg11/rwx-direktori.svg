@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Arti r, w dan x pada berkas dibandingkan pada direktori; direktori adalah pagar pertama</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- headers -->
+  <rect x="120" y="20" width="290" height="54" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="140" y="30" width="22" height="30" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="176" y="53" font-size="17" font-weight="700" fill="#1f2937">Pada berkas</text>
+  <rect x="440" y="20" width="300" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M458 34 h12 l4 5 h18 v20 h-34z" fill="#2563eb"/>
+  <text x="504" y="53" font-size="17" font-weight="700" fill="#1e40af">Pada direktori</text>
+  <!-- rows -->
+  <g fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="20" y="90" width="80" height="54" rx="10"/><rect x="20" y="158" width="80" height="54" rx="10"/><rect x="20" y="226" width="80" height="54" rx="10"/>
+  </g>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2937">
+    <text x="60" y="126">r</text><text x="60" y="194">w</text><text x="60" y="262">x</text>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="136" y="123">membaca isi berkas</text>
+    <text x="136" y="191">mengubah isi berkas</text>
+    <text x="136" y="259">menjalankan sebagai program</text>
+  </g>
+  <g font-size="15" fill="#1e40af">
+    <text x="456" y="123">melihat daftar nama berkas</text>
+    <text x="456" y="182">membuat, menghapus, dan</text>
+    <text x="456" y="201">mengganti nama berkas</text>
+    <text x="456" y="250">masuk dan membuka</text>
+    <text x="456" y="269">berkas di dalamnya</text>
+  </g>
+  <path d="M120 151 H740 M120 219 H740" stroke="#e8edf4" stroke-width="1.5"/>
+  <rect x="440" y="226" width="300" height="56" rx="10" fill="none" stroke="#e11d48" stroke-width="2"/>
+  <rect x="440" y="158" width="300" height="56" rx="10" fill="none" stroke="#d97706" stroke-width="2"/>
+</svg>

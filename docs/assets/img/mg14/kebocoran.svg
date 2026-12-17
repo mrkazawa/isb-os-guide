@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pemakaian memori proses sehat naik-turun di sekitar baseline, proses yang bocor terus naik dan kembali naik setelah restart</title>
+  <rect width="760" height="280" rx="18" fill="#ffffff"/>
+  <!-- axes -->
+  <path d="M70 30 V220 H720" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <text x="70" y="22" font-size="14" fill="#6b7280">memori proses (RSS)</text>
+  <text x="720" y="244" font-size="14" fill="#6b7280" text-anchor="end">waktu (beberapa jam)</text>
+  <!-- healthy -->
+  <polyline points="70,186 110,178 150,190 190,180 230,188 270,176 310,186 350,180 390,190 430,178 470,186 510,182 550,190 590,178 630,186 670,180 710,186" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+  <text x="300" y="214" font-size="15" font-weight="700" fill="#1e40af">sehat: naik-turun di sekitar baseline</text>
+  <!-- leak -->
+  <polyline points="70,170 130,152 190,136 250,118 310,102 370,84 430,66 470,56" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M470 56 V170" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 5"/>
+  <polyline points="470,170 530,152 590,136 650,118 710,102" fill="none" stroke="#e11d48" stroke-width="3" stroke-linejoin="round"/>
+  <text x="200" y="96" font-size="15" font-weight="700" fill="#9f1239" text-anchor="end">bocor: terus naik</text>
+  <circle cx="470" cy="56" r="6" fill="#e11d48"/>
+  <text x="486" y="52" font-size="14" fill="#9f1239">restart: kembali kecil,</text>
+  <text x="486" y="72" font-size="14" fill="#9f1239">lalu naik lagi</text>
+</svg>

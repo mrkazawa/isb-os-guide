@@ -6,11 +6,16 @@
 Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU santai. Kasir menunggu beberapa detik setiap kali menekan "Bayar", dan antrean pelanggan memanjang sampai pintu. Teknisi langganan berkata, "RAM-nya kurang, jadi swap. Tambah RAM saja, Bu." Pemilik ragu: apa itu swap, dan bagaimana tahu teknisi itu benar sebelum mengeluarkan uang? Bab ini mengajari Anda membaca tanda-tandanya sendiri, dari angka di layar server sampai keputusan untuk pemilik usaha.
 </div>
 
-<div class="tw" style="--c1:30.2%;--c2:44.8%;--c3:25.0%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg09/sampul.svg" alt="Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk" loading="lazy">
+<figcaption markdown="span">Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk</figcaption>
+</figure>
+
+<div class="tw" style="--c1:30.5%;--c2:44.6%;--c3:24.9%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 9.1–9.7, jalankan simulatornya dan selesaikan 19 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free | Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3 |
+| • Pelajari subbab 9.1–9.7, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free | Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3 |
 
 </div>
 
@@ -28,30 +33,32 @@ Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">9.1</span> Hierarki memori: cepat, mahal, dan kecil <span class="sub-progres"></span></summary>
 
 Setiap transaksi kasir melibatkan data yang berpindah-pindah: dari disk ke RAM, dari RAM ke CPU, lalu kembali lagi. Masalahnya, tidak ada satu jenis penyimpanan yang sekaligus cepat, besar, murah, dan tahan mati listrik. Karena itu komputer memakai beberapa tingkat penyimpanan yang disebut **hierarki memori** (*memory hierarchy*). Semakin dekat ke CPU, semakin cepat, semakin kecil, dan semakin mahal per gigabyte.
 
-| Tingkat | Waktu akses (orde besaran) | Kapasitas umum | Hilang saat listrik padam? |
-|---|---|---|---|
-| Register CPU | kurang dari 1 ns | puluhan nilai | Ya |
-| Cache CPU (L1, L2, L3) | 1–20 ns | KB sampai puluhan MB | Ya |
-| RAM (memori utama) | sekitar 100 ns | 4–64 GB di server kecil | Ya |
-| SSD (NVMe/SATA) | puluhan sampai ratusan µs | ratusan GB sampai beberapa TB | Tidak |
-| HDD (piringan berputar) | 5–10 ms | beberapa TB | Tidak |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/hierarki.svg" alt="Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.1</b> Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan.</figcaption>
+</figure>
 
-Satuan waktunya perlu dibaca dengan teliti: 1 ms (milidetik) = 1.000 µs (mikrodetik) = 1.000.000 ns (nanodetik). Selisih antartingkat bukan dua atau tiga kali, melainkan ratusan sampai ratusan ribu kali. Jika satu akses RAM (100 ns) dibayangkan sebagai **1 detik**, maka membaca SSD (sekitar 100 µs) setara dengan menunggu sekitar 17 menit, dan membaca HDD (10 ms) setara dengan menunggu lebih dari satu hari.
+Satuan waktunya perlu dibaca dengan teliti: 1 ms (milidetik) = 1.000 µs (mikrodetik) = 1.000.000 ns (nanodetik). Selisih antartingkat bukan dua atau tiga kali, melainkan ratusan sampai ratusan ribu kali.
 
-Analogi tokonya begini. Register dan cache adalah barang di tangan kasir. RAM adalah rak di belakang meja kasir. SSD adalah gudang di belakang toko. HDD adalah gudang di kota lain. Kasir yang harus ke gudang untuk setiap barang akan membuat antrean panjang, sebagus apa pun kasirnya. Itulah yang terjadi ketika data yang dibutuhkan aplikasi tidak muat di RAM.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/skala-waktu.svg" alt="Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.2</b> Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms.</figcaption>
+</figure>
+
+Kasir yang harus ke gudang untuk setiap barang akan membuat antrean panjang, sebagus apa pun kasirnya. Itulah yang terjadi ketika data yang dibutuhkan aplikasi tidak muat di RAM.
 
 ### Mengapa ini urusan bisnis
 
-Ada dua konsekuensi yang langsung terasa oleh usaha. Pertama, **RAM bersifat *volatile***: isinya hilang ketika listrik padam. Transaksi yang baru ada di RAM dan belum ditulis ke disk ikut hilang. Itulah sebabnya database seperti MariaDB menulis log transaksi ke disk sebelum mengatakan "tersimpan", dan itulah sebabnya UPS penting untuk server toko. Kedua, **kekurangan RAM membuat SO memakai disk sebagai perpanjangan RAM**, dan karena disk ribuan kali lebih lambat, layanan menjadi lambat walaupun CPU menganggur. Gejala di cerita pembuka bab ini persis seperti itu.
+Pertama, **RAM bersifat *volatile***: transaksi yang baru ada di RAM dan belum ditulis ke disk ikut hilang saat listrik padam. Karena itu MariaDB menulis log transaksi ke disk sebelum mengatakan "tersimpan", dan UPS penting untuk server toko. Kedua, **kekurangan RAM membuat SO memakai disk sebagai perpanjangan RAM**, sehingga layanan lambat walaupun CPU menganggur, persis gejala di cerita pembuka.
 
-Harga juga mengikuti hierarki ini. Per gigabyte, RAM jauh lebih mahal daripada SSD, dan SSD lebih mahal daripada HDD. Keputusan kapasitas karenanya selalu berupa tawar-menawar: menambah RAM mahal tetapi mempercepat, menambah disk murah tetapi tidak menolong kecepatan. Periksa harga terkini di situs penjual resmi saat membuat rekomendasi; jangan memakai angka dari ingatan atau dari jawaban AI.
+Harga juga mengikuti hierarki: menambah RAM mahal tetapi mempercepat, menambah disk murah tetapi tidak menolong kecepatan. Periksa harga terkini di situs penjual resmi; jangan memakai angka dari ingatan atau dari jawaban AI.
 
 ### Di Linux
 
@@ -71,7 +78,7 @@ sda     0   40G disk
 sdb     1  200G disk
 ```
 
-Kolom `ROTA` (*rotational*) bernilai 1 untuk disk berputar (HDD) dan 0 untuk SSD. Di mesin virtual nilai ini kadang tidak akurat, karena yang dilihat VM adalah disk virtual buatan hypervisor. Perhatikan juga bahwa cache L3 server ini hanya 12 MiB, sementara database toko bisa berukuran puluhan GB: sebagian besar data memang harus tinggal di RAM atau disk.
+Kolom `ROTA` (*rotational*) bernilai 1 untuk HDD dan 0 untuk SSD; di mesin virtual nilainya kadang tidak akurat. Cache L3 server ini hanya 12 MiB, sementara database toko bisa puluhan GB: sebagian besar data memang tinggal di RAM atau disk.
 
 <div class="misi" data-id="mg09-1" data-dec="0" data-h="1692573508" markdown="1">
 
@@ -94,9 +101,14 @@ Listrik toko padam tiba-tiba dan server tidak memakai UPS. Data mana yang **pali
 <details class="sub" markdown="1">
 <summary><span class="sub-no">9.2</span> Ruang alamat dan memori virtual <span class="sub-progres"></span></summary>
 
-Server Sinar Jaya menjalankan banyak program bersamaan: MariaDB, aplikasi POS, server web, laporan harian, sinkronisasi stok. Semuanya membutuhkan RAM, dan RAM-nya hanya satu. SO harus menjamin tiga hal: setiap proses mendapat memori, satu proses tidak bisa membaca atau merusak memori proses lain, dan program tidak perlu tahu di bagian RAM mana ia ditempatkan.
+Server Sinar Jaya menjalankan MariaDB, aplikasi POS, server web, laporan harian, dan sinkronisasi stok bersamaan dengan satu RAM. SO harus menjamin bahwa setiap proses mendapat memori, tidak bisa merusak memori proses lain, dan tidak perlu tahu di bagian RAM mana ia ditempatkan.
 
 Jawabannya adalah **memori virtual** (*virtual memory*). Setiap proses diberi **ruang alamat** (*address space*) sendiri: deretan alamat yang dimulai dari 0 sampai batas tertentu, seolah-olah seluruh memori miliknya. Alamat yang dipakai program disebut **alamat virtual**. Alamat sebenarnya di keping RAM disebut **alamat fisik**. Perangkat keras khusus di CPU, **MMU** (*memory management unit*), menerjemahkan alamat virtual ke alamat fisik pada setiap akses, memakai tabel yang disiapkan SO.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/ruang-alamat.svg" alt="Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.3</b> Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar.</figcaption>
+</figure>
 
 ### Isi ruang alamat sebuah proses
 
@@ -111,9 +123,7 @@ Jawabannya adalah **memori virtual** (*virtual memory*). Setiap proses diberi **
 
 ### Mengapa memori virtual menguntungkan usaha
 
-Pertama, **isolasi**. Jika proses laporan berisi bug dan mencoba menulis ke alamat yang bukan miliknya, MMU menolak dan SO menghentikan proses itu dengan pesan *segmentation fault*. Proses POS tetap berjalan; kasir tidak terganggu. Kedua, **keamanan**. Proses milik kasir tidak bisa mengintip memori proses database yang berisi data gaji. Ketiga, **fleksibilitas**. Total ruang alamat semua proses boleh melebihi RAM fisik, karena tidak semua bagian ruang alamat dipakai sekaligus. Bagian yang jarang dipakai bisa disimpan sementara di disk.
-
-Keuntungan ketiga itulah yang sering disalahpahami. "Proses ini memakai 1,8 GB" bisa berarti ruang alamatnya 1,8 GB, padahal yang benar-benar menempati RAM jauh lebih kecil.
+Pertama, **isolasi**: jika proses laporan berisi bug dan menulis ke alamat yang bukan miliknya, MMU menolak dan SO menghentikannya dengan pesan *segmentation fault*, sementara POS tetap berjalan. Kedua, **keamanan**: proses milik kasir tidak bisa mengintip memori database yang berisi data gaji. Ketiga, **fleksibilitas**: total ruang alamat semua proses boleh melebihi RAM fisik, karena bagian yang jarang dipakai bisa disimpan sementara di disk. Karena itu "proses ini memakai 1,8 GB" bisa berarti ruang alamatnya 1,8 GB, padahal yang benar-benar menempati RAM jauh lebih kecil.
 
 ### Di Linux: VSZ dan RSS
 
@@ -130,6 +140,11 @@ ps -o pid,vsz,rss,cmd -p 902,1312
 ```
 
 **VSZ** (*virtual size*) adalah ukuran ruang alamat virtual dalam KiB: semua yang sudah dipesan proses, termasuk yang belum pernah dipakai. **RSS** (*resident set size*) adalah bagian yang benar-benar sedang berada di RAM, juga dalam KiB. Untuk perencanaan RAM, yang relevan adalah RSS. MariaDB di atas memesan sekitar 1,75 GiB ruang alamat, tetapi hanya sekitar 598 MiB yang menempati RAM.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/vsz-rss.svg" alt="Angka VSZ dan RSS dari keluaran ps di atas, digambar dengan skala yang sama." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.4</b> Angka VSZ dan RSS dari keluaran `ps` di atas, digambar dengan skala yang sama.</figcaption>
+</figure>
 
 RSS pun bukan angka yang bisa dijumlahkan begitu saja. Pustaka bersama (*shared library*) seperti pustaka C dipakai oleh banyak proses tetapi hanya ada satu salinan di RAM, sehingga ikut dihitung di RSS setiap proses. Jumlah RSS semua proses biasanya sedikit lebih besar daripada pemakaian RAM sebenarnya. Untuk perkiraan kasar di laporan, RSS proses-proses utama sudah memadai.
 
@@ -156,21 +171,25 @@ Dari keluaran `ps` di atas, berapa **MiB** RSS proses POS (PID 1312)? Bulatkan k
 
 Bagaimana MMU menerjemahkan alamat? Menerjemahkan setiap byte satu per satu terlalu mahal. Linux dan hampir semua SO modern memakai **paging**: ruang alamat virtual dipotong menjadi potongan berukuran sama yang disebut **page**, dan RAM fisik dipotong menjadi potongan berukuran sama yang disebut **frame**. Ukuran page dan frame sama, di server x86-64 biasanya 4 KB (4096 byte). SO cukup mencatat, untuk setiap page, di frame mana page itu berada. Catatan itu adalah **page table**, dan setiap proses punya page table sendiri.
 
-Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. Page 0 boleh ada di frame 5, page 1 di frame 2. RAM bisa diisi penuh tanpa sisa celah, dan memindahkan satu page ke disk atau kembali ke RAM cukup dilakukan dengan mengubah satu baris page table.
+Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. RAM bisa diisi penuh tanpa sisa celah, dan memindahkan satu page ke disk atau kembali ke RAM cukup dilakukan dengan mengubah satu baris page table.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/paging-tabel.svg" alt="Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.5</b> Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap.</figcaption>
+</figure>
 
 ### Rumus terjemahan alamat
 
-Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (**offset**).
+Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (**offset**). Nomor page = alamat ÷ ukuran page, dibulatkan ke bawah; offset = sisa pembagian itu; alamat fisik = nomor frame × ukuran page + offset.
 
-- nomor page = alamat ÷ ukuran page, dibulatkan ke bawah;
-- offset = sisa pembagian itu;
-- alamat fisik = nomor frame × ukuran page + offset.
-
-Offset tidak berubah ketika diterjemahkan; yang diganti hanya nomor page menjadi nomor frame. Itulah yang membuat terjemahan bisa dikerjakan perangkat keras dengan sangat cepat.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.6</b> Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat.</figcaption>
+</figure>
 
 ### Contoh terhitung
 
-Proses POS mengakses alamat virtual **9000**, ukuran page 4096 byte. Page table proses itu: page 0 → frame 5, page 1 → frame 2, page 2 → frame 7, page 3 → di swap, page 4 → frame 0, dan seterusnya.
+Proses POS mengakses alamat virtual **9000**, ukuran page 4096 byte, dengan page table seperti gambar di atas (page 5 dan seterusnya tidak digambar).
 
 | Langkah | Hitungan | Hasil |
 |---|---|---|
@@ -179,9 +198,7 @@ Proses POS mengakses alamat virtual **9000**, ukuran page 4096 byte. Page table 
 | Cari di page table | page 2 → frame 7 | frame 7 |
 | Alamat fisik | 7 × 4096 + 808 = 28672 + 808 | 29480 |
 
-Jika page yang dicari bertanda "di swap", terjemahan tidak bisa langsung selesai. Itulah **page fault**, topik subbab berikutnya. Jika nomor page lebih besar daripada isi page table (alamat di luar ruang alamat proses), MMU menolak dan proses dihentikan dengan *segmentation fault*.
-
-Karena setiap akses memori butuh terjemahan, CPU menyimpan terjemahan yang baru dipakai di cache kecil bernama **TLB** (*translation lookaside buffer*). Anda tidak perlu mengatur TLB; cukup tahu bahwa ia membuat paging tidak memperlambat setiap akses.
+Jika page yang dicari bertanda "di swap", terjemahan tidak bisa langsung selesai: itulah **page fault**, topik subbab berikutnya. Jika alamatnya di luar ruang alamat proses, MMU menolak dan proses dihentikan dengan *segmentation fault*. Cache terjemahan **TLB** (*translation lookaside buffer*) di CPU membuat paging tidak memperlambat setiap akses; Anda tidak perlu mengaturnya.
 
 ### Di Linux
 
@@ -240,15 +257,18 @@ Coba alamat di **luar** ruang alamat proses. Apa yang terjadi?
 <details class="sub" markdown="1">
 <summary><span class="sub-no">9.4</span> Page fault, swap, dan OOM <span class="sub-progres"></span></summary>
 
-**Page fault** terjadi ketika proses mengakses page yang tidak sedang berada di RAM. MMU menghentikan sebentar proses itu dan menyerahkan kendali ke SO. SO lalu mencari frame kosong, memuat page dari disk ke frame itu, memperbarui page table, dan menjalankan ulang instruksi yang tadi gagal. Proses tidak tahu apa-apa; ia hanya merasakan bahwa satu akses memori tadi sangat lama.
+**Page fault** terjadi ketika proses mengakses page yang tidak sedang berada di RAM. MMU menghentikan sebentar proses itu dan menyerahkan kendali ke SO, yang memuat page tersebut lalu menjalankan ulang instruksi yang tadi gagal.
 
-Ada dua jenis page fault. Page fault **ringan** (*minor*) terjadi ketika page sebenarnya sudah ada di RAM, misalnya bagian pustaka yang sedang dipakai proses lain, sehingga SO cukup memperbarui page table. Ini murah. Page fault **berat** (*major*) terjadi ketika page harus dibaca dari disk. Inilah yang mahal, karena melibatkan tingkat hierarki yang ribuan kali lebih lambat.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/page-fault.svg" alt="Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.7</b> Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain.</figcaption>
+</figure>
 
 ### Swap
 
-Ketika RAM hampir penuh dan sebuah proses membutuhkan frame, SO memilih page yang jarang dipakai, menyalinnya ke area khusus di disk yang disebut **swap**, lalu memakai frame itu untuk kebutuhan baru. Memindahkan page ke swap disebut *swap out*; mengembalikannya ke RAM disebut *swap in*. Cara SO memilih page yang dikeluarkan adalah topik bab 10.
+Ketika RAM hampir penuh dan sebuah proses membutuhkan frame, SO menyalin page yang jarang dipakai ke area khusus di disk yang disebut **swap** (*swap out*), lalu memakai frame itu. Mengembalikan page ke RAM disebut *swap in*. Cara SO memilih page yang dikeluarkan adalah topik bab 10.
 
-Swap adalah jaring pengaman, bukan RAM tambahan. Sedikit swap terpakai untuk page yang memang jarang disentuh (misalnya bagian program yang hanya dipakai saat mulai) tidak masalah. Yang berbahaya adalah **swap in dan swap out yang terus-menerus**: page dikeluarkan, sebentar kemudian dibutuhkan lagi, dikeluarkan lagi. Pada keadaan ini server sibuk memindahkan page, CPU banyak menunggu disk, dan kasir menunggu lama untuk setiap transaksi.
+Swap adalah jaring pengaman, bukan RAM tambahan. Sedikit swap untuk page yang jarang disentuh tidak masalah. Yang berbahaya adalah **swap in dan swap out yang terus-menerus**: server sibuk memindahkan page, CPU menunggu disk, dan kasir menunggu lama untuk setiap transaksi.
 
 ### Seberapa mahal page fault?
 
@@ -285,12 +305,10 @@ Ubuntu Server memakai berkas `/swap.img` sebagai swap secara bawaan. `USED` 0B b
 
 ### Bagaimana kekurangan memori terlihat oleh usaha
 
-| Tahap | Yang terjadi di server | Yang dirasakan usaha |
-|---|---|---|
-| RAM cukup | Cache besar, swap tidak bergerak | Transaksi cepat |
-| RAM mulai sempit | Cache mengecil, sesekali swap out | Laporan sedikit lebih lambat |
-| RAM kurang | Swap in dan out terus-menerus | Kasir menunggu, antrean panjang |
-| RAM dan swap habis | OOM killer menghentikan proses | Aplikasi mati, transaksi gagal |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/tahap-memori.svg" alt="Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.8</b> Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha.</figcaption>
+</figure>
 
 Klinik dengan aplikasi rekam medis atau kafe dengan pesanan online mengalami pola yang sama: tahap ketiga biasanya muncul pada jam tersibuk (pendaftaran pasien pagi, jam makan siang). Untuk kasus Anda sendiri, catat kapan jam sibuknya, karena di jam itulah pengukuran memori paling berarti.
 
@@ -323,24 +341,14 @@ Empat alat dipakai di aktivitas kelas minggu ini: `free`, `/proc/meminfo`, `vmst
 free -m
 ```
 
-```text
-               total        used        free      shared  buff/cache   available
-Mem:            3936        1474         812          24        1914        2462
-Swap:           2047           0        2047
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/free-m.svg" alt="Keluaran free -m server Sinar Jaya. Opsi -m menampilkan MiB; available adalah angka utama untuk menilai cukup atau tidak." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.9</b> Keluaran `free -m` server Sinar Jaya. Opsi `-m` menampilkan MiB; `available` adalah angka utama untuk menilai cukup atau tidak.</figcaption>
+</figure>
 
-Opsi `-m` menampilkan angka dalam MiB; `-h` memilih satuan yang mudah dibaca. Kolom yang penting:
+`total` adalah kapasitas terpasang dikurangi bagian untuk kernel, dan `used` adalah memori yang tidak bisa segera dilepas. Pada baris `Swap`, angka terpakai yang besar dan terus naik adalah tanda bahaya.
 
-| Kolom | Arti | Cara membacanya |
-|---|---|---|
-| `total` | RAM yang bisa dipakai SO | Kapasitas terpasang dikurangi bagian untuk kernel |
-| `free` | RAM yang sama sekali tidak dipakai | Biasanya kecil, dan itu wajar |
-| `buff/cache` | RAM yang dipakai untuk menyimpan salinan isi disk | Sebagian besar bisa dilepas jika aplikasi butuh |
-| `available` | Perkiraan RAM yang bisa dipakai aplikasi baru tanpa swap | **Angka utama untuk menilai cukup atau tidak** |
-| `used` | Di Ubuntu 24.04: total − available | Memori yang tidak bisa segera dilepas |
-| Baris `Swap` | Total, terpakai, dan sisa swap | Terpakai besar dan terus naik berarti tanda bahaya |
-
-Linux sengaja memakai RAM yang menganggur sebagai **cache** isi disk: berkas yang baru dibaca disimpan salinannya di RAM, sehingga pembacaan berikutnya secepat RAM. RAM yang menganggur adalah RAM yang terbuang. Karena itu `free` yang kecil bukan tanda kekurangan. Server di atas hanya punya 812 MiB `free`, tetapi 2462 MiB `available`, atau sekitar 63% dari total. Server ini sehat.
+Linux sengaja memakai RAM yang menganggur sebagai **cache** isi disk agar pembacaan berikutnya secepat RAM, sehingga `free` yang kecil bukan tanda kekurangan. Server di atas hanya punya 812 MiB `free`, tetapi 2462 MiB `available`, atau sekitar 63% dari total. Server ini sehat.
 
 ### /proc/meminfo: sumber aslinya
 
@@ -369,7 +377,14 @@ SReclaimable:     103424 kB
 vmstat 1 5
 ```
 
-Perintah ini mencetak lima baris, satu per detik. Baris pertama berisi rata-rata sejak server menyala, jadi bacalah baris kedua dan seterusnya. Kolom yang paling penting untuk memori adalah `si` dan `so`: banyaknya data (KiB per detik) yang dibaca dari swap ke RAM dan ditulis dari RAM ke swap. Nilai 0 berarti swap diam. Nilai ratusan atau ribuan yang muncul terus di setiap baris berarti server sedang kekurangan RAM. Kolom pendukungnya: `wa` (persentase waktu CPU menunggu disk) naik, `us` turun, dan `b` (proses yang tertahan menunggu I/O) lebih dari 0. Di Ubuntu 24.04 `vmstat` juga punya kolom `gu` (waktu untuk mesin virtual tamu) di ujung kanan; untuk server toko nilainya 0.
+Perintah ini mencetak lima baris, satu per detik. Kolom yang paling penting untuk memori adalah `si` dan `so`: banyaknya data (KiB per detik) yang dibaca dari swap ke RAM dan ditulis dari RAM ke swap. Kolom pendukungnya adalah `wa` (persentase waktu CPU menunggu disk) dan `b` (proses yang tertahan menunggu I/O).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/vmstat.svg" alt="Beberapa kolom vmstat 1 5 dari skenario simulator, saat tenang dan saat beban berat." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.10</b> Beberapa kolom `vmstat 1 5` dari skenario simulator, saat tenang dan saat beban berat.</figcaption>
+</figure>
+
+Di Ubuntu 24.04 `vmstat` juga punya kolom `gu` (waktu untuk mesin virtual tamu) di ujung kanan; untuk server toko nilainya 0.
 
 ### ps: siapa pemakai terbesar
 
@@ -442,7 +457,10 @@ Bandingkan selalu kondisi yang sama dengan satuan yang sama. Contoh dari server 
 | wa | `vmstat 1 5` | 1% | 35% | CPU banyak menunggu disk |
 | Proses terbesar | `ps --sort=-rss` | mariadbd | mariadbd, laporan | Siapa yang menekan memori |
 
-Patokan praktis yang dipakai di kelas ini: RAM dianggap **cukup** jika `available` minimal sekitar 20% dari total dan swap hampir tidak bergerak (`si`/`so` 0 atau sesekali). RAM dianggap **kurang** jika `available` di bawah 10% dan `si`/`so` tidak nol di hampir setiap baris. Ini patokan kerja, bukan aturan resmi; yang menentukan tetap dampak pada layanan, misalnya waktu respons kasir.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/patokan.svg" alt="Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.11</b> Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban.</figcaption>
+</figure>
 
 ### Menulis tafsiran
 
@@ -457,7 +475,7 @@ Tafsiran yang baik menyebut angka, mekanismenya, dan akibat bisnisnya dalam bebe
 | Membatasi memori satu layanan | Satu proses rakus atau bocor | Tanpa biaya, perlu diuji (Modul 4) |
 | Menaikkan ukuran VM di cloud | Server berjalan di layanan cloud | Biaya bulanan naik |
 
-Untuk kriteria Analisis kapasitas, jenjang A meminta dampak kekurangan pada layanan bisnis dan pilihan biayanya. Tabel seperti ini, diisi dengan angka kasus Anda sendiri, adalah bentuk yang diharapkan. Distributor makanan yang sibuk saat sales memasukkan pesanan pagi, atau bimbingan belajar yang sibuk saat siswa mengunggah tugas malam hari, akan punya jam sibuk dan pilihan yang berbeda dari Sinar Jaya.
+Untuk kriteria Analisis kapasitas, jenjang A meminta dampak kekurangan pada layanan bisnis dan pilihan biayanya: tabel seperti ini, diisi angka kasus Anda sendiri. Distributor makanan atau bimbingan belajar akan punya jam sibuk dan pilihan yang berbeda dari Sinar Jaya.
 
 <div class="misi" data-id="mg09-16" data-dec="1" data-h="3242306012" markdown="1">
 
@@ -494,7 +512,12 @@ Versi itu penting. Cek dengan `free -V`. Di Ubuntu 24.04 hasilnya `free from pro
 
 ### Contoh: klaim yang terdengar benar
 
-Banyak tutorial lama dan jawaban AI menyatakan, "Di keluaran `free`, used + free + buff/cache selalu sama dengan total." Ujilah dengan angka server Sinar Jaya di atas: 1474 + 812 + 1914 = 4200, padahal total 3936. Klaim itu tidak cocok. Penjelasan kolom *used* di `man free` versi 4.0.4 menyebutkan bahwa `used` dihitung sebagai total − available: 3936 − 2462 = 1474. Cocok. Klaim tadi benar untuk versi `free` yang lebih lama (misalnya di Ubuntu 22.04), dan itulah rumus yang dipakai simulator di subbab sebelumnya. Jadi statusnya **kurang tepat**: benar untuk versi lama, salah untuk server Anda.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg09/cek-ai.svg" alt="Alur verifikasi dan satu contohnya: klaim rumus used diuji dengan angka free -m server Sinar Jaya dan dengan man free." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.12</b> Alur verifikasi dan satu contohnya: klaim rumus `used` diuji dengan angka `free -m` server Sinar Jaya dan dengan `man free`.</figcaption>
+</figure>
+
+Banyak tutorial lama dan jawaban AI menyatakan bahwa used + free + buff/cache selalu sama dengan total. Klaim itu benar untuk versi `free` yang lebih lama (misalnya di Ubuntu 22.04), dan itulah rumus yang dipakai simulator di subbab sebelumnya. Untuk server Ubuntu 24.04 klaim itu tidak cocok, sehingga statusnya **kurang tepat**.
 
 Contoh kedua lebih berbahaya. Pertanyaan "bagaimana mengosongkan RAM Linux?" sering dijawab dengan saran menjalankan perintah pembuang cache (`echo 3 > /proc/sys/vm/drop_caches`) secara berkala. Setelah subbab sebelumnya Anda tahu cache adalah RAM yang bisa dilepas kapan saja, dan membuangnya hanya membuat pembacaan berikutnya lambat karena harus ke disk lagi. Angka `free` memang naik, tetapi masalah sebenarnya (proses yang memakai terlalu banyak memori) tidak tersentuh. Jawaban seperti ini dicatat sebagai **salah untuk tujuan itu**.
 

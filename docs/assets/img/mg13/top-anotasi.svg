@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Cuplikan top dari server kasir Sinar Jaya pukul 10.21 dengan penanda untuk load average, id, wa, kolom S, %CPU dan TIME+</title>
+  <rect width="760" height="410" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="728" height="266" rx="12" fill="#1f2937"/>
+  <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0" xml:space="preserve">
+    <text x="28" y="70">top - 10:21:40 up 12 days, 21:03,  1 user,  load average: 5.84, 4.97, 2.66</text>
+    <text x="28" y="112">%Cpu(s): 41.2 us,  6.8 sy,  0.0 ni, 22.5 id, 29.1 wa,  0.0 hi,  0.4 si,  0.0 st</text>
+    <text x="28" y="160" fill="#94a3b8">    PID USER     S  %CPU     TIME+ COMMAND</text>
+    <text x="28" y="186">   4120 root     R  98.7  21:12.40 gzip</text>
+    <text x="28" y="212">   1312 pos      S  41.5 131:03.20 pos</text>
+    <text x="28" y="238">    902 mysql    S  22.1  88:41.07 mariadbd</text>
+    <text x="28" y="264">   4118 root     D   9.3   2:04.18 tar</text>
+  </g>
+  <g fill="none" stroke="#fbbf24" stroke-width="2">
+    <rect x="395" y="54" width="288" height="22" rx="4"/>
+    <rect x="328" y="96" width="66" height="22" rx="4"/>
+    <rect x="404" y="96" width="66" height="22" rx="4"/>
+    <rect x="166" y="144" width="19" height="128" rx="4"/>
+    <rect x="192" y="144" width="40" height="128" rx="4"/>
+    <rect x="235" y="144" width="84" height="128" rx="4"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <circle cx="694" cy="44" r="10" fill="#fbbf24"/><text x="694" y="49">1</text>
+    <circle cx="361" cy="84" r="10" fill="#fbbf24"/><text x="361" y="89">2</text>
+    <circle cx="437" cy="84" r="10" fill="#fbbf24"/><text x="437" y="89">3</text>
+    <circle cx="175" cy="131" r="10" fill="#fbbf24"/><text x="175" y="136">4</text>
+    <circle cx="213" cy="131" r="10" fill="#fbbf24"/><text x="213" y="136">5</text>
+    <circle cx="278" cy="131" r="10" fill="#fbbf24"/><text x="278" y="136">6</text>
+  </g>
+  <!-- legend -->
+  <g font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <circle cx="40" cy="313" r="10" fill="#fbbf24"/><text x="40" y="318">1</text>
+    <circle cx="40" cy="345" r="10" fill="#fbbf24"/><text x="40" y="350">2</text>
+    <circle cx="40" cy="377" r="10" fill="#fbbf24"/><text x="40" y="382">3</text>
+    <circle cx="400" cy="313" r="10" fill="#fbbf24"/><text x="400" y="318">4</text>
+    <circle cx="400" cy="345" r="10" fill="#fbbf24"/><text x="400" y="350">5</text>
+    <circle cx="400" cy="377" r="10" fill="#fbbf24"/><text x="400" y="382">6</text>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="60" y="318"><tspan font-weight="700">load average</tspan>: antrean 1, 5, 15 menit</text>
+    <text x="60" y="350"><tspan font-weight="700">id</tspan>: CPU menganggur (kapasitas sisa)</text>
+    <text x="60" y="382"><tspan font-weight="700">wa</tspan>: CPU menunggu disk</text>
+    <text x="420" y="318"><tspan font-weight="700">S</tspan>: R jalan, S tidur, D tunggu disk</text>
+    <text x="420" y="350"><tspan font-weight="700">%CPU</tspan>: 100 = satu inti penuh</text>
+    <text x="420" y="382"><tspan font-weight="700">TIME+</tspan>: total waktu CPU terpakai</text>
+  </g>
+</svg>

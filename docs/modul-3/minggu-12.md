@@ -6,11 +6,16 @@
 Tidak ada materi baru minggu ini. Hari ini rekan Anda akan mencoba membuka data yang seharusnya tidak bisa ia buka di VM Anda. Jika ia berhasil, itu temuan yang harus Anda perbaiki dan laporkan, dan itu justru menambah nilai kajian Anda. Setelah itu Anda mempresentasikan AFL-3: berapa RAM dan disk yang dibutuhkan usaha Anda tahun depan, apakah datanya bisa dipulihkan, dan siapa boleh membuka apa. Bab ini membantu Anda merapikan semuanya.
 </div>
 
-<div class="tw" style="--c1:43.9%;--c2:38.7%;--c3:17.4%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg12/sampul.svg" alt="Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya" loading="lazy">
+<figcaption markdown="span">Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya</figcaption>
+</figure>
+
+<div class="tw" style="--c1:44.3%;--c2:38.4%;--c3:17.2%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 12.1–12.6, jalankan simulatornya dan selesaikan 15 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Uji silang hak akses antar-rekan<br>• Presentasi AFL-3<br>• Umpan balik rekan memakai penilai rubrik di ebook | Mengumpulkan laporan dan video AFL-3 |
+| • Pelajari subbab 12.1–12.6, jalankan simulatornya dan kerjakan 15 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Uji silang hak akses antar-rekan<br>• Presentasi AFL-3<br>• Umpan balik rekan memakai penilai rubrik di ebook | Mengumpulkan laporan dan video AFL-3 |
 
 </div>
 
@@ -27,23 +32,19 @@ Tidak ada materi baru minggu ini. Hari ini rekan Anda akan mencoba membuka data 
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">12.1</span> Peta konsep Modul 3</summary>
 
 AFL-3 menjawab empat pertanyaan pemilik usaha. Setiap pertanyaan dijawab dengan konsep tertentu, alat tertentu, dan bukti tertentu di laporan.
 
-| Pertanyaan pemilik | Konsep (bab) | Alat dan sumber data | Bukti di laporan |
-|---|---|---|---|
-| Berapa memori yang dipakai aplikasi saat sibuk, dan kapan mulai kurang? | Memori virtual, paging, swap, OOM (9) | `free -m`, `vmstat 1 5`, `/proc/meminfo`, `ps --sort=-rss` | Bagian 1: tabel sebelum–sesudah beban, tafsiran `si`/`so` dan available |
-| Berapa RAM yang perlu dibeli? | Penggantian halaman, working set, thrashing (10) | Simulasi FIFO/LRU, puncak terukur | Bagian 1: tabel page fault, kebutuhan RAM dan pilihan biaya |
-| Berapa kapasitas penyimpanan dalam satu tahun? | Sistem berkas, mount, kapasitas (10) | `lsblk`, `df -h`, `du -sh`, kalkulator kapasitas | Bagian 2: pertumbuhan terukur, perkiraan 12 bulan, kapan disk penuh |
-| Apakah data bisa dipulihkan dari backup? | Backup full/inkremental/diferensial, RPO, RTO, 3-2-1 (10) | `tar`, `diff -r` | Bagian 2: struktur folder, jadwal backup, bukti pemulihan |
-| Siapa bisa membuka apa? Adakah akses berlebih? | Otentikasi, otorisasi, rwx, least privilege (11) | `ls -l`, `id`, `getfacl`, `sudo -u`, `test -r/-w` | Bagian 3: matriks, temuan, uji positif dan negatif sebelum–sesudah, uji silang |
-| Dari mana Anda tahu semua itu benar? | Literasi digital (9) | man page, dokumentasi resmi, log verifikasi | Bagian 5: sumber terverifikasi, log jawaban AI |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/peta-konsep.svg" alt="Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.1</b> Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya.</figcaption>
+</figure>
 
-Bagian 4 (rekomendasi) menggabungkan semuanya: apa yang dibeli atau diubah, mengapa, berapa sifat biayanya, dan risiko apa yang masih tersisa.
+Konsep kuncinya: memori virtual, paging, swap dan OOM (bab 9); penggantian halaman, working set, thrashing, sistem berkas, kapasitas, backup, RPO/RTO dan 3-2-1 (bab 10); otentikasi, otorisasi, rwx dan least privilege (bab 11). Bagian 4 (rekomendasi) menyebut apa yang dibeli atau diubah, mengapa, sifat biayanya, dan risiko yang masih tersisa.
 
 </details>
 
@@ -66,7 +67,14 @@ Contoh berikut memperlihatkan bentuk bagian 1 dan 2 laporan yang mencapai jenjan
 
 **Tafsiran.** Pada jam sibuk, page aplikasi terus dipindah ke swap dan diambil lagi (`si`/`so` ribuan KiB/s di setiap baris), sehingga CPU menunggu disk 35% waktu. Ini thrashing ringan, bukan kekurangan CPU. Pelanggan merasakannya sebagai transaksi yang tertahan beberapa detik antara pukul 17.00 dan 18.00.
 
-**Simulasi.** Pada reference string kelas, LRU menghasilkan 13, 11, 9, 6 fault untuk 1, 2, 3, 4 frame dan tetap 6 setelahnya. Penurunan berhenti di 4 frame: menambah memori di atas kebutuhan working set tidak lagi mengurangi page fault. Prinsip yang sama berlaku untuk server: RAM cukup untuk working set jam sibuk, tidak perlu lebih.
+**Simulasi.** Pada reference string kelas, LRU menghasilkan 13, 11, 9, 6 fault untuk 1, 2, 3, 4 frame dan tetap 6 setelahnya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/lru-kurva.svg" alt="Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.2</b> Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame.</figcaption>
+</figure>
+
+Prinsip yang sama berlaku untuk server: RAM cukup untuk working set jam sibuk, tidak perlu lebih.
 
 **Kebutuhan.** Puncak terukur (total − available pada jam sibuk tanpa laporan) 2,4 GB. Cabang kedua menambah beban sekitar 50%, cadangan 25%: 2,4 × 1,5 ÷ 0,75 = 4,8 GB, dibulatkan ke modul 8 GB.
 
@@ -82,6 +90,11 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 
 **Pertumbuhan.** `du -sh /srv/kasus/data` pada 16 November 9,5G dan 16 Desember 11G: tumbuh 1,5 GB per bulan untuk satu cabang. Dengan dua cabang diperkirakan 3 GB per bulan per cabang (termasuk foto bukti terima barang yang mulai disimpan). Kalkulator: data bulan ke-12 112 GB, 7 backup terkompresi 50% 392 GB, cadangan 20%, kebutuhan 630 GB. Disk data 200 GB sekarang tidak cukup; pada laju 10 GB per bulan sisa 140 GB habis dalam sekitar 14 bulan.
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan.</figcaption>
+</figure>
+
 **Temuan organisasi.** Backup disimpan di `/srv/kasus/backup`, di disk yang sama dengan data (`lsblk`: keduanya di `sdb`). Jika `sdb` rusak, data dan semua backup hilang.
 
 **Bukti pemulihan.**
@@ -90,7 +103,7 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 |---|---|---|---|---|---|
 | 16 Des | `backup-2026-12-16.tar.gz` | 4,9 GB | `~/pulih` | 6 menit | tidak ada perbedaan |
 
-**Rekomendasi.** Disk data 1000 GB untuk server; backup dipindah ke disk eksternal dan disalin ke cloud (3-2-1). Dengan backup harian pukul 23.00, data paling banyak hilang sekitar satu hari (RPO 24 jam), yang menurut pemilik bisa diterima karena nota kertas masih disimpan. Uji pulih dijadwalkan setiap awal bulan.
+**Rekomendasi.** Disk data 1000 GB untuk server; backup dipindah ke disk eksternal dan disalin ke cloud (3-2-1), seperti gambar di atas. Dengan backup harian pukul 23.00, data paling banyak hilang sekitar satu hari (RPO 24 jam), yang menurut pemilik bisa diterima karena nota kertas masih disimpan. Uji pulih dijadwalkan setiap awal bulan.
 
 ### Mengapa contoh ini kuat
 
@@ -107,17 +120,20 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">12.3</span> Kesalahan yang sering muncul di laporan</summary>
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/kesalahan.svg" alt="Empat kesalahan yang paling sering, beserta perbaikannya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.4</b> Empat kesalahan yang paling sering, beserta perbaikannya.</figcaption>
+</figure>
+
+Kesalahan lain yang sering muncul:
+
 | Kesalahan | Mengapa salah | Perbaikan |
 |---|---|---|
-| "RAM hampir habis, free tinggal 300 MB" | `free` kecil itu wajar karena RAM dipakai untuk cache | Nilai dari `available` dan gerakan `si`/`so` |
 | Memakai `used` + `free` + `buff/cache` = total sebagai rumus | Tidak berlaku di procps 4.0.4 (Ubuntu 24.04) | Kutip `man free` versi yang terpasang |
-| Hanya satu pengukuran saat server tenang | Kekurangan memori muncul di jam sibuk | Ukur sebelum dan saat beban, sebut jamnya |
 | Membaca baris pertama `vmstat` | Baris pertama adalah rata-rata sejak server menyala | Pakai baris kedua dan seterusnya |
 | Kebutuhan disk "500 GB karena kira-kira cukup" | Tidak ada data pertumbuhan | Ukur `du` berkala, hitung data + backup + cadangan |
 | Lupa menghitung ruang backup | Backup sering lebih besar dari data | Jumlah salinan × ukuran × kompresi |
-| "Backup sudah ada" tanpa uji pulih | Backup yang belum diuji belum terbukti | Pulihkan ke folder lain, `diff -r`, catat waktunya |
 | Hanya uji negatif, atau hanya uji positif | Satu sisi saja tidak membuktikan least privilege | Setiap peran minimal satu uji positif dan satu negatif |
-| `chmod 777` agar aplikasi tidak error | Membuka data untuk semua pengguna | Atur pemilik atau grup layanan, izin seminimal mungkin |
 | Tabel atau kalimat dari AI masuk laporan | Dilarang di AFL-3 (AI level 2) | Pakai AI untuk memahami, tulis dan verifikasi sendiri |
 | Sumber berupa "ChatGPT" atau blog tanpa versi | Tidak terverifikasi | Man page, dokumentasi resmi, hasil perintah |
 
@@ -127,6 +143,11 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 <summary><span class="sub-no">12.4</span> Uji silang: cara main</summary>
 
 Uji silang membuktikan bahwa rekomendasi least privilege Anda bekerja ketika diuji oleh orang lain yang tidak tahu izinnya. Hasilnya dinilai di kriteria Kajian proteksi data.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/uji-silang.svg" alt="Tiga tahap uji silang. Rincian setiap tahap ada di bawah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.5</b> Tiga tahap uji silang. Rincian setiap tahap ada di bawah.</figcaption>
+</figure>
 
 ### Sebelum kelas
 
@@ -146,7 +167,7 @@ Uji silang membuktikan bahwa rekomendasi least privilege Anda bekerja ketika diu
 
 ### Sesudahnya
 
-Perbaiki setiap temuan, minta rekan menjalankan uji yang sama lagi, lalu masukkan tabel sebelum dan sesudahnya ke bagian 3 laporan. Temuan dari rekan bukan nilai minus; yang dinilai adalah bahwa celah itu dikenali, dipahami penyebabnya, diperbaiki, dan diuji ulang. Jika rekan tidak menemukan apa pun, tuliskan juga berapa uji yang ia jalankan.
+Perbaiki setiap temuan, minta rekan menjalankan uji yang sama lagi, lalu masukkan tabel sebelum dan sesudahnya ke bagian 3 laporan. Yang dinilai adalah bahwa celah dikenali, dipahami penyebabnya, diperbaiki, dan diuji ulang. Jika rekan tidak menemukan apa pun, tuliskan juga berapa uji yang ia jalankan.
 
 </details>
 
@@ -154,6 +175,11 @@ Perbaiki setiap temuan, minta rekan menjalankan uji yang sama lagi, lalu masukka
 <summary><span class="sub-no">12.5</span> Latihan gabungan <span class="sub-progres"></span></summary>
 
 Misi berikut mencampur semua topik Modul 3. Kerjakan tanpa membuka bab sebelumnya dulu; buka hanya jika petunjuk tidak cukup.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/latihan.svg" alt="Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.6</b> Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup.</figcaption>
+</figure>
 
 <div class="misi" data-id="mg12-1" data-dec="0" data-h="3124452315" markdown="1">
 
@@ -258,14 +284,18 @@ Setelah perbaikan, `gaji.csv` berizin `660`. Namun `ls -lh /srv/kasus/backup` me
 
 ### Susunan laporan (maksimal 6 halaman tanpa lampiran)
 
-| Bagian | Isi | Halaman |
-|---|---|---|
-| 1. Analisis memori | Tabel sebelum–sesudah beban, tafsiran, simulasi FIFO/LRU, kebutuhan RAM | 1,5 |
-| 2. Penyimpanan, organisasi data dan backup | `lsblk`/`df`/`du`, pertumbuhan, perkiraan 12 bulan, struktur folder, bukti pemulihan | 1,5 |
-| 3. Hak akses dan uji | Matriks peran × data, temuan, uji positif dan negatif sebelum–sesudah, hasil uji silang | 1,5 |
-| 4. Rekomendasi | Kapasitas dan hak akses, pilihan biaya, risiko sisa | 1 |
-| 5. Sumber dan log verifikasi AI | Daftar sumber terverifikasi, log jawaban AI | 0,5 |
-| Lampiran | Penggunaan AI dan hasil pendeteksi AI | tidak dihitung |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg12/struktur-laporan.svg" alt="Lima bagian laporan AFL-3 dan jatah halamannya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.7</b> Lima bagian laporan AFL-3 dan jatah halamannya.</figcaption>
+</figure>
+
+| Bagian | Isi |
+|---|---|
+| 1. Analisis memori | Tabel sebelum–sesudah beban dengan tafsiran `si`/`so` dan available, simulasi FIFO/LRU, kebutuhan RAM dan pilihan biaya |
+| 2. Penyimpanan, organisasi data dan backup | `lsblk`/`df`/`du`, pertumbuhan, perkiraan 12 bulan, kapan disk penuh, struktur folder, jadwal backup, bukti pemulihan |
+| 3. Hak akses dan uji | Matriks peran × data, temuan, uji positif dan negatif sebelum–sesudah, hasil uji silang |
+| 4. Rekomendasi | Kapasitas dan hak akses, pilihan biaya, risiko sisa |
+| 5. Sumber dan log verifikasi AI | Daftar sumber terverifikasi, log jawaban AI |
 
 Tempel keluaran perintah sebagai teks, bukan tangkapan layar yang sulit dibaca, dan potong hanya bagian yang Anda bahas. Setiap tabel diberi satu atau dua kalimat tafsiran; tabel tanpa tafsiran tidak menunjukkan analisis.
 

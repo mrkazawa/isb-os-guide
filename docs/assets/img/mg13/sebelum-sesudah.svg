@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Bukti sebelum dan sesudah pada insiden kasir lambat: angka pukul 10.21 dibandingkan pukul 10.31</title>
+  <rect width="760" height="296" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ss" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <text x="395" y="36" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">10.21 sebelum</text>
+  <text x="625" y="36" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">10.31 sesudah</text>
+  <g font-size="15" fill="#1f2937">
+    <rect x="20" y="52" width="720" height="44" rx="10" fill="#f1f5f9"/>
+    <text x="40" y="79" font-weight="700">Load average (1 menit)</text>
+    <rect x="20" y="148" width="720" height="44" rx="10" fill="#f1f5f9"/>
+    <text x="40" y="127" font-weight="700">I/O wait (wa)</text>
+    <text x="40" y="175" font-weight="700">bi (blok dibaca)</text>
+    <rect x="20" y="244" width="720" height="44" rx="10" fill="#f1f5f9"/>
+    <text x="40" y="223" font-weight="700">Transaksi kasir</text>
+    <text x="40" y="271" font-weight="700">Jadwal backup</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="310" y="58" width="170" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="395" y="79" fill="#9f1239">5,84</text>
+    <rect x="540" y="58" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="625" y="79" fill="#1e40af">0,94</text>
+    <rect x="310" y="106" width="170" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="395" y="127" fill="#9f1239">29,1%</text>
+    <rect x="540" y="106" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="625" y="127" fill="#1e40af">1%</text>
+    <rect x="310" y="154" width="170" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="395" y="175" fill="#9f1239">sekitar 48.000</text>
+    <rect x="540" y="154" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="625" y="175" fill="#1e40af">puluhan</text>
+    <rect x="310" y="202" width="170" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="395" y="223" fill="#9f1239">2.288–2.410 ms</text>
+    <rect x="540" y="202" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="625" y="223" fill="#1e40af">118–131 ms</text>
+    <rect x="310" y="250" width="170" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="395" y="271" fill="#9f1239">10.00</text>
+    <rect x="540" y="250" width="170" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="625" y="271" fill="#1e40af">22.00</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ss)">
+    <path d="M486 74 H534"/><path d="M486 122 H534"/><path d="M486 170 H534"/><path d="M486 218 H534"/><path d="M486 266 H534"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pembagian 45 menit penanganan langsung: baca keluhan, diagnosis, tindakan, pencegahan, dampak dan laporan</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <text x="24" y="47" font-size="15" fill="#1f2937">Baca keluhan, catat jam</text>
+  <rect x="350" y="24" width="16" height="34" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="374" y="47" font-size="14" font-weight="700" fill="#334155">0–2</text>
+  <text x="24" y="91" font-size="15" fill="#1f2937">Diagnosis: lima menit pertama, dugaan</text>
+  <rect x="366" y="68" width="80" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="406" y="91" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">2–12</text>
+  <text x="24" y="135" font-size="15" fill="#1f2937">Tindakan satu per satu, ukur ulang</text>
+  <rect x="446" y="112" width="120" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="506" y="135" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">12–27</text>
+  <text x="24" y="179" font-size="15" fill="#1f2937">Pasang dan uji pencegahan</text>
+  <rect x="566" y="156" width="80" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="606" y="179" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">27–37</text>
+  <text x="24" y="223" font-size="15" fill="#1f2937">Catat dampak, siapkan laporan lisan</text>
+  <rect x="646" y="200" width="64" height="34" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="678" y="223" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">37–45</text>
+  <path d="M350 250 H710" stroke="#94a3b8" stroke-width="2"/>
+  <g stroke="#94a3b8" stroke-width="2"><path d="M350 246 v8"/><path d="M430 246 v8"/><path d="M510 246 v8"/><path d="M590 246 v8"/><path d="M670 246 v8"/><path d="M710 246 v8"/></g>
+  <g font-size="14" fill="#6b7280" text-anchor="middle">
+    <text x="350" y="272">0</text><text x="430" y="272">10</text><text x="510" y="272">20</text><text x="590" y="272">30</text><text x="670" y="272">40</text><text x="716" y="272">45</text>
+  </g>
+  <text x="24" y="272" font-size="14" fill="#6b7280">menit</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Ringkasan kapasitas Sinar Jaya: kebutuhan 630 GB dibandingkan disk data 200 GB sekarang dan disk 1000 GB yang direkomendasikan</title>
+  <rect width="760" height="250" rx="18" fill="#ffffff"/>
+  <!-- scale 1000 GB = 640 px; x0 = 80 -->
+  <text x="40" y="34" font-size="15" font-weight="700" fill="#1f2937">Kebutuhan bulan ke-12 (data + 7 backup + cadangan 20%) dan disk, skala sama</text>
+  <text x="40" y="78" font-size="14" fill="#475569">perlu</text>
+  <rect x="100" y="56" width="72" height="36" rx="6" fill="#fbbf24"/>
+  <rect x="172" y="56" width="251" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="423" y="56" width="80" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-size="14" text-anchor="middle">
+    <text x="136" y="79" fill="#1f2937">112</text>
+    <text x="297" y="79" fill="#92400e">392</text>
+    <text x="463" y="79" fill="#475569">126</text>
+  </g>
+  <text x="513" y="80" font-size="15" font-weight="700" fill="#1f2937">630 GB</text>
+  <text x="40" y="138" font-size="14" fill="#475569">kini</text>
+  <rect x="100" y="116" width="128" height="36" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="164" y="139" font-size="14" fill="#9f1239" text-anchor="middle">200 GB</text>
+  <text x="240" y="139" font-size="14" fill="#9f1239">tidak cukup; sisa 140 GB habis ±14 bulan</text>
+  <text x="40" y="198" font-size="14" fill="#475569">saran</text>
+  <rect x="100" y="176" width="640" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="420" y="199" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">disk data 1000 GB; backup pindah ke disk eksternal + cloud</text>
+</svg>

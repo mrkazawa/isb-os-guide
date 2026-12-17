@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Bobot tiga kriteria AFL-1: penjelasan konsep SO 50 persen, bukti pengamatan Linux 30 persen, keterlibatan 20 persen, dengan syarat jenjang A masing-masing</title>
+  <rect width="760" height="200" rx="18" fill="#ffffff"/>
+  <rect x="20" y="24" width="370" height="56" rx="10" fill="#2563eb"/>
+  <rect x="586" y="24" width="154" height="56" rx="10" fill="#7c3aed"/>
+  <rect x="380" y="24" width="216" height="56" fill="#d97706"/>
+  <text x="200" y="50" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Penjelasan konsep SO</text>
+  <text x="200" y="70" font-size="14" fill="#ffffff" text-anchor="middle">50%</text>
+  <text x="488" y="50" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Bukti Linux</text>
+  <text x="488" y="70" font-size="14" fill="#ffffff" text-anchor="middle">30%</text>
+  <text x="668" y="50" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Keterlibatan</text>
+  <text x="668" y="70" font-size="14" fill="#ffffff" text-anchor="middle">20%</text>
+
+  <g font-size="14" text-anchor="middle">
+    <text x="200" y="116" fill="#6b7280">jenjang A:</text>
+    <text x="200" y="138" fill="#1e40af">alasan biaya, lisensi</text>
+    <text x="200" y="158" fill="#1e40af">atau dukungan</text>
+    <text x="488" y="116" fill="#6b7280">jenjang A:</text>
+    <text x="488" y="138" fill="#92400e">bukti pada dua</text>
+    <text x="488" y="158" fill="#92400e">kondisi dibandingkan</text>
+    <text x="668" y="116" fill="#6b7280">jenjang A:</text>
+    <text x="668" y="138" fill="#5b21b6">eksplorasi di luar</text>
+    <text x="668" y="158" fill="#5b21b6">langkah wajib</text>
+  </g>
+</svg>

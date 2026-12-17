@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Ruang kosong /srv Sinar Jaya 140 GB berkurang 10 GB per bulan sehingga habis sekitar bulan ke-14</title>
+  <rect width="760" height="335" rx="18" fill="#ffffff"/>
+  <text x="80" y="28" font-size="15" font-weight="700" fill="#1f2937">ruang kosong /srv (GB)</text>
+  <!-- grid -->
+  <path d="M80 140 H 620" stroke="#e8edf4" stroke-width="1.5"/>
+  <!-- area and line -->
+  <path d="M80 40 L 620 240 L 80 240z" fill="#dbeafe"/>
+  <path d="M80 40 L 620 240" stroke="#2563eb" stroke-width="3.5"/>
+  <path d="M80 36 V 240 H 640" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="80" cy="40" r="6" fill="#2563eb"/>
+  <circle cx="620" cy="240" r="8" fill="#e11d48"/>
+  <text x="632" y="232" font-size="15" font-weight="700" fill="#9f1239">penuh</text>
+  <text x="360" y="62" font-size="15" fill="#1e40af">−10 GB per bulan</text>
+  <text x="360" y="82" font-size="14" fill="#475569">(data + backup, dua cabang)</text>
+  <!-- y labels -->
+  <g font-size="14" fill="#475569" text-anchor="end">
+    <text x="70" y="45">140</text><text x="70" y="145">70</text><text x="70" y="245">0</text>
+  </g>
+  <!-- x labels -->
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="80" y="262">0</text><text x="157" y="262">2</text><text x="234" y="262">4</text><text x="311" y="262">6</text><text x="389" y="262">8</text><text x="466" y="262">10</text><text x="543" y="262">12</text><text x="620" y="262">14</text>
+  </g>
+  <text x="350" y="284" font-size="14" fill="#475569" text-anchor="middle">bulan dari sekarang</text>
+  <text x="380" y="316" font-size="16" fill="#1f2937" text-anchor="middle">sisa 140 GB ÷ 10 GB per bulan ≈ <tspan font-weight="700">14 bulan</tspan> sampai penuh</text>
+</svg>

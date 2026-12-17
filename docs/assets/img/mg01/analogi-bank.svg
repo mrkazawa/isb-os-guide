@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Analogi bank: nasabah (aplikasi) menyerahkan formulir di loket (system call), teller (kernel) membuka brankas (perangkat keras), satpam (prosesor) menolak nasabah yang masuk sendiri</title>
+  <rect width="760" height="320" rx="18" fill="#f5f7fa"/>
+  <defs>
+    <marker id="ab-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+    <marker id="ab-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="ab-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#d97706"/></marker>
+  </defs>
+
+  <!-- forbidden path -->
+  <path d="M118 100 C 210 10, 430 10, 520 104" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ab-r)"/>
+  <circle cx="320" cy="33" r="12" fill="#e11d48"/>
+  <path d="M314 27 l12 12 M326 27 l-12 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="320" y="72" font-size="14" fill="#9f1239" text-anchor="middle">masuk sendiri: ditolak</text>
+
+  <!-- nasabah -->
+  <circle cx="90" cy="120" r="20" fill="#c98b5e"/>
+  <path d="M70 118 a20 20 0 0 1 40 0 v-2 a20 22 0 0 0 -40 0z M70 116 a20 18 0 0 1 40 0 a20 12 0 0 0 -40 0z" fill="#3b2f2f"/>
+  <rect x="54" y="144" width="72" height="100" rx="22" fill="#f59e0b"/>
+  <text x="90" y="200" font-size="14" fill="#ffffff" text-anchor="middle">Nasabah</text>
+  <rect x="132" y="168" width="26" height="32" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <path d="M137 177 h16 M137 184 h16 M137 191 h10" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M162 184 H 186" stroke="#d97706" stroke-width="2.5" marker-end="url(#ab-a)"/>
+
+  <!-- loket -->
+  <rect x="190" y="80" width="110" height="170" rx="10" fill="#e8edf4"/>
+  <rect x="205" y="88" width="80" height="24" rx="5" fill="#1f2937"/>
+  <text x="245" y="105" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">LOKET</text>
+  <rect x="205" y="122" width="80" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="186" y="180" width="118" height="12" rx="4" fill="#64748b"/>
+
+  <!-- teller -->
+  <circle cx="360" cy="120" r="20" fill="#f2c7a5"/>
+  <path d="M340 118 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="326" y="144" width="68" height="100" rx="22" fill="#2563eb"/>
+  <text x="360" y="200" font-size="14" fill="#ffffff" text-anchor="middle">Teller</text>
+  <path d="M396 180 H 456" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab-b)"/>
+
+  <!-- brankas -->
+  <rect x="465" y="110" width="130" height="140" rx="10" fill="#475569"/>
+  <rect x="478" y="122" width="104" height="116" rx="6" fill="#64748b"/>
+  <circle cx="530" cy="180" r="24" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M530 162 V 198 M512 180 H 548" stroke="#cbd5e1" stroke-width="2.5"/>
+  <rect x="566" y="164" width="8" height="32" rx="3" fill="#cbd5e1"/>
+
+  <!-- satpam -->
+  <circle cx="680" cy="120" r="20" fill="#e0ac7e"/>
+  <path d="M658 112 h44 v-6 a22 14 0 0 0 -44 0z" fill="#1f2937"/>
+  <rect x="654" y="108" width="52" height="6" rx="2" fill="#1f2937"/>
+  <rect x="644" y="144" width="72" height="100" rx="22" fill="#334155"/>
+  <text x="680" y="200" font-size="14" fill="#ffffff" text-anchor="middle">Satpam</text>
+
+  <!-- mapping pills -->
+  <rect x="35" y="268" width="110" height="32" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="90" y="289" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">aplikasi</text>
+  <rect x="180" y="268" width="130" height="32" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="245" y="289" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle">system call</text>
+  <rect x="315" y="268" width="90" height="32" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="360" y="289" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">kernel</text>
+  <rect x="455" y="268" width="150" height="32" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="530" y="289" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">perangkat keras</text>
+  <rect x="625" y="268" width="110" height="32" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="680" y="289" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">prosesor</text>
+</svg>

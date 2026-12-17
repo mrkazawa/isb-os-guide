@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Rata-rata waktu real transaksi.sh pada empat kondisi eksperimen nice: 2,01 s, 4,09 s, 2,05 s, 2,02 s</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <text x="20" y="34" font-size="16" font-weight="700" fill="#1f2937">Rata-rata waktu real transaksi.sh (detik)</text>
+  <!-- labels -->
+  <g font-size="15" fill="#1f2937">
+    <text x="20" y="77">A. sendirian</text>
+    <text x="20" y="121">B. + laporan nice 0, 1 CPU</text>
+    <text x="20" y="165">C. + laporan nice 19, 1 CPU</text>
+    <text x="20" y="209">D. + laporan nice 0, 4 CPU</text>
+  </g>
+  <!-- bars: x0 = 280, 92.9 px per second -->
+  <rect x="280" y="56" width="187" height="30" rx="5" fill="#2563eb"/>
+  <rect x="280" y="100" width="380" height="30" rx="5" fill="#e11d48"/>
+  <rect x="280" y="144" width="190" height="30" rx="5" fill="#2563eb"/>
+  <rect x="280" y="188" width="188" height="30" rx="5" fill="#2563eb"/>
+  <path d="M467 48 V228" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="477" y="77">2,01</text>
+    <text x="670" y="121" fill="#9f1239">4,09</text>
+    <text x="480" y="165">2,05</text>
+    <text x="478" y="209">2,02</text>
+  </g>
+  <text x="20" y="254" font-size="14" fill="#475569">Nice baru terasa saat CPU penuh: B dan C dipaksa ke satu CPU dengan taskset.</text>
+</svg>

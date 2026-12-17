@@ -6,11 +6,16 @@
 Kasir Toko Bangunan Sinar Jaya menekan **Simpan**. Dalam 0,3 detik, belasan pihak bekerja: aplikasi kasir, sistem operasi, prosesor, memori, disk, printer. Kalau satu saja tersendat, antrean pelanggan memanjang dan pemilik kehilangan penjualan. Bab ini menunjukkan di mana sistem operasi (SO) bekerja di antara semua itu, dan bagaimana Anda membuktikannya di server Linux.
 </div>
 
-<div class="tw" style="--c1:29.3%;--c2:49.5%;--c3:21.2%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg01/sampul.svg" alt="Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel." loading="lazy">
+<figcaption markdown="span">Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel.</figcaption>
+</figure>
+
+<div class="tw" style="--c1:29.7%;--c2:49.2%;--c3:21.1%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 1.1–1.7, jalankan simulatornya dan selesaikan 20 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus | Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1 |
+| • Pelajari subbab 1.1–1.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus | Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1 |
 
 </div>
 
@@ -28,7 +33,7 @@ Kasir Toko Bangunan Sinar Jaya menekan **Simpan**. Dalam 0,3 detik, belasan piha
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">1.1</span> Sistem informasi dan letak sistem operasi <span class="sub-progres"></span></summary>
@@ -37,15 +42,10 @@ Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunju
 
 Sebagai analis sistem informasi, Anda akan sering diminta menggambar komponen itu untuk pemilik usaha. Bagi Toko Bangunan Sinar Jaya, petanya kira-kira seperti ini:
 
-| Komponen | Di Sinar Jaya |
-|---|---|
-| Orang (peran) | pemilik (dewi), kasir (ani, budi), staf gudang, akuntan |
-| Prosedur | buka kasir, transaksi, retur, stok opname, tutup kas, backup malam |
-| Data | transaksi penjualan, stok barang, harga beli, data pemasok |
-| Perangkat lunak aplikasi | aplikasi kasir (POS), aplikasi stok, laporan penjualan, email |
-| Perangkat lunak sistem | **sistem operasi** di setiap perangkat, driver, sistem basis data (MariaDB) |
-| Perangkat keras | 3 PC kasir, 1 server, printer struk, pemindai kode batang, 2 ponsel pemilik |
-| Jaringan | switch toko, router, koneksi internet |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/komponen-si.svg" alt="Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.1</b> Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem.</figcaption>
+</figure>
 
 Perangkat lunak terbagi dua. **Perangkat lunak aplikasi** (*application software*) mengerjakan tugas bisnis: mencatat penjualan, menghitung stok. **Perangkat lunak sistem** (*system software*) menjalankan dan mengelola komputernya sendiri. Sistem operasi adalah perangkat lunak sistem yang paling penting: tanpa SO, aplikasi kasir tidak bisa berjalan sama sekali.
 
@@ -53,12 +53,10 @@ Perangkat lunak terbagi dua. **Perangkat lunak aplikasi** (*application software
 
 Hal yang sering terlewat di laporan mahasiswa: usaha kecil pun menjalankan banyak SO sekaligus. Setiap perangkat yang punya prosesor dan menjalankan program biasanya punya SO sendiri.
 
-| Perangkat | SO yang umum | Peran SO bagi usaha |
-|---|---|---|
-| PC kasir | Windows 11 | menjalankan aplikasi kasir, mengatur printer dan pemindai |
-| Server toko | Ubuntu Server 24.04 LTS | menjalankan basis data dan layanan POS untuk semua kasir |
-| Ponsel pemilik | Android | membuka laporan penjualan dan notifikasi stok |
-| Router | SO tertanam berbasis Linux | meneruskan lalu lintas jaringan, memberi alamat IP |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/banyak-so.svg" alt="Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.2</b> Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri.</figcaption>
+</figure>
 
 Kalau Anda memegang kartu kasus klinik pratama, perangkatnya berbeda (komputer pendaftaran, komputer apotek, tablet dokter), tetapi pola pikirnya sama: sebut perangkatnya, sebut SO-nya, lalu tulis satu kalimat peran SO di perangkat itu. Itu persis isi aktivitas Peta di kelas minggu ini.
 
@@ -66,15 +64,10 @@ Kalau Anda memegang kartu kasus klinik pratama, perangkatnya berbeda (komputer p
 
 Cara paling ringkas membayangkan letak SO adalah sebagai lapisan. Pengguna memakai aplikasi, aplikasi meminta tolong SO, dan hanya SO yang langsung mengatur perangkat keras.
 
-```text
-  Pengguna (kasir, pemilik)
-        |
-  Aplikasi bisnis (POS, stok, email)
-        |
-  Sistem operasi (kernel + layanan sistem)
-        |
-  Perangkat keras (CPU, RAM, disk, printer, kartu jaringan)
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/lapisan.svg" alt="Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.3</b> Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali.</figcaption>
+</figure>
 
 Lapisan ini menjelaskan banyak keluhan sehari-hari. "Aplikasi kasir lambat" bisa berasal dari aplikasinya, tetapi bisa juga karena SO sedang membagi CPU ke pekerjaan lain, atau memori habis. Analis yang mengerti lapisan ini tahu di mana harus mencari.
 
@@ -109,14 +102,10 @@ SO juga punya peran kedua: menyembunyikan kerumitan perangkat keras. Programmer 
 
 ### Enam hal yang dikelola SO
 
-| Yang dikelola | Apa kerja SO | Bila gagal, akibatnya bagi usaha |
-|---|---|---|
-| **Proses dan CPU** | menentukan program mana yang memakai CPU dan berapa lama | laporan berat membuat kasir menunggu, antrean memanjang |
-| **Memori** | membagi RAM ke setiap program dan menjaga agar tidak saling menimpa | aplikasi dihentikan paksa saat memori habis, transaksi gagal disimpan |
-| **Berkas dan penyimpanan** | menyimpan data sebagai berkas dan folder, mencatat pemilik dan izinnya | data stok hilang atau rusak, disk penuh membuat aplikasi berhenti |
-| **Perangkat I/O** | mengatur printer, pemindai, layar, USB lewat driver | struk tidak tercetak, pemindai kode batang tidak terbaca |
-| **Jaringan** | mengirim dan menerima data lewat kartu jaringan | PC kasir tidak bisa menghubungi server, laporan tidak terkirim |
-| **Keamanan dan perlindungan** | memeriksa siapa pengguna dan apa yang boleh ia akses | kasir bisa membuka berkas gaji, data pelanggan bocor |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/enam-manajer.svg" alt="Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.4</b> Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal.</figcaption>
+</figure>
 
 Modul-modul berikutnya membahas setiap baris tabel ini secara mendalam: proses dan CPU di Modul 2, memori, penyimpanan dan hak akses di Modul 3, dan semuanya sekaligus saat menangani insiden di Modul 4. Minggu ini cukup kenali keenamnya dan akibat bisnisnya.
 
@@ -124,7 +113,12 @@ Modul-modul berikutnya membahas setiap baris tabel ini secara mendalam: proses d
 
 Bayangkan aplikasi kasir dan aplikasi laporan sama-sama boleh menulis langsung ke disk. Bila keduanya menulis ke tempat yang sama di saat yang sama, data saling menimpa. Bila aplikasi laporan punya kesalahan program, ia bisa merusak data milik aplikasi kasir. SO mencegahnya dengan satu aturan: **hanya SO yang boleh menyentuh perangkat keras**. Aplikasi harus meminta, dan SO yang memutuskan dan mengerjakannya.
 
-Aturan ini memberi tiga keuntungan bisnis. Pertama, **isolasi**: satu aplikasi yang rusak tidak menjatuhkan aplikasi lain. Kedua, **keadilan**: SO bisa membagi CPU dan memori sesuai kebijakan, misalnya kasir didahulukan. Ketiga, **keamanan**: SO bisa menolak permintaan yang tidak sah, misalnya kasir yang mencoba membaca berkas gaji.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/langsung-vs-so.svg" alt="Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.5</b> Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan.</figcaption>
+</figure>
+
+**Isolasi** berarti satu aplikasi yang rusak tidak menjatuhkan aplikasi lain. **Keadilan** berarti CPU dan memori dibagi sesuai kebijakan, misalnya kasir didahulukan. **Keamanan** berarti permintaan yang tidak sah, misalnya kasir membaca berkas gaji, ditolak.
 
 ### SO sebagai landasan aplikasi
 
@@ -177,7 +171,12 @@ Prosesor modern punya paling sedikit dua tingkat hak. Pada **mode kernel** (*ker
 
 Kernel berjalan di mode kernel. Semua aplikasi, termasuk aplikasi kasir, berjalan di mode pengguna. Bila aplikasi butuh sesuatu yang hanya boleh dikerjakan kernel, ia mengajukan permintaan resmi yang disebut **system call**. Bab 2 membahas mekanisme ini secara rinci.
 
-Analogi bank membantu. Nasabah (aplikasi) boleh mengisi formulir di aula. Hanya teller (kernel) yang boleh membuka brankas (perangkat keras). Nasabah menyerahkan formulir di loket (system call), teller memeriksa haknya, mengerjakan, lalu mengembalikan hasilnya. Nasabah yang mencoba masuk sendiri ke brankas langsung dihentikan satpam (prosesor).
+Analogi bank membantu. Teller memeriksa hak nasabah, mengerjakan permintaannya, lalu mengembalikan hasilnya.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/analogi-bank.svg" alt="Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.6</b> Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri.</figcaption>
+</figure>
 
 ### Kernel, shell, utilitas dan aplikasi
 
@@ -205,7 +204,12 @@ Perintah `top` menunjukkan berapa persen waktu CPU dipakai di setiap mode. Baris
 %Cpu(s):  5.0 us,  2.0 sy,  0.0 ni, 92.0 id,  1.0 wa,  0.0 hi,  0.0 si,  0.0 st
 ```
 
-`us` (*user*) adalah waktu menjalankan kode aplikasi di mode pengguna, `sy` (*system*) adalah waktu kernel bekerja melayani aplikasi, `id` (*idle*) adalah waktu menganggur, dan `wa` adalah waktu CPU menganggur sambil menunggu disk. Anda akan memakai baris ini lagi di Modul 3 dan 4.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/top-cpu.svg" alt="Empat kolom terpenting baris %Cpu: us (user), sy (system), id (idle) dan wa (wait)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.7</b> Empat kolom terpenting baris %Cpu: us (*user*), sy (*system*), id (*idle*) dan wa (*wait*).</figcaption>
+</figure>
+
+Anda akan memakai baris ini lagi di Modul 3 dan 4.
 
 <div class="misi" data-id="mg01-7" data-pilihan="bash|Aplikasi pos|Kernel Linux|Program free" data-h="1774452558" markdown="1">
 
@@ -246,12 +250,15 @@ Pada **mikrokernel** (*microkernel*), kernel dibuat sekecil mungkin: hanya penga
 
 **Kernel hibrida** (*hybrid kernel*) mengambil jalan tengah: strukturnya dirancang modular, tetapi sebagian besar layanan tetap berjalan di mode kernel demi kecepatan. Windows (keluarga NT) dan macOS (kernel XNU) biasanya digolongkan di sini.
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.8</b> Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna.</figcaption>
+</figure>
+
 | | Monolitik | Mikrokernel | Hibrida |
 |---|---|---|---|
-| Letak driver | di dalam kernel | program terpisah di mode pengguna | sebagian besar di dalam kernel |
 | Kecepatan | tinggi | lebih rendah | tinggi |
 | Bila driver rusak | seluruh sistem bisa jatuh | hanya driver itu yang dinyalakan ulang | seluruh sistem bisa jatuh |
-| Contoh | Linux | QNX, MINIX 3 | Windows, macOS |
 | Cocok untuk | server, desktop, cloud | sistem yang tidak boleh berhenti (kendaraan, alat medis) | desktop dan server umum |
 
 ### Modul kernel: monolitik yang bisa ditambah
@@ -297,14 +304,10 @@ Setelah listrik padam, pemilik Sinar Jaya bertanya: "Berapa lama sampai kasir bi
 
 ### Urutan booting di server Linux
 
-| Langkah | Siapa yang bekerja | Apa yang terjadi |
-|---|---|---|
-| 1. Firmware | UEFI (dulu BIOS) di papan induk | memeriksa perangkat keras, mencari disk yang bisa di-boot |
-| 2. Bootloader | GRUB | memuat kernel dan *initramfs* ke memori |
-| 3. Kernel | Linux | mengenali CPU, memori dan perangkat, memuat driver, memasang disk utama |
-| 4. Proses pertama | systemd (PID 1) | menyalakan semua layanan sesuai urutan dan ketergantungannya |
-| 5. Layanan | sshd, mariadb, pos, nginx | layanan bisnis berjalan dan siap menerima permintaan |
-| 6. Login | pengguna | admin bisa masuk lewat SSH, kasir bisa memakai POS |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/booting.svg" alt="Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.9</b> Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login.</figcaption>
+</figure>
 
 *Initramfs* adalah sistem berkas kecil sementara yang berisi driver yang dibutuhkan kernel untuk menemukan disk utama. Setelah disk utama terpasang, kernel menjalankan program pertama di ruang pengguna.
 
@@ -392,7 +395,12 @@ ID=ubuntu
 ID_LIKE=debian
 ```
 
-**Distribusi** (*distribution*) adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan. Ubuntu 24.04 LTS memakai kernel Linux 6.8. Keduanya punya nomor versi sendiri, dan laporan yang baik menyebut keduanya. `LTS` berarti *long-term support*: versi yang mendapat pembaruan keamanan dalam jangka panjang (dibahas di bab 2).
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/distro-kernel.svg" alt="Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.10</b> Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan.</figcaption>
+</figure>
+
+Ubuntu 24.04 LTS memakai kernel Linux 6.8. Distribusi dan kernel punya nomor versi sendiri, dan laporan yang baik menyebut keduanya. `LTS` berarti *long-term support*: versi yang mendapat pembaruan keamanan dalam jangka panjang (dibahas di bab 2).
 
 ### `lscpu`: prosesor
 
@@ -438,7 +446,12 @@ vda                       253:0    0   40G  0 disk
   └─ubuntu--vg-ubuntu--lv 252:0    0   38G  0 lvm  /
 ```
 
-Server ini punya satu disk (`vda`, 40 GB) yang dibagi menjadi tiga partisi. Data utama berada di volume `ubuntu--vg-ubuntu--lv` yang dipasang di `/` (akar sistem berkas). Nama `vda` (bukan `sda`) adalah ciri disk virtual. `sr0` adalah penggerak CD virtual.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/lsblk-disk.svg" alt="Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.11</b> Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas.</figcaption>
+</figure>
+
+Nama `vda` (bukan `sda`) adalah ciri disk virtual.
 
 ### Siapa mengelola apa
 
@@ -552,7 +565,12 @@ systemd(1)-+-cron(702)
            `-systemd-udevd(455)
 ```
 
-Pohon ini dimulai dari systemd (PID 1). Nama dalam kurung kurawal, seperti `{mariadbd}(931)`, adalah **thread**: alur kerja di dalam satu proses yang berbagi memori dengan prosesnya (Modul 2). Baris `sshd` memperlihatkan perjalanan login Anda: layanan SSH menerima koneksi, membuat proses untuk sesi Anda, lalu menjalankan shell `bash`, dan bash menjalankan `pstree`. Perintah yang Anda ketik pun menjadi proses.
+Nama dalam kurung kurawal, seperti `{mariadbd}(931)`, adalah **thread**: alur kerja di dalam satu proses yang berbagi memori dengan prosesnya (Modul 2). Baris `sshd` memperlihatkan perjalanan login Anda sampai `pstree`: perintah yang Anda ketik pun menjadi proses.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg01/pohon-proses.svg" alt="Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.12</b> Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd.</figcaption>
+</figure>
 
 ### Menghubungkan ke usaha
 

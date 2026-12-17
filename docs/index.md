@@ -37,7 +37,7 @@ Rincian ada di [Keselarasan OBE](keselarasan.md).
 ## Halaman
 
 - [RPS](rps.md): isi RPS sesuai CEdX, dengan [PDF](files/RPS_ISB02503203_2026-2.pdf).
-- [Cara belajar](belajar.md) dan Modul 1–4: ebook 16 minggu (teori, simulator, misi) untuk belajar mandiri sebelum kelas.
+- [Cara belajar](belajar.md) dan Modul 1–4: ebook 16 minggu (teori, simulator, kuis) untuk belajar mandiri sebelum kelas.
 - [Rencana 16 minggu](rencana.md): kegiatan sebelum kelas, di kelas dan setelah kelas.
 - [Tugas](tugas/index.md): AFL-1, AFL-2, AFL-3 dan ALP, dengan aktivitas, langkah dan rubrik.
 - [Penggunaan AI](ai.md): level AI per tugas sesuai Pedoman Gen AI UC.

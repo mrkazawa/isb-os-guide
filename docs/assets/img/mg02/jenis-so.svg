@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat jenis SO: desktop, server, mobile dan tertanam, dengan contoh dan ciri utamanya</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+
+  <g font-size="14" text-anchor="middle">
+  <!-- desktop -->
+  <rect x="20" y="16" width="170" height="258" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="65" y="36" width="80" height="56" rx="6" fill="#1f2937"/>
+  <rect x="71" y="42" width="68" height="44" rx="3" fill="#dbeafe"/>
+  <rect x="76" y="48" width="30" height="6" rx="2" fill="#2563eb"/><rect x="76" y="60" width="52" height="5" rx="2" fill="#38bdf8"/><rect x="76" y="70" width="40" height="5" rx="2" fill="#38bdf8"/>
+  <rect x="99" y="92" width="12" height="10" fill="#1f2937"/><rect x="85" y="102" width="40" height="6" rx="3" fill="#475569"/>
+  <text x="105" y="140" font-size="16" font-weight="700" fill="#1f2937">SO desktop</text>
+  <text x="105" y="168" fill="#475569">Windows 11,</text>
+  <text x="105" y="188" fill="#475569">macOS,</text>
+  <text x="105" y="208" fill="#475569">Ubuntu Desktop</text>
+  <rect x="32" y="226" width="146" height="32" rx="10" fill="#dbeafe"/>
+  <text x="105" y="247" fill="#1e40af">GUI, satu orang</text>
+
+  <!-- server -->
+  <rect x="204" y="16" width="170" height="258" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="263" y="30" width="52" height="82" rx="7" fill="#334155"/>
+  <rect x="271" y="38" width="36" height="18" rx="3" fill="#475569"/><rect x="271" y="62" width="36" height="18" rx="3" fill="#475569"/><rect x="271" y="86" width="36" height="18" rx="3" fill="#475569"/>
+  <circle cx="278" cy="47" r="3" fill="#38bdf8"/><circle cx="278" cy="71" r="3" fill="#38bdf8"/><circle cx="278" cy="95" r="3" fill="#38bdf8"/>
+  <text x="289" y="140" font-size="16" font-weight="700" fill="#1f2937">SO server</text>
+  <text x="289" y="168" fill="#475569">Ubuntu Server,</text>
+  <text x="289" y="188" fill="#475569">Windows Server,</text>
+  <text x="289" y="208" fill="#475569">RHEL</text>
+  <rect x="216" y="226" width="146" height="32" rx="10" fill="#dbeafe"/>
+  <text x="289" y="247" fill="#1e40af">melayani banyak</text>
+
+  <!-- mobile -->
+  <rect x="388" y="16" width="170" height="258" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="454" y="30" width="38" height="78" rx="7" fill="#1f2937"/>
+  <rect x="458" y="38" width="30" height="60" rx="2" fill="#fef3c7"/>
+  <rect x="462" y="44" width="10" height="10" rx="2" fill="#d97706"/><rect x="475" y="44" width="10" height="10" rx="2" fill="#2563eb"/>
+  <rect x="462" y="58" width="10" height="10" rx="2" fill="#7c3aed"/><rect x="475" y="58" width="10" height="10" rx="2" fill="#f59e0b"/>
+  <circle cx="473" cy="103" r="2.5" fill="#64748b"/>
+  <text x="473" y="140" font-size="16" font-weight="700" fill="#1f2937">SO mobile</text>
+  <text x="473" y="168" fill="#475569">Android,</text>
+  <text x="473" y="188" fill="#475569">iOS,</text>
+  <text x="473" y="208" fill="#475569">iPadOS</text>
+  <rect x="400" y="226" width="146" height="32" rx="10" fill="#dbeafe"/>
+  <text x="473" y="247" fill="#1e40af">sentuh, baterai</text>
+
+  <!-- embedded: EDC -->
+  <rect x="572" y="16" width="168" height="258" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="630" y="30" width="52" height="82" rx="10" fill="#475569"/>
+  <rect x="637" y="38" width="38" height="22" rx="3" fill="#dbeafe"/>
+  <rect x="637" y="66" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="651" y="66" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="665" y="66" width="10" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="637" y="78" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="651" y="78" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="665" y="78" width="10" height="8" rx="2" fill="#cbd5e1"/>
+  <rect x="637" y="90" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="651" y="90" width="10" height="8" rx="2" fill="#cbd5e1"/><rect x="665" y="90" width="10" height="8" rx="2" fill="#fbbf24"/>
+  <text x="656" y="140" font-size="16" font-weight="700" fill="#1f2937">SO tertanam</text>
+  <text x="656" y="168" fill="#475569">router,</text>
+  <text x="656" y="188" fill="#475569">mesin EDC,</text>
+  <text x="656" y="208" fill="#475569">perekam CCTV</text>
+  <rect x="583" y="226" width="146" height="32" rx="10" fill="#dbeafe"/>
+  <text x="656" y="247" fill="#1e40af">fungsi tetap</text>
+  </g>
+</svg>

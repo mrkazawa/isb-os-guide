@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Penalaran insiden server kafe: CPU, memori dan disk normal sehingga dugaan itu gugur, lalu journal, ls -l dan auth.log menunjuk ke masalah akses</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="el" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <text x="24" y="34" font-size="16" font-weight="700" fill="#1f2937">Keluhan: "Pesanan online sering gagal sejak siang."</text>
+  <!-- eliminated -->
+  <g font-size="15">
+    <rect x="24" y="52" width="290" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="40" y="80" fill="#475569"><tspan font-weight="700">CPU</tspan>  load 0,8 / 4 inti</text>
+    <rect x="24" y="106" width="290" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="40" y="134" fill="#475569"><tspan font-weight="700">Memori</tspan>  available 2,1 GB</text>
+    <rect x="24" y="160" width="290" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="40" y="188" fill="#475569"><tspan font-weight="700">Disk</tspan>  wa 1%</text>
+    <rect x="24" y="214" width="290" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="40" y="242" fill="#475569"><tspan font-weight="700">Layanan</tspan>  tidak ada failed</text>
+  </g>
+  <g fill="#94a3b8" font-size="14" text-anchor="end">
+    <text x="300" y="80">normal</text><text x="300" y="134">normal</text><text x="300" y="188">normal</text><text x="300" y="242">normal</text>
+  </g>
+  <text x="169" y="290" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">dugaan beban gugur</text>
+  <!-- evidence chain -->
+  <g font-size="15">
+    <rect x="340" y="52" width="396" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="356" y="76" fill="#5b21b6" font-weight="700" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">journalctl -p err</text>
+    <text x="356" y="98" fill="#1f2937">layanan pesanan: Permission denied</text>
+    <rect x="340" y="128" width="396" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="356" y="152" fill="#5b21b6" font-weight="700" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">ls -l</text>
+    <text x="356" y="174" fill="#1f2937">folder antrean milik root sejak 11.52</text>
+    <rect x="340" y="204" width="396" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="356" y="228" fill="#5b21b6" font-weight="700" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">/var/log/auth.log</text>
+    <text x="356" y="250" fill="#1f2937">sudo chown oleh akun teknisi, 11.52</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M538 110 V124" marker-end="url(#el)"/>
+    <path d="M538 186 V200" marker-end="url(#el)"/>
+    <path d="M538 262 V276" marker-end="url(#el)"/>
+  </g>
+  <rect x="374" y="280" width="328" height="38" rx="19" fill="#7c3aed"/>
+  <text x="538" y="305" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Akar masalah: akses, bukan beban</text>
+</svg>

@@ -6,11 +6,16 @@
 Pemilik Sinar Jaya mau membuka toko online. Pilihannya: beli server kedua, menumpang di server yang ada, atau sewa cloud. Vendor A bilang "pakai VM saja", vendor B bilang "cloud lebih murah". Siapa yang benar? Minggu ini Anda mempelajari cara kerja mesin virtual dan cloud, lalu menghitungnya sendiri.
 </div>
 
-<div class="tw" style="--c1:35.7%;--c2:45.4%;--c3:18.8%;" markdown="1">
+<figure class="ilustrasi" markdown="1">
+<img src="../../assets/img/mg03/sampul.svg" alt="Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda." loading="lazy">
+<figcaption markdown="span">Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda.</figcaption>
+</figure>
+
+<div class="tw" style="--c1:36.2%;--c2:45.1%;--c3:18.7%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 3.1–3.7, jalankan simulatornya dan selesaikan 20 misi.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf | Menindaklanjuti umpan balik check-in pada draf AFL-1 |
+| • Pelajari subbab 3.1–3.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf | Menindaklanjuti umpan balik check-in pada draf AFL-1 |
 
 </div>
 
@@ -28,24 +33,28 @@ Pemilik Sinar Jaya mau membuka toko online. Pilihannya: beli server kedua, menum
 
 ## Belajar mandiri sebelum kelas
 
-Buka subbab satu per satu. Misi terbuka berurutan; jawaban salah membuka petunjuk.
+Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">3.1</span> Mengapa virtualisasi <span class="sub-progres"></span></summary>
 
-Dulu setiap aplikasi penting mendapat server fisik sendiri: satu untuk kasir, satu untuk email, satu untuk situs web. Alasannya keamanan dan ketenangan: bila satu aplikasi bermasalah, yang lain tidak terganggu. Akibatnya, sebagian besar server menganggur hampir sepanjang hari, sementara pemilik tetap membayar listrik, ruang dan perawatannya.
+Dulu setiap aplikasi penting mendapat server fisik sendiri, supaya masalah di satu aplikasi tidak mengganggu yang lain. Akibatnya, sebagian besar server menganggur hampir sepanjang hari, sementara pemilik tetap membayar listrik, ruang dan perawatannya.
 
-**Virtualisasi** (*virtualization*) memecahkan masalah itu. Satu server fisik dibagi menjadi beberapa **mesin virtual** (*virtual machine*, VM): komputer tiruan yang masing-masing punya CPU virtual, memori, disk dan SO sendiri. Bagi SO di dalamnya, VM terlihat seperti komputer sungguhan. Bab 1 sudah memperlihatkan contohnya: server `kasir-srv` ternyata VM, dan Linux di dalamnya bekerja seperti biasa.
+**Virtualisasi** (*virtualization*) memecahkan masalah itu. Satu server fisik dibagi menjadi beberapa **mesin virtual** (*virtual machine*, VM): komputer tiruan yang masing-masing punya CPU virtual, memori, disk dan SO sendiri. Bagi SO di dalamnya, VM terlihat seperti komputer sungguhan. Server `kasir-srv` di bab 1 ternyata VM.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/konsolidasi.svg" alt="Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.1</b> Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik.</figcaption>
+</figure>
 
 ### Istilah dasar
 
-| Istilah | Arti | Di Sinar Jaya |
-|---|---|---|
-| **Host** | komputer fisik yang menjalankan VM | server Dell di gudang |
-| **Guest** | SO yang berjalan di dalam VM | Ubuntu Server di VM `kasir-srv` |
-| **Hypervisor** | perangkat lunak yang membuat VM dan membagi sumber daya host | Proxmox VE (berbasis KVM) di server Dell |
-| **vCPU** | CPU virtual yang dilihat guest; dijadwalkan hypervisor ke inti CPU fisik | `kasir-srv` mendapat 4 vCPU |
-| **Snapshot** | salinan keadaan VM pada satu titik waktu yang bisa dikembalikan | diambil sebelum memasang pembaruan aplikasi kasir |
+**Host** adalah komputer fisiknya, **guest** adalah SO di dalam VM, dan **hypervisor** adalah perangkat lunak yang membuat VM dan membagi sumber daya host. **vCPU** adalah CPU virtual yang dijadwalkan hypervisor ke inti fisik. **Snapshot** adalah salinan keadaan VM pada satu titik waktu yang bisa dikembalikan.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/istilah-vm.svg" alt="Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.2</b> Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot.</figcaption>
+</figure>
 
 ### Lima alasan bisnis
 
@@ -55,9 +64,9 @@ Dulu setiap aplikasi penting mendapat server fisik sendiri: satu untuk kasir, sa
 4. **Lingkungan uji.** Buat salinan VM untuk mencoba versi baru tanpa mengganggu kasir yang sedang bekerja.
 5. **Pindah dengan mudah.** VM adalah sekumpulan berkas. Saat server lama diganti, VM bisa dipindah ke server baru, bahkan ke cloud.
 
-Virtualisasi juga punya harga. Hypervisor sendiri memakai sedikit CPU dan memori. Semua VM bergantung pada satu host: bila host rusak, semua VM ikut mati. Karena itu konsolidasi harus diimbangi backup dan rencana pemulihan. Lisensi pun perlu dihitung ulang, karena sebagian vendor menghitung lisensi per VM dan sebagian per inti fisik host.
+Virtualisasi juga punya harga. Hypervisor sendiri memakai sedikit CPU dan memori, dan bila host rusak, semua VM ikut mati, sehingga konsolidasi harus diimbangi backup. Lisensi pun perlu dihitung ulang, karena sebagian vendor menghitung lisensi per VM dan sebagian per inti fisik host.
 
-Perhatikan bahwa virtualisasi adalah kelanjutan langsung dari ide di bab 1. SO membagi satu komputer kepada banyak **proses** sehingga setiap proses merasa punya CPU dan memori sendiri. Hypervisor membagi satu komputer kepada banyak **SO** sehingga setiap SO merasa punya komputer sendiri. Pengelola sumber daya yang sama, hanya satu lapisan lebih rendah.
+Virtualisasi melanjutkan ide bab 1: SO membagi komputer kepada banyak **proses**, hypervisor membagi komputer kepada banyak **SO**. Pengelola sumber daya yang sama, satu lapisan lebih rendah.
 
 ### Contoh pada kartu kasus
 
@@ -84,34 +93,18 @@ Vendor akan memasang pembaruan aplikasi reservasi hotel malam ini. Manajer takut
 <details class="sub" markdown="1">
 <summary><span class="sub-no">3.2</span> Hypervisor tipe 1 dan tipe 2 <span class="sub-progres"></span></summary>
 
-**Hypervisor** (disebut juga *virtual machine monitor*) adalah perangkat lunak yang membuat VM, membagi CPU, memori, disk dan jaringan fisik ke setiap VM, dan menjaga agar satu VM tidak bisa mengintip atau merusak VM lain. Perannya mirip SO, tetapi "aplikasi" yang dikelolanya adalah SO lain. Ada dua cara menempatkannya.
+**Hypervisor** (disebut juga *virtual machine monitor*) membuat VM, membagi CPU, memori, disk dan jaringan fisik ke setiap VM, dan menjaga agar satu VM tidak bisa mengintip atau merusak VM lain. Ada dua cara menempatkannya.
 
 ### Dua tipe
 
-**Hypervisor tipe 1** (*bare-metal*) dipasang langsung di atas perangkat keras, menggantikan SO biasa. Tidak ada lapisan perantara, sehingga kinerjanya tinggi dan cocok untuk server. Contoh: VMware ESXi, Microsoft Hyper-V, Xen, dan KVM. KVM adalah bagian dari kernel Linux yang mengubah Linux menjadi hypervisor; Proxmox VE adalah produk yang dibangun di atasnya.
+**Hypervisor tipe 1** (*bare-metal*) dipasang langsung di atas perangkat keras, menggantikan SO biasa. Tidak ada lapisan perantara, sehingga kinerjanya tinggi dan cocok untuk server. KVM adalah bagian dari kernel Linux yang mengubah Linux menjadi hypervisor; Proxmox VE adalah produk yang dibangun di atasnya.
 
-**Hypervisor tipe 2** (*hosted*) berjalan sebagai aplikasi di atas SO biasa. Laptop Windows Anda bisa menjalankan Oracle VirtualBox atau VMware Workstation, lalu di dalamnya menjalankan Ubuntu. Setiap permintaan VM harus melewati SO host, sehingga lebih lambat, tetapi mudah dipasang dan cocok untuk belajar dan menguji.
+**Hypervisor tipe 2** (*hosted*) berjalan sebagai aplikasi di atas SO biasa, misalnya VirtualBox di laptop Windows yang menjalankan Ubuntu. Setiap permintaan VM harus melewati SO host, sehingga lebih lambat, tetapi mudah dipasang. Bila SO host bermasalah, semua VM-nya ikut terganggu.
 
-```text
-   Tipe 1 (bare-metal)                 Tipe 2 (hosted)
- +-------+-------+-------+          +-------+-------+
- | VM 1  | VM 2  | VM 3  |          | VM 1  | VM 2  |   aplikasi
- +-------+-------+-------+          +-------+-------+   lain
- |      Hypervisor       |          |   Hypervisor  |  (browser)
- +-----------------------+          +---------------+-----------+
- |   Perangkat keras     |          |      SO host (Windows)    |
- +-----------------------+          +---------------------------+
-                                    |      Perangkat keras      |
-                                    +---------------------------+
-```
-
-| | Tipe 1 | Tipe 2 |
-|---|---|---|
-| Dipasang di | langsung di perangkat keras | di atas SO host |
-| Kinerja | tinggi | lebih rendah |
-| Contoh | VMware ESXi, Hyper-V, KVM/Proxmox VE, Xen | VirtualBox, VMware Workstation |
-| Pemakaian khas | server usaha, pusat data, cloud | laptop untuk belajar, uji coba, demo |
-| Bila SO host bermasalah | tidak ada SO host | semua VM ikut terganggu |
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/tipe-hypervisor.svg" alt="Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.3</b> Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host.</figcaption>
+</figure>
 
 ### Bantuan dari prosesor
 
@@ -119,13 +112,13 @@ Prosesor modern punya fitur khusus untuk virtualisasi: **Intel VT-x** dan **AMD-
 
 ### Pertimbangan biaya dan lisensi
 
-Hypervisor juga punya lisensi. KVM dan Proxmox VE open source (Proxmox menjual langganan dukungan), Hyper-V termasuk dalam Windows Server, dan VMware dijual komersial. Setelah VMware diakuisisi Broadcom pada akhir 2023, model lisensinya beralih ke langganan, dan banyak organisasi harus menghitung ulang biayanya. Pelajarannya bagi analis: biaya lisensi bisa berubah karena keputusan vendor, jadi pertimbangkan juga kemudahan berpindah ke produk lain.
+Hypervisor juga punya lisensi. KVM dan Proxmox VE open source (Proxmox menjual langganan dukungan), Hyper-V termasuk dalam Windows Server, dan VMware dijual komersial. Setelah VMware diakuisisi Broadcom pada akhir 2023, lisensinya beralih ke langganan dan banyak organisasi harus menghitung ulang biayanya. Pelajarannya: biaya lisensi bisa berubah karena keputusan vendor, jadi pertimbangkan kemudahan berpindah produk.
 
 Ingat pula aturan Windows Server dari bab 2: edisi Standard hanya mencakup dua VM Windows per server yang core-nya berlisensi. Usaha yang berencana menjalankan banyak VM Windows harus menghitung edisi Datacenter.
 
 ### Pilihan realistis untuk usaha kecil
 
-Untuk usaha seperti di kartu kasus Anda, pola yang paling sering ditemui ada tiga. Pertama, satu server fisik dengan hypervisor tipe 1 open source (misalnya Proxmox VE) yang menjalankan dua sampai lima VM. Kedua, Windows Server dengan peran Hyper-V bila aplikasi utamanya memang Windows. Ketiga, tidak memiliki hypervisor sama sekali dan menyewa VM di cloud, karena hypervisor penyedia cloud yang bekerja. Hypervisor tipe 2 hampir tidak pernah dipakai untuk melayani pelanggan; tempatnya di laptop untuk belajar dan menguji.
+Untuk usaha di kartu kasus, ada tiga pola yang paling sering: satu server dengan hypervisor tipe 1 open source (misalnya Proxmox VE) yang menjalankan dua sampai lima VM; Windows Server dengan peran Hyper-V bila aplikasi utamanya Windows; atau menyewa VM di cloud tanpa memiliki hypervisor sama sekali. Hypervisor tipe 2 hampir tidak pernah dipakai untuk melayani pelanggan.
 
 <div class="misi" data-id="mg03-3" data-pilihan="Hypervisor|SO di dalam VM|Aplikasi POS" data-h="585645452" markdown="1">
 
@@ -150,11 +143,16 @@ Anda memasang VirtualBox di laptop Windows untuk mencoba Ubuntu Server sebelum L
 
 Hypervisor bisa membuat VM sebanyak yang Anda mau, tetapi sumber daya fisik tetap terbatas. Cara setiap sumber daya dibagi berbeda, dan perbedaan ini menentukan apa yang aman dan apa yang berbahaya.
 
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/overcommit.svg" alt="vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.4</b> vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan.</figcaption>
+</figure>
+
 ### CPU: bisa dibagi lebih dari yang ada
 
-vCPU tidak terikat pada satu inti fisik. Hypervisor menjadwalkan vCPU ke inti fisik bergantian, persis seperti SO menjadwalkan proses ke CPU (Modul 2). Karena sebagian besar VM tidak sibuk terus, hypervisor boleh membagikan lebih banyak vCPU daripada inti fisik yang ada. Ini disebut **overcommit**.
+Hypervisor menjadwalkan vCPU ke inti fisik bergantian, seperti SO menjadwalkan proses ke CPU. Karena sebagian besar VM tidak sibuk terus, hypervisor boleh membagikan lebih banyak vCPU daripada inti fisik yang ada. Ini disebut **overcommit**.
 
-**Rasio overcommit** = total vCPU semua VM ÷ inti fisik. Host 8 inti dengan VM berjumlah 12 vCPU punya rasio 12 ÷ 8 = 1,5 : 1. Selama VM tidak sibuk bersamaan, semuanya lancar. Saat semuanya sibuk, misalnya akhir bulan ketika laporan, kasir dan toko online bekerja bersamaan, setiap VM harus menunggu giliran dan semuanya melambat.
+**Rasio overcommit** = total vCPU semua VM ÷ inti fisik. Host 8 inti dengan VM berjumlah 12 vCPU punya rasio 12 ÷ 8 = 1,5 : 1. Selama VM tidak sibuk bersamaan, semuanya lancar. Saat semuanya sibuk, misalnya di akhir bulan, setiap VM harus menunggu giliran dan semuanya melambat.
 
 Dari dalam VM, waktu menunggu itu terlihat di kolom `st` (*steal*) pada `top`: persentase waktu vCPU siap bekerja tetapi inti fisiknya sedang dipakai VM lain. Di bab 1, `st` server kasir bernilai 0,0, artinya tidak ada perebutan.
 
@@ -166,15 +164,16 @@ Memori berbeda. Data di RAM tidak bisa "menunggu giliran" seperti pekerjaan di C
 
 Disk VM berupa berkas di disk host. Hypervisor bisa membuat disk "tipis" (*thin provisioning*) yang baru memakai ruang saat diisi, sehingga di atas kertas bisa dibagikan lebih dari kapasitas fisik. Bahayanya, bila semua VM benar-benar terisi, disk host penuh dan semua VM berhenti menulis sekaligus. Untuk usaha kecil, pastikan total disk VM muat di disk fisik.
 
-| Sumber daya | Boleh overcommit? | Bila berlebih |
-|---|---|---|
-| vCPU | ya, dengan rasio wajar | semua VM melambat saat sibuk bersamaan; `st` naik |
-| RAM | sebaiknya tidak | swap di host, VM sangat lambat atau dihentikan |
-| Disk | hanya dengan pemantauan ketat | disk host penuh, semua VM gagal menulis |
-
 ### Contoh: berapa sisa ruang di server Sinar Jaya?
 
-Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 3 vCPU, 6 GB RAM dan 70 GB disk. Sisanya tanpa overcommit: 5 inti, 26 GB RAM dan 430 GB disk. Bila toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk, semuanya muat dan rasio vCPU tetap di bawah 1 : 1. Saat menentukan ukuran VM, mulailah dari kebutuhan nyata aplikasinya, misalnya kolom `available` di `free -h` pada VM lama, bukan dari angka bulat yang terasa aman. VM yang terlalu besar menghabiskan jatah VM lain; di cloud, ia juga menambah tagihan setiap bulan.
+Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 3 vCPU, 6 GB RAM dan 70 GB disk. Toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/sisa-host.svg" alt="Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.5</b> Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa.</figcaption>
+</figure>
+
+Semuanya muat dan rasio vCPU tetap di bawah 1 : 1. Tentukan ukuran VM dari kebutuhan nyata aplikasinya, misalnya kolom `available` di `free -h` pada VM lama, bukan dari angka bulat yang terasa aman. VM yang terlalu besar menghabiskan jatah VM lain; di cloud, ia juga menambah tagihan.
 
 ### Coba: satu server, banyak mesin
 
@@ -221,20 +220,10 @@ Mesin virtual bukan satu-satunya cara memisahkan aplikasi. Cara yang makin serin
 
 Setiap VM membawa SO lengkap, termasuk kernelnya sendiri. Kontainer tidak: semua kontainer di satu host **memakai kernel host yang sama**. Kernel Linux memisahkan mereka dengan dua fitur. **Namespace** membatasi apa yang dilihat kontainer: proses, jaringan dan berkasnya sendiri saja. **Cgroup** (*control group*) membatasi berapa banyak CPU dan memori yang boleh dipakainya. Jadi kontainer adalah layanan SO, bukan hypervisor.
 
-```text
-      Mesin virtual                          Kontainer
- +----------+----------+            +----------+----------+
- | Aplikasi | Aplikasi |            | Aplikasi | Aplikasi |
- | Pustaka  | Pustaka  |            | Pustaka  | Pustaka  |
- | SO guest | SO guest |            +----------+----------+
- | (kernel) | (kernel) |            |  Mesin kontainer    |
- +----------+----------+            |  (mis. Docker)      |
- |      Hypervisor     |            +---------------------+
- +---------------------+            | SO host (satu kernel)|
- |   Perangkat keras   |            +---------------------+
- +---------------------+            |   Perangkat keras   |
-                                    +---------------------+
-```
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/vm-vs-kontainer.svg" alt="Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.6</b> Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host.</figcaption>
+</figure>
 
 | | Mesin virtual | Kontainer |
 |---|---|---|
@@ -248,9 +237,9 @@ Setiap VM membawa SO lengkap, termasuk kernelnya sendiri. Kontainer tidak: semua
 
 ### Kapan memakai yang mana
 
-Pilih **VM** bila aplikasi membutuhkan SO yang berbeda dari host (misalnya aplikasi akuntansi khusus Windows di server Linux), bila isolasi harus sekuat mungkin (misalnya memisahkan data keuangan dari layanan yang terbuka ke internet), atau bila aplikasinya lama dan dipasang dengan cara tradisional.
+Pilih **VM** bila aplikasi membutuhkan SO yang berbeda dari host (misalnya aplikasi akuntansi khusus Windows di server Linux), bila isolasi harus sekuat mungkin, atau bila aplikasinya lama dan dipasang dengan cara tradisional.
 
-Pilih **kontainer** bila aplikasinya untuk Linux dan perlu dijalankan dalam banyak salinan, sering diperbarui, atau harus sama persis di laptop pengembang dan di server. Kafe dengan pesanan online, misalnya, bisa menjalankan aplikasi pesanan dalam beberapa kontainer dan menambah salinan saat jam makan siang.
+Pilih **kontainer** bila aplikasinya untuk Linux dan perlu dijalankan dalam banyak salinan, sering diperbarui, atau harus sama persis di laptop pengembang dan di server, misalnya aplikasi pesanan kafe yang ditambah salinannya saat jam makan siang.
 
 ### Di Linux: kontainer hanyalah proses
 
@@ -265,7 +254,12 @@ $ ps -ef | grep app.py
 root        4120    4098  0 Feb07 ?        00:01:12 python app.py
 ```
 
-Dari host, program di dalam kontainer tampak sebagai proses biasa dengan PID-nya sendiri, dijadwalkan oleh kernel yang sama. Di dalam kontainer, karena namespace, proses yang sama hanya melihat dirinya dan biasanya mengira PID-nya 1. Akibatnya bagi keamanan: celah di kernel host berpengaruh pada semua kontainer sekaligus, sedangkan VM punya kernel masing-masing. Karena itu pembaruan kernel host kontainer sama pentingnya dengan pembaruan aplikasi di dalamnya.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/kontainer-proses.svg" alt="Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.7</b> Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1.</figcaption>
+</figure>
+
+Akibatnya bagi keamanan: celah di kernel host berpengaruh pada semua kontainer sekaligus, sedangkan VM punya kernel masing-masing. Karena itu pembaruan kernel host kontainer sama pentingnya dengan pembaruan aplikasi di dalamnya.
 
 Keduanya sering dipakai bersama: kontainer berjalan **di dalam** VM. Inilah cara kerja kebanyakan layanan cloud, dan juga Docker Desktop di laptop Windows, yang diam-diam menjalankan VM Linux kecil karena kontainer Linux membutuhkan kernel Linux.
 
@@ -290,7 +284,7 @@ Bimbingan belajar ingin menjalankan lima salinan aplikasi web LMS (aplikasi Linu
 <details class="sub" markdown="1">
 <summary><span class="sub-no">3.5</span> Cloud: IaaS, PaaS, SaaS dan tanggung jawab bersama <span class="sub-progres"></span></summary>
 
-**Komputasi awan** (*cloud computing*) adalah penyediaan sumber daya komputasi lewat jaringan, sesuai permintaan, dan dibayar sesuai pemakaian. Di balik cloud terdapat pusat data berisi ribuan server fisik yang dibagi dengan virtualisasi dan kontainer, persis seperti yang Anda pelajari di subbab sebelumnya, hanya dalam skala besar.
+**Komputasi awan** (*cloud computing*) adalah penyediaan sumber daya komputasi lewat jaringan, sesuai permintaan, dan dibayar sesuai pemakaian. Di baliknya ada pusat data berisi ribuan server fisik yang dibagi dengan virtualisasi dan kontainer.
 
 ### Lima ciri cloud
 
@@ -308,17 +302,22 @@ Definisi yang paling sering dipakai berasal dari NIST (lembaga standar Amerika S
 
 Perbedaan model layanan adalah **seberapa banyak lapisan yang diurus penyedia**.
 
-| Model | Yang Anda sewa | Contoh bisnis | Yang masih Anda urus |
-|---|---|---|---|
-| **IaaS** (*Infrastructure as a Service*) | VM, disk, jaringan | menyewa VM Ubuntu untuk aplikasi pesanan kafe | SO, pembaruan, aplikasi, data |
-| **PaaS** (*Platform as a Service*) | platform siap pakai: basis data terkelola, tempat menjalankan aplikasi | basis data MariaDB terkelola untuk aplikasi stok | aplikasi dan data |
-| **SaaS** (*Software as a Service*) | aplikasi jadi lewat browser | email dan dokumen kantor online, aplikasi akuntansi online, LMS online | data dan pengaturan pengguna |
+| Model | Yang Anda sewa | Contoh bisnis |
+|---|---|---|
+| **IaaS** (*Infrastructure as a Service*) | VM, disk, jaringan | menyewa VM Ubuntu untuk aplikasi pesanan kafe |
+| **PaaS** (*Platform as a Service*) | platform siap pakai: basis data terkelola, tempat menjalankan aplikasi | basis data MariaDB terkelola untuk aplikasi stok |
+| **SaaS** (*Software as a Service*) | aplikasi jadi lewat browser | email dan dokumen kantor online, aplikasi akuntansi online, LMS online |
 
-Semakin ke bawah tabel, semakin sedikit urusan teknis Anda, tetapi juga semakin sedikit kendali. Dengan SaaS, Anda tidak bisa memilih SO atau versi basis datanya, dan bila penyedia menaikkan harga atau menghentikan layanan, memindahkan data bisa sulit.
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/model-layanan.svg" alt="Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.8</b> Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha.</figcaption>
+</figure>
+
+Semakin ke kanan, semakin sedikit urusan teknis Anda, tetapi juga semakin sedikit kendali. Dengan SaaS, Anda tidak bisa memilih SO atau versi basis datanya, dan bila penyedia menaikkan harga atau menghentikan layanan, memindahkan data bisa sulit.
 
 ### Model penempatan
 
-Cloud juga dibedakan menurut pemiliknya: **cloud publik** (milik penyedia, dipakai banyak pelanggan), **cloud privat** (dipakai satu organisasi saja), dan **cloud hibrida** (gabungan, misalnya server kasir di toko dan toko online di cloud publik). Untuk usaha kecil di kartu kasus Anda, pilihan realistisnya biasanya cloud publik, server sendiri, atau hibrida.
+Cloud juga dibedakan menurut pemiliknya: **cloud publik** (milik penyedia, dipakai banyak pelanggan), **cloud privat** (dipakai satu organisasi saja), dan **cloud hibrida** (gabungan, misalnya server kasir di toko dan toko online di cloud publik).
 
 ### Tanggung jawab bersama
 
@@ -371,7 +370,6 @@ Pertanyaan pemilik Sinar Jaya akhirnya adalah soal uang. Dua istilah akuntansi m
 |---|---|---|
 | Jenis biaya utama | CapEx (beli di depan) + OpEx kecil (listrik, perawatan) | OpEx (sewa per bulan) |
 | Uang di depan | besar | hampir nol |
-| Biaya per bulan | tetap, walaupun server menganggur | naik turun sesuai sumber daya yang disewa |
 | Menambah kapasitas | beli komponen atau server baru, perlu waktu | ubah ukuran VM dalam menit |
 | Bila usaha berhenti | server tetap milik Anda, bisa dijual | hentikan sewa |
 
@@ -386,7 +384,12 @@ Dengan dua VM awal (total 3 vCPU, 6 GB RAM, 70 GB disk), biaya cloud per bulan a
 
 ### Titik impas
 
-Perhatikan bentuk kedua biaya. Biaya server sendiri **tetap**: sama saja apakah servernya diisi dua VM atau enam. Biaya cloud **naik** setiap kali Anda menambah vCPU, RAM atau disk. Jadi untuk beban kecil, cloud cenderung lebih murah; untuk beban besar yang memakai server secara penuh dan terus-menerus, server sendiri cenderung lebih murah. Titik ketika keduanya sama disebut **titik impas** (*break-even point*).
+Biaya server sendiri **tetap**, berapa pun VM yang diisikan. Biaya cloud **naik** setiap kali Anda menambah vCPU, RAM atau disk. Titik ketika keduanya sama disebut **titik impas** (*break-even point*).
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/titik-impas.svg" alt="Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.9</b> Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah.</figcaption>
+</figure>
 
 ### Faktor selain harga
 
@@ -482,11 +485,18 @@ Filesystem                         Size  Used Avail Use% Mounted on
 /dev/mapper/ubuntu--vg-ubuntu--lv   38G   20G   16G  56% /
 ```
 
-Tafsirannya: PC lab menampilkan baris `Virtualization: AMD-V`, artinya prosesornya **mampu menjadi host** VM. `kasir-srv` menampilkan `Hypervisor vendor: KVM`, artinya ia **adalah** VM. Nama model `Intel Xeon Processor (Icelake)` tanpa nomor seri juga khas CPU virtual. Jumlah CPU, memori dan disk di VM adalah jatah dari hypervisor, bukan kapasitas server fisiknya: dari dalam `kasir-srv` Anda tidak bisa melihat berapa inti yang dimiliki host. Pada `df -h`, ukuran 38G dikurangi Used dan Avail tidak persis nol karena sebagian kecil ruang dicadangkan sistem berkas untuk admin.
+Tafsirannya: PC lab menampilkan baris `Virtualization: AMD-V`, artinya prosesornya **mampu menjadi host** VM. `kasir-srv` menampilkan `Hypervisor vendor: KVM`, artinya ia **adalah** VM. Nama model `Intel Xeon Processor (Icelake)` tanpa nomor seri juga khas CPU virtual.
+
+<figure class="gbr" markdown="1">
+<img src="../../assets/img/mg03/jatah-vm.svg" alt="Dari dalam kasir-srv hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya." loading="lazy">
+<figcaption markdown="span"><b>Gambar 3.10</b> Dari dalam `kasir-srv` hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya.</figcaption>
+</figure>
+
+Pada `df -h`, ukuran 38G dikurangi Used dan Avail tidak persis nol karena sebagian kecil ruang dicadangkan sistem berkas untuk admin.
 
 ### `hostnamectl`: ringkasan dalam satu perintah
 
-Perintah `hostnamectl` merangkum identitas yang Anda kumpulkan di LK1, termasuk jenis virtualisasi. Potongan keluarannya di `kasir-srv`:
+Perintah `hostnamectl` merangkum nama host, jenis virtualisasi, distribusi dan kernel. Potongan keluarannya di `kasir-srv`:
 
 ```text
 $ hostnamectl
@@ -497,7 +507,7 @@ Operating System: Ubuntu 24.04.3 LTS
     Architecture: x86-64
 ```
 
-Satu perintah ini memuat nama host, jenis virtualisasi, distribusi dan kernel. Pakai sebagai pemeriksaan silang, tetapi tetap sertakan `systemd-detect-virt` dan `lscpu` di laporan karena LK3 memintanya.
+Pakai sebagai pemeriksaan silang, tetapi tetap sertakan `systemd-detect-virt` dan `lscpu` di laporan karena LK3 memintanya.
 
 ### Dari tabel ke kalimat laporan
 

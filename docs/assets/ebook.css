@@ -14,9 +14,9 @@
 /* ---------------------------------------------------------------- widget frame */
 .md-typeset .w {
   background: var(--w-bg); border: 1px solid var(--w-line); border-radius: .6rem;
-  padding: .9rem 1rem; margin: 1.2em 0 1.6em; color: var(--w-ink); font-size: .74rem; line-height: 1.5;
+  padding: .9rem 1rem; margin: 1.2em 0 1.6em; color: var(--w-ink); font-size: .8rem; line-height: 1.5;
 }
-.md-typeset .w h4, .md-typeset .w .w-title { margin: 0 0 .5rem; font-size: .82rem; font-weight: 700; }
+.md-typeset .w h4, .md-typeset .w .w-title { margin: 0 0 .5rem; font-size: .86rem; font-weight: 700; }
 .md-typeset .w p { margin: .4em 0; }
 .md-typeset .w-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0; }
 .md-typeset .w-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; }
@@ -33,14 +33,14 @@
   border: 1px solid var(--w-line); border-radius: .35rem; padding: .25rem .45rem; min-width: 0;
 }
 .md-typeset .w input[type=range] { accent-color: var(--w-accent); }
-.md-typeset .w-out { font-family: var(--md-code-font-family, monospace); font-size: .7rem; white-space: pre; overflow-x: auto;
+.md-typeset .w-out { font-family: var(--md-code-font-family, monospace); font-size: .76rem; white-space: pre; overflow-x: auto;
   background: #11151c; color: #d7dde6; border-radius: .4rem; padding: .55rem .7rem; margin: .4rem 0; }
-.md-typeset .w-note { color: var(--w-ink2); font-size: .7rem; }
+.md-typeset .w-note { color: var(--w-ink2); font-size: .76rem; }
 .md-typeset .w-ok { color: var(--w-ok); background: var(--w-ok-bg); border-radius: .35rem; padding: .3rem .55rem; }
 .md-typeset .w-bad { color: var(--w-bad); background: var(--w-bad-bg); border-radius: .35rem; padding: .3rem .55rem; }
 .md-typeset .w-warn { color: var(--w-warn); background: var(--w-warn-bg); border-radius: .35rem; padding: .3rem .55rem; }
 .md-typeset .w-err { color: var(--w-bad); }
-.md-typeset .w table { font-size: .7rem; }
+.md-typeset .w table { font-size: .76rem; }
 .md-typeset .w svg { max-width: 100%; height: auto; display: block; }
 
 /* ---------------------------------------------------------------- missions */
@@ -49,18 +49,18 @@
   background: var(--md-default-bg-color); transition: opacity .2s;
 }
 .md-typeset .misi > p:first-of-type { margin-top: .2em; }
-.md-typeset .misi-status { font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--w-accent); }
+.md-typeset .misi-status { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--w-accent); }
 .md-typeset .misi.selesai { border-color: var(--w-ok); background: var(--w-ok-bg); }
 .md-typeset .misi.selesai .misi-status { color: var(--w-ok); }
 .md-typeset .misi.terkunci { opacity: .5; }
 .md-typeset .misi.terkunci .misi-status { color: var(--w-ink2); }
 .md-typeset .misi-jawab { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
 .md-typeset .misi-pil { display: inline-flex; align-items: center; gap: .25rem; margin-right: .7rem; cursor: pointer; }
-.md-typeset .misi-goal { color: var(--w-ink2); font-size: .7rem; }
-.md-typeset .misi-umpan { margin-top: .4rem; font-size: .72rem; min-height: 0; }
+.md-typeset .misi-goal { color: var(--w-ink2); font-size: .76rem; }
+.md-typeset .misi-umpan { margin-top: .4rem; font-size: .76rem; min-height: 0; }
 .md-typeset .misi-umpan.salah { color: var(--w-bad); }
 .md-typeset .misi-umpan.benar { color: var(--w-ok); font-weight: 600; }
-.md-typeset .petunjuk { display: none; margin-top: .5rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--w-warn-bg); color: var(--w-ink); font-size: .72rem; }
+.md-typeset .petunjuk { display: none; margin-top: .5rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--w-warn-bg); color: var(--w-ink); font-size: .76rem; }
 .md-typeset .petunjuk.tampil { display: block; }
 .md-typeset .petunjuk::before { content: "Petunjuk: "; font-weight: 700; }
 
@@ -68,27 +68,27 @@
 .md-typeset .progres { margin: .6em 0 1.2em; }
 .md-typeset .progres-bar { height: .5rem; border-radius: 1rem; background: var(--w-line); overflow: hidden; }
 .md-typeset .progres-bar span { display: block; height: 100%; background: var(--w-ok); transition: width .4s; }
-.md-typeset .progres-teks { font-size: .66rem; color: var(--w-ink2); margin-top: .2rem; }
+.md-typeset .progres-teks { font-size: .72rem; color: var(--w-ink2); margin-top: .2rem; }
 .md-typeset .kode-selesai { border: 1px dashed var(--w-ok); border-radius: .6rem; padding: .8rem 1rem; margin: 1.5em 0; }
 .md-typeset .kode-selesai.terkunci { border-color: var(--w-line); opacity: .7; }
 .md-typeset .ks-kode { font-size: 1rem; letter-spacing: .12em; }
 .md-typeset .bab-daftar { list-style: none; padding: 0; margin-left: 0; }
 .md-typeset .bab-daftar li { display: flex; gap: .6rem; align-items: baseline; margin: .25em 0; }
-.md-typeset .bab-progres { margin-left: auto; font-size: .66rem; color: var(--w-ink2); font-variant-numeric: tabular-nums; }
+.md-typeset .bab-progres { margin-left: auto; font-size: .72rem; color: var(--w-ink2); font-variant-numeric: tabular-nums; }
 .md-typeset .bab-progres.penuh { color: var(--w-ok); font-weight: 700; }
 .md-typeset .bab-progres.penuh::before { content: "✓ "; }
 
 /* ---------------------------------------------------------------- chapter blocks */
-.md-typeset .hook { font-size: .86rem; line-height: 1.55; border: 1px solid var(--w-line); border-radius: .6rem; padding: .8rem 1rem; background: var(--w-accent-bg); }
+.md-typeset .hook { font-size: .9rem; line-height: 1.55; border: 1px solid var(--w-line); border-radius: .6rem; padding: .8rem 1rem; background: var(--w-accent-bg); }
 .md-typeset .ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; margin: 1em 0; }
-.md-typeset .ringkas > div { border: 1px solid var(--w-line); border-radius: .5rem; padding: .55rem .7rem; font-size: .72rem; }
-.md-typeset .ringkas > div strong { display: block; font-size: .76rem; margin-bottom: .15rem; }
+.md-typeset .ringkas > div { border: 1px solid var(--w-line); border-radius: .5rem; padding: .55rem .7rem; font-size: .76rem; }
+.md-typeset .ringkas > div strong { display: block; font-size: .8rem; margin-bottom: .15rem; }
 
 /* ---------------------------------------------------------------- book layout: collapsible subsections */
 .md-typeset details.sub { margin: .7em 0; }
-.md-typeset details.sub > summary { font-size: .8rem; font-weight: 700; }
+.md-typeset details.sub > summary { font-size: .84rem; font-weight: 700; }
 .md-typeset details.sub > summary .sub-no { color: var(--w-accent); margin-right: .3rem; font-variant-numeric: tabular-nums; }
-.md-typeset details.sub > summary .sub-progres { float: right; margin-right: 1.6rem; font-size: .64rem; font-weight: 600; color: var(--w-ink2); }
+.md-typeset details.sub > summary .sub-progres { float: right; margin-right: 1.6rem; font-size: .72rem; font-weight: 600; color: var(--w-ink2); }
 .md-typeset details.sub > summary .sub-progres.penuh { color: var(--w-ok); }
 .md-typeset details.sub > summary .sub-progres.penuh::before { content: "✓ "; }
 .md-typeset details.sub.akhir > summary { font-weight: 600; }
@@ -101,3 +101,59 @@
 .md-typeset details.sub > summary::before { display: none; }
 .md-typeset details.sub[open] > summary { border-bottom: 1px solid var(--w-line); margin-bottom: .6rem; }
 .md-typeset details.sub.kelas > summary .sub-no { color: var(--task-viz, #b8326f); }
+
+/* ---------------------------------------------------------------- readable size (lecturer: not too small) */
+.md-typeset { font-size: .84rem; line-height: 1.7; }
+.md-typeset table:not([class]) { font-size: .8rem; }
+.md-typeset code, .md-typeset pre { font-size: .8rem; }
+.md-nav { font-size: .74rem; }
+.md-typeset .hook { font-size: .9rem; }
+.md-typeset details.sub > summary { font-size: .9rem; padding-top: .55rem; padding-bottom: .55rem; }
+.md-typeset details.sub > summary .sub-progres { font-size: .74rem; }
+.md-typeset .w { font-size: .8rem; }
+
+/* ---------------------------------------------------------------- calm "done" colour: blue check, no green blocks */
+.md-typeset .misi.selesai { border-color: var(--w-line); background: transparent; }
+.md-typeset .misi.selesai .misi-status { color: var(--w-accent); }
+.md-typeset .progres-bar span { background: var(--w-accent); }
+.md-typeset .kode-selesai { border: 1px dashed var(--w-line); }
+.md-typeset details.sub > summary .sub-progres.penuh,
+.md-typeset .bab-progres.penuh { color: var(--w-accent); }
+
+/* ---------------------------------------------------------------- quiz card in the page */
+.md-typeset .kuis { display: flex; align-items: center; gap: .8rem; border: 1px solid var(--w-line); border-radius: .7rem;
+  padding: .6rem .9rem; margin: 1.2em 0; background: var(--md-default-bg-color); }
+.md-typeset .kuis-ikon { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--w-accent-bg);
+  display: grid; place-items: center; }
+.md-typeset .kuis-ikon::before { content: "?"; font-weight: 800; font-size: 1rem; color: var(--w-accent); }
+.md-typeset .kuis.selesai .kuis-ikon::before { content: "✓"; }
+.md-typeset .kuis-teks { flex: 1; line-height: 1.45; }
+.md-typeset .kuis-status { font-size: .76rem; color: var(--w-ink2); }
+.md-typeset .kuis.terkunci { opacity: .65; }
+.md-typeset .kuis .w-btn { margin: 0; }
+
+/* ---------------------------------------------------------------- quiz dialog */
+dialog.kuis-dialog { border: 1px solid var(--w-line); border-radius: .9rem; padding: 0; width: min(40rem, 94vw);
+  max-height: 88vh; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+dialog.kuis-dialog::backdrop { background: rgba(15, 23, 42, .55); }
+dialog.kuis-dialog .kuis-isi { padding: 1rem 1.3rem 1.1rem; font-size: .86rem; }
+dialog.kuis-dialog .kuis-kepala { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+dialog.kuis-dialog .kuis-kepala b { font-size: .95rem; }
+dialog.kuis-dialog .kuis-titik { flex: 1; display: flex; gap: .35rem; }
+dialog.kuis-dialog .kuis-titik .t { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--w-line); }
+dialog.kuis-dialog .kuis-titik .t.ok { background: var(--w-accent); border-color: var(--w-accent); }
+dialog.kuis-dialog .kuis-titik .t.kini { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+dialog.kuis-dialog .kuis-tutup { border: 0; background: transparent; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--w-ink2); }
+dialog.kuis-dialog .misi { margin: 0; border: 0; padding: 0; background: transparent; }
+dialog.kuis-dialog .kuis-kaki { display: flex; justify-content: space-between; margin-top: 1rem; border-top: 1px solid var(--w-line); padding-top: .8rem; }
+dialog.kuis-dialog .w-btn[disabled] { opacity: .45; cursor: default; }
+
+/* ---------------------------------------------------------------- figures and illustrations */
+.md-typeset figure.gbr, .md-typeset figure.ilustrasi { margin: 1.4em auto; max-width: 46rem; }
+.md-typeset figure.gbr img, .md-typeset figure.ilustrasi img { width: 100%; height: auto; border-radius: .9rem;
+  border: 1px solid var(--w-line); background: #fff; }
+.md-typeset figure.ilustrasi img { border: 0; }
+.md-typeset figure figcaption { font-size: .78rem; color: var(--w-ink2); max-width: 40rem; margin: .5em auto 0; }
+[data-md-color-scheme="slate"] .md-typeset figure img { filter: brightness(.93); }
+.md-typeset details.sub { font-size: inherit; }
+.md-typeset details.sub > summary { font-size: .9rem; }

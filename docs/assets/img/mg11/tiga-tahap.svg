@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat tahap akses: identifikasi, otentikasi, otorisasi dan pencatatan, dengan contoh di Sinar Jaya dan akibat jika gagal</title>
+  <rect width="760" height="305" rx="18" fill="#ffffff"/>
+  <!-- cards -->
+  <g fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="20" y="20" width="170" height="268" rx="14"/><rect x="203" y="20" width="170" height="268" rx="14"/><rect x="569" y="20" width="170" height="268" rx="14"/>
+  </g>
+  <rect x="386" y="20" width="170" height="268" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+  <!-- headers -->
+  <rect x="20" y="20" width="170" height="40" rx="14" fill="#2563eb"/>
+  <rect x="203" y="20" width="170" height="40" rx="14" fill="#2563eb"/>
+  <rect x="386" y="20" width="170" height="40" rx="14" fill="#e11d48"/>
+  <rect x="569" y="20" width="170" height="40" rx="14" fill="#475569"/>
+  <g font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="105" y="46">1 Identifikasi</text><text x="288" y="46">2 Otentikasi</text><text x="471" y="46">3 Otorisasi</text><text x="654" y="46">4 Pencatatan</text>
+  </g>
+  <!-- questions -->
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="34" y="90">Anda siapa?</text><text x="217" y="90">Buktikan!</text><text x="400" y="90" fill="#9f1239">Boleh apa?</text><text x="583" y="90">Apa jejaknya?</text>
+  </g>
+  <!-- examples -->
+  <g font-size="14" fill="#6b7280">
+    <text x="34" y="120">contoh</text><text x="217" y="120">contoh</text><text x="400" y="120">contoh</text><text x="583" y="120">contoh</text>
+  </g>
+  <g font-size="14" fill="#1f2937">
+    <text x="34" y="140">mengetik nama</text><text x="34" y="158">pengguna ani</text>
+    <text x="217" y="140">kata sandi ani,</text><text x="217" y="158">kunci SSH</text>
+    <text x="400" y="140">tulis penjualan,</text><text x="400" y="158">tolak keuangan</text>
+    <text x="583" y="140">auth.log,</text><text x="583" y="158">perintah last</text>
+  </g>
+  <g font-size="14" fill="#6b7280">
+    <text x="34" y="196">jika gagal</text><text x="217" y="196">jika gagal</text><text x="400" y="196">jika gagal</text><text x="583" y="196">jika gagal</text>
+  </g>
+  <g font-size="14" fill="#9f1239">
+    <text x="34" y="216">tidak tahu siapa</text><text x="34" y="234">yang bekerja</text>
+    <text x="217" y="216">orang lain bisa</text><text x="217" y="234">menyamar</text>
+    <text x="400" y="216">orang sah membuka</text><text x="400" y="234">data bukan haknya</text>
+    <text x="583" y="216">tidak ada jejak</text><text x="583" y="234">untuk audit</text>
+  </g>
+  <rect x="400" y="250" width="142" height="26" rx="13" fill="#e11d48"/>
+  <text x="471" y="268" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">kasus gaji.csv</text>
+</svg>

@@ -23,7 +23,7 @@ Pertanyaan yang harus Anda jawab:
 
 ## Materi ebook untuk tugas ini
 
-Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, misi). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
+Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, kuis). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.
 
 - [Minggu 5 · Proses: pekerja di balik aplikasi bisnis](../modul-2/minggu-05.md)
 - [Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition](../modul-2/minggu-06.md)

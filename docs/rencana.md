@@ -1,6 +1,6 @@
 # Rencana 16 minggu
 
-Pola *flipped*, semua pertemuan luring. Sebelum kelas Anda mempelajari [bab ebook](belajar.md) minggu itu (teori, simulator, misi; ± 180 menit) dan memasukkan kode selesainya di e-Learn. Di kelas (150 menit) Anda langsung mengerjakan aktivitas. Tidak ada tugas mingguan terpisah: hasil aktivitas kelas langsung menjadi bahan satu tugas per modul, yang dikumpulkan di minggu 4, 8, 12 dan 16.
+Pola *flipped*, semua pertemuan luring. Sebelum kelas Anda mempelajari [bab ebook](belajar.md) minggu itu (teori, simulator, kuis; ± 180 menit) dan memasukkan kode selesainya di e-Learn. Di kelas (150 menit) Anda langsung mengerjakan aktivitas. Tidak ada tugas mingguan terpisah: hasil aktivitas kelas langsung menjadi bahan satu tugas per modul, yang dikumpulkan di minggu 4, 8, 12 dan 16.
 
 Setiap aktivitas menyebut kriteria rubrik dan indikator CPL yang dilatihnya, beserta alasannya. Kolom "Melatih" diturunkan dari aktivitas minggu itu. Arti label: [Beranda](index.md#cara-membaca-label).
 

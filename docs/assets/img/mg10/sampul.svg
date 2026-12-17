@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Sinar Jaya akan membuka cabang kedua; pemilik bertanya soal RAM, disk dan backup kepada analis di dekat server</title>
+  <rect width="760" height="310" rx="18" fill="#f5f7fa"/>
+  <!-- shop 1 -->
+  <rect x="24" y="140" width="164" height="146" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="16" y="112" width="180" height="34" rx="8" fill="#d97706"/>
+  <text x="106" y="135" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Cabang 1</text>
+  <rect x="40" y="166" width="60" height="44" rx="4" fill="#dbeafe" stroke="#d97706" stroke-width="2"/>
+  <rect x="120" y="190" width="48" height="96" rx="4" fill="#d97706"/>
+  <circle cx="160" cy="240" r="3" fill="#fef3c7"/>
+  <!-- shop 2 -->
+  <rect x="216" y="140" width="150" height="146" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="208" y="112" width="166" height="34" rx="8" fill="#fbbf24"/>
+  <text x="291" y="135" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Cabang 2</text>
+  <rect x="236" y="176" width="110" height="34" rx="17" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="291" y="198" font-size="14" fill="#92400e" text-anchor="middle">segera buka</text>
+  <!-- owner -->
+  <circle cx="430" cy="168" r="20" fill="#e0ac7e"/>
+  <path d="M410 166 a20 20 0 0 1 40 0 v14 h-6 v-16 a14 10 0 0 0 -28 0 v16 h-6z" fill="#3b2f2f"/>
+  <rect x="402" y="192" width="56" height="94" rx="22" fill="#d97706"/>
+  <text x="430" y="244" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  <!-- analyst -->
+  <circle cx="540" cy="170" r="20" fill="#f2c7a5"/>
+  <path d="M520 168 a20 20 0 0 1 40 0 v6 h-5 v-8 a14 10 0 0 0 -30 0 v8 h-5z" fill="#3b2f2f"/>
+  <rect x="508" y="194" width="64" height="92" rx="22" fill="#7c3aed"/>
+  <text x="540" y="262" font-size="14" fill="#ffffff" text-anchor="middle">Analis</text>
+  <rect x="492" y="210" width="30" height="38" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M498 222 h18 M498 230 h18 M498 238 h12" stroke="#7c3aed" stroke-width="2"/>
+  <!-- server -->
+  <rect x="620" y="140" width="76" height="146" rx="10" fill="#334155"/>
+  <rect x="631" y="154" width="54" height="26" rx="5" fill="#475569"/>
+  <rect x="631" y="188" width="54" height="26" rx="5" fill="#475569"/>
+  <rect x="631" y="222" width="54" height="26" rx="5" fill="#475569"/>
+  <circle cx="642" cy="167" r="4" fill="#38bdf8"/><circle cx="642" cy="201" r="4" fill="#38bdf8"/><circle cx="642" cy="235" r="4" fill="#38bdf8"/>
+  <rect x="656" y="163" width="20" height="8" rx="2" fill="#64748b"/><rect x="656" y="197" width="20" height="8" rx="2" fill="#64748b"/><rect x="656" y="231" width="20" height="8" rx="2" fill="#64748b"/>
+  <text x="658" y="274" font-size="14" fill="#e2e8f0" text-anchor="middle">server</text>
+  <!-- ground -->
+  <path d="M16 286 H 744" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- questions -->
+  <rect x="460" y="14" width="280" height="36" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="38" font-size="15" fill="#1f2937" text-anchor="middle">"Perlu tambah RAM berapa?"</text>
+  <rect x="460" y="56" width="280" height="36" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="80" font-size="15" fill="#1f2937" text-anchor="middle">"Disk 500 GB cukup?"</text>
+  <rect x="460" y="98" width="280" height="36" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="122" font-size="15" fill="#1f2937" text-anchor="middle">"Kalau server rusak?"</text>
+  <path d="M470 134 L 448 152 L 486 134" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="471" y="130" width="14" height="5" fill="#ffffff"/>
+</svg>

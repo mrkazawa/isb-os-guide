@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tiga komponen kebutuhan disk Sinar Jaya dua cabang: data bulan ke-12 112 GB, backup 392 GB, dan ruang cadangan 20 persen; data dan backup saja sudah melewati disk 500 GB</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- component cards -->
+  <rect x="20" y="20" width="230" height="92" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="36" y="46" font-size="15" font-weight="700" fill="#92400e">1. Data bulan ke-12</text>
+  <text x="36" y="70" font-size="15" fill="#92400e">40 + 12 × 3 × 2</text>
+  <text x="36" y="94" font-size="15" font-weight="700" fill="#92400e">= 112 GB</text>
+  <rect x="265" y="20" width="230" height="92" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="281" y="46" font-size="15" font-weight="700" fill="#1e40af">2. Backup disimpan</text>
+  <text x="281" y="70" font-size="15" fill="#1e40af">7 × 112 × 50%</text>
+  <text x="281" y="94" font-size="15" font-weight="700" fill="#1e40af">= 392 GB</text>
+  <rect x="510" y="20" width="230" height="92" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="526" y="46" font-size="15" font-weight="700" fill="#1f2937">3. Ruang cadangan</text>
+  <text x="526" y="70" font-size="15" fill="#475569">20% disk tetap</text>
+  <text x="526" y="94" font-size="15" fill="#475569">kosong</text>
+  <!-- bar -->
+  <rect x="30" y="172" width="134.4" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="97" y="199" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">data 112</text>
+  <rect x="164.4" y="172" width="470.4" height="44" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="400" y="199" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">backup 392 GB</text>
+  <rect x="634.8" y="172" width="100" height="44" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="685" y="199" font-size="14" fill="#475569" text-anchor="middle">cadangan</text>
+  <!-- 500 GB marker -->
+  <path d="M630 150 V 236" stroke="#e11d48" stroke-width="3"/>
+  <text x="622" y="148" font-size="15" font-weight="700" fill="#9f1239" text-anchor="end">disk 500 GB berakhir di sini</text>
+  <text x="380" y="266" font-size="16" fill="#1f2937" text-anchor="middle">kebutuhan disk = (data + backup) ÷ (1 − cadangan)</text>
+</svg>
