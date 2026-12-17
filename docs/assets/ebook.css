@@ -1,0 +1,85 @@
+/* Ebook: widgets (simulators), missions, progress, completion code.
+   Colours come from the roles in site.css, so light and dark mode both work. */
+:root {
+  --w-bg: #f7f8fa; --w-line: #d9dee5; --w-ink: #1f2937; --w-ink2: #5b6573;
+  --w-ok: #0a7a1c; --w-ok-bg: #e3f5e6; --w-bad: #b42324; --w-bad-bg: #fde8e8; --w-warn: #8a5a00; --w-warn-bg: #fdf3d8;
+  --w-accent: #1b64be; --w-accent-bg: #e4effc;
+}
+[data-md-color-scheme="slate"] {
+  --w-bg: #232731; --w-line: #3c4350; --w-ink: #e8eaee; --w-ink2: #a3abb8;
+  --w-ok: #6fd884; --w-ok-bg: rgba(10,172,35,.16); --w-bad: #f39b9b; --w-bad-bg: rgba(220,60,61,.18);
+  --w-warn: #f2c96b; --w-warn-bg: rgba(210,142,5,.18); --w-accent: #7db4f2; --w-accent-bg: rgba(51,140,237,.16);
+}
+
+/* ---------------------------------------------------------------- widget frame */
+.md-typeset .w {
+  background: var(--w-bg); border: 1px solid var(--w-line); border-radius: .6rem;
+  padding: .9rem 1rem; margin: 1.2em 0 1.6em; color: var(--w-ink); font-size: .74rem; line-height: 1.5;
+}
+.md-typeset .w h4, .md-typeset .w .w-title { margin: 0 0 .5rem; font-size: .82rem; font-weight: 700; }
+.md-typeset .w p { margin: .4em 0; }
+.md-typeset .w-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0; }
+.md-typeset .w-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; }
+.md-typeset .w-panel { background: var(--md-default-bg-color); border: 1px solid var(--w-line); border-radius: .45rem; padding: .6rem .7rem; }
+.md-typeset .w-btn {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: .4rem; padding: .3rem .75rem;
+  border: 1px solid var(--w-accent); background: var(--w-accent); color: #fff;
+}
+.md-typeset .w-btn.sek { background: transparent; color: var(--w-accent); }
+.md-typeset .w-btn:disabled { opacity: .45; cursor: not-allowed; }
+.md-typeset .w-btn:not(:disabled):hover { filter: brightness(1.08); }
+.md-typeset .w-in, .md-typeset .w select, .md-typeset .w input[type=number] {
+  font: inherit; color: var(--w-ink); background: var(--md-default-bg-color);
+  border: 1px solid var(--w-line); border-radius: .35rem; padding: .25rem .45rem; min-width: 0;
+}
+.md-typeset .w input[type=range] { accent-color: var(--w-accent); }
+.md-typeset .w-out { font-family: var(--md-code-font-family, monospace); font-size: .7rem; white-space: pre; overflow-x: auto;
+  background: #11151c; color: #d7dde6; border-radius: .4rem; padding: .55rem .7rem; margin: .4rem 0; }
+.md-typeset .w-note { color: var(--w-ink2); font-size: .7rem; }
+.md-typeset .w-ok { color: var(--w-ok); background: var(--w-ok-bg); border-radius: .35rem; padding: .3rem .55rem; }
+.md-typeset .w-bad { color: var(--w-bad); background: var(--w-bad-bg); border-radius: .35rem; padding: .3rem .55rem; }
+.md-typeset .w-warn { color: var(--w-warn); background: var(--w-warn-bg); border-radius: .35rem; padding: .3rem .55rem; }
+.md-typeset .w-err { color: var(--w-bad); }
+.md-typeset .w table { font-size: .7rem; }
+.md-typeset .w svg { max-width: 100%; height: auto; display: block; }
+
+/* ---------------------------------------------------------------- missions */
+.md-typeset .misi {
+  border: 1px solid var(--w-line); border-radius: .6rem; padding: .75rem 1rem .8rem; margin: 1em 0;
+  background: var(--md-default-bg-color); transition: opacity .2s;
+}
+.md-typeset .misi > p:first-of-type { margin-top: .2em; }
+.md-typeset .misi-status { font-size: .64rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--w-accent); }
+.md-typeset .misi.selesai { border-color: var(--w-ok); background: var(--w-ok-bg); }
+.md-typeset .misi.selesai .misi-status { color: var(--w-ok); }
+.md-typeset .misi.terkunci { opacity: .5; }
+.md-typeset .misi.terkunci .misi-status { color: var(--w-ink2); }
+.md-typeset .misi-jawab { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+.md-typeset .misi-pil { display: inline-flex; align-items: center; gap: .25rem; margin-right: .7rem; cursor: pointer; }
+.md-typeset .misi-goal { color: var(--w-ink2); font-size: .7rem; }
+.md-typeset .misi-umpan { margin-top: .4rem; font-size: .72rem; min-height: 0; }
+.md-typeset .misi-umpan.salah { color: var(--w-bad); }
+.md-typeset .misi-umpan.benar { color: var(--w-ok); font-weight: 600; }
+.md-typeset .petunjuk { display: none; margin-top: .5rem; padding: .5rem .7rem; border-radius: .4rem; background: var(--w-warn-bg); color: var(--w-ink); font-size: .72rem; }
+.md-typeset .petunjuk.tampil { display: block; }
+.md-typeset .petunjuk::before { content: "Petunjuk: "; font-weight: 700; }
+
+/* ---------------------------------------------------------------- progress, completion code, chapter list */
+.md-typeset .progres { margin: .6em 0 1.2em; }
+.md-typeset .progres-bar { height: .5rem; border-radius: 1rem; background: var(--w-line); overflow: hidden; }
+.md-typeset .progres-bar span { display: block; height: 100%; background: var(--w-ok); transition: width .4s; }
+.md-typeset .progres-teks { font-size: .66rem; color: var(--w-ink2); margin-top: .2rem; }
+.md-typeset .kode-selesai { border: 1px dashed var(--w-ok); border-radius: .6rem; padding: .8rem 1rem; margin: 1.5em 0; }
+.md-typeset .kode-selesai.terkunci { border-color: var(--w-line); opacity: .7; }
+.md-typeset .ks-kode { font-size: 1rem; letter-spacing: .12em; }
+.md-typeset .bab-daftar { list-style: none; padding: 0; margin-left: 0; }
+.md-typeset .bab-daftar li { display: flex; gap: .6rem; align-items: baseline; margin: .25em 0; }
+.md-typeset .bab-progres { margin-left: auto; font-size: .66rem; color: var(--w-ink2); font-variant-numeric: tabular-nums; }
+.md-typeset .bab-progres.penuh { color: var(--w-ok); font-weight: 700; }
+.md-typeset .bab-progres.penuh::before { content: "✓ "; }
+
+/* ---------------------------------------------------------------- chapter blocks */
+.md-typeset .hook { font-size: .86rem; line-height: 1.55; border: 1px solid var(--w-line); border-radius: .6rem; padding: .8rem 1rem; background: var(--w-accent-bg); }
+.md-typeset .ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; margin: 1em 0; }
+.md-typeset .ringkas > div { border: 1px solid var(--w-line); border-radius: .5rem; padding: .55rem .7rem; font-size: .72rem; }
+.md-typeset .ringkas > div strong { display: block; font-size: .76rem; margin-bottom: .15rem; }

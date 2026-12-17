@@ -10,6 +10,8 @@ from data import *                      # noqa: E402,F403
 from check import run, bobot, contributions  # noqa: E402
 from briefs import BRIEFS, KASUS, AI_LEVELS, AI_WAJIB, AI_PEDOMAN  # noqa: E402
 from viz import lbl, sankey, timeline   # noqa: E402
+import ebook                             # noqa: E402
+import json                              # noqa: E402
 
 assert all(r[2] for r in run()), "OBE checks failed"
 DOCS = os.path.join(ROOT, "docs")
@@ -271,6 +273,7 @@ Rincian ada di [Keselarasan OBE](keselarasan.md).
 ## Halaman
 
 - [RPS](rps.md): isi RPS sesuai CEdX, dengan [PDF](files/RPS_ISB02503203_2026-2.pdf).
+- [Materi interaktif](materi/index.md): 16 bab ebook dengan simulator dan misi, satu per minggu.
 - [Rencana 16 minggu](rencana.md): kegiatan sebelum kelas, di kelas dan setelah kelas.
 - [Tugas](tugas/index.md): AFL-1, AFL-2, AFL-3 dan ALP, dengan aktivitas, langkah dan rubrik.
 - [Penggunaan AI](ai.md): level AI per tugas sesuai Pedoman Gen AI UC.
@@ -372,6 +375,7 @@ for w in WEEKS:
 
 {table(["Sebelum kelas", "Di kelas", "Setelah kelas"], [["<br>".join("• " + x for x in w["pra"]), "<br>".join("• " + x for x in w["sesi"]), w["dalam"]]])}
 
+- **Bab ebook:** [Bab {w['wk']} · {w['bab']}](materi/mg-{w['wk']:02d}.md)
 - **Materi:** {mat}
 - **Sumber:** {w['res']}
 
@@ -382,7 +386,7 @@ for w in WEEKS:
 page("rencana.md", f"""
 # Rencana 16 minggu
 
-Kelas memakai pola *flipped*: baca atau tonton sebelum kelas, kerjakan di kelas, perdalam setelah kelas.
+Setiap minggu punya satu [bab ebook interaktif](materi/index.md): pemanasan singkat sebelum kelas, misi dan praktik di kelas, kode selesai di e-Learn. Tidak ada tugas mingguan terpisah: hasil aktivitas kelas langsung menjadi bahan satu tugas per modul, yang dikumpulkan di minggu 4, 8, 12 dan 16.
 
 Setiap aktivitas menyebut kriteria rubrik dan indikator CPL yang dilatihnya, beserta alasannya. Kolom "Melatih" diturunkan dari aktivitas minggu itu. Arti label: [Beranda](index.md#cara-membaca-label).
 
@@ -502,6 +506,12 @@ for m in MODULES:
 Pertanyaan yang harus Anda jawab:
 
 {chr(10).join('- ' + q for q in b['pertanyaan'])}
+
+## Materi ebook untuk tugas ini
+
+Setiap bab berisi simulator dan misi yang dikerjakan di kelas. Angka dan bukti dari bab dan aktivitas kelasnya dipakai langsung di laporan.
+
+{chr(10).join(f"- [Bab {w['wk']} · {w['bab']}](../materi/mg-{w['wk']:02d}.md) {L_wk(w['wk'])} {L_mode(w['mode'])}" for w in WEEKS if w['mod'] == m['no'])}
 
 ## Keterkaitan dengan indikator CPL
 
@@ -639,5 +649,68 @@ Diagram per tugas ada di halaman setiap tugas. Alasan setiap tautan ada di kartu
 ## Pemeriksaan otomatis
 
 Sumber RPS diperiksa dengan {len(run())} aturan (CPL/CPMK, Sub-CPMK ABCD, level kognitif, bobot, kriteria dilatih sebelum dinilai, tautan aktivitas–indikator, level AI, batasan CEdX). Semua lolos.
+""")
+# ------------------------------------------------------------------ ebook
+os.makedirs(os.path.join(DOCS, "assets", "data"), exist_ok=True)
+json.dump({BRIEFS[m["task"]]["slug"]: dict(nama=m["nama"], kriteria=[dict(ind=c["ind"], nama=c["nama"], w=c["w"], aspek=c["aspek"],
+          D=c["D"], C=c["C"], B=c["B"], A=c["A"]) for c in m["criteria"]]) for m in MODULES},
+          open(os.path.join(DOCS, "assets", "data", "rubrik.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+totals = {}
+for w in WEEKS:
+    m = MODULES[w["mod"] - 1]
+    b = BRIEFS[m["task"]]
+    src = open(os.path.join(ROOT, "materi", f"mg-{w['wk']:02d}.md"), encoding="utf-8").read()
+    body, n = ebook.render(src, f"mg{w['wk']:02d}", "../../assets/data/rubrik.json")
+    totals[w["wk"]] = n
+    kelas = [a for a in b["aktivitas"] if a["wk"] == w["wk"] and a["kind"] not in ("Misi ebook",)]
+    blocks = []
+    for a in kelas:
+        steps = "\n".join(f"{i}. {x}" for i, x in enumerate(a["langkah"], 1))
+        blocks.append(f"### {a['kode']}: {a['judul']}\n\n{L_kind(a['kind'])} {a['tujuan']}\n\n{steps}\n\n**Hasilnya:** {a['bukti']}\n")
+    if w.get("assess"):
+        untuk = (f"Minggu ini {L_task(m, '../tugas/')} dinilai. Yang dikumpulkan:\n\n" + "\n".join("- " + k for k in b["kumpul"]))
+    else:
+        untuk = ("Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan "
+                 f"{L_task(m, '../tugas/')}; tidak ada tugas terpisah.\n\n" +
+                 "\n".join(f"- {L_krit(k)}" for k in w["builds"]))
+    page(f"materi/mg-{w['wk']:02d}.md", f"""
+# Bab {w['wk']} · {w['bab']}
+
+{L_wk(w['wk'])} {L_mode(w['mode'])} {L_sub(m)} {L_task(m, '../tugas/')}
+
+<div class="progres"></div>
+
+{body}
+
+## Aktivitas kelas
+
+{chr(10).join(blocks) or "Tidak ada aktivitas tambahan: minggu ini dipakai untuk asesmen."}
+
+## Untuk tugas
+
+{untuk}
+
+<div class="kode-selesai" data-week="{w['wk']}"></div>
+""")
+
+groups = []
+for m in MODULES:
+    items = "\n".join(
+        f'<li data-bab="mg{w["wk"]:02d}" data-total="{totals[w["wk"]]}">{L_wk(w["wk"])} {L_mode(w["mode"])} '
+        f'<a href="mg-{w["wk"]:02d}/">Bab {w["wk"]} · {w["bab"]}</a> <span class="bab-progres"></span></li>'
+        for w in WEEKS if w["mod"] == m["no"])
+    groups.append(f"## Modul {m['no']} · {L_task(m, '../tugas/')}\n\n<ul class=\"bab-daftar\">\n{items}\n</ul>\n")
+page("materi/index.md", f"""
+# Materi interaktif
+
+Setiap minggu punya satu bab. Tidak ada bacaan panjang: setiap bab berisi cerita singkat dari usaha, intisari, simulator yang Anda gerakkan sendiri, dan misi.
+
+- **Misi dicek otomatis.** Misi berikutnya terbuka setelah yang sebelumnya benar. Jawaban salah membuka petunjuk.
+- **Kode selesai.** Setelah semua misi di satu bab selesai, tulis NIM Anda untuk mendapat kode. Masukkan kode itu di e-Learn sebelum kelas berakhir. Dosen mencatat kode setiap minggu sebagai bukti keterlibatan.
+- **Kemajuan tersimpan di browser ini.** Jika berganti perangkat, misi harus diulang.
+- **Tidak ada tugas mingguan.** Angka, tangkapan layar dan catatan dari bab dan aktivitas kelas langsung dipakai di tugas modul.
+
+{chr(10).join(groups)}
 """)
 print("pages written")

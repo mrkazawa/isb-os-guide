@@ -39,10 +39,11 @@ for m in MODULES:
 w("</table>")
 
 w("<h2 class='pg'>2. Rencana pembelajaran mingguan (flipped dan blended)</h2>")
-w("<p class='note'>Setiap minggu (3 sks): pra-kelas 180 menit (60 × sks), sesi interaktif 150 menit (50 × sks), pendalaman 180 menit (60 × sks). "
+w("<p class='note'>Setiap minggu (3 sks = 510 menit): sesi interaktif 150 menit (50 × sks) berisi misi ebook dan praktik; 360 menit belajar terstruktur dan mandiri (120 × sks) "
+  "dipakai untuk pemanasan dan eksplorasi ebook serta mengerjakan satu tugas modul. Tidak ada tugas mingguan terpisah; hasil aktivitas kelas langsung menjadi bahan tugas modul. "
   "Mode L = luring di lab; D = daring (sesi sinkron e-Learn/Zoom + kerja mandiri di server kelas). Baris kuning = minggu asesmen (tanpa materi baru); baris hijau = minggu daring. "
   "Kolom ‘Melatih kriteria’ menunjukkan kriteria rubrik yang dilatih oleh aktivitas minggu itu.</p>")
-w("<table><tr><th>Mg</th><th>Mode</th><th>Modul</th><th style='width:13%'>Topik / bahan kajian</th><th style='width:17%'>Pra-kelas (180')</th><th style='width:27%'>Sesi interaktif (150')</th><th style='width:14%'>Pendalaman (180')</th><th>Sumber belajar</th><th>Melatih kriteria</th></tr>")
+w("<table><tr><th>Mg</th><th>Mode</th><th>Modul</th><th style='width:13%'>Topik / bahan kajian</th><th style='width:17%'>Pemanasan ebook</th><th style='width:27%'>Sesi interaktif (150')</th><th style='width:14%'>Setelah kelas</th><th>Sumber belajar</th><th>Melatih kriteria</th></tr>")
 for x in WEEKS:
     m = MODULES[x["mod"] - 1]
     cls = " class='as'" if x.get("assess") else (" class='on'" if x["mode"] == "D" else "")

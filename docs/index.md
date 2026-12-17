@@ -37,6 +37,7 @@ Rincian ada di [Keselarasan OBE](keselarasan.md).
 ## Halaman
 
 - [RPS](rps.md): isi RPS sesuai CEdX, dengan [PDF](files/RPS_ISB02503203_2026-2.pdf).
+- [Materi interaktif](materi/index.md): 16 bab ebook dengan simulator dan misi, satu per minggu.
 - [Rencana 16 minggu](rencana.md): kegiatan sebelum kelas, di kelas dan setelah kelas.
 - [Tugas](tugas/index.md): AFL-1, AFL-2, AFL-3 dan ALP, dengan aktivitas, langkah dan rubrik.
 - [Penggunaan AI](ai.md): level AI per tugas sesuai Pedoman Gen AI UC.

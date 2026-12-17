@@ -1,0 +1,87 @@
+# -*- coding: utf-8 -*-
+"""Interactive ebook: turns materi/mg-XX.md into docs/materi/mg-XX.md.
+
+Source shorthand (only in materi/*.md):
+  [[sim scheduler]]  [[sim incident scenario=cpu mode=gladi]]   -> simulator mount point
+  <misi jawab="5.2" dec="1"> question <petunjuk>hint</petunjuk> </misi>   numeric answer (dec = decimals compared)
+  <misi jawab="systemd|init"> ... </misi>                                  text answer, alternatives with |
+  <misi pilihan="A|B|C" jawab="B"> ... </misi>                             multiple choice
+  <misi goal="race-lost"> ... </misi>                                       done when a simulator reports the goal
+Answers are stored only as FNV-1a hashes (same normalisation as docs/assets/js/ebook.js), so they are not
+readable in the page source. This is a speed bump, not security."""
+import html, re
+
+SALT = "ISB-SO-2026-2"   # must match docs/assets/js/ebook.js
+
+
+def fnv(s):
+    h = 0x811c9dc5
+    for b in s.encode("utf-8"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", str(s).strip().lower()).replace(",", ".")
+
+
+def b36(n):
+    d = "0123456789abcdefghijklmnopqrstuvwxyz"
+    out = ""
+    while True:
+        n, r = divmod(n, 36)
+        out = d[r] + out
+        if n == 0:
+            return out
+
+
+def code(nim, week):
+    """Completion code shown to a student who finished every mission of a chapter."""
+    return b36(fnv(f"{str(nim).strip()}|{week}|{SALT}")).upper().rjust(7, "0")[-6:]
+
+
+ATTR = re.compile(r'(\w+)="([^"]*)"')
+MISI = re.compile(r"<misi([^>]*)>(.*?)</misi>", re.S)
+SIM = re.compile(r"\[\[sim (\w+)([^\]]*)\]\]")
+
+
+def render(src, prefix, rubric_src):
+    """Return (markdown, number_of_missions)."""
+    n = [0]
+
+    def sim(mo):
+        name, rest = mo.group(1), mo.group(2)
+        attrs = "".join(f' data-{k}="{html.escape(v)}"' for k, v in re.findall(r"(\w+)=(\S+)", rest))
+        if name == "rubric":
+            attrs += f' data-src="{rubric_src}"'
+        return f'<div class="w" data-widget="{name}"{attrs}></div>'
+
+    def misi(mo):
+        n[0] += 1
+        a = dict(ATTR.findall(mo.group(1)))
+        body = mo.group(2)
+        hint = ""
+        hm = re.search(r"<petunjuk>(.*?)</petunjuk>", body, re.S)
+        if hm:
+            body = body.replace(hm.group(0), "")
+            hint = f'\n<div class="petunjuk" markdown="1">{hm.group(1).strip()}</div>\n'
+        data = f'data-id="{prefix}-{n[0]}"'
+        if "goal" in a:
+            data += f' data-goal="{html.escape(a["goal"])}"'
+        else:
+            ans = a["jawab"].split("|") if "pilihan" not in a else [a["jawab"]]
+            if "dec" in a:
+                ans = [f"{float(x.replace(',', '.')):.{int(a['dec'])}f}" for x in ans]
+                data += f' data-dec="{a["dec"]}"'
+            if "pilihan" in a:
+                opts = a["pilihan"].split("|")
+                assert a["jawab"] in opts, (prefix, a["jawab"])
+                data += f' data-pilihan="{html.escape(a["pilihan"])}"'
+            data += ' data-h="' + ",".join(str(fnv(norm(x))) for x in ans) + '"'
+        return f'<div class="misi" {data} markdown="1">\n\n{body.strip()}\n{hint}\n</div>'
+
+    out = SIM.sub(sim, src)
+    out = MISI.sub(misi, out)
+    assert "<misi" not in out and "[[sim" not in out, prefix
+    return out, n[0]

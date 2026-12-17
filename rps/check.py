@@ -155,6 +155,14 @@ def run():
         f"daring minggu {', '.join(str(w['wk']) for w in WEEKS if w['mode'] == 'D')} ({online/16*100:g}%)")
     chk("Flipped: 2 aktivitas pra-kelas, 3–4 aktivitas sesi, 1 pendalaman", "Kurikulum bag. 20",
         all(len(w["pra"]) == 2 and 3 <= len(w["sesi"]) <= 4 and w["dalam"] for w in WEEKS), "16 minggu")
+    acts = {w["wk"]: [a for a in BRIEFS[MODULES[w["mod"]-1]["task"]]["aktivitas"] if a["wk"] == w["wk"]] for w in WEEKS}
+    every = all(w.get("bab") and (w.get("assess") or any(a["kind"] == "Misi ebook" for a in acts[w["wk"]])) for w in WEEKS)
+    chk("Setiap minggu punya bab ebook interaktif; setiap minggu belajar punya misi ebook di kelas", "Permintaan dosen: aktivitas tiap minggu",
+        every, "16 bab; misi ebook di " + ", ".join(str(k) for k, v in acts.items() if any(a["kind"] == "Misi ebook" for a in v)))
+    weekly_tasks = [a["kode"] for v in acts.values() for a in v if a["kind"] in ("Kuis daring + koreksi", "Lembar kerja", "Pendalaman")]
+    graded = [m["weeks"][1] for m in MODULES]
+    chk("Tidak ada tugas mingguan terpisah: yang dinilai hanya satu tugas per modul", "Permintaan dosen; beban belajar wajar",
+        not weekly_tasks and graded == [4, 8, 12, 16], "dikumpulkan mg " + ", ".join(map(str, graded)) + (("; masih ada: " + ", ".join(weekly_tasks)) if weekly_tasks else ""))
     mins = (60 + 50 + 60) * COURSE["sks"] * 16
     chk("Beban belajar ≥ 3 sks × 45 jam", "Pedoman 2.2.2 b(10); indikator mutu 14", mins / 60 >= 135, f"{mins/60:g} jam")
     return R
