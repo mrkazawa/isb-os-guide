@@ -24,7 +24,7 @@ Isi kartu:
 
 | Tugas | Yang dianalisis dari kasus |
 |---|---|
-| AFL-1 | Komponen sistem informasi, pilihan SO, server sendiri vs VM vs cloud |
-| AFL-2 | Proses aplikasi, job mix, data bersama (stok/antrean), kebijakan beban kerja |
-| AFL-3 | Kebutuhan RAM dan disk, backup, hak akses per peran |
-| ALP | Insiden pada server kasus: keluhan staf → akar masalah → perbaikan → dampak |
+| [<span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span>](tugas/afl-1.md) | Komponen sistem informasi, pilihan SO, server sendiri vs VM vs cloud |
+| [<span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>](tugas/afl-2.md) | Proses aplikasi, job mix, data bersama (stok/antrean), kebijakan beban kerja |
+| [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md) | Kebutuhan RAM dan disk, backup, hak akses per peran |
+| [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md) | Insiden pada server kasus: keluhan staf → akar masalah → perbaikan → dampak |

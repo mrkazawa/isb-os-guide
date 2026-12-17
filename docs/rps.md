@@ -18,15 +18,15 @@ Isi halaman ini sama dengan yang tersimpan di CEdX (17 Desember 2026, status **R
 
 ## Capaian pembelajaran
 
-**CPMK** (level 4 Menganalisis): Mahasiswa mampu menjelaskan konsep dasar sistem operasi, menganalisis manajemen proses, memori dan sistem berkas, serta menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer.
+<span class="lbl cpmk" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi, menganalisis manajemen proses, memori dan sistem berkas, serta menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer.">CPMK-1</span> <span class="lbl bloom b4">C4 Menganalisis</span> Mahasiswa mampu menjelaskan konsep dasar sistem operasi, menganalisis manajemen proses, memori dan sistem berkas, serta menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer.
 
 | CPL | Rumusan | Indikator |
 |---|---|---|
-| CPL 2 · Initiative & Adaptability | Mampu mengembangkan inisiatif dan beradaptasi dengan perkembangan bidang Sistem dan Teknologi Informasi, kehidupan sosial ekonomi dan kesehatan masyarakat, lingkungan, dan budaya, dalam skala lokal, nasional, maupun global; yang berbasis pada prinsip Integritas, Profesionalisme, dan Entrepreneurship (IPE). | 2.1 Inisiatif dan Intensitas keterlibatan |
-| CPL 3 · Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | 3.1 Kualitas ide/gagasan |
-| CPL 3 · Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | 3.2 Ketajaman analisis |
-| CPL 3 · Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | 3.3 Kekritisan kajian |
-| CPL 9 · Learning skills & Lifelong learning | Mampu mengembangkan strategi belajar mandiri secara berkelanjutan, dengan menggunakan TIK dan teknologi terkini secara efektif serta menerapkan prinsip etika dalam melakukan literasi informasi. | 9.1 Ketrampilan belajar sepanjang hayat |
+| <span class="lbl cpl c3" title="Analytical &amp; Critical thinking">CPL-3</span> Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | <span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Kualitas ide/gagasan |
+| <span class="lbl cpl c3" title="Analytical &amp; Critical thinking">CPL-3</span> Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ketajaman analisis |
+| <span class="lbl cpl c3" title="Analytical &amp; Critical thinking">CPL-3</span> Analytical & Critical thinking | Mampu mengembangkan pemikiran konseptual secara logis, analitis, dan kritis, yang berfokus pada peningkatan mutu dan kemajuan bidang Sistem Informasi terintegrasi untuk peningkatan proses bisnis organisasi. | <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kekritisan kajian |
+| <span class="lbl cpl c2" title="Initiative &amp; Adaptability">CPL-2</span> Initiative & Adaptability | Mampu mengembangkan inisiatif dan beradaptasi dengan perkembangan bidang Sistem dan Teknologi Informasi, kehidupan sosial ekonomi dan kesehatan masyarakat, lingkungan, dan budaya, dalam skala lokal, nasional, maupun global; yang berbasis pada prinsip Integritas, Profesionalisme, dan Entrepreneurship (IPE). | <span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif dan Intensitas keterlibatan |
+| <span class="lbl cpl c9" title="Learning skills &amp; Lifelong learning">CPL-9</span> Learning skills & Lifelong learning | Mampu mengembangkan strategi belajar mandiri secara berkelanjutan, dengan menggunakan TIK dan teknologi terkini secara efektif serta menerapkan prinsip etika dalam melakukan literasi informasi. | <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Ketrampilan belajar sepanjang hayat |
 
 ## Deskripsi mata kuliah
 
@@ -41,37 +41,37 @@ Mata kuliah Sistem Operasi bertujuan untuk memberikan pemahaman kepada mahasiswa
 
 ## Modul dan Sub-CPMK
 
-| Modul | Minggu | Proses kognitif | Sub-CPMK | Tugas dan bobot | Luaran tugas | Strategi | Materi | Dimensi pengetahuan |
+| Sub-CPMK | Minggu | Proses kognitif | Rumusan | Tugas dan bobot | Luaran tugas | Strategi | Materi | Dimensi pengetahuan |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Minggu 1–4 | Memaknai | Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti. | AFL 1 (Assesment for Learning 1)<br>**25.00%** | - Laporan yang berisi data dan informasi faktual<br>- Presentasi (ppt, poster, dll.) | Melakukan eksplorasi pengetahuan dan inspirasi | IT Infrastructure | Konsep |
-| 2 | Minggu 5–8 | Menganalisis | Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data. | AFL 2 (Assesment for Learning 2)<br>**25.00%** | - Presentasi (ppt, poster, dll.)<br>- Laporan yang berisi usulan solusi yang didukung konsep hasil analisis | Melakukan eksperimen | IT Infrastructure | Prinsip |
-| 3 | Minggu 9–12 | Menganalisis | Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji. | AFL 3 (Assesment for Learning 3)<br>**25.00%** | - Presentasi (ppt, poster, dll.)<br>- Laporan hasil analisis dan usulan (swot, dll.) | Melakukan eksperimen | IT Infrastructure | Prinsip |
-| 4 | Minggu 13–16 | Mengaplikasikan | Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi. | ALP (Assesment of Learning Performance)<br>**25.00%** | - Laporan dokumentasi (dokumentasi kerja, logbook, dll.)<br>- Laporan evaluasi proses dan hasil kerja yang didukung data | Berlatih untuk memahami konsep/prinsip atau metode, serta pengembangan keterampilan | IT Infrastructure | Metode |
+| <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> | Minggu 1–4 | <span class="lbl bloom b2">C2 Memaknai</span> | Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti. | [<span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span>](tugas/afl-1.md)<br>AFL 1 (Assesment for Learning 1)<br>**25.00%** | - Laporan yang berisi data dan informasi faktual<br>- Presentasi (ppt, poster, dll.) | Melakukan eksplorasi pengetahuan dan inspirasi | IT Infrastructure | Konsep |
+| <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> | Minggu 5–8 | <span class="lbl bloom b4">C4 Menganalisis</span> | Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data. | [<span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>](tugas/afl-2.md)<br>AFL 2 (Assesment for Learning 2)<br>**25.00%** | - Presentasi (ppt, poster, dll.)<br>- Laporan yang berisi usulan solusi yang didukung konsep hasil analisis | Melakukan eksperimen | IT Infrastructure | Prinsip |
+| <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> | Minggu 9–12 | <span class="lbl bloom b4">C4 Menganalisis</span> | Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji. | [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md)<br>AFL 3 (Assesment for Learning 3)<br>**25.00%** | - Presentasi (ppt, poster, dll.)<br>- Laporan hasil analisis dan usulan (swot, dll.) | Melakukan eksperimen | IT Infrastructure | Prinsip |
+| <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> | Minggu 13–16 | <span class="lbl bloom b3">C3 Mengaplikasikan</span> | Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi. | [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md)<br>ALP (Assesment of Learning Performance)<br>**25.00%** | - Laporan dokumentasi (dokumentasi kerja, logbook, dll.)<br>- Laporan evaluasi proses dan hasil kerja yang didukung data | Berlatih untuk memahami konsep/prinsip atau metode, serta pengembangan keterampilan | IT Infrastructure | Metode |
 
 ## Aktivitas pembelajaran per modul
 
-**Modul 1**
+<span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span>
 
 - A3. Mengumpulkan serta mentelaah data dan informasi
 - A4. Identifikasi fakta dan konsep melalui telaah fenomena
 - C2. Mengkonstruksi konsep atau prinsip dari telaah referensi
 - E1. Refleksi tentang manfaat konsep dan prinsip yang dipelajari
 
-**Modul 2**
+<span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>
 
 - B1. Mentelaah fakta dan informasi yang terdapat dalam kasus atau problem
 - A7. Menentukan hipotesa dan aspek yang perlu didalami
 - C3. Mengkonstruksi hubungan problem, konsep/prinsip dan solusi
 - C5. Memberikan sudut pandang berdasarkan kajian fenomena dan referensi
 
-**Modul 3**
+<span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>
 
 - A2. Mencari serta mentelaah inspirasi dan referensi
 - B1. Mentelaah fakta dan informasi yang terdapat dalam kasus atau problem
 - C3. Mengkonstruksi hubungan problem, konsep/prinsip dan solusi
 - E4. Mengidentifikasi faktor-faktor penyebab masalah, keberhasilan dan ketidakberhasilan
 
-**Modul 4**
+<span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>
 
 - D5. Lainnya: Menangani insiden layanan dengan menerapkan mekanisme SO dan memverifikasi hasilnya dengan data sebelum–sesudah
 - E4. Mengidentifikasi faktor-faktor penyebab masalah, keberhasilan dan ketidakberhasilan
@@ -81,12 +81,12 @@ Mata kuliah Sistem Operasi bertujuan untuk memberikan pemahaman kepada mahasiswa
 
 |  | Jenis | Referensi |
 |---|---|---|
-| R1 | Utama | Greg Tomsho. (2021). Guide to Operating Systems (6th ed.). Boston: Cengage Learning. |
-| R2 | Utama | Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau. (2023, September 28). Operating Systems: Three Easy Pieces (Version 1.10). University of Wisconsin-Madison. https://pages.cs.wisc.edu/~remzi/OSTEP/ |
-| R3 | Utama | Canonical. (2026, December 17). Ubuntu Server documentation. Ubuntu. https://documentation.ubuntu.com/server/ |
-| R4 | Pendukung | Abraham Silberschatz, Peter B. Galvin, Greg Gagne. (2018). Operating System Concepts (10th ed.). Hoboken: Wiley. |
-| R5 | Pendukung | William Stallings. (2018). Operating Systems: Internals and Design Principles (9th ed.). Hoboken: Pearson. |
-| R6 | Pendukung | William Shotts. (2019). The Linux Command Line (2nd ed.). San Francisco: No Starch Press. |
+| <span class="lbl ref">R1</span> | Utama | Greg Tomsho. (2021). Guide to Operating Systems (6th ed.). Boston: Cengage Learning. |
+| <span class="lbl ref">R2</span> | Utama | Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau. (2023, September 28). Operating Systems: Three Easy Pieces (Version 1.10). University of Wisconsin-Madison. https://pages.cs.wisc.edu/~remzi/OSTEP/ |
+| <span class="lbl ref">R3</span> | Utama | Canonical. (2026, December 17). Ubuntu Server documentation. Ubuntu. https://documentation.ubuntu.com/server/ |
+| <span class="lbl ref">R4</span> | Pendukung | Abraham Silberschatz, Peter B. Galvin, Greg Gagne. (2018). Operating System Concepts (10th ed.). Hoboken: Wiley. |
+| <span class="lbl ref">R5</span> | Pendukung | William Stallings. (2018). Operating Systems: Internals and Design Principles (9th ed.). Hoboken: Pearson. |
+| <span class="lbl ref">R6</span> | Pendukung | William Shotts. (2019). The Linux Command Line (2nd ed.). San Francisco: No Starch Press. |
 
 ## Aturan perkuliahan
 

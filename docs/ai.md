@@ -4,11 +4,11 @@ Mata kuliah ini mengikuti **UC/GUI/REC/18 Pedoman Penggunaan Generative Artifici
 
 | Level | Nama | Artinya (ringkas) | Dipakai di |
 |---|---|---|---|
-| 1 | No AI | Tugas dikerjakan tanpa bantuan AI. | ALP (penanganan langsung minggu 16) |
-| 2 | AI-Assisted Idea Generation and Structuring | AI boleh untuk curah gagasan, kerangka dan mencari sumber. Teks atau konten buatan AI tidak boleh masuk ke hasil akhir. | AFL-2, AFL-3, ALP |
-| 3 | AI-Assisted Editing | Seperti level 2, ditambah AI boleh memperbaiki tata bahasa dan kejelasan tulisan Anda sendiri tanpa mengubah maknanya. AI tidak membuat isi baru. | AFL-1 |
-| 4 | AI Task Completion, Human Evaluation | AI boleh mengerjakan bagian tertentu; Anda wajib menganalisis dan menilai hasil AI tersebut. | – |
-| 5 | Full AI | AI dipakai di seluruh proses sebagai kolaborator; Anda harus mampu menjelaskan seluruh karya. | – |
+| <span class="lbl ai a1" title="No AI">AI-1</span> | No AI | Tugas dikerjakan tanpa bantuan AI. | [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md) penanganan langsung minggu 16 |
+| <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> | AI-Assisted Idea Generation and Structuring | AI boleh untuk curah gagasan, kerangka dan mencari sumber. Teks atau konten buatan AI tidak boleh masuk ke hasil akhir. | [<span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>](tugas/afl-2.md) [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md) [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md) |
+| <span class="lbl ai a3" title="AI-Assisted Editing">AI-3</span> | AI-Assisted Editing | Seperti level 2, ditambah AI boleh memperbaiki tata bahasa dan kejelasan tulisan Anda sendiri tanpa mengubah maknanya. AI tidak membuat isi baru. | [<span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span>](tugas/afl-1.md) |
+| <span class="lbl ai a4" title="AI Task Completion, Human Evaluation">AI-4</span> | AI Task Completion, Human Evaluation | AI boleh mengerjakan bagian tertentu; Anda wajib menganalisis dan menilai hasil AI tersebut. | – |
+| <span class="lbl ai a5" title="Full AI">AI-5</span> | Full AI | AI dipakai di seluruh proses sebagai kolaborator; Anda harus mampu menjelaskan seluruh karya. | – |
 
 ## Aturan untuk semua tugas
 
@@ -22,10 +22,10 @@ Mata kuliah ini mengikuti **UC/GUI/REC/18 Pedoman Penggunaan Generative Artifici
 
 | Tugas | Level | Alasan |
 |---|---|---|
-| [AFL-1](tugas/afl-1.md) | 3 · AI-Assisted Editing | Tugas ini menilai penjelasan konsep dengan kata sendiri (K1a). Jika AI yang menulis penjelasan, yang dinilai bukan pemahaman Anda. AI cukup membantu bahasanya. |
-| [AFL-2](tugas/afl-2.md) | 2 · AI-Assisted Idea Generation and Structuring | Yang dinilai adalah analisis dan kajian kritis Anda (3.2, 3.3). AI boleh memberi titik awal, tetapi setiap hitungan, uji dan rekomendasi harus Anda buat dan buktikan sendiri. |
-| [AFL-3](tugas/afl-3.md) | 2 · AI-Assisted Idea Generation and Structuring | Tugas ini juga menilai literasi digital (9.1): cara Anda memeriksa jawaban AI adalah bagian yang dinilai, jadi setiap pemakaian AI harus tercatat beserta verifikasinya. |
-| [ALP](tugas/alp.md) | 2 · AI-Assisted Idea Generation and Structuring | ALP menilai kemampuan Anda menerapkan prinsip SO secara mandiri (3.1, 2.1). Karena itu penanganan langsung dilakukan tanpa AI. Selama latihan AI boleh dipakai sebagai sumber, dan cara Anda memverifikasinya dinilai di 9.1. |
+| [<span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span>](tugas/afl-1.md) | <span class="lbl ai a3" title="AI-Assisted Editing">AI-3</span> AI-Assisted Editing | Tugas ini menilai penjelasan konsep dengan kata sendiri (K1a). Jika AI yang menulis penjelasan, yang dinilai bukan pemahaman Anda. AI cukup membantu bahasanya. |
+| [<span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span>](tugas/afl-2.md) | <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> AI-Assisted Idea Generation and Structuring | Yang dinilai adalah analisis dan kajian kritis Anda (3.2, 3.3). AI boleh memberi titik awal, tetapi setiap hitungan, uji dan rekomendasi harus Anda buat dan buktikan sendiri. |
+| [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md) | <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> AI-Assisted Idea Generation and Structuring | Tugas ini juga menilai literasi digital (9.1): cara Anda memeriksa jawaban AI adalah bagian yang dinilai, jadi setiap pemakaian AI harus tercatat beserta verifikasinya. |
+| [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md) | <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> AI-Assisted Idea Generation and Structuring | ALP menilai kemampuan Anda menerapkan prinsip SO secara mandiri (3.1, 2.1). Karena itu penanganan langsung dilakukan tanpa AI. Selama latihan AI boleh dipakai sebagai sumber, dan cara Anda memverifikasinya dinilai di 9.1. |
 
 ## Lampiran penggunaan AI
 
@@ -35,4 +35,4 @@ Tempel tabel ini di akhir setiap laporan.
 |---|---|---|---|---|
 | mis. ChatGPT | mencari arti kolom `available` di `free` | "Apa arti kolom available ..." | tidak ada (hanya pemahaman) | dibandingkan dengan `man free` dan keluaran `free -h`: jawaban benar |
 
-Hubungan dengan penilaian: memverifikasi jawaban AI adalah bagian dari literasi digital, indikator **9.1**, yang dinilai di [AFL-3](tugas/afl-3.md) dan [ALP](tugas/alp.md).
+Hubungan dengan penilaian: memverifikasi jawaban AI adalah bagian dari literasi digital, indikator <span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Ketrampilan belajar sepanjang hayat, yang dinilai di [<span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span>](tugas/afl-3.md) dan [<span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span>](tugas/alp.md).
