@@ -315,9 +315,9 @@ Catat berapa menit pemulihan itu berlangsung: angka itulah bukti apakah RTO bisa
 
 Backup terjadwal (seperti `backup-harian.timer` di bab 13) bisa gagal diam-diam: disk backup penuh, NAS mati, kata sandi database berubah. Periksa hasilnya, bukan hanya jadwalnya: `systemctl list-timers` (kapan terakhir berjalan), `systemctl status backup-harian.service` (berhasil atau tidak) dan `ls -lt /mnt/backup | head` (arsip terbaru dan ukurannya). Arsip yang tiba-tiba jauh lebih kecil patut dicurigai. `Persistent=true` di timer menjalankan backup yang terlewat segera setelah server menyala lagi.
 
-<div class="misi" data-id="mg15-8" data-dec="0" data-h="451618993" markdown="1">
+<div class="misi" data-id="mg15-8" data-dec="0" data-h="334175660" markdown="1">
 
-Backup server distributor dibuat setiap malam pukul 23.00. Disk server rusak pukul 16.00 keesokan harinya. Berapa **jam** data paling banyak yang hilang?
+Backup server distributor dibuat setiap hari pukul 01.00 dini hari. Disk server rusak pukul 19.00 pada hari yang sama. Berapa **jam** data paling banyak yang hilang?
 
 <div class="petunjuk" markdown="1">Hitung dari backup terakhir yang berhasil sampai saat kerusakan.</div>
 
@@ -511,11 +511,11 @@ Dampak insiden akses ditulis dalam bahasa kerahasiaan: data apa, terbuka untuk s
 
 Untuk mengetahui sejak kapan berkas terbuka, `stat` menampilkan waktu *Modify* (isi diubah), *Change* (pemilik atau izin diubah) dan *Access* (terakhir dibaca, sering hanya diperbarui sesekali). Waktu *Change* yang cocok dengan catatan `sudo` di `/var/log/auth.log` sering menunjukkan siapa yang mengubah izin. Tulis dengan hati-hati: log menunjukkan akun, bukan orang.
 
-<div class="misi" data-id="mg15-14" data-dec="0" data-h="2158385173" markdown="1">
+<div class="misi" data-id="mg15-14" data-dec="0" data-h="2292900315" markdown="1">
 
-`ls -l` menampilkan `-rw-r----- 1 dewi keuangan 48213 Dec 17 08:12 keuangan.csv`. Berapa izin berkas itu dalam bentuk **oktal**?
+`ls -l` menampilkan `-rw-rw-r-- 1 dewi gudang 48213 Dec 17 08:12 stok.csv`. Berapa izin berkas itu dalam bentuk **oktal**?
 
-<div class="petunjuk" markdown="1">rw- = 6, r-- = 4, --- = 0.</div>
+<div class="petunjuk" markdown="1">r = 4, w = 2, x = 1. Jumlahkan per tiga karakter.</div>
 
 </div>
 

@@ -139,7 +139,7 @@ ps -o pid,vsz,rss,cmd -p 902,1312
    1312 1092800 248116 /opt/sinarjaya/pos --port 8080
 ```
 
-**VSZ** (*virtual size*) adalah ukuran ruang alamat virtual dalam KiB: semua yang sudah dipesan proses, termasuk yang belum pernah dipakai. **RSS** (*resident set size*) adalah bagian yang benar-benar sedang berada di RAM, juga dalam KiB. Untuk perencanaan RAM, yang relevan adalah RSS. MariaDB di atas memesan sekitar 1,75 GiB ruang alamat, tetapi hanya sekitar 598 MiB yang menempati RAM.
+**VSZ** (*virtual size*) adalah ukuran ruang alamat virtual dalam KiB: semua yang sudah dipesan proses, termasuk yang belum pernah dipakai. **RSS** (*resident set size*) adalah bagian yang benar-benar sedang berada di RAM, juga dalam KiB. Untuk perencanaan RAM, yang relevan adalah RSS. MariaDB di atas memesan jauh lebih banyak ruang alamat (VSZ) daripada yang benar-benar menempati RAM (RSS).
 
 <figure class="gbr" markdown="1">
 <img src="../../assets/img/mg09/vsz-rss.svg" alt="Angka VSZ dan RSS dari keluaran ps di atas, digambar dengan skala yang sama." loading="lazy">
@@ -216,17 +216,17 @@ Coba simulator di bawah. Mulailah dengan alamat 9000 dan cocokkan hasilnya denga
 
 <div class="w" data-widget="paging"></div>
 
-<div class="misi" data-id="mg09-5" data-dec="0" data-h="923577301" markdown="1">
+<div class="misi" data-id="mg09-5" data-dec="0" data-h="873244444" markdown="1">
 
-Ukuran page 4 KB. Alamat virtual **9000** ada di page nomor berapa?
+Ukuran page 4 KB. Alamat virtual **6000** ada di page nomor berapa?
 
-<div class="petunjuk" markdown="1">9000 ÷ 4096, dibulatkan ke bawah.</div>
+<div class="petunjuk" markdown="1">6000 ÷ 4096, dibulatkan ke bawah.</div>
 
 </div>
 
-<div class="misi" data-id="mg09-6" data-dec="0" data-h="1117289944" markdown="1">
+<div class="misi" data-id="mg09-6" data-dec="0" data-h="4175594667" markdown="1">
 
-Alamat virtual 9000 menjadi alamat fisik berapa?
+Alamat virtual 6000 menjadi alamat fisik berapa? Pakai page table pada gambar di atas.
 
 <div class="petunjuk" markdown="1">Lihat frame untuk page itu di page table, lalu frame × 4096 + offset.</div>
 
@@ -451,7 +451,7 @@ Bandingkan selalu kondisi yang sama dengan satuan yang sama. Contoh dari server 
 
 | Indikator | Sumber | Kondisi tenang | Saat beban | Tafsiran |
 |---|---|---|---|---|
-| available | `free -m` | 2462 MiB (62,6% dari 3936) | 118 MiB (3,0%) | Hampir tidak ada ruang untuk aplikasi |
+| available | `free -m` | 2462 MiB (62,6% dari 3936) | sangat kecil (hitung di kuis) | Hampir tidak ada ruang untuk aplikasi |
 | Swap terpakai | `free -m` | 0 MiB | 1290 MiB (63,0% dari 2047) | Page aplikasi sudah dipindah ke disk |
 | si / so | `vmstat 1 5` | 0 / 0 | 1840 / 2610 KiB/s | Swap bergerak terus: tanda RAM kurang |
 | wa | `vmstat 1 5` | 1% | 35% | CPU banyak menunggu disk |

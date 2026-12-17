@@ -193,9 +193,9 @@ Sekarang susun **empat VM** yang semuanya muat: RAM ≤ 32 GB, disk ≤ 500 GB, 
 
 </div>
 
-<div class="misi" data-id="mg03-7" data-dec="1" data-h="3896645433" markdown="1">
+<div class="misi" data-id="mg03-7" data-dec="1" data-h="723391356" markdown="1">
 
-Host 8 inti fisik menjalankan VM dengan total 12 vCPU. Berapa rasio overcommit CPU-nya (tulis angka di depan ": 1")?
+Host 16 inti fisik menjalankan VM dengan total 40 vCPU. Berapa rasio overcommit CPU-nya (tulis angka di depan ": 1")?
 
 <div class="petunjuk" markdown="1">Total vCPU dibagi jumlah inti fisik.</div>
 
@@ -529,11 +529,11 @@ Di PC lab, `systemd-detect-virt` menampilkan `none`. Artinya?
 
 </div>
 
-<div class="misi" data-id="mg03-20" data-h="766990729" markdown="1">
+<div class="misi" data-id="mg03-20" data-h="4108455671" markdown="1">
 
-Anda menjalankan `systemd-detect-virt` di Ubuntu lewat WSL2 di laptop Windows. Apa keluaran yang Anda harapkan?
+Anda memasang Ubuntu sebagai VM di VirtualBox pada laptop Anda, lalu menjalankan `systemd-detect-virt` di dalamnya. Apa keluaran yang Anda harapkan?
 
-<div class="petunjuk" markdown="1">Lihat catatan untuk laptop Windows di subbab ini.</div>
+<div class="petunjuk" markdown="1">VirtualBox dibuat oleh perusahaan yang namanya muncul di tabel keluaran `systemd-detect-virt`.</div>
 
 </div>
 

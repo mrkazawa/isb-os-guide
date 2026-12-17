@@ -102,9 +102,9 @@ Ani (pengguna biasa, tanpa sudo) menjalankan `renice -n -5 -p 1312` agar kasirny
 
 </div>
 
-<div class="misi" data-id="mg14-3" data-dec="0" data-h="2364561749" markdown="1">
+<div class="misi" data-id="mg14-3" data-dec="0" data-h="2515707415" markdown="1">
 
-Setelah `sudo renice +15 -p 2280`, berapa nilai kolom `PR` untuk proses 2280 di `top`?
+Setelah `sudo renice +8 -p 2280`, berapa nilai kolom `PR` untuk proses 2280 di `top`?
 
 <div class="petunjuk" markdown="1">Di top, PR = 20 + NI.</div>
 
@@ -337,9 +337,9 @@ Server kafe punya 4 vCPU. Layanan rekap stok diberi `CPUQuota=150%`. Paling bany
 
 </div>
 
-<div class="misi" data-id="mg14-12" data-dec="0" data-h="2000333201" markdown="1">
+<div class="misi" data-id="mg14-12" data-dec="0" data-h="233362851" markdown="1">
 
-Laporan Sinar Jaya butuh 136 menit-inti (3,4 inti selama 40 menit). Jika layanannya diberi `CPUQuota=100%`, kira-kira berapa **menit** laporan itu selesai?
+Laporan Sinar Jaya butuh 136 menit-inti (3,4 inti selama 40 menit). Jika layanannya diberi `CPUQuota=200%`, kira-kira berapa **menit** laporan itu selesai?
 
 <div class="petunjuk" markdown="1">100% berarti satu inti. Menit-inti dibagi jumlah inti yang boleh dipakai.</div>
 
@@ -509,9 +509,9 @@ Tindakan mana yang **mencegah** insiden memori terulang, bukan hanya memadamkann
 
 </div>
 
-<div class="misi" data-id="mg14-18" data-dec="0" data-h="832236217" markdown="1">
+<div class="misi" data-id="mg14-18" data-dec="0" data-h="245295322" markdown="1">
 
-Baseline menunjukkan layanan antrean pesanan kafe memuncak di 340 MiB dalam kondisi normal. Dengan aturan "puncak × 1,5", berapa **MiB** batas `MemoryMax` yang Anda usulkan sebelum dibulatkan?
+Baseline menunjukkan layanan antrean pesanan kafe memuncak di 420 MiB dalam kondisi normal. Dengan aturan "puncak × 1,5", berapa **MiB** batas `MemoryMax` yang Anda usulkan sebelum dibulatkan?
 
 <div class="petunjuk" markdown="1">Kalikan puncak normal dengan 1,5.</div>
 

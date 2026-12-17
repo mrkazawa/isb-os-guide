@@ -178,10 +178,10 @@ Aturannya: siapa datang duluan, dilayani duluan, sampai selesai (non-preemptif).
 | L | 0 | 6 | 2 | 8 | 8 | 2 |
 | K2 | 1 | 2 | 8 | 10 | 9 | 7 |
 | B | 2 | 4 | 10 | 14 | 12 | 8 |
-| K3 | 5 | 1 | 14 | 15 | 10 | 9 |
+| K3 | 5 | 1 | 14 | 15 | 10 | ? |
 | **Rata-rata** | | | | | **41 ÷ 5 = 8,2** | **? (hitung di kuis)** |
 
-Rata-rata respons kasir = (0 + 7 + 9) ÷ 3 = 5,3. Pada gambar, K3 yang hanya butuh 1 satuan tertahan paling lama. Gejala ini disebut **efek konvoi** (*convoy effect*): pekerjaan pendek terjebak di belakang pekerjaan panjang, seperti mobil kecil di belakang truk di jalan satu lajur.
+Rata-rata respons ketiga kasir adalah 5,3. Pada gambar, K3 yang hanya butuh 1 satuan tertahan paling lama. Gejala ini disebut **efek konvoi** (*convoy effect*): pekerjaan pendek terjebak di belakang pekerjaan panjang, seperti mobil kecil di belakang truk di jalan satu lajur.
 
 ### SJF (*Shortest Job First*)
 
@@ -271,7 +271,7 @@ Dalam simulator, pekerjaan yang datang tepat ketika quantum pekerjaan lain habis
 | K3 | 10 | 11 | 6 | 5 | 5 |
 | **Rata-rata** | | | **7,8** | **4,8** | **? (hitung di kuis)** |
 
-Rata-rata tunggu RR (4,8) lebih buruk dari SJF (3,0), tetapi setiap pekerjaan cepat mendapat giliran pertama.
+Rata-rata tunggu RR (4,8) lebih buruk dari SJF, tetapi setiap pekerjaan cepat mendapat giliran pertama.
 
 ### Memilih quantum
 
@@ -280,7 +280,7 @@ Quantum adalah keputusan kebijakan. Hasil simulator untuk job mix yang sama (per
 | Quantum | Rata-rata turnaround | Rata-rata tunggu | Rata-rata respons | Respons kasir | Pergantian |
 |---|---|---|---|---|---|
 | 1 | 7,8 | 4,8 | 1,2 | 1,0 | 13 |
-| 2 | 7,8 | 4,8 | 2,8 | 2,7 | 7 |
+| 2 | 7,8 | 4,8 | ? | 2,7 | ? |
 | 3 | 8,2 | 5,2 | 3,2 | 3,0 | 6 |
 | 4 | 8,4 | 5,4 | 4,0 | 4,0 | 5 |
 
@@ -310,11 +310,11 @@ Pada Gantt chart RR quantum 2 di atas, berapa kali CPU **berpindah** dari satu p
 
 </div>
 
-<div class="misi" data-id="mg06-11" data-dec="0" data-h="906799682" markdown="1">
+<div class="misi" data-id="mg06-11" data-dec="2" data-h="2651026965" markdown="1">
 
-Untuk perintah OSTEP `-p RR -q 2 -l 3,8,2,6` (semua datang pada 0), berapa **rata-rata waktu respons**?
+Untuk perintah OSTEP `-p RR -q 2 -l 5,1,4` (semua datang pada 0), berapa **rata-rata waktu respons**? Tulis dengan 2 desimal.
 
-<div class="petunjuk" markdown="1">Setiap pekerjaan mulai setelah pekerjaan-pekerjaan sebelumnya masing-masing memakai satu quantum (2). Respons = mulai pertama − 0.</div>
+<div class="petunjuk" markdown="1">Setiap pekerjaan mulai setelah pekerjaan sebelumnya memakai satu quantum (2) atau selesai lebih dulu. Pekerjaan kedua hanya butuh 1. Respons = mulai pertama − 0.</div>
 
 </div>
 
@@ -340,9 +340,9 @@ Hasilnya: rata-rata turnaround 6,8, tunggu 3,8, respons kasir (0 + 1 + 5) ÷ 3 =
 
 | Algoritme | Rata-rata turnaround | Rata-rata tunggu | Rata-rata respons | Respons kasir |
 |---|---|---|---|---|
-| FCFS | 8,2 | 5,2 | 5,2 | 5,3 |
-| SJF | 6,0 | 3,0 | 3,0 | 1,3 |
-| RR (q = 2) | 7,8 | 4,8 | 2,8 | 2,7 |
+| FCFS | 8,2 | (kuis) | (kuis) | 5,3 |
+| SJF | 6,0 | (kuis) | (kuis) | 1,3 |
+| RR (q = 2) | 7,8 | 4,8 | (kuis) | 2,7 |
 | Priority | 6,8 | 3,8 | 3,8 | 2,0 |
 
 ### Starvation dan aging
@@ -582,7 +582,7 @@ Uji race di server: stok awal 5000, dua kasir masing-masing menjual 1000 barang,
 - Pekerjaan pelanggan (kasir, pendaftaran, pesanan) umumnya I/O-bound; laporan dan kompresi backup CPU-bound. Mendahulukan yang I/O-bound membuat pelanggan cepat dilayani dengan sedikit kerugian bagi pekerjaan berat.
 - Penjadwalan preemptif boleh merebut CPU dari proses yang berjalan; Linux, Windows dan macOS preemptif.
 - Turnaround = selesai − datang; tunggu = turnaround − durasi; respons = mulai pertama − datang. Laporkan ukuran pekerjaan pelanggan secara terpisah dari rata-rata semua.
-- Untuk job mix contoh: FCFS tunggu 5,2 (efek konvoi), SJF 3,0 (terkecil, tetapi laporan menunggu 9), RR q=2 respons 2,8, Priority respons kasir 2,0.
+- Untuk job mix contoh: FCFS menimbulkan efek konvoi, SJF memberi rata-rata tunggu terkecil (tetapi laporan menunggu 9), RR q=2 membuat setiap pekerjaan cepat mendapat giliran pertama, dan Priority memberi respons kasir 2,0.
 - Quantum kecil mempercepat respons tetapi menambah pergantian konteks; quantum besar membuat RR mirip FCFS.
 - SJF dan Priority berisiko starvation; aging menaikkan prioritas pekerjaan yang lama menunggu.
 - Linux (Ubuntu 24.04, kernel 6.8) memakai EEVDF, penerus CFS: pembagian CPU adil berbobot. Bobot diatur nilai nice −20 sampai 19; pengguna biasa hanya boleh menaikkan nice.

@@ -83,11 +83,11 @@ Resepsionis klinik mengeluh: "Pendaftaran pasien bisa, tetapi setiap klik menung
 
 </div>
 
-<div class="misi" data-id="mg13-2" data-dec="0" data-h="3152350254" markdown="1">
+<div class="misi" data-id="mg13-2" data-dec="1" data-h="2934330425" markdown="1">
 
-LMS lembaga bimbingan belajar punya target ketersediaan 99,5% per bulan (30 hari). Berapa **menit** waktu henti yang masih diizinkan dalam sebulan?
+LMS lembaga bimbingan belajar punya target ketersediaan 99,8% per bulan (30 hari). Berapa **menit** waktu henti yang masih diizinkan dalam sebulan?
 
-<div class="petunjuk" markdown="1">30 × 24 × 60 = 43.200 menit. Waktu henti yang diizinkan = 0,5% dari angka itu.</div>
+<div class="petunjuk" markdown="1">30 × 24 × 60 = 43.200 menit. Waktu henti yang diizinkan = (100% − target) dari angka itu.</div>
 
 </div>
 
@@ -177,9 +177,9 @@ Server 4 inti menunjukkan `load average: 5.84, 4.97, 2.66`. Kesimpulan mana yang
 
 </div>
 
-<div class="misi" data-id="mg13-6" data-dec="1" data-h="3175195536" markdown="1">
+<div class="misi" data-id="mg13-6" data-dec="1" data-h="723391356" markdown="1">
 
-Di server distributor, `top` menunjukkan proses rekap piutang dengan `%CPU` 340. Kira-kira berapa **inti** CPU yang sedang dipakai proses itu?
+Di server distributor, `top` menunjukkan proses rekap piutang dengan `%CPU` 250. Kira-kira berapa **inti** CPU yang sedang dipakai proses itu?
 
 <div class="petunjuk" markdown="1">Di kolom %CPU per proses, 100 berarti satu inti penuh.</div>
 
@@ -268,9 +268,9 @@ Pada `df -h` di atas, Size 39G, Used 35G, Avail 2.1G. Mengapa Used + Avail tidak
 
 </div>
 
-<div class="misi" data-id="mg13-10" data-dec="0" data-h="401286136" markdown="1">
+<div class="misi" data-id="mg13-10" data-dec="0" data-h="418063755" markdown="1">
 
-Server kafe menunjukkan sisa ruang disk 7,0 GB. Log pesanan online bertambah 0,5 GB per hari. Dalam berapa **hari** disk penuh bila tidak ada tindakan?
+Server kafe menunjukkan sisa ruang disk 9,0 GB. Log pesanan online bertambah 0,6 GB per hari. Dalam berapa **hari** disk penuh bila tidak ada tindakan?
 
 <div class="petunjuk" markdown="1">Sisa ruang dibagi pertambahan per hari.</div>
 

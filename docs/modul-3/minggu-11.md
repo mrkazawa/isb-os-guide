@@ -195,7 +195,7 @@ pos         1312 /opt/sinarjaya/pos --port 8080
 <figcaption markdown="span"><b>Gambar 11.5</b> Setiap layanan berjalan sebagai pengguna sendiri. Inilah least privilege untuk program.</figcaption>
 </figure>
 
-Jika akun manusia akhirnya dihapus dengan `userdel`, berkas miliknya tidak ikut terhapus. Di `ls -l` pemiliknya tampil sebagai angka UID, misalnya `1002`, karena nama itu sudah tidak ada di `/etc/passwd`. Berkas "tak bertuan" seperti ini perlu dipindahkan ke pemilik baru dengan `chown`, karena jika UID itu dipakai lagi untuk pengguna baru, pengguna baru itu otomatis menjadi pemilik berkas lama.
+Jika akun manusia akhirnya dihapus dengan `userdel`, berkas miliknya tidak ikut terhapus. Di `ls -l` pemiliknya tampil sebagai angka UID, misalnya `1007`, karena nama itu sudah tidak ada di `/etc/passwd`. Berkas "tak bertuan" seperti ini perlu dipindahkan ke pemilik baru dengan `chown`, karena jika UID itu dipakai lagi untuk pengguna baru, pengguna baru itu otomatis menjadi pemilik berkas lama.
 
 <div class="misi" data-id="mg11-3" data-dec="0" data-h="613928426" markdown="1">
 
@@ -302,9 +302,9 @@ Dua baris terakhir adalah masalahnya. Perbaikannya bukan mengubah grup ani atau 
 
 Dua akibat penting bagi usaha. Pertama, tanpa `x` pada direktori, berkas di dalamnya tidak bisa dibuka walaupun berkasnya sendiri berizin `644`. Direktori adalah pagar pertama. Kedua, **menghapus berkas adalah izin direktori**, bukan izin berkas: pengguna dengan `w` dan `x` pada folder bisa menghapus `keuangan.csv` di dalamnya walaupun ia tidak bisa membacanya.
 
-<div class="misi" data-id="mg11-6" data-dec="0" data-h="2158385173" markdown="1">
+<div class="misi" data-id="mg11-6" data-dec="0" data-h="574210079" markdown="1">
 
-Izin `rw-r-----` dalam angka oktal?
+Izin `r--r-----` dalam angka oktal?
 
 <div class="petunjuk" markdown="1">r = 4, w = 2, x = 1. Jumlahkan per tiga karakter.</div>
 
@@ -404,17 +404,17 @@ Tulis izin `rwxr-x--x` dalam angka oktal.
 
 </div>
 
-<div class="misi" data-id="mg11-11" data-dec="0" data-h="2158385173" markdown="1">
+<div class="misi" data-id="mg11-11" data-dec="0" data-h="2291914577" markdown="1">
 
-Umask server diatur `027`. Program membuat berkas laporan baru dengan meminta izin `666`. Izin akhir berkas itu dalam oktal?
+Umask server klinik diatur `077`. Program membuat berkas rekam medis baru dengan meminta izin `666`. Izin akhir berkas itu dalam oktal?
 
-<div class="petunjuk" markdown="1">Cabut bit umask per digit: pemilik 6 tanpa 0 tetap 6, grup 6 tanpa 2 menjadi 4, lainnya 6 tanpa 7 menjadi 0.</div>
+<div class="petunjuk" markdown="1">Cabut bit umask per digit: angka umask 0 tidak mencabut apa pun, angka 7 mencabut r, w dan x.</div>
 
 </div>
 
-<div class="misi" data-id="mg11-12" data-dec="0" data-h="2360010791" markdown="1">
+<div class="misi" data-id="mg11-12" data-dec="0" data-h="2428339554" markdown="1">
 
-Berkas berizin `644` diubah dengan `chmod g+w,o-r`. Izin akhirnya dalam oktal?
+Berkas berizin `644` diubah dengan `chmod u+x,o-r`. Izin akhirnya dalam oktal?
 
 <div class="petunjuk" markdown="1">Kerjakan per set. Grup: r ditambah w. Lainnya: r dicabut.</div>
 
@@ -442,7 +442,7 @@ sudo grep 'COMMAND=' /var/log/auth.log | tail -1
 2026-12-16T20:41:07.512345+07:00 kasir-srv sudo:     dewi : TTY=pts/0 ; PWD=/srv/kasus/data ; USER=root ; COMMAND=/usr/bin/chmod 640 keuangan.csv
 ```
 
-Baris ini menjawab pertanyaan audit: siapa (dewi), kapan, di folder mana, sebagai siapa (root), dan perintah apa. Pengguna biasa bisa memeriksa haknya sendiri dengan `sudo -l`.
+Baris ini menjawab pertanyaan audit: siapa (pengguna yang menjalankan `sudo`), kapan, di folder mana, sebagai siapa (root), dan perintah apa. Pengguna biasa bisa memeriksa haknya sendiri dengan `sudo -l`.
 
 Menambahkan kasir ke grup `sudo` "supaya bisa memperbaiki printer sendiri" berarti memberinya akses ke seluruh data, termasuk gaji. Untuk kebutuhan sempit seperti itu, admin bisa memberi izin sudo khusus untuk satu perintah, atau mengerjakannya sendiri.
 
@@ -474,11 +474,11 @@ Matriks lalu diterjemahkan ke Linux: setiap data diberi grup peran yang mengakse
 
 Bandingkan dengan keluaran `ls -l` di subbab ketiga: `penjualan.csv` (664) dan `keuangan.csv` (644) bisa dibaca semua orang, dan `gaji.csv` (666) bahkan bisa ditulis semua orang. Tiga temuan akses berlebih.
 
-<div class="misi" data-id="mg11-13" data-dec="0" data-h="2158385173" markdown="1">
+<div class="misi" data-id="mg11-13" data-dec="0" data-h="2596262839" markdown="1">
 
-Menurut matriks, untuk `keuangan.csv` pemilik (dewi) baca-tulis, grup keuangan hanya baca, dan peran lain tidak boleh apa pun. Izin oktal yang tepat?
+Matriks menambahkan skrip `cek_stok.sh`: pemilik (dewi) boleh membaca, mengubah dan menjalankannya; grup gudang hanya boleh membaca dan menjalankannya; pengguna lain hanya boleh membacanya. Izin oktal yang tepat?
 
-<div class="petunjuk" markdown="1">Pemilik rw- = 6, grup r-- = 4, lainnya --- = 0.</div>
+<div class="petunjuk" markdown="1">Tentukan rwx untuk pemilik, grup dan lainnya, lalu jumlahkan r = 4, w = 2, x = 1.</div>
 
 </div>
 
@@ -538,11 +538,11 @@ Hotel kecil menyimpan hasil pindai KTP tamu di server. Tingkat klasifikasi dan a
 
 </div>
 
-<div class="misi" data-id="mg11-16" data-dec="0" data-h="2327526745" markdown="1">
+<div class="misi" data-id="mg11-16" data-dec="0" data-h="2377859602" markdown="1">
 
-Direktori `rekam_medis` harus bisa dimasuki, dibaca dan diubah isinya oleh pemilik dan grup `dokter`, dan tertutup sama sekali bagi pengguna lain (perawat diatur terpisah lewat ACL). Izin oktal direktori itu?
+Direktori `jadwal_praktik` harus bisa dimasuki, dibaca dan diubah isinya oleh pemilik dan grup `dokter`, sedangkan pengguna lain (perawat, resepsionis) hanya boleh memasukinya dan melihat isinya. Izin oktal direktori itu?
 
-<div class="petunjuk" markdown="1">Pemilik rwx = 7, grup rwx = 7, lainnya tidak ada = 0. Ingat, direktori butuh x untuk dimasuki.</div>
+<div class="petunjuk" markdown="1">Tentukan rwx untuk pemilik, grup dan lainnya. Ingat, direktori butuh x untuk dimasuki dan w untuk mengubah isinya.</div>
 
 </div>
 
@@ -591,7 +591,7 @@ Di aktivitas kelas (LK8) urutannya: susun matriks, buat grup dan pengguna di VM,
 
 ### ACL: pengecualian untuk satu orang
 
-Kadang satu orang di luar grup butuh akses ke satu berkas, misalnya konsultan pajak `eko` yang hanya perlu membaca `keuangan.csv`. Memasukkan eko ke grup keuangan terlalu luas karena ia juga akan bisa membaca gaji. Untuk pengecualian seperti ini Linux punya **ACL** (*access control list*):
+Kadang satu orang di luar grup butuh akses ke satu berkas, misalnya seorang konsultan pajak yang hanya perlu membaca `keuangan.csv`. Memasukkannya ke grup keuangan terlalu luas karena ia juga akan bisa membaca gaji. Untuk pengecualian seperti ini Linux punya **ACL** (*access control list*):
 
 ```bash
 sudo setfacl -m u:eko:r keuangan.csv

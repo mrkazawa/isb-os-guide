@@ -336,19 +336,19 @@ Satu kunci untuk seluruh stok (`stok.lock`) sederhana dan mudah diperiksa, tetap
 
 Kadang sumber daya boleh dipakai beberapa pihak sekaligus tetapi dibatasi, misalnya paling banyak 20 koneksi database. Alatnya adalah **semaphore**, kunci berupa penghitung. Setiap yang masuk mengurangi penghitung; bila nol, berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.
 
-<div class="misi" data-id="mg07-10" data-dec="0" data-h="2212577440" markdown="1">
+<div class="misi" data-id="mg07-10" data-dec="0" data-h="2313390249" markdown="1">
 
-Setiap transaksi memegang kunci stok selama 20 milidetik, dan semua transaksi butuh kunci yang sama. Paling banyak berapa transaksi per **detik** yang bisa diproses?
+Di toko online, setiap transaksi memegang kunci stok selama 25 milidetik, dan semua transaksi butuh kunci yang sama. Paling banyak berapa transaksi per **detik** yang bisa diproses?
 
 <div class="petunjuk" markdown="1">1 detik = 1000 milidetik.</div>
 
 </div>
 
-<div class="misi" data-id="mg07-11" data-dec="1" data-h="2703290406" markdown="1">
+<div class="misi" data-id="mg07-11" data-dec="1" data-h="3259083631" markdown="1">
 
-Program diubah sehingga struk (200 md) dicetak **sebelum** kunci dilepas, jadi kunci dipegang 220 md. Berapa batas transaksi per detik sekarang? Tulis 1 desimal.
+Program toko online itu diubah sehingga konfirmasi pembayaran (295 md) ditunggu **sebelum** kunci dilepas, jadi kunci dipegang 320 md. Berapa batas transaksi per detik sekarang? Tulis 1 desimal.
 
-<div class="petunjuk" markdown="1">1000 ÷ 220.</div>
+<div class="petunjuk" markdown="1">1000 dibagi lama kunci dipegang (dalam milidetik).</div>
 
 </div>
 

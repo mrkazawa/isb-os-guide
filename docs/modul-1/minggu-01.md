@@ -380,7 +380,7 @@ $ uname -a
 Linux kasir-srv 6.8.0-87-generic #88-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 11 09:28:41 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
-Bacalah dari kiri: nama kernel (`Linux`), nama host (`kasir-srv`), **versi rilis kernel** (`6.8.0-87-generic`), nomor dan tanggal build, lalu arsitektur prosesor (`x86_64`, yaitu 64-bit). Yang dilaporkan `uname` adalah kernel, bukan distribusinya.
+Bacalah dari kiri: nama kernel (`Linux`), nama host (`kasir-srv`), **versi rilis kernel** (kolom ketiga), nomor dan tanggal build, lalu arsitektur prosesor (`x86_64`, yaitu 64-bit). Yang dilaporkan `uname` adalah kernel, bukan distribusinya.
 
 ### `cat /etc/os-release`: identitas distribusi
 
@@ -473,9 +473,9 @@ Bukti di laporan dinilai dari tafsirannya. Bandingkan dua cara menulis:
 
 | Lemah | Kuat |
 |---|---|
-| "Hasil free -h: (tangkapan layar)" | "`free -h` menunjukkan 2,4 GiB memori `available` dari 3,8 GiB. SO menyimpan 1,9 GiB sebagai cache disk yang dapat dilepas, jadi server kasir masih punya ruang untuk satu aplikasi tambahan." |
+| "Hasil free -h: (tangkapan layar)" | "`free -h` menunjukkan … GiB memori `available` dari … GiB (angka dari server Anda). Sebagian besar sisanya adalah cache disk yang dapat dilepas, jadi server kasir masih punya ruang untuk satu aplikasi tambahan." |
 
-<div class="misi" data-id="mg01-15" data-h="4076265041,144567417,74414823" markdown="1">
+<div class="misi" data-id="mg01-15" data-h="4076265041,144567417" markdown="1">
 
 Dari keluaran `uname -a`, apa versi rilis kernel server ini?
 
@@ -536,7 +536,7 @@ ani         2391    2390  0 09:12 pts/0    00:00:00 -bash
 
 | Kolom | Arti | Contoh tafsiran |
 |---|---|---|
-| `UID` | pengguna pemilik proses | `mariadbd` berjalan sebagai `mysql`, bukan `root`: bila dibobol, hak penyerang terbatas |
+| `UID` | pengguna pemilik proses | layanan seperti basis data sebaiknya berjalan dengan akun khusus, bukan `root`: bila dibobol, hak penyerang terbatas |
 | `PID` | nomor proses | `pos` adalah PID 1312 |
 | `PPID` | nomor proses induk | layanan dinyalakan oleh PID 1 (systemd) |
 | `C` | pemakaian CPU (persen, rata-rata) | `pos` memakai CPU paling banyak di daftar ini |

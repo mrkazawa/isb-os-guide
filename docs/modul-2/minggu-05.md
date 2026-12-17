@@ -359,7 +359,7 @@ MariaDB secara bawaan membuat satu thread untuk setiap koneksi klien, ditambah t
 <figcaption markdown="span"><b>Gambar 5.8</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
 </figure>
 
-MariaDB dengan 9 thread di server 4 CPU menjalankan 9 thread secara konkuren, tetapi jumlah yang berjalan paralel pada satu saat dibatasi jumlah CPU.
+Proses dengan banyak thread menjalankan semua thread-nya secara konkuren, tetapi jumlah yang berjalan paralel pada satu saat dibatasi jumlah CPU.
 
 ### Thread dan batas koneksi
 
@@ -387,7 +387,7 @@ grep Threads /proc/902/status
 top -H -p 902
 ```
 
-Perintah pertama mencetak `Threads:	9`. Perintah kedua membuka `top` dalam mode thread (`-H`) hanya untuk PID 902, sehingga Anda bisa melihat thread mana yang sedang sibuk. Tekan `q` untuk keluar. Di aktivitas kelas LK4 Anda memakai perintah-perintah ini untuk memetakan proses dan thread aplikasi kasus Anda.
+Perintah pertama mencetak jumlah thread proses itu. Perintah kedua membuka `top` dalam mode thread (`-H`) hanya untuk proses MariaDB, sehingga Anda bisa melihat thread mana yang sedang sibuk. Tekan `q` untuk keluar. Di aktivitas kelas LK4 Anda memakai perintah-perintah ini untuk memetakan proses dan thread aplikasi kasus Anda.
 
 <div class="misi" data-id="mg05-13" data-dec="0" data-h="1007465396" markdown="1">
 
@@ -397,9 +397,9 @@ Berapa thread yang dimiliki proses MariaDB pada keluaran `ps -eLf` di atas?
 
 </div>
 
-<div class="misi" data-id="mg05-14" data-dec="0" data-h="822911587" markdown="1">
+<div class="misi" data-id="mg05-14" data-dec="0" data-h="923577301" markdown="1">
 
-MariaDB punya 9 thread dan server punya 4 CPU. Paling banyak berapa thread MariaDB yang bisa berjalan **paralel** pada saat yang sama?
+MariaDB di server cabang punya 9 thread, dan server cabang itu hanya punya 2 CPU. Paling banyak berapa thread MariaDB yang bisa berjalan **paralel** pada saat yang sama?
 
 <div class="petunjuk" markdown="1">Paralel berarti benar-benar bersamaan; dibatasi jumlah CPU.</div>
 
@@ -552,7 +552,7 @@ STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi p
 <figcaption markdown="span"><b>Gambar 5.10</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
 </figure>
 
-HUP dipakai banyak layanan untuk membaca ulang konfigurasi. `sudo systemctl reload nginx` mengirim HUP ke master nginx; `restart` menghentikan lalu menyalakan ulang layanan.
+`sudo systemctl reload nginx` meminta nginx membaca ulang konfigurasinya tanpa berhenti, dengan mengirim sinyal ke proses master; `restart` menghentikan lalu menyalakan ulang layanan.
 
 <figure class="gbr" markdown="1">
 <img src="../../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy">
@@ -591,7 +591,7 @@ Proses rekap BPJS di klinik macet dan membuat aplikasi pendaftaran pasien lambat
 
 Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya **tanpa memutus** tamu yang sedang memesan kamar. Sinyal apa yang dikirim `systemctl reload nginx` ke master nginx? Tulis namanya.
 
-<div class="petunjuk" markdown="1">Sinyal ini aslinya berarti "sambungan putus", tetapi daemon memakainya untuk membaca ulang konfigurasi.</div>
+<div class="petunjuk" markdown="1">Cari di tabel sinyal: sinyal mana yang dipakai daemon untuk membaca ulang konfigurasi?</div>
 
 </div>
 

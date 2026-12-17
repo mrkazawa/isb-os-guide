@@ -49,7 +49,7 @@ Untuk mempelajarinya, akses memori sebuah proses ditulis sebagai deretan nomor p
 <figcaption markdown="span"><b>Gambar 10.1</b> Tiga algoritma penggantian halaman: **FIFO** (*first in, first out*), **LRU** (*least recently used*), dan **OPT** (optimal).</figcaption>
 </figure>
 
-OPT tidak mungkin dipakai SO sungguhan, karena SO tidak tahu akses berikutnya. Gunanya sebagai **patokan**: jika LRU menghasilkan 9 page fault dan OPT 7, Anda tahu tidak ada algoritma yang bisa lebih baik dari 7 untuk string itu. Linux sendiri memakai pendekatan LRU yang disederhanakan: page dibagi ke daftar *active* dan *inactive*, dan page di daftar *inactive* yang menjadi calon dikeluarkan. Kedua daftar itu terlihat sebagai baris `Active` dan `Inactive` di `/proc/meminfo`.
+OPT tidak mungkin dipakai SO sungguhan, karena SO tidak tahu akses berikutnya. Gunanya sebagai **patokan**: jika untuk suatu string LRU menghasilkan 12 page fault dan OPT 8, Anda tahu tidak ada algoritma yang bisa lebih baik dari 8 untuk string itu. Linux sendiri memakai pendekatan LRU yang disederhanakan: page dibagi ke daftar *active* dan *inactive*, dan page di daftar *inactive* yang menjadi calon dikeluarkan. Kedua daftar itu terlihat sebagai baris `Active` dan `Inactive` di `/proc/meminfo`.
 
 ### Contoh terhitung: FIFO dengan 3 frame
 
@@ -131,7 +131,7 @@ Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turu
 <figcaption markdown="span"><b>Gambar 10.4</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
 </figure>
 
-Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, dengan 4 frame 10 fault. LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
+Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, tetapi dengan 4 frame justru lebih banyak (hitung sendiri di simulator). LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
 
 ### Memperkirakan kebutuhan RAM
 
@@ -175,11 +175,11 @@ Pada string contoh kelas `7 0 1 2 0 3 0 4 2 3 0 3 2`, berapa ukuran working set 
 
 </div>
 
-<div class="misi" data-id="mg10-9" data-dec="1" data-h="2921399453" markdown="1">
+<div class="misi" data-id="mg10-9" data-dec="1" data-h="4235161167" markdown="1">
 
-Sebuah klinik mengukur puncak pemakaian RAM 2,4 GB. Beban diperkirakan naik 50% dan ingin disisakan cadangan 25%. Berapa GB kebutuhan RAM?
+Sebuah klinik mengukur puncak pemakaian RAM 3,2 GB. Beban diperkirakan naik 50% dan ingin disisakan cadangan 20%. Berapa GB kebutuhan RAM?
 
-<div class="petunjuk" markdown="1">2,4 × (1 + 0,5) ÷ (1 − 0,25).</div>
+<div class="petunjuk" markdown="1">Puncak × (1 + kenaikan) ÷ (1 − cadangan).</div>
 
 </div>
 
@@ -384,8 +384,8 @@ Data sekarang 40 GB, pertumbuhan 3 GB per bulan per cabang, 2 cabang, 7 backup h
 |---|---|---|
 | Data bulan ke-12 | 40 + 12 × 3 × 2 | 112 GB |
 | Backup | 7 × 112 × 50% | 392 GB |
-| Kebutuhan | (112 + 392) ÷ (1 − 0,20) | 630 GB |
-| Disk standar | ukuran terkecil yang ≥ 630 GB dari 250/500/1000/2000/4000 | 1000 GB |
+| Kebutuhan | (112 + 392) ÷ (1 − 0,20) | hitung di kuis |
+| Disk standar | ukuran terkecil yang ≥ kebutuhan, dari 250/500/1000/2000/4000 | hitung di kuis |
 
 Jawaban untuk pemilik: disk 500 GB **tidak cukup**, dan backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Dalam rekomendasi, pisahkan disk data di server dari disk atau lokasi backup di tempat lain (alasannya di subbab berikutnya).
 
