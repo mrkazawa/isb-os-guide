@@ -9,10 +9,10 @@ Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber
 ## Minggu
 
 <ul class="bab-daftar">
-<li data-bab="mg13" data-total="21"><span class="lbl wk">Mg 13</span> <a href="minggu-13/">Server sehat itu seperti apa? Pemantauan dan metode insiden</a> <span class="bab-progres"></span></li>
+<li data-bab="mg13" data-total="23"><span class="lbl wk">Mg 13</span> <a href="minggu-13/">Server sehat itu seperti apa? Pemantauan dan metode insiden</a> <span class="bab-progres"></span></li>
 <li data-bab="mg14" data-total="20"><span class="lbl wk">Mg 14</span> <a href="minggu-14/">Kasir lambat dan layanan mati: CPU dan memori</a> <span class="bab-progres"></span></li>
-<li data-bab="mg15" data-total="19"><span class="lbl wk">Mg 15</span> <a href="minggu-15/">Disk penuh dan akses salah</a> <span class="bab-progres"></span></li>
-<li data-bab="mg16" data-total="15"><span class="lbl wk">Mg 16</span> <a href="minggu-16/">Penanganan langsung: insiden baru</a> <span class="bab-progres"></span></li>
+<li data-bab="mg15" data-total="20"><span class="lbl wk">Mg 15</span> <a href="minggu-15/">Disk penuh dan akses salah</a> <span class="bab-progres"></span></li>
+<li data-bab="mg16" data-total="17"><span class="lbl wk">Mg 16</span> <a href="minggu-16/">Penanganan langsung: insiden baru</a> <span class="bab-progres"></span></li>
 </ul>
 
 Setiap minggu: pelajari babnya di rumah (± 180 menit) dan masukkan kode selesai sebelum kelas; di kelas Anda langsung mengerjakan aktivitas.

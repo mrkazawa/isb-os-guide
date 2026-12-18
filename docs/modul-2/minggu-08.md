@@ -366,6 +366,8 @@ Isi penilaian diri atau rekan: setiap kriteria punya jenjang dan komentar bukti 
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.
+
 - Baca ulang Rangkuman bab 5, 6 dan 7 ebook ini.
 - R2 OSTEP (gratis), bab 7 *Scheduling: Introduction* (metrik dan perbandingan algoritme) dan bab 32 *Common Concurrency Problems* (deadlock), sebagai rujukan cepat saat menulis laporan.
 - Brief dan rubrik AFL-2 di halaman tugas.
@@ -374,6 +376,8 @@ Isi penilaian diri atau rekan: setiap kriteria punya jenjang dan komentar bukti 
 
 
 <div class="kode-selesai" data-week="8"></div>
+
+
 
 ## Di kelas
 

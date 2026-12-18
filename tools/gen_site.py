@@ -679,10 +679,16 @@ for w in WEEKS:
     head, tujuan, secs, n = ebook.chapter(src, w["wk"], "../../assets/data/rubrik.json")
     totals[w["wk"]] = n
     BACK = ("Rangkuman", "Istilah penting", "Bacaan")
-    theory = [x for x in secs if x[0] not in BACK]
+    theory = [x for x in secs if x[0] not in BACK and not x[0].startswith(ebook.OPSI)]
+    dalam = [x for x in secs if x[0].startswith(ebook.OPSI)]
     back = [x for x in secs if x[0] in BACK]
     parts = [sub(t, body, no=f"{w['wk']}.{k}", nmis=nm) for k, (t, body, nm) in enumerate(theory, 1)]
     parts += [sub(t, body, cls="sub akhir", nmis=nm) for t, body, nm in back]
+    opsi = ""
+    if dalam:
+        opsi = ("## Pendalaman (opsional)\n\nUntuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, "
+                "aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.\n\n" +
+                "\n".join(sub(t[len(ebook.OPSI):], body, cls="sub opsi", nmis=nm) for t, body, nm in dalam))
     kelas = [a for a in b["aktivitas"] if a["wk"] == w["wk"] and a["kind"] != "Belajar mandiri"]
     kblocks = []
     for a in kelas:
@@ -695,8 +701,11 @@ for w in WEEKS:
                  f"{L_task(m, '../tugas/')}; tidak ada tugas terpisah.\n\n" +
                  "\n".join(f"- {L_krit(k)}" for k in w["builds"]))
     nos = f"{w['wk']}.1–{w['wk']}.{len(theory)}" if len(theory) > 1 else f"{w['wk']}.1"
+    pra = (f"• Pelajari subbab {w['wk']}.1 sebelum pertemuan pertama.<br>• Sisa bab (sampai {w['wk']}.{len(theory)}, {n} soal kuis) dipelajari setelah kelas; "
+           "kode selesai dimasukkan di e-Learn sebelum kelas minggu 2.") if w["wk"] == 1 else (
+           f"• Pelajari subbab {nos}, jalankan simulatornya dan kerjakan {n} soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.")
     alur = table(["Sebelum kelas (± 180 menit)", "Di kelas (150 menit)", "Setelah kelas"],
-                 [[f"• Pelajari subbab {nos}, jalankan simulatornya dan kerjakan {n} soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.",
+                 [[pra,
                    "<br>".join("• " + x for x in w["sesi"]), w["dalam"]]])
     page(ch_path(w["wk"]), f"""
 # Minggu {w['wk']} · {w['bab']}
@@ -715,13 +724,15 @@ for w in WEEKS:
 
 <div class="progres"></div>
 
-## Belajar mandiri sebelum kelas
+## Belajar mandiri{"" if w["wk"] == 1 else " sebelum kelas"}
 
 Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
 {chr(10).join(parts)}
 
 <div class="kode-selesai" data-week="{w['wk']}"></div>
+
+{opsi}
 
 ## Di kelas
 
@@ -777,6 +788,7 @@ Kelas ini memakai pola *flipped*: teori dipelajari sendiri dari ebook sebelum ke
 
 - **Sebelum kelas (± 180 menit).** Buka bab minggu itu. Setiap bab terdiri atas beberapa subbab yang bisa dibuka satu per satu: teori, contoh dari usaha, keluaran perintah Linux, gambar, simulator yang Anda gerakkan sendiri, dan misi.
 - **Kuis dicek otomatis.** Kuis muncul sebagai jendela kecil (popup), satu soal setiap kali. Kuis terbuka berurutan dan jawaban salah memunculkan petunjuk. Kemajuan tersimpan di browser ini; jika berganti perangkat, kuis harus diulang.
+- **Pendalaman (opsional).** Beberapa bab punya bagian tambahan yang lebih teknis di bawah kode selesai. Bagian ini boleh dilewati: tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas.
 - **Kode selesai.** Setelah semua kuis satu bab selesai, tulis NIM Anda untuk mendapat kode dan masukkan di e-Learn **sebelum kelas dimulai**. Dosen mencatat kode setiap minggu sebagai bukti keterlibatan.
 - **Di kelas (150 menit).** Kuis pembuka singkat, lalu langsung aktivitas. Mahasiswa yang belum belajar di rumah akan tertinggal di aktivitas.
 - **Tidak ada tugas mingguan.** Angka, tangkapan layar dan catatan dari aktivitas kelas langsung dipakai di satu tugas per modul (minggu 4, 8, 12 dan 16).
@@ -789,6 +801,6 @@ Kelas ini memakai pola *flipped*: teori dipelajari sendiri dari ebook sebelum ke
 
 {chr(10).join(f"- **{r[1]}** {r[2]}" for r in REFERENSI)}
 
-R2 (OSTEP), R3 (dokumentasi Ubuntu Server) dan R6 (The Linux Command Line) dapat dibaca gratis di internet. Setiap bab menyebut bagian yang relevan di bagian "Bacaan".
+R2 (OSTEP), R3 (dokumentasi Ubuntu Server) dan R6 (The Linux Command Line) dapat dibaca gratis di internet. Bab ebook sudah cukup untuk kuis, aktivitas dan tugas. Bagian "Bacaan" di akhir bab menyebut paling banyak satu bacaan wajib yang singkat; sisanya opsional.
 """)
 print("pages written")

@@ -109,8 +109,9 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     <span class="lbl wk">Mg 13</span> <span class="lbl kind">Latihan</span> Mencoba metode penanganan insiden dari awal sampai laporan.
 
     1. Jalankan `insiden 1` (pemicu dari dosen di VM).
-    2. Ikuti tujuh langkah metode. Simpan data sebelum dan sesudah.
-    3. Tulis laporan insiden 1 halaman.
+    2. Catat keluhannya sebagai tiket: waktu, pelapor, dampak, urgensi dan prioritas.
+    3. Ikuti tujuh langkah metode. Simpan data sebelum dan sesudah.
+    4. Tulis laporan insiden 1 halaman.
 
     **Bukti:** Laporan insiden 1 halaman + entri log belajar.
 
@@ -220,7 +221,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 ## Langkah pengerjaan tugas
 
 1. **Tangani semua insiden latihan** di VM kasus (minggu 13–15) dengan tujuh langkah metode.
-2. **Setiap insiden** dilaporkan: keluhan pengguna, data, akar masalah, prinsip SO, tindakan, bukti sebelum–sesudah, dampak dan saran pencegahan bagi usaha.
+2. **Setiap insiden** dilaporkan: keluhan pengguna, data, akar masalah, prinsip SO, tindakan, bukti sebelum–sesudah, dampak (termasuk perkiraan kerugian dalam Rupiah dan asumsinya) dan saran pencegahan bagi usaha.
 3. **Pencegahan.** Terapkan dan uji minimal satu pencegahan agar insiden tidak berulang (batas sumber daya, pemantauan, rotasi log, backup).
 4. **Log belajar** diisi berkala: masalah, sumber, jawaban AI/online dan cara memverifikasinya, hasil, refleksi.
 5. **Minggu 16: penanganan langsung.** Anda menerima satu insiden baru di VM, menanganinya sendiri (45 menit, tanpa AI), lalu melapor singkat secara lisan seperti kepada pemilik usaha (5 menit).
@@ -325,7 +326,7 @@ Mengukur indikator <span class="lbl ind c9" title="Ketrampilan belajar sepanjang
 
 - [ ] Setiap insiden punya data sebelum dan sesudah.
 - [ ] Setiap tindakan dibenarkan dengan prinsip SO.
-- [ ] Dampak ditulis dalam bahasa bisnis.
+- [ ] Dampak ditulis dalam bahasa bisnis, dengan perkiraan kerugian dan asumsinya.
 - [ ] Minimal satu pencegahan diterapkan dan diuji.
 - [ ] Log belajar diisi berkala, bukan sekaligus di akhir.
 - [ ] Lampiran AI ada dan hasil pendeteksi AI ≤ 30%.

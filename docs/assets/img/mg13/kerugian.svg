@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Kerugian kasir berhenti dua jam di Sinar Jaya: laba kotor yang hilang Rp 1.920.000, staf menganggur Rp 250.000, pemulihan Rp 620.000, total Rp 2.790.000</title>
+  <rect width="760" height="268" rx="18" fill="#ffffff"/>
+  <text x="30" y="40" font-size="17" font-weight="700" fill="#1f2937">Kasir berhenti 2 jam di jam sibuk</text>
+  <text x="730" y="40" font-size="20" font-weight="700" fill="#1f2937" text-anchor="end">Rp 2.790.000</text>
+  <rect x="30" y="58" width="480" height="54" rx="8" fill="#2563eb"/>
+  <rect x="513" y="58" width="60" height="54" rx="8" fill="#d97706"/>
+  <rect x="576" y="58" width="154" height="54" rx="8" fill="#be185d"/>
+  <text x="270" y="91" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">69%</text>
+  <text x="543" y="91" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">9%</text>
+  <text x="653" y="91" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">22%</text>
+  <rect x="30" y="132" width="225" height="118" rx="12" fill="#dbeafe"/>
+  <text x="46" y="160" font-size="16" font-weight="700" fill="#1e40af">Laba kotor yang hilang</text>
+  <text x="46" y="186" font-size="18" font-weight="700" fill="#1f2937">Rp 1.920.000</text>
+  <text x="46" y="214" font-size="14" fill="#475569">Pembeli yang batal, dihitung</text>
+  <text x="46" y="234" font-size="14" fill="#475569">dari laba kotor, bukan omzet</text>
+  <rect x="268" y="132" width="225" height="118" rx="12" fill="#fef3c7"/>
+  <text x="284" y="160" font-size="16" font-weight="700" fill="#92400e">Staf menganggur</text>
+  <text x="284" y="186" font-size="18" font-weight="700" fill="#1f2937">Rp 250.000</text>
+  <text x="284" y="214" font-size="14" fill="#475569">Upah tetap dibayar, tetapi</text>
+  <text x="284" y="234" font-size="14" fill="#475569">pekerjaan tidak berjalan</text>
+  <rect x="506" y="132" width="225" height="118" rx="12" fill="#fce7f3"/>
+  <text x="522" y="160" font-size="16" font-weight="700" fill="#9d174d">Pemulihan</text>
+  <text x="522" y="186" font-size="18" font-weight="700" fill="#1f2937">Rp 620.000</text>
+  <text x="522" y="214" font-size="14" fill="#475569">Teknisi vendor dan lembur</text>
+  <text x="522" y="234" font-size="14" fill="#475569">mengetik ulang nota tangan</text>
+</svg>

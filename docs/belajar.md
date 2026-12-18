@@ -4,6 +4,7 @@ Kelas ini memakai pola *flipped*: teori dipelajari sendiri dari ebook sebelum ke
 
 - **Sebelum kelas (± 180 menit).** Buka bab minggu itu. Setiap bab terdiri atas beberapa subbab yang bisa dibuka satu per satu: teori, contoh dari usaha, keluaran perintah Linux, gambar, simulator yang Anda gerakkan sendiri, dan misi.
 - **Kuis dicek otomatis.** Kuis muncul sebagai jendela kecil (popup), satu soal setiap kali. Kuis terbuka berurutan dan jawaban salah memunculkan petunjuk. Kemajuan tersimpan di browser ini; jika berganti perangkat, kuis harus diulang.
+- **Pendalaman (opsional).** Beberapa bab punya bagian tambahan yang lebih teknis di bawah kode selesai. Bagian ini boleh dilewati: tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas.
 - **Kode selesai.** Setelah semua kuis satu bab selesai, tulis NIM Anda untuk mendapat kode dan masukkan di e-Learn **sebelum kelas dimulai**. Dosen mencatat kode setiap minggu sebagai bukti keterlibatan.
 - **Di kelas (150 menit).** Kuis pembuka singkat, lalu langsung aktivitas. Mahasiswa yang belum belajar di rumah akan tertinggal di aktivitas.
 - **Tidak ada tugas mingguan.** Angka, tangkapan layar dan catatan dari aktivitas kelas langsung dipakai di satu tugas per modul (minggu 4, 8, 12 dan 16).
@@ -30,4 +31,4 @@ Kelas ini memakai pola *flipped*: teori dipelajari sendiri dari ebook sebelum ke
 - **R5** William Stallings. (2018). Operating Systems: Internals and Design Principles (9th ed.). Hoboken: Pearson.
 - **R6** William Shotts. (2019). The Linux Command Line (2nd ed.). San Francisco: No Starch Press.
 
-R2 (OSTEP), R3 (dokumentasi Ubuntu Server) dan R6 (The Linux Command Line) dapat dibaca gratis di internet. Setiap bab menyebut bagian yang relevan di bagian "Bacaan".
+R2 (OSTEP), R3 (dokumentasi Ubuntu Server) dan R6 (The Linux Command Line) dapat dibaca gratis di internet. Bab ebook sudah cukup untuk kuis, aktivitas dan tugas. Bagian "Bacaan" di akhir bab menyebut paling banyak satu bacaan wajib yang singkat; sisanya opsional.

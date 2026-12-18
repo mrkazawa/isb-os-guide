@@ -9,8 +9,8 @@ Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual,
 ## Minggu
 
 <ul class="bab-daftar">
-<li data-bab="mg09" data-total="19"><span class="lbl wk">Mg 9</span> <a href="minggu-09/">RAM, swap, dan kenapa server tiba-tiba lambat</a> <span class="bab-progres"></span></li>
-<li data-bab="mg10" data-total="22"><span class="lbl wk">Mg 10</span> <a href="minggu-10/">Berapa RAM dan disk yang dibutuhkan tahun depan?</a> <span class="bab-progres"></span></li>
+<li data-bab="mg09" data-total="17"><span class="lbl wk">Mg 9</span> <a href="minggu-09/">RAM, swap, dan kenapa server tiba-tiba lambat</a> <span class="bab-progres"></span></li>
+<li data-bab="mg10" data-total="20"><span class="lbl wk">Mg 10</span> <a href="minggu-10/">Berapa RAM dan disk yang dibutuhkan tahun depan?</a> <span class="bab-progres"></span></li>
 <li data-bab="mg11" data-total="21"><span class="lbl wk">Mg 11</span> <a href="minggu-11/">Siapa boleh membuka apa: hak akses per peran</a> <span class="bab-progres"></span></li>
 <li data-bab="mg12" data-total="15"><span class="lbl wk">Mg 12</span> <a href="minggu-12/">Uji silang hak akses dan presentasi AFL-3</a> <span class="bab-progres"></span></li>
 </ul>

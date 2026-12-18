@@ -51,7 +51,7 @@ nav = [
 ]
 
 extra_css = ["assets/site.css", "assets/ebook.css"]
-extra_javascript = ["assets/js/ebook.js", "assets/js/w-teori-m3.js", "assets/js/w-modul12.js", "assets/js/w-modul3.js", "assets/js/w-modul4.js"]
+extra_javascript = ["assets/js/ebook.js", "assets/js/w-teori-m3.js", "assets/js/w-modul12.js", "assets/js/w-modul3.js", "assets/js/w-modul4.js", "assets/js/w-bisnis.js"]
 
 [project.theme]
 language = "id"

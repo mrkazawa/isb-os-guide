@@ -15,7 +15,7 @@ Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 9.1–9.7, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free | Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3 |
+| • Pelajari subbab 9.1–9.7, jalankan simulatornya dan kerjakan 17 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free | Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3 |
 
 </div>
 
@@ -24,7 +24,7 @@ Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU
 
 - Menjelaskan hierarki memori (register, cache, RAM, SSD, HDD) dan akibat perbedaan kecepatannya bagi layanan bisnis.
 - Menjelaskan cara memori virtual dan paging memberi setiap proses ruang alamatnya sendiri.
-- Menghitung nomor page, offset dan alamat fisik dari sebuah alamat virtual.
+- Menjelaskan apa yang dilakukan SO bila data yang dibutuhkan ada di RAM, di swap, atau di luar ruang alamat proses.
 - Membedakan page fault, swap dan OOM, serta mengenali tandanya di log dan keluaran perintah.
 - Membaca keluaran `free`, `vmstat`, `/proc/meminfo` dan `ps` untuk menilai apakah RAM server cukup, dan memverifikasi jawaban AI tentang memori dengan man page.
 </div>
@@ -178,77 +178,35 @@ Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. RAM bis
 <figcaption markdown="span"><b>Gambar 9.5</b> Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap.</figcaption>
 </figure>
 
-### Rumus terjemahan alamat
+### Tiga kemungkinan saat proses memakai sebuah alamat
 
-Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (**offset**). Nomor page = alamat ÷ ukuran page, dibulatkan ke bawah; offset = sisa pembagian itu; alamat fisik = nomor frame × ukuran page + offset.
+- **Page ada di RAM.** MMU menemukan frame-nya dan data langsung dibaca.
+- **Page bertanda "di swap".** Data harus diambil dulu dari disk. Itulah **page fault**, topik subbab berikutnya.
+- **Alamat di luar ruang alamat proses.** MMU menolak dan SO menghentikan proses itu dengan *segmentation fault*. Proses lain tidak terganggu.
 
-<figure class="gbr" markdown="1">
-<img src="../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.6</b> Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat.</figcaption>
-</figure>
+### Coba: ke mana sebuah alamat dibawa
 
-### Contoh terhitung
-
-Proses POS mengakses alamat virtual **9000**, ukuran page 4096 byte, dengan page table seperti gambar di atas (page 5 dan seterusnya tidak digambar).
-
-| Langkah | Hitungan | Hasil |
-|---|---|---|
-| Nomor page | 9000 ÷ 4096 = 2,19 → dibulatkan ke bawah | page 2 |
-| Offset | 9000 − 2 × 4096 = 9000 − 8192 | 808 |
-| Cari di page table | page 2 → frame 7 | frame 7 |
-| Alamat fisik | 7 × 4096 + 808 = 28672 + 808 | 29480 |
-
-Jika page yang dicari bertanda "di swap", terjemahan tidak bisa langsung selesai: itulah **page fault**, topik subbab berikutnya. Jika alamatnya di luar ruang alamat proses, MMU menolak dan proses dihentikan dengan *segmentation fault*. Cache terjemahan **TLB** (*translation lookaside buffer*) di CPU membuat paging tidak memperlambat setiap akses; Anda tidak perlu mengaturnya.
-
-### Di Linux
-
-Ukuran page bisa dicek dengan:
-
-```bash
-getconf PAGESIZE
-```
-
-```text
-4096
-```
-
-Coba simulator di bawah. Mulailah dengan alamat 9000 dan cocokkan hasilnya dengan tabel di atas, lalu coba alamat yang page-nya ada di swap dan alamat di luar ruang alamat.
+Simulator mengerjakan hitungannya untuk Anda; perhatikan mana dari tiga kemungkinan tadi yang terjadi. Satu page berisi 4096 alamat: page 0 berisi alamat 0–4095, page 1 berisi 4096–8191, dan seterusnya. Mulailah dengan alamat 9000, lalu coba alamat yang page-nya ada di swap dan alamat di luar ruang alamat.
 
 <div class="w" data-widget="paging"></div>
 
-<div class="misi" data-id="mg09-5" data-dec="0" data-h="873244444" markdown="1">
-
-Ukuran page 4 KB. Alamat virtual **6000** ada di page nomor berapa?
-
-<div class="petunjuk" markdown="1">6000 ÷ 4096, dibulatkan ke bawah.</div>
-
-</div>
-
-<div class="misi" data-id="mg09-6" data-dec="0" data-h="4175594667" markdown="1">
-
-Alamat virtual 6000 menjadi alamat fisik berapa? Pakai page table pada gambar di atas.
-
-<div class="petunjuk" markdown="1">Lihat frame untuk page itu di page table, lalu frame × 4096 + offset.</div>
-
-</div>
-
-<div class="misi" data-id="mg09-7" data-goal="pg-fault" markdown="1">
+<div class="misi" data-id="mg09-5" data-goal="pg-fault" markdown="1">
 
 Terjemahkan alamat yang page-nya ada di **swap** sehingga terjadi page fault.
 
 </div>
 
-<div class="misi" data-id="mg09-8" data-dec="0" data-h="1716920312" markdown="1">
+<div class="misi" data-id="mg09-6" data-goal="pg-segv" markdown="1">
 
-Tekan **Reset** di simulator, lalu terjemahkan alamat **13000** (4 KB). Setelah page fault diselesaikan, alamat fisiknya berapa?
-
-<div class="petunjuk" markdown="1">Page 3 ada di swap. SO memuatnya ke frame kosong terkecil, lalu hitung frame × 4096 + offset.</div>
+Coba alamat di **luar** ruang alamat proses. Apa yang terjadi?
 
 </div>
 
-<div class="misi" data-id="mg09-9" data-goal="pg-segv" markdown="1">
+<div class="misi" data-id="mg09-7" data-pilihan="Proses laporan dihentikan dengan segmentation fault|SO memuat page itu dari disk ke RAM, lalu laporan berlanjut dengan lebih lambat|Data laporan hilang karena sudah keluar dari RAM" data-h="345866708" markdown="1">
 
-Coba alamat di **luar** ruang alamat proses. Apa yang terjadi?
+Proses laporan membutuhkan data di sebuah page yang sedang berada di swap. Apa yang terjadi?
+
+<div class="petunjuk" markdown="1">Swap adalah tempat di disk. Page-nya masih sah milik proses itu.</div>
 
 </div>
 
@@ -261,7 +219,7 @@ Coba alamat di **luar** ruang alamat proses. Apa yang terjadi?
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/page-fault.svg" alt="Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.7</b> Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.6</b> Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain.</figcaption>
 </figure>
 
 ### Swap
@@ -307,12 +265,12 @@ Ubuntu Server memakai berkas `/swap.img` sebagai swap secara bawaan. `USED` 0B b
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/tahap-memori.svg" alt="Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.8</b> Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.7</b> Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha.</figcaption>
 </figure>
 
 Klinik dengan aplikasi rekam medis atau kafe dengan pesanan online mengalami pola yang sama: tahap ketiga biasanya muncul pada jam tersibuk (pendaftaran pasien pagi, jam makan siang). Untuk kasus Anda sendiri, catat kapan jam sibuknya, karena di jam itulah pengukuran memori paling berarti.
 
-<div class="misi" data-id="mg09-10" data-dec="0" data-h="1748227631" markdown="1">
+<div class="misi" data-id="mg09-8" data-dec="0" data-h="1748227631" markdown="1">
 
 Akses RAM 100 ns, page fault berat 10 ms, dan 1 dari 1.000 akses menghasilkan page fault. Rata-rata waktu akses kira-kira berapa **kali** lebih lambat dibanding tanpa page fault? Bulatkan.
 
@@ -320,7 +278,7 @@ Akses RAM 100 ns, page fault berat 10 ms, dan 1 dari 1.000 akses menghasilkan pa
 
 </div>
 
-<div class="misi" data-id="mg09-11" data-pilihan="CPU server terlalu lambat|RAM dan swap habis, kernel menghentikan proses POS|Disk penuh sehingga POS tidak bisa menulis" data-h="294427524" markdown="1">
+<div class="misi" data-id="mg09-9" data-pilihan="CPU server terlalu lambat|RAM dan swap habis, kernel menghentikan proses POS|Disk penuh sehingga POS tidak bisa menulis" data-h="294427524" markdown="1">
 
 Pemilik melapor aplikasi kasir mendadak tertutup pukul 17.42. Di log kernel ada baris `Out of memory: Killed process 1312 (pos)`. Apa penjelasan yang tepat?
 
@@ -343,7 +301,7 @@ free -m
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/free-m.svg" alt="Keluaran free -m server Sinar Jaya. Opsi -m menampilkan MiB; available adalah angka utama untuk menilai cukup atau tidak." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.9</b> Keluaran `free -m` server Sinar Jaya. Opsi `-m` menampilkan MiB; `available` adalah angka utama untuk menilai cukup atau tidak.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.8</b> Keluaran `free -m` server Sinar Jaya. Opsi `-m` menampilkan MiB; `available` adalah angka utama untuk menilai cukup atau tidak.</figcaption>
 </figure>
 
 `total` adalah kapasitas terpasang dikurangi bagian untuk kernel, dan `used` adalah memori yang tidak bisa segera dilepas. Pada baris `Swap`, angka terpakai yang besar dan terus naik adalah tanda bahaya.
@@ -381,7 +339,7 @@ Perintah ini mencetak lima baris, satu per detik. Kolom yang paling penting untu
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/vmstat.svg" alt="Beberapa kolom vmstat 1 5 dari skenario simulator, saat tenang dan saat beban berat." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.10</b> Beberapa kolom `vmstat 1 5` dari skenario simulator, saat tenang dan saat beban berat.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.9</b> Beberapa kolom `vmstat 1 5` dari skenario simulator, saat tenang dan saat beban berat.</figcaption>
 </figure>
 
 Di Ubuntu 24.04 `vmstat` juga punya kolom `gu` (waktu untuk mesin virtual tamu) di ujung kanan; untuk server toko nilainya 0.
@@ -408,13 +366,13 @@ Simulator berikut menampilkan `free -m` dan `vmstat` untuk skenario normal dan b
 
 <div class="w" data-widget="meminfo"></div>
 
-<div class="misi" data-id="mg09-12" data-goal="mem-explored" markdown="1">
+<div class="misi" data-id="mg09-10" data-goal="mem-explored" markdown="1">
 
 Buka penjelasan paling sedikit **enam** kolom berbeda.
 
 </div>
 
-<div class="misi" data-id="mg09-13" data-dec="0" data-h="1966483773" markdown="1">
+<div class="misi" data-id="mg09-11" data-dec="0" data-h="1966483773" markdown="1">
 
 Pada skenario **beban berat**, berapa MiB memori yang masih tersedia untuk aplikasi baru tanpa swap?
 
@@ -422,7 +380,7 @@ Pada skenario **beban berat**, berapa MiB memori yang masih tersedia untuk aplik
 
 </div>
 
-<div class="misi" data-id="mg09-14" data-pilihan="us dan sy|si dan so|in dan cs" data-h="1731512020" markdown="1">
+<div class="misi" data-id="mg09-12" data-pilihan="us dan sy|si dan so|in dan cs" data-h="1731512020" markdown="1">
 
 Kolom `vmstat` mana yang menunjukkan data sedang dipindah dari dan ke swap?
 
@@ -430,7 +388,7 @@ Kolom `vmstat` mana yang menunjukkan data sedang dipindah dari dan ke swap?
 
 </div>
 
-<div class="misi" data-id="mg09-15" data-dec="0" data-h="3115272329" markdown="1">
+<div class="misi" data-id="mg09-13" data-dec="0" data-h="3115272329" markdown="1">
 
 Pada keluaran `ps --sort=-rss` di atas, berapa **MiB** RAM yang ditempati `mariadbd`? Bulatkan ke bilangan bulat.
 
@@ -459,7 +417,7 @@ Bandingkan selalu kondisi yang sama dengan satuan yang sama. Contoh dari server 
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/patokan.svg" alt="Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.11</b> Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.10</b> Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban.</figcaption>
 </figure>
 
 ### Menulis tafsiran
@@ -477,7 +435,7 @@ Tafsiran yang baik menyebut angka, mekanismenya, dan akibat bisnisnya dalam bebe
 
 Untuk kriteria Analisis kapasitas, jenjang A meminta dampak kekurangan pada layanan bisnis dan pilihan biayanya: tabel seperti ini, diisi angka kasus Anda sendiri. Distributor makanan atau bimbingan belajar akan punya jam sibuk dan pilihan yang berbeda dari Sinar Jaya.
 
-<div class="misi" data-id="mg09-16" data-dec="1" data-h="3242306012" markdown="1">
+<div class="misi" data-id="mg09-14" data-dec="1" data-h="3242306012" markdown="1">
 
 Saat beban, `available` 118 MiB dari total 3936 MiB. Berapa **persen**? Tulis dengan satu angka desimal.
 
@@ -485,7 +443,7 @@ Saat beban, `available` 118 MiB dari total 3936 MiB. Berapa **persen**? Tulis de
 
 </div>
 
-<div class="misi" data-id="mg09-17" data-pilihan="Segera membeli RAM dua kali lipat|Memindahkan laporan harian ke setelah toko tutup, lalu mengukur ulang|Mematikan swap agar server tidak memakai disk" data-h="3117663550" markdown="1">
+<div class="misi" data-id="mg09-15" data-pilihan="Segera membeli RAM dua kali lipat|Memindahkan laporan harian ke setelah toko tutup, lalu mengukur ulang|Mematikan swap agar server tidak memakai disk" data-h="3117663550" markdown="1">
 
 Pengukuran menunjukkan RAM hanya kurang ketika `laporan_harian.py` berjalan pukul 17.00, bersamaan dengan jam sibuk kasir. Di luar itu `available` di atas 50%. Rekomendasi pertama yang paling masuk akal?
 
@@ -514,7 +472,7 @@ Versi itu penting. Cek dengan `free -V`. Di Ubuntu 24.04 hasilnya `free from pro
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg09/cek-ai.svg" alt="Alur verifikasi dan satu contohnya: klaim rumus used diuji dengan angka free -m server Sinar Jaya dan dengan man free." loading="lazy">
-<figcaption markdown="span"><b>Gambar 9.12</b> Alur verifikasi dan satu contohnya: klaim rumus `used` diuji dengan angka `free -m` server Sinar Jaya dan dengan `man free`.</figcaption>
+<figcaption markdown="span"><b>Gambar 9.11</b> Alur verifikasi dan satu contohnya: klaim rumus `used` diuji dengan angka `free -m` server Sinar Jaya dan dengan `man free`.</figcaption>
 </figure>
 
 Banyak tutorial lama dan jawaban AI menyatakan bahwa used + free + buff/cache selalu sama dengan total. Klaim itu benar untuk versi `free` yang lebih lama (misalnya di Ubuntu 22.04), dan itulah rumus yang dipakai simulator di subbab sebelumnya. Untuk server Ubuntu 24.04 klaim itu tidak cocok, sehingga statusnya **kurang tepat**.
@@ -530,7 +488,7 @@ Contoh kedua lebih berbahaya. Pertanyaan "bagaimana mengosongkan RAM Linux?" ser
 
 Kolom terakhir penting: yang Anda kutip di laporan adalah sumber resmi, bukan jawaban AI. Log ini menjadi bagian 5 AFL-3. Entri yang paling bernilai adalah entri yang menemukan kesalahan dan menjelaskan cara menemukannya, karena itulah pembeda jenjang A pada kriteria Literasi digital.
 
-<div class="misi" data-id="mg09-18" data-dec="0" data-h="3152203159" markdown="1">
+<div class="misi" data-id="mg09-16" data-dec="0" data-h="3152203159" markdown="1">
 
 Pada keluaran `free -m` Sinar Jaya, sebuah jawaban AI menyatakan available = free + buff/cache. Hitung free + buff/cache, lalu kurangi dengan nilai available yang sebenarnya. Berapa MiB selisihnya?
 
@@ -538,7 +496,7 @@ Pada keluaran `free -m` Sinar Jaya, sebuah jawaban AI menyatakan available = fre
 
 </div>
 
-<div class="misi" data-id="mg09-19" data-pilihan="Benar, karena RAM free bertambah setelah perintah dijalankan|Salah untuk tujuan itu: cache bisa dilepas sendiri, membuangnya justru memperlambat|Kurang tepat, cukup dijalankan sebulan sekali" data-h="291121417" markdown="1">
+<div class="misi" data-id="mg09-17" data-pilihan="Benar, karena RAM free bertambah setelah perintah dijalankan|Salah untuk tujuan itu: cache bisa dilepas sendiri, membuangnya justru memperlambat|Kurang tepat, cukup dijalankan sebulan sekali" data-h="291121417" markdown="1">
 
 AI menyarankan menjadwalkan perintah pembuang cache setiap jam agar server kasir "lebih lega". Status apa yang Anda tulis di log verifikasi?
 
@@ -554,7 +512,7 @@ AI menyarankan menjadwalkan perintah pembuang cache setiap jam agar server kasir
 - Hierarki memori: register dan cache sangat cepat tetapi kecil, RAM cepat tetapi hilang saat listrik padam, SSD dan HDD besar dan permanen tetapi ribuan sampai ratusan ribu kali lebih lambat.
 - Memori virtual memberi setiap proses ruang alamat sendiri. MMU menerjemahkan alamat virtual ke alamat fisik; proses terisolasi satu sama lain.
 - VSZ adalah ukuran ruang alamat; RSS adalah bagian yang benar-benar di RAM. Perencanaan RAM memakai RSS.
-- Paging memotong ruang alamat menjadi page dan RAM menjadi frame (4 KB). Page table mencatat page mana ada di frame mana. Alamat fisik = frame × ukuran page + offset.
+- Paging memotong ruang alamat menjadi page dan RAM menjadi frame (4 KB). Page table mencatat page mana ada di frame mana dan mana yang sedang di swap.
 - Page fault berat terjadi saat page harus dibaca dari disk. Sedikit page fault sudah cukup untuk memperlambat rata-rata akses puluhan kali.
 - Swap adalah jaring pengaman. Swap in dan out yang terus-menerus (kolom `si`/`so` tidak nol) berarti RAM kurang. Jika RAM dan swap habis, OOM killer menghentikan proses.
 - `free` kecil itu wajar; nilailah dari `available`. Di Ubuntu 24.04, `used` = total − available.
@@ -574,8 +532,6 @@ AI menyarankan menjadwalkan perintah pembuang cache setiap jam agar server kasir
 | MMU | Perangkat keras di CPU yang menerjemahkan alamat virtual ke alamat fisik |
 | Page / frame | Potongan ruang alamat virtual / potongan RAM fisik, berukuran sama |
 | Page table | Tabel per proses yang mencatat frame tempat setiap page berada |
-| Offset | Posisi di dalam satu page |
-| TLB | Cache kecil di CPU untuk terjemahan alamat yang baru dipakai |
 | Page fault | Akses ke page yang tidak ada di RAM; SO harus memuatnya |
 | Swap | Area di disk untuk menampung page yang dikeluarkan dari RAM |
 | OOM killer | Mekanisme kernel yang menghentikan proses ketika RAM dan swap habis |
@@ -588,18 +544,89 @@ AI menyarankan menjadwalkan perintah pembuang cache setiap jam agar server kasir
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- **Wajib.** R2 OSTEP (gratis), bab 13 "The Abstraction: Address Spaces" dan bab 18 "Paging: Introduction": ruang alamat dan terjemahan alamat. Bagian kode C boleh dilewati.
-- **Wajib.** R2 OSTEP, bab 21 "Beyond Physical Memory: Mechanisms": swap, page fault, dan apa yang terjadi ketika memori penuh.
-- **Wajib.** Man page di server: `man free`, `man vmstat`, dan bagian `/proc/meminfo` di `man 5 proc`. Inilah sumber pembanding untuk log verifikasi.
-- **Pendalaman.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 10 "Processes": membaca `ps` dan `top`.
-- **Pendalaman.** R4 Silberschatz dkk., bab 9 "Main Memory" dan bab 10 "Virtual Memory".
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*: bagian manajemen memori dan memori virtual dari sudut pandang praktik TI.
-- **Pendalaman.** R5 Stallings: topik manajemen memori dan memori virtual.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** `man free` di server, bagian penjelasan kolom. Anda memakainya di kelas untuk menguji jawaban AI.
+- **Opsional.** R2 OSTEP (gratis), bab 13 "The Abstraction: Address Spaces" dan bab 18 "Paging: Introduction": ruang alamat dan terjemahan alamat. Bagian kode C boleh dilewati.
+- **Opsional.** R2 OSTEP, bab 21 "Beyond Physical Memory: Mechanisms": swap, page fault, dan apa yang terjadi ketika memori penuh.
+- **Opsional.** Man page di server: `man vmstat` dan bagian `/proc/meminfo` di `man 5 proc` (di versi Ubuntu yang lebih baru: `man 5 proc_meminfo`), sumber pembanding lain untuk log verifikasi.
+- **Opsional.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 10 "Processes": membaca `ps` dan `top`.
+- **Opsional.** R4 Silberschatz dkk., bab 9 "Main Memory" dan bab 10 "Virtual Memory".
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*: bagian manajemen memori dan memori virtual dari sudut pandang praktik TI.
+- **Opsional.** R5 Stallings: topik manajemen memori dan memori virtual.
 
 </details>
 
 
 <div class="kode-selesai" data-week="9"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Menghitung alamat fisik <span class="sub-progres"></span></summary>
+
+### Rumus terjemahan alamat
+
+Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (**offset**). Nomor page = alamat ÷ ukuran page, dibulatkan ke bawah; offset = sisa pembagian itu; alamat fisik = nomor frame × ukuran page + offset.
+
+<figure class="gbr" markdown="1">
+<img src="../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy">
+<figcaption markdown="span"><b>Gambar 9.12</b> Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat.</figcaption>
+</figure>
+
+### Contoh terhitung
+
+Proses POS mengakses alamat virtual **9000**, ukuran page 4096 byte, dengan page table seperti gambar di subbab paging (page 5 dan seterusnya tidak digambar).
+
+| Langkah | Hitungan | Hasil |
+|---|---|---|
+| Nomor page | 9000 ÷ 4096 = 2,19 → dibulatkan ke bawah | page 2 |
+| Offset | 9000 − 2 × 4096 = 9000 − 8192 | 808 |
+| Cari di page table | page 2 → frame 7 | frame 7 |
+| Alamat fisik | 7 × 4096 + 808 = 28672 + 808 | 29480 |
+
+Cache terjemahan **TLB** (*translation lookaside buffer*) di CPU membuat paging tidak memperlambat setiap akses; Anda tidak perlu mengaturnya.
+
+### Di Linux
+
+Ukuran page bisa dicek dengan:
+
+```bash
+getconf PAGESIZE
+```
+
+```text
+4096
+```
+
+<div class="misi opsi" data-id="mg09-p1" data-dec="0" data-h="873244444" markdown="1">
+
+Ukuran page 4 KB. Alamat virtual **6000** ada di page nomor berapa?
+
+<div class="petunjuk" markdown="1">6000 ÷ 4096, dibulatkan ke bawah.</div>
+
+</div>
+
+<div class="misi opsi" data-id="mg09-p2" data-dec="0" data-h="4175594667" markdown="1">
+
+Alamat virtual 6000 menjadi alamat fisik berapa? Pakai page table pada gambar di subbab paging.
+
+<div class="petunjuk" markdown="1">Lihat frame untuk page itu di page table, lalu frame × 4096 + offset.</div>
+
+</div>
+
+<div class="misi opsi" data-id="mg09-p3" data-dec="0" data-h="1716920312" markdown="1">
+
+Tekan **Reset** di simulator pada subbab paging, lalu terjemahkan alamat **13000** (4 KB). Setelah page fault diselesaikan, alamat fisiknya berapa?
+
+<div class="petunjuk" markdown="1">Page 3 ada di swap. SO memuatnya ke frame kosong terkecil, lalu hitung frame × 4096 + offset.</div>
+
+</div>
+
+</details>
+
 
 ## Di kelas
 

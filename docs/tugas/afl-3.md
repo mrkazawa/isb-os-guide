@@ -123,7 +123,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 ??? note "Minggu 10 · Bab 10: Penggantian halaman dan kapasitas 12 bulan"
     <span class="lbl wk">Mg 10</span> <span class="lbl kind">Belajar mandiri</span> Melihat efek jumlah frame pada page fault dan menghitung kebutuhan disk setahun.
 
-    1. Bandingkan FIFO, LRU dan OPT di simulator; temukan anomali Belady.
+    1. Bandingkan FIFO, LRU dan OPT di simulator; lihat kapan menambah frame tidak lagi mengurangi page fault.
     2. Isi kalkulator kapasitas dengan angka usaha kasus Anda.
     3. Pelajari teori Bab 10 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 

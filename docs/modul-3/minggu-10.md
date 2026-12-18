@@ -15,14 +15,14 @@ Sinar Jaya akan membuka cabang kedua. Pemilik bertanya tiga hal: "Perlu tambah R
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 10.1–10.6, jalankan simulatornya dan kerjakan 22 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah | Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3 |
+| • Pelajari subbab 10.1–10.6, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah | Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3 |
 
 </div>
 
 <div class="tujuan" markdown="1">
 **Setelah mempelajari bab ini, Anda dapat:**
 
-- Menghitung page fault dengan algoritma penggantian halaman FIFO, LRU dan OPT, serta menjelaskan working set, thrashing dan anomali Belady.
+- Menghitung page fault dengan algoritma penggantian halaman FIFO, LRU dan OPT, serta menjelaskan working set dan thrashing.
 - Menjelaskan organisasi sistem berkas Linux: berkas, direktori, metadata dan inode, pohon direktori, dan mount point.
 - Membaca keluaran `lsblk`, `df` dan `du` untuk mengukur pemakaian dan pertumbuhan penyimpanan.
 - Menghitung kebutuhan RAM dan disk 12 bulan dari data pertumbuhan, backup dan ruang cadangan.
@@ -105,7 +105,7 @@ String dan jumlah frame yang sama, algoritma **OPT**. Berapa page fault? Inilah 
 <details class="sub" markdown="1">
 <summary><span class="sub-no">10.2</span> Working set, thrashing, dan kebutuhan RAM <span class="sub-progres"></span></summary>
 
-Lebih banyak RAM biasanya berarti lebih sedikit page fault, tetapi tidak selalu dan tidak tanpa batas.
+Lebih banyak RAM biasanya berarti lebih sedikit page fault, tetapi tidak tanpa batas.
 
 ### Working set
 
@@ -122,16 +122,14 @@ Jika jumlah working set semua proses yang aktif lebih besar daripada RAM, setiap
 
 Di `vmstat`, thrashing terlihat sebagai `si` dan `so` yang besar di setiap baris, `wa` tinggi, `us` rendah, dan kolom `b` lebih dari 0. Ini persis skenario beban berat di bab 9. Bagi usaha, thrashing terasa sebagai server yang "hang" walaupun tidak mati. Menambah CPU tidak menolong; yang menolong adalah menambah RAM atau mengurangi pekerjaan yang berjalan bersamaan.
 
-### Kurva fault dan anomali Belady
+### Kapan menambah RAM tidak lagi menolong
 
-Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Menambah RAM setelah titik datar itu tidak lagi menurunkan page fault, jadi uangnya terbuang. Untuk FIFO, menambah frame kadang malah **menambah** page fault: **anomali Belady**.
+Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Titik datar itu tercapai ketika working set sudah muat. Menambah RAM setelahnya tidak lagi menurunkan page fault, jadi uangnya terbuang.
 
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy">
-<figcaption markdown="span"><b>Gambar 10.4</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
+<img src="../assets/img/mg10/kurva-datar.svg" alt="Bentuk umum kurva page fault: turun tajam sampai working set muat di RAM, lalu mendatar." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.4</b> Bentuk umum kurva page fault: turun tajam sampai working set muat di RAM, lalu mendatar.</figcaption>
 </figure>
-
-Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, tetapi dengan 4 frame justru lebih banyak (hitung sendiri di simulator). LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
 
 ### Memperkirakan kebutuhan RAM
 
@@ -145,7 +143,7 @@ Rumusnya: **kebutuhan RAM = puncak terukur × (1 + pertumbuhan) ÷ (1 − cadang
 
 Contoh Sinar Jaya: puncak terukur 2,4 GB, cabang kedua diperkirakan menambah beban 50%, cadangan 25%. Kebutuhan = 2,4 × 1,5 ÷ 0,75 = 4,8 GB. Modul RAM dijual dalam ukuran tertentu (misalnya 4, 8, 16 GB), jadi rekomendasinya 8 GB. Server sekarang 4 GB tidak cukup untuk tahun depan.
 
-Coba sekarang di simulator: bandingkan FIFO dan LRU pada string yang sama, lalu muat contoh anomali Belady.
+Coba sekarang di simulator: bandingkan FIFO dan LRU pada string yang sama, lalu lihat di grafik mulai jumlah frame berapa kurvanya mendatar.
 
 <div class="misi" data-id="mg10-5" data-goal="pr-compare" markdown="1">
 
@@ -153,21 +151,7 @@ Jalankan FIFO dan LRU pada string dan jumlah frame yang sama, lalu lihat grafik 
 
 </div>
 
-<div class="misi" data-id="mg10-6" data-goal="pr-belady" markdown="1">
-
-Tekan contoh **Anomali Belady** dan temukan di grafik saat frame bertambah tetapi fault FIFO malah naik.
-
-</div>
-
-<div class="misi" data-id="mg10-7" data-dec="0" data-h="468396612" markdown="1">
-
-Pada string anomali Belady, FIFO dengan **4 frame** menghasilkan berapa page fault?
-
-<div class="petunjuk" markdown="1">Bandingkan dengan 3 frame (9 fault). Itulah anomalinya.</div>
-
-</div>
-
-<div class="misi" data-id="mg10-8" data-dec="0" data-h="906799682" markdown="1">
+<div class="misi" data-id="mg10-6" data-dec="0" data-h="906799682" markdown="1">
 
 Pada string contoh kelas `7 0 1 2 0 3 0 4 2 3 0 3 2`, berapa ukuran working set (jumlah page berbeda) dalam jendela **5 akses terakhir**?
 
@@ -175,7 +159,7 @@ Pada string contoh kelas `7 0 1 2 0 3 0 4 2 3 0 3 2`, berapa ukuran working set 
 
 </div>
 
-<div class="misi" data-id="mg10-9" data-dec="1" data-h="4235161167" markdown="1">
+<div class="misi" data-id="mg10-7" data-dec="1" data-h="4235161167" markdown="1">
 
 Sebuah klinik mengukur puncak pemakaian RAM 3,2 GB. Beban diperkirakan naik 50% dan ingin disisakan cadangan 20%. Berapa GB kebutuhan RAM?
 
@@ -236,7 +220,7 @@ Filesystem      Inodes   IUsed IFree IUse% Mounted on
 
 ext4 dan XFS sama-sama memakai **journaling**: sebelum mengubah struktur sistem berkas, perubahan yang direncanakan ditulis dulu ke area *journal*. Jika listrik padam di tengah penulisan, saat menyala kembali sistem berkas cukup membaca journal untuk kembali konsisten, tanpa memeriksa seluruh disk berjam-jam. Journaling melindungi **struktur** sistem berkas dari kerusakan, bukan melindungi **data Anda** dari terhapus, ransomware, atau disk rusak. Itu tugas backup.
 
-<div class="misi" data-id="mg10-10" data-pilihan="Disk rusak sehingga ukurannya salah terbaca|Inode habis karena terlalu banyak berkas kecil|Swap terlalu kecil" data-h="2145677428" markdown="1">
+<div class="misi" data-id="mg10-8" data-pilihan="Disk rusak sehingga ukurannya salah terbaca|Inode habis karena terlalu banyak berkas kecil|Swap terlalu kecil" data-h="2145677428" markdown="1">
 
 Klinik menyimpan hasil pindai berkas pasien sebagai jutaan berkas kecil. Aplikasi gagal menyimpan dengan pesan *No space left on device*, padahal `df -h` menunjukkan 45% terpakai. Keluaran `df -i` di atas menunjukkan apa?
 
@@ -244,7 +228,7 @@ Klinik menyimpan hasil pindai berkas pasien sebagai jutaan berkas kecil. Aplikas
 
 </div>
 
-<div class="misi" data-id="mg10-11" data-pilihan="Tidak perlu, karena journal ext4 menjamin data tidak hilang|Tetap perlu, karena journaling hanya menjaga struktur sistem berkas tetap konsisten|Tidak perlu jika memakai XFS" data-h="2472102545" markdown="1">
+<div class="misi" data-id="mg10-9" data-pilihan="Tidak perlu, karena journal ext4 menjamin data tidak hilang|Tetap perlu, karena journaling hanya menjaga struktur sistem berkas tetap konsisten|Tidak perlu jika memakai XFS" data-h="2472102545" markdown="1">
 
 Teknisi berpendapat Sinar Jaya tidak perlu backup karena server memakai ext4 yang ber-*journal*. Penilaian Anda?
 
@@ -340,7 +324,7 @@ sudo du -sh /srv/kasus/*
 
 `du` menghitung ukuran **per direktori**, sehingga Anda tahu siapa yang memakan ruang. Di sini ditemukan masalah: backup (48G) disimpan di disk yang sama dengan data (keduanya di `/srv`, disk `sdb`). Untuk memperkirakan pertumbuhan, ukur dengan `du` yang sama secara berkala, misalnya setiap awal bulan, lalu catat di tabel.
 
-<div class="misi" data-id="mg10-12" data-dec="0" data-h="2498929796" markdown="1">
+<div class="misi" data-id="mg10-10" data-dec="0" data-h="2498929796" markdown="1">
 
 Bulan lalu `du -sh /srv/kasus/data` menunjukkan 9,5G, hari ini 11G. Jika pertumbuhannya tetap, berapa GB data itu 12 bulan dari sekarang?
 
@@ -348,7 +332,7 @@ Bulan lalu `du -sh /srv/kasus/data` menunjukkan 9,5G, hari ini 11G. Jika pertumb
 
 </div>
 
-<div class="misi" data-id="mg10-13" data-pilihan="Aman, karena backup sudah ada|Berisiko: jika disk rusak, data dan backup hilang bersama|Lebih cepat dipulihkan, jadi paling disarankan" data-h="404819552" markdown="1">
+<div class="misi" data-id="mg10-11" data-pilihan="Aman, karena backup sudah ada|Berisiko: jika disk rusak, data dan backup hilang bersama|Lebih cepat dipulihkan, jadi paling disarankan" data-h="404819552" markdown="1">
 
 Dari keluaran `du` di atas, backup disimpan di disk yang sama dengan data. Penilaian Anda?
 
@@ -404,7 +388,7 @@ Isi simulator dengan angka bawaan dulu dan cocokkan dengan tabel di atas, lalu g
 
 <div class="w" data-widget="capacity"></div>
 
-<div class="misi" data-id="mg10-14" data-dec="1" data-h="2833329858" markdown="1">
+<div class="misi" data-id="mg10-12" data-dec="1" data-h="2833329858" markdown="1">
 
 Dengan angka bawaan, berapa GB disk yang dibutuhkan pada bulan ke-12 (termasuk ruang cadangan)?
 
@@ -412,7 +396,7 @@ Dengan angka bawaan, berapa GB disk yang dibutuhkan pada bulan ke-12 (termasuk r
 
 </div>
 
-<div class="misi" data-id="mg10-15" data-dec="0" data-h="731423408" markdown="1">
+<div class="misi" data-id="mg10-13" data-dec="0" data-h="731423408" markdown="1">
 
 Bila data dan backup tetap di satu disk, disk standar terkecil yang cukup berapa GB?
 
@@ -420,7 +404,7 @@ Bila data dan backup tetap di satu disk, disk standar terkecil yang cukup berapa
 
 </div>
 
-<div class="misi" data-id="mg10-16" data-dec="1" data-h="1009095303" markdown="1">
+<div class="misi" data-id="mg10-14" data-dec="1" data-h="1009095303" markdown="1">
 
 Hitung untuk sebuah lembaga bimbingan belajar: data sekarang 20 GB, tumbuh 2 GB per bulan, 1 cabang, 14 backup harian disimpan, kompresi 40%, cadangan 25%. Berapa GB kebutuhan disk bulan ke-12? (Anda boleh memeriksanya di simulator.)
 
@@ -428,7 +412,7 @@ Hitung untuk sebuah lembaga bimbingan belajar: data sekarang 20 GB, tumbuh 2 GB 
 
 </div>
 
-<div class="misi" data-id="mg10-17" data-goal="cap-checked" markdown="1">
+<div class="misi" data-id="mg10-15" data-goal="cap-checked" markdown="1">
 
 Ganti paling sedikit dua angka di simulator dengan perkiraan usaha kasus Anda (misalnya jumlah cabang dan pertumbuhan per bulan).
 
@@ -506,13 +490,13 @@ Simulator berikut memodelkan satu minggu backup Sinar Jaya. Pilih strategi, loka
 
 <div class="w" data-widget="backup"></div>
 
-<div class="misi" data-id="mg10-18" data-goal="bk-compare" markdown="1">
+<div class="misi" data-id="mg10-16" data-goal="bk-compare" markdown="1">
 
 Dengan kejadian bawaan (disk server rusak, Kamis 15.00), tampilkan ketiga strategi satu per satu dan bandingkan waktu pulih serta ruang backup per minggu.
 
 </div>
 
-<div class="misi" data-id="mg10-19" data-dec="0" data-h="4079919314" markdown="1">
+<div class="misi" data-id="mg10-17" data-dec="0" data-h="4079919314" markdown="1">
 
 Pada kejadian bawaan, strategi **Full Minggu + diferensial harian** membutuhkan berapa **menit** untuk pulih?
 
@@ -520,19 +504,19 @@ Pada kejadian bawaan, strategi **Full Minggu + diferensial harian** membutuhkan 
 
 </div>
 
-<div class="misi" data-id="mg10-20" data-goal="bk-lost" markdown="1">
+<div class="misi" data-id="mg10-18" data-goal="bk-lost" markdown="1">
 
 Temukan kombinasi lokasi salinan dan kejadian yang membuat backup **ikut hilang** bersama data.
 
 </div>
 
-<div class="misi" data-id="mg10-21" data-goal="bk-321" markdown="1">
+<div class="misi" data-id="mg10-19" data-goal="bk-321" markdown="1">
 
 Pilih kejadian **bencana di toko** dan atur lokasi salinan sampai data tetap bisa dipulihkan.
 
 </div>
 
-<div class="misi" data-id="mg10-22" data-pilihan="Backup gagal karena diff tidak mencetak apa-apa|Isi hasil pemulihan sama persis dengan data asli|diff belum selesai berjalan" data-h="3798369006" markdown="1">
+<div class="misi" data-id="mg10-20" data-pilihan="Backup gagal karena diff tidak mencetak apa-apa|Isi hasil pemulihan sama persis dengan data asli|diff belum selesai berjalan" data-h="3798369006" markdown="1">
 
 Saat uji pulih, `diff -r /srv/kasus/data ~/pulih/data` tidak menampilkan apa pun dan pesan "Pemulihan identik" muncul. Apa artinya?
 
@@ -547,7 +531,7 @@ Saat uji pulih, `diff -r /srv/kasus/data ~/pulih/data` tidak menampilkan apa pun
 
 - Saat RAM penuh, algoritma penggantian halaman memilih page yang dikeluarkan. FIFO mengeluarkan yang paling lama masuk, LRU yang paling lama tidak dipakai, OPT (patokan teoretis) yang paling lama tidak akan dipakai lagi.
 - Working set adalah page yang sedang aktif dipakai. Jika jumlah working set melebihi RAM, terjadi thrashing: `si`/`so` dan `wa` tinggi, layanan seperti macet.
-- Kurva fault terhadap jumlah frame biasanya turun lalu datar. Anomali Belady: dengan FIFO, menambah frame bisa menambah fault.
+- Kurva fault terhadap jumlah frame turun lalu datar: setelah working set muat, tambahan RAM tidak lagi menolong.
 - Kebutuhan RAM = puncak terukur × (1 + pertumbuhan) ÷ (1 − cadangan), lalu dibulatkan ke ukuran modul yang tersedia.
 - Sistem berkas menyimpan isi dan metadata. Metadata ada di inode; direktori adalah daftar nama → inode. Inode bisa habis sebelum ruang disk habis.
 - Linux punya satu pohon direktori; disk ditempelkan di mount point. `lsblk` menunjukkan struktur, `df` pemakaian per sistem berkas, `du` pemakaian per direktori.
@@ -566,7 +550,6 @@ Saat uji pulih, `diff -r /srv/kasus/data ~/pulih/data` tidak menampilkan apa pun
 | FIFO / LRU / OPT | Keluarkan yang paling lama masuk / paling lama tidak dipakai / paling lama tidak akan dipakai |
 | Working set | Kumpulan page yang dipakai proses dalam rentang waktu terakhir |
 | Thrashing | Keadaan ketika SO sibuk memindahkan page dan hampir tidak ada pekerjaan berguna |
-| Anomali Belady | Fault bertambah walaupun frame ditambah (terjadi pada FIFO) |
 | Sistem berkas (*file system*) | Aturan dan struktur untuk menyimpan, menamai dan melindungi berkas di disk |
 | Metadata / inode | Data tentang berkas / struktur yang menyimpan metadata satu berkas |
 | Journaling | Mencatat perubahan struktur ke journal dulu agar sistem berkas cepat konsisten setelah crash |
@@ -582,19 +565,54 @@ Saat uji pulih, `diff -r /srv/kasus/data ~/pulih/data` tidak menampilkan apa pun
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- **Wajib.** R2 OSTEP (gratis), bab 22 "Beyond Physical Memory: Policies": FIFO, LRU, optimal, anomali Belady, dan thrashing.
-- **Wajib.** R2 OSTEP, bab 39 "Interlude: Files and Directories": berkas, direktori, inode, dan mount, tanpa perlu membaca kode C.
-- **Wajib.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 15 "Storage Media" (`mount`, `df`, sistem berkas) dan bab 18 "Archiving and Backup" (`tar`, `gzip`, `rsync`).
-- **Wajib.** R3 Ubuntu Server documentation, bagian "Backups and version control", halaman "Backup with shell scripts": backup dan pemulihan dengan `tar`.
-- **Pendalaman.** R6 Shotts, bab 3 "Exploring the System": tur pohon direktori Linux.
-- **Pendalaman.** R2 OSTEP, bab 40 "File System Implementation" dan bab 42 "Crash Consistency: FSCK and Journaling".
-- **Pendalaman.** R4 Silberschatz dkk., bab 10 "Virtual Memory" (penggantian halaman, working set, thrashing), bab 13 "File-System Interface" dan bab 14 "File-System Implementation".
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*: bagian sistem berkas, manajemen disk, dan backup dari sudut pandang praktik TI.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R3 Ubuntu Server documentation, halaman "How to back up using shell scripts": backup dan pemulihan dengan `tar`. https://documentation.ubuntu.com/server/how-to/backups/back-up-using-shell-scripts/
+- **Opsional.** R2 OSTEP (gratis), bab 22 "Beyond Physical Memory: Policies": FIFO, LRU, optimal, anomali Belady, dan thrashing.
+- **Opsional.** R2 OSTEP, bab 39 "Interlude: Files and Directories": berkas, direktori, inode, dan mount, tanpa perlu membaca kode C.
+- **Opsional.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 15 "Storage Media" (`mount`, `df`, sistem berkas) dan bab 18 "Archiving and Backup" (`tar`, `gzip`, `rsync`).
+- **Opsional.** R6 Shotts, bab 3 "Exploring the System": tur pohon direktori Linux.
+- **Opsional.** R2 OSTEP, bab 40 "File System Implementation" dan bab 42 "Crash Consistency: FSCK and Journaling".
+- **Opsional.** R4 Silberschatz dkk., bab 10 "Virtual Memory" (penggantian halaman, working set, thrashing), bab 13 "File-System Interface" dan bab 14 "File-System Implementation".
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*: bagian sistem berkas, manajemen disk, dan backup dari sudut pandang praktik TI.
 
 </details>
 
 
 <div class="kode-selesai" data-week="10"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Anomali Belady, ketika tambahan RAM memperburuk keadaan <span class="sub-progres"></span></summary>
+
+Menambah frame biasanya menurunkan page fault atau tidak mengubahnya. Untuk FIFO, menambah frame kadang malah **menambah** page fault: **anomali Belady**.
+
+<figure class="gbr" markdown="1">
+<img src="../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.13</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
+</figure>
+
+Contoh klasiknya string `1 2 3 4 1 2 5 1 2 3 4 5`: FIFO dengan 3 frame menghasilkan 9 fault, tetapi dengan 4 frame justru lebih banyak (hitung sendiri di simulator). LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.
+
+<div class="misi opsi" data-id="mg10-p1" data-goal="pr-belady" markdown="1">
+
+Di simulator penggantian halaman, tekan contoh **Anomali Belady** dan temukan di grafik saat frame bertambah tetapi fault FIFO malah naik.
+
+</div>
+
+<div class="misi opsi" data-id="mg10-p2" data-dec="0" data-h="468396612" markdown="1">
+
+Pada string anomali Belady, FIFO dengan **4 frame** menghasilkan berapa page fault?
+
+<div class="petunjuk" markdown="1">Bandingkan dengan 3 frame (9 fault). Itulah anomalinya.</div>
+
+</div>
+
+</details>
+
 
 ## Di kelas
 

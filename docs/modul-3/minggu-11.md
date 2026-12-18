@@ -705,18 +705,22 @@ Rekomendasi hak akses yang benar untuk pemilik usaha?
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- **Wajib.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 9 "Permissions": pemilik, grup, rwx, `chmod`, `umask`, `su`, `sudo`, `chown`, `chgrp`.
-- **Wajib.** R3 Ubuntu Server documentation, halaman "User management" (bagian Security): pengguna, grup, sudo, dan kebijakan kata sandi di Ubuntu.
-- **Wajib.** R2 OSTEP (gratis), bab 55 "Access Control": ACL, kemampuan (*capabilities*), dan kendali akses berbasis peran.
-- **Pendalaman.** R2 OSTEP, bab 53 "Introduction to Operating System Security" dan bab 54 "Authentication".
-- **Pendalaman.** R4 Silberschatz dkk., bab 16 "Security" dan bab 17 "Protection".
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*: bagian akun pengguna, grup, dan izin berkas dari sudut pandang praktik TI.
-- **Pendalaman.** Man page di server: `man chmod`, `man useradd`, `man usermod`, `man sudo`, `man getfacl`.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R3 Ubuntu Server documentation, halaman "User management": pengguna, grup, sudo dan kebijakan kata sandi. https://documentation.ubuntu.com/server/how-to/security/user-management/
+- **Opsional.** R6 Shotts, *The Linux Command Line* (PDF gratis), bab 9 "Permissions": pemilik, grup, rwx, `chmod`, `umask`, `su`, `sudo`, `chown`, `chgrp`.
+- **Opsional.** R2 OSTEP (gratis), bab 55 "Access Control": ACL, kemampuan (*capabilities*), dan kendali akses berbasis peran.
+- **Opsional.** R2 OSTEP, bab 53 "Introduction to Operating System Security" dan bab 54 "Authentication".
+- **Opsional.** R4 Silberschatz dkk., bab 16 "Security" dan bab 17 "Protection".
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*: bagian akun pengguna, grup, dan izin berkas dari sudut pandang praktik TI.
+- **Opsional.** Man page di server: `man chmod`, `man useradd`, `man usermod`, `man sudo`, `man getfacl`.
 
 </details>
 
 
 <div class="kode-selesai" data-week="11"></div>
+
+
 
 ## Di kelas
 

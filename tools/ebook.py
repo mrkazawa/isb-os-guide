@@ -9,6 +9,8 @@ Source shorthand (only in materi/*.md):
   <misi goal="race-lost"> ... </misi>                                       done when a simulator reports the goal
   [[gambar gantt-fcfs.svg Keterangan gambar]]    numbered figure from docs/assets/img/mgXX/
   [[ilustrasi sampul.svg Keterangan]]            unnumbered illustration (scene) from the same folder
+  ## Pendalaman: Judul                           optional section: shown in its own group after the chapter;
+                                                 its missions are extra practice (not needed for the completion code)
 Answers are stored only as FNV-1a hashes (same normalisation as docs/assets/js/ebook.js), so they are not
 readable in the page source. This is a speed bump, not security."""
 import html, re
@@ -45,13 +47,15 @@ def code(nim, week):
 
 ATTR = re.compile(r'(\w+)="([^"]*)"')
 MISI = re.compile(r"<misi((?:\s+\w+=\"[^\"]*\")*)\s*>(.*?)</misi>", re.S)
+OPSI = "Pendalaman: "
 SIM = re.compile(r"\[\[sim (\w+)([^\]]*)\]\]")
 FIG = re.compile(r"\[\[(gambar|ilustrasi) ([\w.-]+\.(?:svg|png|jpg|webp))\s*([^\]]*)\]\]")
 
 
 def render(src, prefix, rubric_src):
     """Return (markdown, number_of_missions)."""
-    n = [0]
+    n = [0, 0]   # required missions, optional missions (inside "## Pendalaman: ..." sections)
+    src = re.sub(r"(?ms)^## " + OPSI + r".*?(?=^## |\Z)", lambda s: s.group(0).replace("<misi ", '<misi opsional="1" '), src)
 
     def sim(mo):
         name, rest = mo.group(1), mo.group(2)
@@ -61,15 +65,16 @@ def render(src, prefix, rubric_src):
         return f'<div class="w" data-widget="{name}"{attrs}></div>'
 
     def misi(mo):
-        n[0] += 1
         a = dict(ATTR.findall(mo.group(1)))
+        opt = "opsional" in a
+        n[opt] += 1
         body = mo.group(2)
         hint = ""
         hm = re.search(r"<petunjuk>(.*?)</petunjuk>", body, re.S)
         if hm:
             body = body.replace(hm.group(0), "")
             hint = f'\n<div class="petunjuk" markdown="1">{hm.group(1).strip()}</div>\n'
-        data = f'data-id="{prefix}-{n[0]}"'
+        data = f'data-id="{prefix}-p{n[1]}"' if opt else f'data-id="{prefix}-{n[0]}"'
         if "goal" in a:
             data += f' data-goal="{html.escape(a["goal"])}"'
         else:
@@ -82,7 +87,7 @@ def render(src, prefix, rubric_src):
                 assert a["jawab"] in opts, (prefix, a["jawab"])
                 data += f' data-pilihan="{html.escape(a["pilihan"])}"'
             data += ' data-h="' + ",".join(str(fnv(norm(x))) for x in ans) + '"'
-        return f'<div class="misi" {data} markdown="1">\n\n{body.strip()}\n{hint}\n</div>'
+        return f'<div class="misi{" opsi" if opt else ""}" {data} markdown="1">\n\n{body.strip()}\n{hint}\n</div>'
 
     nf = [0]
     week = prefix[2:] if prefix.startswith("mg") else prefix
@@ -124,7 +129,7 @@ def chapter(src, week, rubric_src):
     secs = []
     for i in range(1, len(parts), 2):
         txt = parts[i + 1].strip()
-        secs.append((parts[i].strip(), txt, txt.count('class="misi"')))
+        secs.append((parts[i].strip(), txt, txt.count('class="misi')))
     return head, tujuan, secs, n
 
 

@@ -9,7 +9,7 @@ Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, 
 ## Minggu
 
 <ul class="bab-daftar">
-<li data-bab="mg05" data-total="21"><span class="lbl wk">Mg 5</span> <a href="minggu-05/">Proses: pekerja di balik aplikasi bisnis</a> <span class="bab-progres"></span></li>
+<li data-bab="mg05" data-total="20"><span class="lbl wk">Mg 5</span> <a href="minggu-05/">Proses: pekerja di balik aplikasi bisnis</a> <span class="bab-progres"></span></li>
 <li data-bab="mg06" data-total="22"><span class="lbl wk">Mg 6</span> <a href="minggu-06/">Siapa duluan? Penjadwalan CPU dan race condition</a> <span class="bab-progres"></span></li>
 <li data-bab="mg07" data-total="19"><span class="lbl wk">Mg 7</span> <a href="minggu-07/">Kunci dan saling tunggu: sinkronisasi dan deadlock</a> <span class="bab-progres"></span></li>
 <li data-bab="mg08" data-total="16"><span class="lbl wk">Mg 8</span> <a href="minggu-08/">Presentasi AFL-2 dan umpan balik rekan</a> <span class="bab-progres"></span></li>

@@ -9,7 +9,7 @@ Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI
 ## Minggu
 
 <ul class="bab-daftar">
-<li data-bab="mg01" data-total="20"><span class="lbl wk">Mg 1</span> <a href="minggu-01/">Di mana sistem operasi dalam bisnis Anda?</a> <span class="bab-progres"></span></li>
+<li data-bab="mg01" data-total="18"><span class="lbl wk">Mg 1</span> <a href="minggu-01/">Di mana sistem operasi dalam bisnis Anda?</a> <span class="bab-progres"></span></li>
 <li data-bab="mg02" data-total="21"><span class="lbl wk">Mg 2</span> <a href="minggu-02/">Bagaimana aplikasi meminta tolong ke SO</a> <span class="bab-progres"></span></li>
 <li data-bab="mg03" data-total="21"><span class="lbl wk">Mg 3</span> <a href="minggu-03/">Satu server, banyak mesin: virtualisasi dan cloud</a> <span class="bab-progres"></span></li>
 <li data-bab="mg04" data-total="16"><span class="lbl wk">Mg 4</span> <a href="minggu-04/">Presentasi AFL-1 dan umpan balik rekan</a> <span class="bab-progres"></span></li>

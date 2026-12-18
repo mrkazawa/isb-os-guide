@@ -186,11 +186,11 @@ Sebuah program menjalankan 3 operasi hitung dan 4 system call. Berapa kali CPU b
 
 </div>
 
-<div class="misi" data-id="mg04-4" data-pilihan="Kesalahan di kernel bisa menghentikan seluruh server|Aplikasi lain ikut berhenti karena berbagi memori|Tidak ada yang terjadi karena Linux mikrokernel" data-h="2741050382" markdown="1">
+<div class="misi" data-id="mg04-4" data-pilihan="Kesalahan di kernel bisa menghentikan seluruh server|Aplikasi lain ikut berhenti karena berbagi memori|Tidak ada yang terjadi karena driver berjalan di mode pengguna" data-h="2741050382" markdown="1">
 
-Distributor memasang driver timbangan digital buatan pihak ketiga di server Linux sebagai modul kernel. Apa risiko yang harus dijelaskan analis kepada manajer?
+Distributor memasang driver timbangan digital buatan pihak ketiga di server Linux. Apa risiko yang harus dijelaskan analis kepada manajer?
 
-<div class="petunjuk" markdown="1">Linux monolitik; modul kernel berjalan di mode kernel.</div>
+<div class="petunjuk" markdown="1">Driver berjalan sebagai bagian dari kernel, di mode kernel.</div>
 
 </div>
 
@@ -377,14 +377,18 @@ Isi penilaian **untuk diri sendiri atau satu rekan**: setiap kriteria punya pili
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- Ulangi bacaan wajib bab 1–3: R2 OSTEP bab 2 "Introduction to Operating Systems", bab 6 "Mechanism: Limited Direct Execution" dan lampiran "Virtual Machine Monitors"; R6 Shotts bab 3 "Exploring the System" dan bab 10 "Processes"; R3 Ubuntu Server documentation, "Introduction to virtualization".
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*: bagian pengantar SO, jenis SO, dan virtualisasi, sebagai contoh cara menulis penjelasan SO untuk praktisi TI.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.
+
+- **Bila perlu mengulang:** R2 OSTEP bab 2 "Introduction to Operating Systems", bab 6 "Mechanism: Limited Direct Execution" dan lampiran "Virtual Machine Monitors"; R6 Shotts bab 3 "Exploring the System" dan bab 10 "Processes"; R3 Ubuntu Server documentation, "Introduction to virtualization".
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*: bagian pengantar SO, jenis SO, dan virtualisasi, sebagai contoh cara menulis penjelasan SO untuk praktisi TI.
 - Brief dan rubrik AFL-1 di halaman tugas situs ini.
 
 </details>
 
 
 <div class="kode-selesai" data-week="4"></div>
+
+
 
 ## Di kelas
 

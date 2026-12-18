@@ -15,7 +15,7 @@ Hari ini Anda menerima satu insiden baru di VM kasus, tanpa AI dan tanpa petunju
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 16.1–16.7, jalankan simulatornya dan kerjakan 15 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Penanganan langsung satu insiden baru pada VM kasus (dinilai, tanpa AI)<br>• Laporan singkat temuan dan dampaknya kepada “pemilik usaha”<br>• Refleksi kelas dan survei akhir | Mengumpulkan laporan penanganan insiden, video dan log belajar |
+| • Pelajari subbab 16.1–16.7, jalankan simulatornya dan kerjakan 17 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Penanganan langsung satu insiden baru pada VM kasus (dinilai, tanpa AI)<br>• Laporan singkat temuan dan dampaknya kepada “pemilik usaha”<br>• Refleksi kelas dan survei akhir | Mengumpulkan laporan penanganan insiden, video dan log belajar |
 
 </div>
 
@@ -86,6 +86,8 @@ Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden me
 >
 > **1. Keluhan pengguna.** Pukul 13.20, Ani (kasir): "Aplikasi kasir mati sendiri tadi siang, harus dibuka ulang. Dua transaksi hilang."
 >
+> **Prioritas: kritis.** Dampak tinggi karena semua kasir terkena; urgensi tinggi karena aplikasi sudah mati dua kali dan bisa mati lagi kapan saja. Pemilik ditelepon pukul 13.22.
+>
 > **2. Data sebelum (13.24).** `free -m`: available 92 MiB dari 3.936 MiB (baseline 2.400), swap terpakai 1.480 dari 2.047 MiB (baseline 0). `vmstat 1 5`: `si`/`so` ratusan sampai ribuan per detik, `wa` 14. `ps -eo pid,%mem,cmd --sort=-%mem | head` menempatkan `sinkron-stok` (PID 2417) di urutan teratas, sekitar 2,9 GB dan terus naik setiap pengukuran. `journalctl -k --grep=oom` mencatat dua kejadian, pukul 12.41 dan 13.15: `Out of memory: Killed process ... (pos)`.
 >
 > **3. Akar masalah.** Layanan sinkronisasi stok mengalami kebocoran memori (lognya mencatat jumlah entri cache yang terus naik dan tidak pernah dikosongkan). Layanan itu diberi `OOMScoreAdjust=-900` oleh vendor, sehingga ketika RAM dan swap habis, OOM killer memilih aplikasi kasir sebagai korban.
@@ -96,7 +98,7 @@ Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden me
 >
 > **6. Data sesudah (13.40).** `free -m`: available 2.050 MiB, swap terpakai 120 MiB. `vmstat 1 5`: `si`/`so` 0, `wa` 0–1. Kasir berjalan tanpa henti selama 13 menit pengamatan; tidak ada baris OOM baru untuk `pos`. Uji pencegahan: `journalctl -k` mencatat `Memory cgroup out of memory: Killed process ... (sinkron-stok)` pukul 13.38, artinya batasnya bekerja dan yang dihentikan adalah layanan yang bocor, bukan kasir. `systemctl status sinkron-stok` menunjukkan drop-in `50-MemoryMax.conf` dan layanan kembali berjalan.
 >
-> **7. Dampak dan pencegahan.** Aplikasi kasir mati dua kali (12.41 dan 13.15), masing-masing sekitar 20 detik; dua transaksi diketik ulang dan antrean sempat memanjang. Sejak 13.27 kasir terlindungi. Risiko tersisa: sinkronisasi stok di-restart systemd setiap kali menyentuh batas, sehingga data stok di kasir bisa terlambat beberapa detik. Saran: minta vendor memperbaiki kebocoran dan mencabut `OOMScoreAdjust=-900`; sampai itu terjadi, batas memori dipertahankan dan diperiksa setiap minggu.
+> **7. Dampak dan pencegahan.** Aplikasi kasir mati dua kali (12.41 dan 13.15), masing-masing sekitar 20 detik; dua transaksi diketik ulang dan antrean sempat memanjang. Kerugian langsungnya kecil, tetapi bila kasir berhenti satu jam di jam sibuk, perkiraannya Rp 1.085.000 (asumsi: omzet Rp 12.000.000 per jam, laba kotor 20%, 40% pembeli batal, lima staf menganggur). Sejak 13.27 kasir terlindungi. Risiko tersisa: sinkronisasi stok di-restart systemd setiap kali menyentuh batas, sehingga data stok di kasir bisa terlambat beberapa detik. Saran: minta vendor memperbaiki kebocoran dan mencabut `OOMScoreAdjust=-900`; sampai itu terjadi, batas memori dipertahankan dan diperiksa setiap minggu.
 
 ### Mengapa contoh ini kuat
 
@@ -107,7 +109,7 @@ Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden me
 | Tindakan dibenarkan dengan prinsip SO, angka batas punya dasar | Langkah 4 dan 5 | Penerapan mekanisme SO (B) |
 | Pencegahan diterapkan **dan diuji** (bukti batas bekerja) | Langkah 6 | Penerapan mekanisme SO (A) |
 | Alternatif dan risikonya dijelaskan | Langkah 5 dan 7 | Inisiatif pada insiden baru (A) |
-| Dampak dalam bahasa bisnis (transaksi, antrean, menit) | Langkah 7 | Penerapan mekanisme SO (B) |
+| Dampak dalam bahasa bisnis (transaksi, antrean, menit, Rupiah beserta asumsinya) | Langkah 7 | Penerapan mekanisme SO (B) |
 
 <div class="misi" data-id="mg16-2" data-pilihan="Restart sinkron-stok pukul 13.26|Bukti di log bahwa MemoryMax menghentikan sinkron-stok, bukan kasir, setelah dipasang|Kutipan keluhan Ani" data-h="3821466134" markdown="1">
 
@@ -141,6 +143,7 @@ Kesalahan berikut paling sering membuat laporan turun ke jenjang C atau penangan
 | Pencegahan hanya ditulis sebagai saran | Jenjang A meminta diterapkan dan diuji | Pasang, lalu buktikan pencegahan bekerja |
 | Verifikasi akses satu arah saja | Bisa saja yang berhak ikut ditolak | Uji yang tidak berhak (ditolak) dan yang berhak (berhasil) |
 | Paragraf dampak penuh istilah teknis | Pemilik tidak bisa memutuskan | Waktu, transaksi, pelanggan, data, keputusan yang diminta |
+| Kerugian ditulis tanpa asumsi, atau memakai omzet | Pemilik tidak bisa memeriksanya, dan angkanya terlalu besar | Hitung laba kotor yang hilang, tulis asumsinya |
 | Mengubah beberapa hal sekaligus | Tidak tahu mana yang menolong | Satu perubahan, ukur ulang, baru berikutnya |
 | Keluaran disalin dari AI atau teman | Dianggap pemalsuan data | Hanya keluaran perintah yang Anda jalankan sendiri |
 | Log belajar ditulis semalam sebelum pengumpulan | Kriteria strategi belajar mandiri jatuh ke D | Isi setiap kali menangani insiden |
@@ -236,6 +239,22 @@ Pernyataan lisan mana yang menunjukkan jenjang **A** kriteria inisiatif pada ins
 
 </div>
 
+<div class="misi" data-id="mg16-12" data-dec="0" data-h="2884611371" markdown="1">
+
+LMS bimbel mati 3 jam saat pendaftaran gelombang baru. Biasanya masuk pendaftaran senilai Rp 4.000.000 per jam, 10% calon siswa batal mendaftar, dan laba kotornya 50%. Berapa **Rupiah** laba kotor yang hilang?
+
+<div class="petunjuk" markdown="1">Nilai per jam × lama × bagian yang batal × persentase laba kotor.</div>
+
+</div>
+
+<div class="misi" data-id="mg16-13" data-pilihan="Kritis|Segera|Normal" data-h="1667649488" markdown="1">
+
+Staf gudang distributor tidak bisa mencetak surat jalan, dan tiga truk menunggu berangkat. Penjualan dan bagian lain berjalan normal. Menurut matriks bab 13, apa prioritasnya?
+
+<div class="petunjuk" markdown="1">Dampaknya satu bagian usaha. Urgensinya: apakah pekerjaan berhenti sekarang?</div>
+
+</div>
+
 </details>
 
 <details class="sub" markdown="1">
@@ -250,13 +269,13 @@ Gladi ini sama dengan bentuk penanganan langsung: jenis insiden dirahasiakan, ta
 
 <div class="w" data-widget="incident" data-scenario="acak" data-mode="gladi"></div>
 
-<div class="misi" data-id="mg16-12" data-goal="gladi-verified" markdown="1">
+<div class="misi" data-id="mg16-14" data-goal="gladi-verified" markdown="1">
 
 Selesaikan satu insiden acak di mode gladi sampai terverifikasi.
 
 </div>
 
-<div class="misi" data-id="mg16-13" data-pilihan="Perintah apa saja yang Anda jalankan|Apa yang terganggu, penyebabnya, apa yang sudah diperbaiki, buktinya, dan cara mencegahnya|Teori SO yang relevan" data-h="3651554803" markdown="1">
+<div class="misi" data-id="mg16-15" data-pilihan="Perintah apa saja yang Anda jalankan|Apa yang terganggu, penyebabnya, apa yang sudah diperbaiki, buktinya, dan cara mencegahnya|Teori SO yang relevan" data-h="3651554803" markdown="1">
 
 Laporan lisan 5 menit kepada pemilik usaha sebaiknya berisi ...
 
@@ -288,13 +307,13 @@ Penanganan langsung dilakukan **tanpa AI** (level 1). Yang dinilai adalah kemand
 
 ### Laporan lisan 5 menit
 
-Susun seperti ringkasan untuk pemilik di bab 13: apa yang terganggu dan sejak kapan; penyebab dalam satu kalimat; tindakan dan buktinya (angka sebelum–sesudah); risiko yang tersisa; saran atau keputusan yang diminta. Sebutkan juga alternatif yang Anda pertimbangkan dan mengapa tidak dipilih.
+Susun seperti ringkasan untuk pemilik di bab 13: apa yang terganggu dan sejak kapan; penyebab dalam satu kalimat; tindakan dan buktinya (angka sebelum–sesudah); perkiraan kerugian bila terulang, beserta asumsinya; risiko yang tersisa; saran atau keputusan yang diminta. Sebutkan juga alternatif yang Anda pertimbangkan dan mengapa tidak dipilih.
 
 ### Laporan tertulis, video dan log
 
 Laporan PDF 6–8 halaman tanpa lampiran: ringkasan untuk pemilik (setengah halaman), laporan per insiden dengan tujuh langkah (4–5 halaman), pencegahan yang diterapkan beserta hasil ujinya (1 halaman), dan refleksi strategi belajar (setengah sampai satu halaman). Lampiran berisi penggunaan AI (alat, tujuan, prompt utama, bagian terpengaruh, cara verifikasi, atau "Tidak memakai AI"), hasil pendeteksi AI (teks AI paling banyak 30%), dan log belajar. Video paling lama 8 menit memperlihatkan satu insiden dari keluhan sampai bukti sesudah, dengan suara dan layar Anda sendiri.
 
-<div class="misi" data-id="mg16-14" data-pilihan="Boleh, asalkan dicantumkan di lampiran AI|Tidak boleh: penanganan langsung minggu 16 adalah level 1, tanpa AI|Boleh hanya untuk mencari perintah, bukan untuk menulis" data-h="2200876584" markdown="1">
+<div class="misi" data-id="mg16-16" data-pilihan="Boleh, asalkan dicantumkan di lampiran AI|Tidak boleh: penanganan langsung minggu 16 adalah level 1, tanpa AI|Boleh hanya untuk mencari perintah, bukan untuk menulis" data-h="2200876584" markdown="1">
 
 Selama penanganan langsung minggu 16, bolehkah Anda bertanya kepada AI perintah apa yang perlu dijalankan?
 
@@ -316,7 +335,7 @@ Pakai penilai di bawah untuk menilai draf laporan dan log belajar Anda sendiri s
 
 <div class="w" data-widget="rubric" data-task="alp" data-src="../../assets/data/rubrik.json"></div>
 
-<div class="misi" data-id="mg16-15" data-goal="rubric-done" markdown="1">
+<div class="misi" data-id="mg16-17" data-goal="rubric-done" markdown="1">
 
 Isi penilaian diri untuk ALP: setiap kriteria punya jenjang dan komentar bukti (minimal 5 kata).
 
@@ -356,16 +375,20 @@ Setelah itu tulis tiga kalimat refleksi di log belajar: satu hal tentang SO yang
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.
+
 - **Ulang.** Bab 13, subbab metode tujuh langkah dan melapor kepada pemilik; bab 14, subbab memilih tindakan; bab 15, subbab insiden yang belum dikenal.
-- **Wajib.** R3 Canonical, *Ubuntu Server documentation*, How-to "User management" dan "Backups and version control", sebagai rujukan cepat saat menyiapkan pencegahan. https://documentation.ubuntu.com/server/
+- **Opsional.** R3 Canonical, *Ubuntu Server documentation*, How-to "User management" dan "Backups and version control", sebagai rujukan cepat saat menyiapkan pencegahan. https://documentation.ubuntu.com/server/
 - **Ulang.** R6 Shotts, *The Linux Command Line*, bab 9 "Permissions" dan bab 10 "Processes", untuk menyegarkan perintah izin, proses dan sinyal sebelum penanganan langsung. https://linuxcommand.org/tlcl.php
-- **Pendalaman.** R2 Arpaci-Dusseau, OSTEP, bab 9 "Lottery Scheduling" dan bab 22 "Swapping: Policies", untuk mengulang gagasan di balik bobot CPU dan tekanan memori. https://pages.cs.wisc.edu/~remzi/OSTEP/
+- **Opsional.** R2 Arpaci-Dusseau, OSTEP, bab 9 "Lottery Scheduling" dan bab 22 "Swapping: Policies", untuk mengulang gagasan di balik bobot CPU dan tekanan memori. https://pages.cs.wisc.edu/~remzi/OSTEP/
 - Referensi perintah: `man systemd.resource-control`, `man logrotate`, `man journalctl` di server Anda.
 
 </details>
 
 
 <div class="kode-selesai" data-week="16"></div>
+
+
 
 ## Di kelas
 

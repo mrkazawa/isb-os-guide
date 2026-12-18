@@ -5,6 +5,7 @@
  *   <div class="misi" data-id="mg06-2" data-h="..." data-pilihan="FCFS|SJF|RR" markdown="1"> ... </div>   choice
  *   <div class="misi" data-id="mg06-3" data-goal="race-lost" markdown="1"> ... </div>   done when a widget reports the goal
  *   A child <div class="petunjuk"> is shown after the first wrong answer.
+ *   class="misi opsi": optional practice in a "Pendalaman" section; never locked, not counted for progress or the code.
  * Widgets: <div class="w" data-widget="scheduler" ...></div>; a widget file calls Ebook.widget(name, mount).
  * Widgets report achievements with Ebook.goal("race-lost").
  * The completion code is a deterrent, not security: tools/kode.py recomputes it for the lecturer. */
@@ -115,8 +116,14 @@
   }
 
   function refresh() {
-    var ms = Array.prototype.slice.call(document.querySelectorAll(".misi"));
+    var ms = Array.prototype.slice.call(document.querySelectorAll(".misi:not(.opsi)"));
     var open = true, n = 0;
+    document.querySelectorAll(".misi.opsi").forEach(function (m) {
+      var d = Ebook.isDone(m.dataset.id), fb = m.querySelector(".misi-umpan");
+      m.classList.toggle("selesai", d);
+      m.querySelectorAll("input,button").forEach(function (x) { x.disabled = d; });
+      if (d && fb) { fb.className = "misi-umpan benar"; fb.textContent = "Benar."; }
+    });
     ms.forEach(function (m, i) {
       var d = Ebook.isDone(m.dataset.id);
       if (d) n++;
@@ -147,7 +154,7 @@
     });
     document.querySelectorAll(".bab-daftar [data-bab]").forEach(function (li) {
       var s = load(), pre = li.dataset.bab + "-", c = 0;
-      Object.keys(s).forEach(function (key) { if (key.indexOf(pre) === 0) c++; });
+      Object.keys(s).forEach(function (key) { if (key.indexOf(pre) === 0 && /^\d+$/.test(key.slice(pre.length))) c++; });
       var t = parseInt(li.dataset.total || "0", 10);
       var sp = li.querySelector(".bab-progres");
       if (sp) { sp.textContent = t ? c + "/" + t : ""; sp.classList.toggle("penuh", t > 0 && c >= t); }
@@ -195,7 +202,7 @@
       group.forEach(function (m) { seen.add(m); });
       k++;
       var sub = first.closest("details.sub"), no = sub && sub.querySelector(":scope > summary .sub-no");
-      var title = "Kuis" + (no ? " " + no.textContent.trim() : "");
+      var title = first.classList.contains("opsi") ? "Latihan opsional" : "Kuis" + (no ? " " + no.textContent.trim() : "");
       var card = el("div", "kuis");
       card.innerHTML = '<span class="kuis-ikon" aria-hidden="true"></span>' +
         '<span class="kuis-teks"><b>' + title + "</b> · " + group.length + " soal<br><span class=\"kuis-status\"></span></span>";

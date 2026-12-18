@@ -181,11 +181,11 @@ Misi berikut mencampur semua topik Modul 3. Kerjakan tanpa membuka bab sebelumny
 <figcaption markdown="span"><b>Gambar 12.6</b> Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup.</figcaption>
 </figure>
 
-<div class="misi" data-id="mg12-1" data-dec="0" data-h="3124452315" markdown="1">
+<div class="misi" data-id="mg12-1" data-dec="0" data-h="2313390249" markdown="1">
 
-Page table sebuah proses: page 0 → frame 5, page 1 → frame 2, page 2 → frame 7. Ukuran page 4096 byte. Alamat virtual **5000** menjadi alamat fisik berapa?
+Laporan akhir bulan membutuhkan 10.240 page yang semuanya berada di swap. Satu page 4 KB. Berapa **MB** yang harus dibaca dari disk sebelum laporan bisa berjalan penuh?
 
-<div class="petunjuk" markdown="1">5000 ÷ 4096 = 1 sisa 904. Page 1 ada di frame 2, jadi 2 × 4096 + 904.</div>
+<div class="petunjuk" markdown="1">Kalikan jumlah page dengan ukuran page, lalu bagi 1024 untuk mengubah KB menjadi MB.</div>
 
 </div>
 
@@ -374,15 +374,19 @@ Isi penilaian diri atau rekan: setiap kriteria punya jenjang dan komentar bukti 
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- Ulangi bagian Bacaan bab 9, 10 dan 11; tidak ada bacaan wajib baru.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.
+
+- Ulangi bagian Bacaan bab 9, 10 dan 11; tidak ada bacaan baru.
 - **Untuk menyusun sumber.** R2 OSTEP bab 21 "Beyond Physical Memory: Mechanisms" dan bab 22 "Beyond Physical Memory: Policies"; R6 Shotts bab 9 "Permissions", bab 15 "Storage Media" dan bab 18 "Archiving and Backup".
-- **Untuk menyusun sumber.** R3 Ubuntu Server documentation: "Backup with shell scripts" dan "User management". Man page di VM Anda: `man free`, `man vmstat`, `man df`, `man du`, `man tar`, `man chmod`, `man sudo`.
-- **Pendalaman.** R4 Silberschatz dkk., bab 10 "Virtual Memory", bab 13 "File-System Interface" dan bab 17 "Protection".
+- **Untuk menyusun sumber.** R3 Ubuntu Server documentation: "How to back up using shell scripts" dan "User management". Man page di VM Anda: `man free`, `man vmstat`, `man df`, `man du`, `man tar`, `man chmod`, `man sudo`.
+- **Opsional.** R4 Silberschatz dkk., bab 10 "Virtual Memory", bab 13 "File-System Interface" dan bab 17 "Protection".
 
 </details>
 
 
 <div class="kode-selesai" data-week="12"></div>
+
+
 
 ## Di kelas
 

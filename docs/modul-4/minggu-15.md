@@ -15,7 +15,7 @@ Akuntan tidak bisa membuat laporan bulanan: "No space left on device". Disk penu
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 15.1–15.6, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 15<br>• Tukar skenario: menangani insiden buatan rekan di VM<br>• Check-in ALP: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada laporan ALP |
+| • Pelajari subbab 15.1–15.6, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 15<br>• Tukar skenario: menangani insiden buatan rekan di VM<br>• Check-in ALP: umpan balik tertulis | Menindaklanjuti umpan balik check-in pada laporan ALP |
 
 </div>
 
@@ -617,6 +617,12 @@ Pelajarannya: urutan yang sama untuk semua keluhan mencegah Anda terpaku pada du
 
 Ubah **satu hal** setiap kali, lalu ukur ulang; bila tiga hal diubah sekaligus, Anda tidak tahu mana yang menolong. Catat setiap perintah dan jamnya. Batasi waktu: dalam penanganan 45 menit, sisihkan sekitar 10 menit untuk diagnosis, 15 menit untuk tindakan dan verifikasi, sisanya untuk pencegahan dan catatan laporan.
 
+### Dua keluhan datang bersamaan
+
+Sering kali keluhan kedua masuk sebelum yang pertama selesai. Catat keduanya sebagai tiket, lalu pakai matriks dampak × urgensi dari bab 13. Contoh di Sinar Jaya pukul 08.20: laporan bulanan gagal dibuat karena disk penuh, dan kasir ternyata bisa membuka data keuangan. Data yang terbuka ditutup lebih dulu, karena setiap menit bisa disalin dan perbaikannya hanya satu perintah. Setelah itu baru disk, yang harus selesai sebelum kasir ikut gagal menyimpan transaksi.
+
+Beri tahu pelapor yang menunggu kapan gilirannya. Orang lebih sabar menunggu bila tahu keluhannya sudah dicatat.
+
 ### Menyiapkan skenario untuk rekan
 
 Pada aktivitas tukar skenario, Anda menyiapkan satu insiden di VM rekan, dengan persetujuannya, lalu rekan menanganinya. Pakai cara yang aman dan bisa dibatalkan, dan catat persis apa yang Anda ubah:
@@ -650,7 +656,15 @@ Keluhan masuk: "Sistem error terus sejak tadi." Tidak jelas sumber dayanya. Apa 
 
 </div>
 
-<div class="misi" data-id="mg15-19" data-goal="gladi-verified" markdown="1">
+<div class="misi" data-id="mg15-19" data-pilihan="Layar ruang tunggu, karena pasien yang menunggu paling banyak|Rekam medis, karena pemeriksaan pasien berhenti sekarang dan salah data bisa membahayakan|Keduanya bersamaan agar adil" data-h="1141887024" markdown="1">
+
+Dua tiket masuk di klinik: layar informasi di ruang tunggu mati, dan dokter tidak bisa membuka rekam medis pasien yang sedang diperiksa. Mana yang ditangani dulu?
+
+<div class="petunjuk" markdown="1">Bandingkan akibatnya bila masing-masing dibiarkan 30 menit.</div>
+
+</div>
+
+<div class="misi" data-id="mg15-20" data-goal="gladi-verified" markdown="1">
 
 Selesaikan satu insiden acak di mode gladi sampai terverifikasi.
 
@@ -669,7 +683,7 @@ Selesaikan satu insiden acak di mode gladi sampai terverifikasi.
 - Backup baru terbukti setelah diuji pulih.
 - Siklus hidup akun: satu orang satu akun, grup sesuai peran (`usermod -aG`), sudo secukupnya, dan saat keluar akun dikunci serta dikedaluwarsakan.
 - Insiden akses diperiksa dengan `ls -l`, `id`, `namei -l` dan `sudo -u`, diperbaiki dengan grup dan izin (termasuk setgid folder), dan diverifikasi dua arah.
-- Insiden tak dikenal: periksa utilisasi, saturasi dan kesalahan tiap sumber daya, bandingkan dengan baseline, ubah satu hal setiap kali.
+- Insiden tak dikenal: periksa utilisasi, saturasi dan kesalahan tiap sumber daya, bandingkan dengan baseline, ubah satu hal setiap kali. Bila dua keluhan datang bersamaan, dahulukan yang dampak dan urgensinya paling tinggi.
 
 </details>
 
@@ -696,17 +710,22 @@ Selesaikan satu insiden acak di mode gladi sampai terverifikasi.
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- **Wajib.** R6 Shotts, *The Linux Command Line*, bab 18 "Archiving and Backup" (`tar`, `rsync`) dan bab 9 "Permissions" (akun, grup, `sudo`). https://linuxcommand.org/tlcl.php
-- **Wajib.** R3 Canonical, *Ubuntu Server documentation*, halaman How-to "User management" (bagian Security) dan "Backups and version control" (misalnya "Backup with shell scripts"). https://documentation.ubuntu.com/server/
-- **Pendalaman.** R2 Arpaci-Dusseau, OSTEP, bab 39 "Files and Directories" (bagian `unlink` dan jumlah tautan, dasar mengapa menghapus nama berkas belum tentu membebaskan ruang) dan bab 55 "Access Control". https://pages.cs.wisc.edu/~remzi/OSTEP/
-- **Pendalaman.** R4 Silberschatz dkk., bab 17 "Protection".
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*, bagian akun pengguna, sistem berkas dan backup.
-- Referensi perintah: `man du`, `man logrotate`, `man journald.conf`, `man usermod`, `man chage`, `man namei` di server Anda.
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** `man logrotate` di server, cukup contoh konfigurasi di bagian awal.
+- **Opsional.** R6 Shotts, *The Linux Command Line*, bab 18 "Archiving and Backup" (`tar`, `rsync`) dan bab 9 "Permissions" (akun, grup, `sudo`). https://linuxcommand.org/tlcl.php
+- **Opsional.** R3 Canonical, *Ubuntu Server documentation*, halaman How-to "User management" (bagian Security) dan "Backups and version control" (misalnya "How to back up using shell scripts"). https://documentation.ubuntu.com/server/
+- **Opsional.** R2 Arpaci-Dusseau, OSTEP, bab 39 "Files and Directories" (bagian `unlink` dan jumlah tautan, dasar mengapa menghapus nama berkas belum tentu membebaskan ruang) dan bab 55 "Access Control". https://pages.cs.wisc.edu/~remzi/OSTEP/
+- **Opsional.** R4 Silberschatz dkk., bab 17 "Protection".
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*, bagian akun pengguna, sistem berkas dan backup.
+- Referensi perintah: `man du`, `man journald.conf`, `man usermod`, `man chage`, `man namei` di server Anda.
 
 </details>
 
 
 <div class="kode-selesai" data-week="15"></div>
+
+
 
 ## Di kelas
 

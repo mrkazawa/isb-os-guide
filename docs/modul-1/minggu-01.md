@@ -11,11 +11,11 @@ Kasir Toko Bangunan Sinar Jaya menekan **Simpan**. Dalam 0,3 detik, belasan piha
 <figcaption markdown="span">Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel.</figcaption>
 </figure>
 
-<div class="tw" style="--c1:29.7%;--c2:49.2%;--c3:21.1%;" markdown="1">
+<div class="tw" style="--c1:34.8%;--c2:45.6%;--c3:19.5%;" markdown="1">
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 1.1–1.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus | Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1 |
+| • Pelajari subbab 1.1 sebelum pertemuan pertama.<br>• Sisa bab (sampai 1.6, 18 soal kuis) dipelajari setelah kelas; kode selesai dimasukkan di e-Learn sebelum kelas minggu 2. | • Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus | Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1 |
 
 </div>
 
@@ -31,7 +31,7 @@ Kasir Toko Bangunan Sinar Jaya menekan **Simpan**. Dalam 0,3 detik, belasan piha
 
 <div class="progres"></div>
 
-## Belajar mandiri sebelum kelas
+## Belajar mandiri
 
 Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.
 
@@ -194,7 +194,7 @@ Perhatikan: **shell bukan kernel**. **Shell** (*shell*) hanyalah program biasa y
 
 Bila aplikasi laporan mengalami kesalahan dan berhenti, hanya aplikasi itu yang mati; kasir tetap bisa bertransaksi. Ini karena aplikasi berada di mode pengguna dan kernel melindunginya dari aplikasi lain. Sebaliknya, kesalahan di dalam kernel, misalnya driver kartu jaringan yang buruk, bisa menjatuhkan **seluruh** server. Di Windows dikenal sebagai layar biru, di Linux disebut *kernel panic*. Akibatnya semua kasir berhenti bersamaan.
 
-Pelajaran praktisnya: pasang driver dan pembaruan kernel hanya dari sumber resmi, dan jadwalkan pembaruan kernel di luar jam toko karena biasanya membutuhkan nyala ulang (*reboot*).
+Pelajaran praktisnya: pasang driver dan pembaruan kernel hanya dari sumber resmi, dan jadwalkan pembaruan kernel di luar jam toko karena biasanya membutuhkan nyala ulang (*reboot*). Beberapa layanan berbayar menyediakan *livepatch* agar perbaikan keamanan kernel bisa dipasang tanpa nyala ulang.
 
 ### Di Linux
 
@@ -238,67 +238,7 @@ Teknisi memasang driver kartu jaringan dari situs tidak resmi. Driver itu punya 
 </details>
 
 <details class="sub" markdown="1">
-<summary><span class="sub-no">1.4</span> Struktur kernel: monolitik, mikrokernel dan hibrida <span class="sub-progres"></span></summary>
-
-Semua kernel mengerjakan tugas yang sama, tetapi cara menyusunnya berbeda. Perbedaan ini menjelaskan mengapa sebagian SO lebih cepat, sebagian lebih tahan kesalahan, dan mengapa pembaruan tertentu mengharuskan server dinyalakan ulang.
-
-### Tiga pendekatan
-
-Pada **kernel monolitik** (*monolithic kernel*), hampir semua layanan SO (penjadwal CPU, pengelola memori, sistem berkas, driver, tumpukan jaringan) berada dalam satu program besar yang berjalan di mode kernel. Bagian-bagiannya bisa saling memanggil langsung, sehingga cepat. Kekurangannya, kesalahan di satu bagian, misalnya driver, bisa menjatuhkan seluruh kernel. Linux memakai pendekatan ini.
-
-Pada **mikrokernel** (*microkernel*), kernel dibuat sekecil mungkin: hanya pengaturan memori dasar, penjadwalan dan komunikasi antarproses. Driver dan sistem berkas dijalankan sebagai program terpisah di mode pengguna. Bila driver rusak, ia bisa dinyalakan ulang tanpa menjatuhkan sistem. Harganya, lebih banyak komunikasi antarbagian sehingga cenderung lebih lambat. Contohnya QNX, yang banyak dipakai di sistem kendaraan dan mesin industri.
-
-**Kernel hibrida** (*hybrid kernel*) mengambil jalan tengah: strukturnya dirancang modular, tetapi sebagian besar layanan tetap berjalan di mode kernel demi kecepatan. Windows (keluarga NT) dan macOS (kernel XNU) biasanya digolongkan di sini.
-
-<figure class="gbr" markdown="1">
-<img src="../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy">
-<figcaption markdown="span"><b>Gambar 1.8</b> Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna.</figcaption>
-</figure>
-
-| | Monolitik | Mikrokernel | Hibrida |
-|---|---|---|---|
-| Kecepatan | tinggi | lebih rendah | tinggi |
-| Bila driver rusak | seluruh sistem bisa jatuh | hanya driver itu yang dinyalakan ulang | seluruh sistem bisa jatuh |
-| Cocok untuk | server, desktop, cloud | sistem yang tidak boleh berhenti (kendaraan, alat medis) | desktop dan server umum |
-
-### Modul kernel: monolitik yang bisa ditambah
-
-Linux memang monolitik, tetapi tidak kaku. Driver dan fitur bisa dimuat dan dilepas saat sistem berjalan sebagai **modul kernel** (*loadable kernel module*). Saat Anda mencolokkan printer struk USB, kernel memuat modul driver yang cocok tanpa perlu nyala ulang. Daftar modul yang sedang dimuat dapat dilihat dengan:
-
-```bash
-lsmod | head
-```
-
-Modul tetap berjalan di mode kernel. Jadi modul yang buruk tetap bisa menjatuhkan server, sama seperti driver di subbab sebelumnya.
-
-### Apa artinya bagi keputusan usaha
-
-Pemilik usaha tidak memilih jenis kernel secara langsung. Ia memilih SO, dan jenis kernel ikut terbawa. Yang perlu Anda sampaikan dalam laporan adalah akibatnya:
-
-- **Pembaruan kernel** di Linux dan Windows biasanya membutuhkan nyala ulang server. Di toko yang buka pukul 08.00, jadwalkan malam hari. Beberapa layanan berbayar menyediakan *livepatch* agar perbaikan keamanan kernel bisa dipasang tanpa nyala ulang.
-- **Driver perangkat** harus berasal dari vendor resmi dan cocok dengan versi kernel. Perangkat murah tanpa driver Linux resmi bisa membuat server toko tidak stabil.
-- **Perangkat yang tidak boleh berhenti**, seperti alat medis di klinik atau mesin kendali di gudang distributor, umumnya memakai SO tertanam yang desainnya mengutamakan keandalan.
-
-<div class="misi" data-id="mg01-10" data-pilihan="Kernel monolitik|Kernel hibrida|Mikrokernel" data-h="1030038026" markdown="1">
-
-Sebuah alat medis di klinik harus tetap berjalan walaupun driver sensornya mengalami kesalahan; driver itu cukup dinyalakan ulang sendiri. Struktur kernel mana yang paling sesuai?
-
-<div class="petunjuk" markdown="1">Cari struktur yang menjalankan driver sebagai program terpisah di luar kernel.</div>
-
-</div>
-
-<div class="misi" data-id="mg01-11" data-pilihan="Tidak, karena modul berjalan di mode pengguna|Ya, karena modul berjalan di mode kernel|Tidak, karena Linux adalah mikrokernel" data-h="223306726" markdown="1">
-
-Modul driver printer di server Linux punya kesalahan program. Apakah kesalahan itu bisa membuat seluruh server berhenti?
-
-<div class="petunjuk" markdown="1">Modul kernel dimuat ke dalam kernel monolitik. Di mode apa ia berjalan?</div>
-
-</div>
-
-</details>
-
-<details class="sub" markdown="1">
-<summary><span class="sub-no">1.5</span> Dari tombol daya sampai layanan siap: booting <span class="sub-progres"></span></summary>
+<summary><span class="sub-no">1.4</span> Dari tombol daya sampai layanan siap: booting <span class="sub-progres"></span></summary>
 
 Setelah listrik padam, pemilik Sinar Jaya bertanya: "Berapa lama sampai kasir bisa bertransaksi lagi?" Jawabannya bergantung pada proses **booting** (*boot process*): urutan langkah dari tombol daya ditekan sampai layanan bisnis siap.
 
@@ -306,7 +246,7 @@ Setelah listrik padam, pemilik Sinar Jaya bertanya: "Berapa lama sampai kasir bi
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg01/booting.svg" alt="Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login." loading="lazy">
-<figcaption markdown="span"><b>Gambar 1.9</b> Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login.</figcaption>
+<figcaption markdown="span"><b>Gambar 1.8</b> Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login.</figcaption>
 </figure>
 
 *Initramfs* adalah sistem berkas kecil sementara yang berisi driver yang dibutuhkan kernel untuk menemukan disk utama. Setelah disk utama terpasang, kernel menjalankan program pertama di ruang pengguna.
@@ -342,7 +282,7 @@ multi-user.target reached after 18.204s in userspace.
 
 Baris pertama membagi waktu booting: 3,1 detik untuk kernel menyiapkan perangkat keras, 18,5 detik untuk systemd menyalakan layanan di ruang pengguna. `multi-user.target` adalah titik ketika server siap menerima login dan layanan jaringan. Waktu firmware tidak tampil di sini karena server ini adalah mesin virtual. Untuk mencari layanan mana yang paling lama, gunakan `systemd-analyze blame`.
 
-<div class="misi" data-id="mg01-12" data-h="306922600,2965447711" markdown="1">
+<div class="misi" data-id="mg01-10" data-h="306922600,2965447711" markdown="1">
 
 Apa nama proses dengan PID 1 di Ubuntu Server?
 
@@ -350,7 +290,7 @@ Apa nama proses dengan PID 1 di Ubuntu Server?
 
 </div>
 
-<div class="misi" data-id="mg01-13" data-dec="1" data-h="88431697" markdown="1">
+<div class="misi" data-id="mg01-11" data-dec="1" data-h="88431697" markdown="1">
 
 Menurut `systemd-analyze` di atas, kernel butuh 3,104 detik, lalu `multi-user.target` tercapai 18,204 detik kemudian. Aplikasi POS butuh 6 detik lagi setelah itu sampai siap melayani. Berapa detik sejak kernel mulai dimuat sampai kasir bisa bertransaksi?
 
@@ -358,7 +298,7 @@ Menurut `systemd-analyze` di atas, kernel butuh 3,104 detik, lalu `multi-user.ta
 
 </div>
 
-<div class="misi" data-id="mg01-14" data-pilihan="Server tidak bisa menyala sama sekali|POS berjalan, tetapi lebih lambat|Server menyala, tetapi POS tidak berjalan sampai dinyalakan manual" data-h="400597505" markdown="1">
+<div class="misi" data-id="mg01-12" data-pilihan="Server tidak bisa menyala sama sekali|POS berjalan, tetapi lebih lambat|Server menyala, tetapi POS tidak berjalan sampai dinyalakan manual" data-h="400597505" markdown="1">
 
 `systemctl is-enabled pos` menampilkan `disabled`. Apa yang terjadi setelah listrik padam lalu menyala lagi?
 
@@ -369,7 +309,7 @@ Menurut `systemd-analyze` di atas, kernel butuh 3,104 detik, lalu `multi-user.ta
 </details>
 
 <details class="sub" markdown="1">
-<summary><span class="sub-no">1.6</span> Mengamati identitas dan sumber daya server <span class="sub-progres"></span></summary>
+<summary><span class="sub-no">1.5</span> Mengamati identitas dan sumber daya server <span class="sub-progres"></span></summary>
 
 Laporan AFL-1 menilai bukti dari Linux, bukan hanya penjelasan. Di LK1 Anda akan masuk ke server kelas dan menjalankan perintah berikut. Subbab ini mengajarkan cara membaca keluarannya sebelum Anda di kelas. Contohnya diambil dari server kasir Sinar Jaya, `kasir-srv`, sebuah mesin virtual Ubuntu Server 24.04.
 
@@ -397,7 +337,7 @@ ID_LIKE=debian
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg01/distro-kernel.svg" alt="Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan." loading="lazy">
-<figcaption markdown="span"><b>Gambar 1.10</b> Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan.</figcaption>
+<figcaption markdown="span"><b>Gambar 1.9</b> Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan.</figcaption>
 </figure>
 
 Ubuntu 24.04 LTS memakai kernel Linux 6.8. Distribusi dan kernel punya nomor versi sendiri, dan laporan yang baik menyebut keduanya. `LTS` berarti *long-term support*: versi yang mendapat pembaruan keamanan dalam jangka panjang (dibahas di bab 2).
@@ -448,7 +388,7 @@ vda                       253:0    0   40G  0 disk
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg01/lsblk-disk.svg" alt="Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas." loading="lazy">
-<figcaption markdown="span"><b>Gambar 1.11</b> Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas.</figcaption>
+<figcaption markdown="span"><b>Gambar 1.10</b> Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas.</figcaption>
 </figure>
 
 Nama `vda` (bukan `sda`) adalah ciri disk virtual.
@@ -475,7 +415,7 @@ Bukti di laporan dinilai dari tafsirannya. Bandingkan dua cara menulis:
 |---|---|
 | "Hasil free -h: (tangkapan layar)" | "`free -h` menunjukkan … GiB memori `available` dari … GiB (angka dari server Anda). Sebagian besar sisanya adalah cache disk yang dapat dilepas, jadi server kasir masih punya ruang untuk satu aplikasi tambahan." |
 
-<div class="misi" data-id="mg01-15" data-h="4076265041,144567417" markdown="1">
+<div class="misi" data-id="mg01-13" data-h="4076265041,144567417" markdown="1">
 
 Dari keluaran `uname -a`, apa versi rilis kernel server ini?
 
@@ -483,7 +423,7 @@ Dari keluaran `uname -a`, apa versi rilis kernel server ini?
 
 </div>
 
-<div class="misi" data-id="mg01-16" data-dec="1" data-h="740168975" markdown="1">
+<div class="misi" data-id="mg01-14" data-dec="1" data-h="740168975" markdown="1">
 
 Berapa Gi memori yang masih bisa dipakai aplikasi baru tanpa mengganggu yang lain?
 
@@ -491,7 +431,7 @@ Berapa Gi memori yang masih bisa dipakai aplikasi baru tanpa mengganggu yang lai
 
 </div>
 
-<div class="misi" data-id="mg01-17" data-pilihan="Memori hampir habis, segera tambah RAM|Swap sedang dipakai berat|Normal: Linux memakai memori menganggur sebagai cache yang bisa dilepas" data-h="1379561611" markdown="1">
+<div class="misi" data-id="mg01-15" data-pilihan="Memori hampir habis, segera tambah RAM|Swap sedang dipakai berat|Normal: Linux memakai memori menganggur sebagai cache yang bisa dilepas" data-h="1379561611" markdown="1">
 
 Pemilik melihat kolom `free` hanya 812Mi dan panik. Apa tanggapan yang benar berdasarkan seluruh keluaran `free -h` di atas?
 
@@ -502,7 +442,7 @@ Pemilik melihat kolom `free` hanya 812Mi dan panik. Apa tanggapan yang benar ber
 </details>
 
 <details class="sub" markdown="1">
-<summary><span class="sub-no">1.7</span> Mengamati proses yang sedang bekerja <span class="sub-progres"></span></summary>
+<summary><span class="sub-no">1.6</span> Mengamati proses yang sedang bekerja <span class="sub-progres"></span></summary>
 
 Sumber daya baru bermakna bila Anda tahu **siapa** yang memakainya. Dua perintah terakhir di LK1, `ps` dan `pstree`, memperlihatkan proses yang sedang dikelola SO.
 
@@ -569,14 +509,14 @@ Nama dalam kurung kurawal, seperti `{mariadbd}(931)`, adalah **thread**: alur ke
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg01/pohon-proses.svg" alt="Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd." loading="lazy">
-<figcaption markdown="span"><b>Gambar 1.12</b> Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd.</figcaption>
+<figcaption markdown="span"><b>Gambar 1.11</b> Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd.</figcaption>
 </figure>
 
 ### Menghubungkan ke usaha
 
 Daftar proses adalah inventaris layanan yang sedang berjalan. Di laporan, Anda bisa menulis: "Server menjalankan tiga layanan bisnis (POS, basis data MariaDB, web nginx) yang semuanya dinyalakan dan dijaga oleh systemd; jika salah satunya berhenti, systemd dapat menyalakannya ulang." Kalimat seperti itu menghubungkan keluaran, konsep (PID 1, layanan), dan akibatnya bagi usaha. Lakukan hal yang sama untuk kartu kasus Anda: layanan apa yang menurut Anda akan berjalan di server klinik, kafe atau hotel Anda?
 
-<div class="misi" data-id="mg01-18" data-dec="0" data-h="923577301" markdown="1">
+<div class="misi" data-id="mg01-16" data-dec="0" data-h="923577301" markdown="1">
 
 Pada keluaran `ps -ef`, berapa PPID yang dimiliki thread kernel seperti `[ksoftirqd/0]`?
 
@@ -584,7 +524,7 @@ Pada keluaran `ps -ef`, berapa PPID yang dimiliki thread kernel seperti `[ksofti
 
 </div>
 
-<div class="misi" data-id="mg01-19" data-h="1785357245" markdown="1">
+<div class="misi" data-id="mg01-17" data-h="1785357245" markdown="1">
 
 Pengguna (UID) apa yang menjalankan basis data `mariadbd`?
 
@@ -592,7 +532,7 @@ Pengguna (UID) apa yang menjalankan basis data `mariadbd`?
 
 </div>
 
-<div class="misi" data-id="mg01-20" data-dec="0" data-h="2815022867" markdown="1">
+<div class="misi" data-id="mg01-18" data-dec="0" data-h="2815022867" markdown="1">
 
 Dari `pstree -p`, apa PID induk dari shell `bash` milik ani?
 
@@ -609,7 +549,6 @@ Dari `pstree -p`, apa PID induk dari shell `bash` milik ani?
 - Satu usaha menjalankan banyak SO: PC kasir, server, ponsel dan router masing-masing punya SO.
 - SO mengelola proses dan CPU, memori, berkas, perangkat I/O, jaringan, serta keamanan. Kegagalan pengelolaan langsung terasa sebagai kasir lambat, data hilang atau data bocor.
 - Kernel berjalan di mode kernel dengan kendali penuh; aplikasi, shell dan utilitas berjalan di mode pengguna dan harus meminta lewat system call.
-- Linux berkernel monolitik dengan modul yang bisa dimuat; mikrokernel lebih tahan kesalahan driver; kernel hibrida (Windows, macOS) mengambil jalan tengah.
 - Booting: firmware → GRUB → kernel → systemd (PID 1) → layanan. Layanan bisnis harus `enabled` agar menyala sendiri setelah listrik padam.
 - `uname` melaporkan kernel, `/etc/os-release` melaporkan distribusi, `lscpu` CPU, `free` memori (baca `available`), `lsblk` disk, `ps` dan `pstree` proses.
 - Bukti yang kuat selalu disertai tafsiran: sumber daya apa, siapa yang mengelola, apa artinya bagi usaha.
@@ -628,9 +567,6 @@ Dari `pstree -p`, apa PID induk dari shell `bash` milik ani?
 | Mode kernel / mode pengguna | tingkat hak prosesor: penuh untuk kernel, terbatas untuk aplikasi |
 | System call | permintaan resmi aplikasi kepada kernel |
 | Shell | program yang membaca perintah pengguna dan menjalankannya, misalnya bash |
-| Kernel monolitik | kernel yang memuat hampir semua layanan, termasuk driver, di mode kernel |
-| Mikrokernel | kernel minimal; driver dan layanan lain berjalan sebagai program di mode pengguna |
-| Modul kernel | potongan kernel (biasanya driver) yang dapat dimuat saat sistem berjalan |
 | Booting | urutan langkah dari tombol daya sampai layanan siap |
 | systemd | proses pertama (PID 1) di Ubuntu yang menyalakan dan menjaga layanan |
 | Proses / PID / PPID | program yang sedang berjalan / nomornya / nomor proses induknya |
@@ -642,16 +578,83 @@ Dari `pstree -p`, apa PID induk dari shell `bash` milik ani?
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- **Wajib.** R2 OSTEP, bab 2 "Introduction to Operating Systems" (gratis di situs OSTEP): SO sebagai pengelola dan penyedia abstraksi sumber daya.
-- **Wajib.** R6 Shotts, *The Linux Command Line*, bab 1 "What Is the Shell?", bab 3 "Exploring the System" dan bab 10 "Processes" (PDF gratis): shell, menjelajah sistem, membaca `ps`.
-- **Pendalaman.** R1 Tomsho, *Guide to Operating Systems*: bagian pengantar tentang fungsi dan komponen SO dari sudut pandang praktik TI.
-- **Pendalaman.** R4 Silberschatz dkk., bab 1 "Introduction" dan bab 2 "Operating-System Structures": peran SO, mode ganda, struktur kernel.
-- **Pendalaman.** R5 Stallings, bab 2 "Operating System Overview".
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R6 Shotts, *The Linux Command Line*, bab 1 "What Is the Shell?" (beberapa halaman, PDF gratis): mengenal terminal sebelum praktik di server. https://linuxcommand.org/tlcl.php
+- **Opsional.** R2 OSTEP, bab 2 "Introduction to Operating Systems" (gratis di situs OSTEP): SO sebagai pengelola dan penyedia abstraksi sumber daya.
+- **Opsional.** R6 Shotts, *The Linux Command Line*, bab 3 "Exploring the System" dan bab 10 "Processes" (PDF gratis): menjelajah sistem, membaca `ps`.
+- **Opsional.** R1 Tomsho, *Guide to Operating Systems*: bagian pengantar tentang fungsi dan komponen SO dari sudut pandang praktik TI.
+- **Opsional.** R4 Silberschatz dkk., bab 1 "Introduction" dan bab 2 "Operating-System Structures": peran SO, mode ganda, struktur kernel.
+- **Opsional.** R5 Stallings, bab 2 "Operating System Overview".
 
 </details>
 
 
 <div class="kode-selesai" data-week="1"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Struktur kernel (monolitik, mikrokernel, hibrida) <span class="sub-progres"></span></summary>
+
+Semua kernel mengerjakan tugas yang sama, tetapi cara menyusunnya berbeda. Perbedaan ini menjelaskan mengapa sebagian SO lebih cepat, sebagian lebih tahan kesalahan, dan mengapa pembaruan tertentu mengharuskan server dinyalakan ulang.
+
+### Tiga pendekatan
+
+Pada **kernel monolitik** (*monolithic kernel*), hampir semua layanan SO (penjadwal CPU, pengelola memori, sistem berkas, driver, tumpukan jaringan) berada dalam satu program besar yang berjalan di mode kernel. Bagian-bagiannya bisa saling memanggil langsung, sehingga cepat. Kekurangannya, kesalahan di satu bagian, misalnya driver, bisa menjatuhkan seluruh kernel. Linux memakai pendekatan ini.
+
+Pada **mikrokernel** (*microkernel*), kernel dibuat sekecil mungkin: hanya pengaturan memori dasar, penjadwalan dan komunikasi antarproses. Driver dan sistem berkas dijalankan sebagai program terpisah di mode pengguna. Bila driver rusak, ia bisa dinyalakan ulang tanpa menjatuhkan sistem. Harganya, lebih banyak komunikasi antarbagian sehingga cenderung lebih lambat. Contohnya QNX, yang banyak dipakai di sistem kendaraan dan mesin industri.
+
+**Kernel hibrida** (*hybrid kernel*) mengambil jalan tengah: strukturnya dirancang modular, tetapi sebagian besar layanan tetap berjalan di mode kernel demi kecepatan. Windows (keluarga NT) dan macOS (kernel XNU) biasanya digolongkan di sini.
+
+<figure class="gbr" markdown="1">
+<img src="../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy">
+<figcaption markdown="span"><b>Gambar 1.12</b> Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna.</figcaption>
+</figure>
+
+| | Monolitik | Mikrokernel | Hibrida |
+|---|---|---|---|
+| Kecepatan | tinggi | lebih rendah | tinggi |
+| Bila driver rusak | seluruh sistem bisa jatuh | hanya driver itu yang dinyalakan ulang | seluruh sistem bisa jatuh |
+| Cocok untuk | server, desktop, cloud | sistem yang tidak boleh berhenti (kendaraan, alat medis) | desktop dan server umum |
+
+### Modul kernel: monolitik yang bisa ditambah
+
+Linux memang monolitik, tetapi tidak kaku. Driver dan fitur bisa dimuat dan dilepas saat sistem berjalan sebagai **modul kernel** (*loadable kernel module*). Saat Anda mencolokkan printer struk USB, kernel memuat modul driver yang cocok tanpa perlu nyala ulang. Daftar modul yang sedang dimuat dapat dilihat dengan:
+
+```bash
+lsmod | head
+```
+
+Modul tetap berjalan di mode kernel. Jadi modul yang buruk tetap bisa menjatuhkan server, sama seperti driver di subbab tentang mode kernel.
+
+### Apa artinya bagi keputusan usaha
+
+Pemilik usaha tidak memilih jenis kernel secara langsung. Ia memilih SO, dan jenis kernel ikut terbawa. Yang perlu Anda sampaikan dalam laporan adalah akibatnya:
+
+- **Driver perangkat** harus berasal dari vendor resmi dan cocok dengan versi kernel. Perangkat murah tanpa driver Linux resmi bisa membuat server toko tidak stabil.
+- **Perangkat yang tidak boleh berhenti**, seperti alat medis di klinik atau mesin kendali di gudang distributor, umumnya memakai SO tertanam yang desainnya mengutamakan keandalan.
+
+<div class="misi opsi" data-id="mg01-p1" data-pilihan="Kernel monolitik|Kernel hibrida|Mikrokernel" data-h="1030038026" markdown="1">
+
+Sebuah alat medis di klinik harus tetap berjalan walaupun driver sensornya mengalami kesalahan; driver itu cukup dinyalakan ulang sendiri. Struktur kernel mana yang paling sesuai?
+
+<div class="petunjuk" markdown="1">Cari struktur yang menjalankan driver sebagai program terpisah di luar kernel.</div>
+
+</div>
+
+<div class="misi opsi" data-id="mg01-p2" data-pilihan="Tidak, karena modul berjalan di mode pengguna|Ya, karena modul berjalan di mode kernel|Tidak, karena Linux adalah mikrokernel" data-h="223306726" markdown="1">
+
+Modul driver printer di server Linux punya kesalahan program. Apakah kesalahan itu bisa membuat seluruh server berhenti?
+
+<div class="petunjuk" markdown="1">Modul kernel dimuat ke dalam kernel monolitik. Di mode apa ia berjalan?</div>
+
+</div>
+
+</details>
+
 
 ## Di kelas
 

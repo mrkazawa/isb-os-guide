@@ -15,7 +15,7 @@ Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi `ps` menampilkan lebih
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 5.1–5.6, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang | Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2 |
+| • Pelajari subbab 5.1–5.6, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang | Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2 |
 
 </div>
 
@@ -24,7 +24,7 @@ Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi `ps` menampilkan lebih
 
 - Membedakan program, proses dan thread, serta menjelaskan mengapa DBMS dan layanan web memakai banyak thread atau proses.
 - Menjelaskan lima status proses dan membaca kode STAT pada keluaran `ps`.
-- Membaca hubungan induk-anak (PID, PPID) dengan `ps` dan `pstree`, termasuk mengenali proses zombie.
+- Membaca hubungan induk-anak (PID, PPID) dengan `ps` dan `pstree` untuk mengetahui siapa yang menjalankan sebuah proses.
 - Membedakan proses latar depan, latar belakang dan layanan (*daemon*), serta membaca keluaran `systemctl status`.
 - Memilih sinyal yang tepat (TERM, KILL, STOP, CONT, HUP) untuk situasi bisnis dan menjelaskan akibatnya.
 </div>
@@ -244,29 +244,12 @@ Server 4 CPU menampilkan `load average: 6.12, 3.40, 1.85`. Kesimpulan yang tepat
 
 Setiap proses di Linux dibuat oleh proses lain. Proses pembuat disebut **induk** (*parent*), proses yang dibuat disebut **anak** (*child*). Setiap proses punya **PID** (*process ID*) dan mencatat **PPID** (*parent process ID*), yaitu PID induknya. Proses pertama yang dijalankan kernel saat boot adalah `systemd` dengan PID 1; semua layanan seperti MariaDB, nginx dan SSH adalah keturunannya.
 
-### Cara proses baru dibuat
-
-Linux membuat proses baru dalam dua langkah: **fork** (induk membuat salinan dirinya) lalu **exec** (anak mengganti isinya dengan program lain). Contoh: dewi mengetik `python3 laporan_harian.py` di terminal.
-
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.5</b> Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3.</figcaption>
+<img src="../assets/img/mg05/pohon-proses.svg" alt="Pohon proses di server Sinar Jaya. Induk sebuah proses menunjukkan siapa yang menjalankannya: layanan, jadwal, atau orang yang login." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.5</b> Pohon proses di server Sinar Jaya. Induk sebuah proses menunjukkan siapa yang menjalankannya: layanan, jadwal, atau orang yang login.</figcaption>
 </figure>
 
-Karena itu PPID proses laporan adalah PID `bash` milik dewi. Server web memakai pola yang mirip: `nginx: master` membuat beberapa anak `nginx: worker` yang benar-benar melayani permintaan.
-
-Bagi usaha, PPID menunjukkan **siapa** yang menjalankan proses berat: terminal SSH seseorang, jadwal otomatis (`cron`), atau layanan. Menghentikan induk bisa berdampak pada anak-anaknya, dan hanya layanan systemd yang dihidupkan ulang otomatis bila berhenti.
-
-### Zombie dan yatim
-
-Saat anak selesai, ia menyisakan kode keluarnya (berhasil atau gagal) dan menunggu induk membacanya. Selama belum dibaca, anak berstatus **zombie** (`Z`, ditandai `<defunct>`). Kebalikannya adalah **proses yatim** (*orphan*): induknya berakhir lebih dulu ketika anak masih berjalan.
-
-<figure class="gbr" markdown="1">
-<img src="../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.6</b> Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd.</figcaption>
-</figure>
-
-Satu-dua zombie tidak berbahaya. Ribuan zombie menandakan program induk yang buruk (tidak pernah membereskan anaknya) dan lama-lama bisa menghabiskan jatah PID sehingga proses baru gagal dibuat. Zombie **tidak bisa dibunuh**, karena ia memang sudah mati. Yang harus diperbaiki atau dijalankan ulang adalah induknya. Bila induk berhenti, zombie diadopsi oleh systemd yang lalu membereskannya.
+Bagi usaha, PPID menunjukkan **siapa** yang menjalankan proses berat: terminal SSH seseorang, jadwal otomatis (`cron`), atau layanan. Menghentikan induk bisa berdampak pada anak-anaknya, dan hanya layanan yang diatur dengan `Restart=` yang dinyalakan ulang systemd bila berhenti.
 
 ### Di Linux
 
@@ -282,7 +265,7 @@ Keluaran `ps -eo pid,ppid,stat,nlwp,cmd` di server kelas (dipotong):
    2301    2280 Z       1 [gzip] <defunct>
 ```
 
-`/sbin/init` adalah nama lain systemd. Perintah `pstree -p` menggambar hubungan yang sama sebagai pohon (dipotong):
+`/sbin/init` adalah nama lain systemd. Baris berstatus `Z` (*zombie*) adalah proses yang sudah selesai tetapi belum dibereskan induknya. Satu-dua zombie tidak berbahaya; bila jumlahnya terus bertambah, yang diperbaiki adalah program induknya. Perintah `pstree -p` menggambar hubungan yang sama sebagai pohon (dipotong):
 
 ```text
 systemd(1)─┬─cron(820)
@@ -298,17 +281,9 @@ Nama dalam kurung kurawal, misalnya `{mariadbd}(905)`, adalah thread, bukan pros
 
 ### Contoh: siapa yang menjalankan laporan berat?
 
-Induk `laporan_harian.py` (PID 2280) adalah PID 1, bukan shell seseorang. Artinya laporan dijalankan systemd (layanan atau timer), atau dari terminal yang sudah ditutup sehingga menjadi yatim. `systemctl status 2280` menampilkan unit yang memuat proses itu. Laporan yang dijalankan manual akan tampil di `pstree -p` sebagai `sshd───bash───python3`. Pekerjaan terjadwal bisa dipindah jamnya; pekerjaan manual perlu aturan bagi staf.
+Induk `laporan_harian.py` (PID 2280) adalah PID 1, bukan shell seseorang. Artinya laporan dijalankan systemd (layanan atau timer), atau dari terminal yang sudah ditutup sehingga diadopsi systemd. `systemctl status 2280` menampilkan unit yang memuat proses itu. Laporan yang dijalankan manual akan tampil di `pstree -p` sebagai `sshd───bash───python3`. Pekerjaan terjadwal bisa dipindah jamnya; pekerjaan manual perlu aturan bagi staf.
 
-<div class="misi" data-id="mg05-10" data-dec="0" data-h="2998149653" markdown="1">
-
-Pada keluaran `ps` di atas, proses mana yang zombie? Tulis PID-nya.
-
-<div class="petunjuk" markdown="1">Cari huruf <code>Z</code> di kolom STAT.</div>
-
-</div>
-
-<div class="misi" data-id="mg05-11" data-dec="0" data-h="1482379388" markdown="1">
+<div class="misi" data-id="mg05-10" data-dec="0" data-h="1482379388" markdown="1">
 
 `nginx: worker process` adalah anak dari proses mana? Tulis PID induknya.
 
@@ -316,11 +291,11 @@ Pada keluaran `ps` di atas, proses mana yang zombie? Tulis PID-nya.
 
 </div>
 
-<div class="misi" data-id="mg05-12" data-pilihan="Zombie hilang dan masalah selesai|Zombie tetap ada; yang perlu diperbaiki atau dijalankan ulang adalah induknya, PID 2280|Server harus di-restart karena zombie memakan CPU" data-h="1206359867" markdown="1">
+<div class="misi" data-id="mg05-11" data-pilihan="Pindahkan jam jadwal laporan di cron|Sepakati dengan staf kapan laporan boleh dijalankan, karena laporan ini dijalankan orang lewat SSH|Restart systemd agar laporan berhenti sendiri" data-h="2999777719" markdown="1">
 
-Staf TI menjalankan `sudo kill -9 2301` untuk membuang zombie tadi. Apa yang terjadi, dan apa yang seharusnya dilakukan?
+Di server distributor, `pstree -p` menampilkan `sshd(1105)───sshd(3001)───bash(3051)───python3(3200)`. Proses 3200 adalah laporan berat yang membuat input pesanan lambat. Saran mana yang tepat?
 
-<div class="petunjuk" markdown="1">Zombie sudah mati; ia hanya menunggu induknya membaca kode keluarnya.</div>
+<div class="petunjuk" markdown="1">Siapa induk python3: jadwal otomatis, layanan, atau shell seseorang?</div>
 
 </div>
 
@@ -335,7 +310,7 @@ Semua thread dalam satu proses **berbagi** memori dan berkas yang dibuka proses 
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg05/proses-thread.svg" alt="Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.7</b> Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori.</figcaption>
+<figcaption markdown="span"><b>Gambar 5.6</b> Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori.</figcaption>
 </figure>
 
 ### Proses atau thread?
@@ -356,7 +331,7 @@ MariaDB secara bawaan membuat satu thread untuk setiap koneksi klien, ditambah t
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg05/konkuren-paralel.svg" alt="Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan)." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.8</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
+<figcaption markdown="span"><b>Gambar 5.7</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
 </figure>
 
 Proses dengan banyak thread menjalankan semua thread-nya secara konkuren, tetapi jumlah yang berjalan paralel pada satu saat dibatasi jumlah CPU.
@@ -389,7 +364,7 @@ top -H -p 902
 
 Perintah pertama mencetak jumlah thread proses itu. Perintah kedua membuka `top` dalam mode thread (`-H`) hanya untuk proses MariaDB, sehingga Anda bisa melihat thread mana yang sedang sibuk. Tekan `q` untuk keluar. Di aktivitas kelas LK4 Anda memakai perintah-perintah ini untuk memetakan proses dan thread aplikasi kasus Anda.
 
-<div class="misi" data-id="mg05-13" data-dec="0" data-h="1007465396" markdown="1">
+<div class="misi" data-id="mg05-12" data-dec="0" data-h="1007465396" markdown="1">
 
 Berapa thread yang dimiliki proses MariaDB pada keluaran `ps -eLf` di atas?
 
@@ -397,7 +372,7 @@ Berapa thread yang dimiliki proses MariaDB pada keluaran `ps -eLf` di atas?
 
 </div>
 
-<div class="misi" data-id="mg05-14" data-dec="0" data-h="923577301" markdown="1">
+<div class="misi" data-id="mg05-13" data-dec="0" data-h="923577301" markdown="1">
 
 MariaDB di server cabang punya 9 thread, dan server cabang itu hanya punya 2 CPU. Paling banyak berapa thread MariaDB yang bisa berjalan **paralel** pada saat yang sama?
 
@@ -405,7 +380,7 @@ MariaDB di server cabang punya 9 thread, dan server cabang itu hanya punya 2 CPU
 
 </div>
 
-<div class="misi" data-id="mg05-15" data-pilihan="Seluruh proses MariaDB berhenti, semua kasir terputus|Hanya koneksi kasir itu yang terputus, kasir lain aman|Tidak ada akibat karena thread terpisah dari proses" data-h="973720385" markdown="1">
+<div class="misi" data-id="mg05-14" data-pilihan="Seluruh proses MariaDB berhenti, semua kasir terputus|Hanya koneksi kasir itu yang terputus, kasir lain aman|Tidak ada akibat karena thread terpisah dari proses" data-h="973720385" markdown="1">
 
 Sebuah *bug* membuat thread MariaDB yang melayani kasir-2 rusak (*crash*) dan mengakhiri proses. Apa akibatnya?
 
@@ -431,7 +406,7 @@ $ jobs
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg05/job-control.svg" alt="Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.9</b> Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan.</figcaption>
+<figcaption markdown="span"><b>Gambar 5.8</b> Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan.</figcaption>
 </figure>
 
 ### Jebakan: menutup terminal
@@ -479,7 +454,7 @@ Pekerjaan rutin seperti laporan harian dan backup sebaiknya dijalankan oleh penj
 
 Alternatif modern adalah *timer* systemd, yang mencatat setiap eksekusi di `journalctl` dan bisa dibatasi CPU-nya. Keduanya menjawab pertanyaan bisnis yang sama: **kapan** pekerjaan berat dijalankan agar tidak berebut CPU dengan pelanggan. Bab 6 menghitungnya secara kuantitatif.
 
-<div class="misi" data-id="mg05-16" data-dec="0" data-h="3754612698" markdown="1">
+<div class="misi" data-id="mg05-15" data-dec="0" data-h="3754612698" markdown="1">
 
 Pada keluaran `systemctl status mariadb` di atas, berapa PID proses utama MariaDB?
 
@@ -487,7 +462,7 @@ Pada keluaran `systemctl status mariadb` di atas, berapa PID proses utama MariaD
 
 </div>
 
-<div class="misi" data-id="mg05-17" data-pilihan="Rekap tetap jalan karena memakai &amp;|Rekap kemungkinan ikut berhenti; jadikan pekerjaan terjadwal (cron atau timer systemd)|Rekap pindah otomatis menjadi layanan systemd" data-h="1549523308" markdown="1">
+<div class="misi" data-id="mg05-16" data-pilihan="Rekap tetap jalan karena memakai &amp;|Rekap kemungkinan ikut berhenti; jadikan pekerjaan terjadwal (cron atau timer systemd)|Rekap pindah otomatis menjadi layanan systemd" data-h="1549523308" markdown="1">
 
 Staf keuangan distributor menjalankan `./rekap_piutang.sh &` lewat SSH, lalu menutup laptop dan pulang. Apa yang paling mungkin terjadi, dan apa sarannya?
 
@@ -495,7 +470,7 @@ Staf keuangan distributor menjalankan `./rekap_piutang.sh &` lewat SSH, lalu men
 
 </div>
 
-<div class="misi" data-id="mg05-18" data-pilihan="active (running)|enabled|Tasks: 9" data-h="49525662" markdown="1">
+<div class="misi" data-id="mg05-17" data-pilihan="active (running)|enabled|Tasks: 9" data-h="49525662" markdown="1">
 
 Pemilik bertanya: "Kalau server mati lampu lalu menyala lagi, apakah database ikut menyala sendiri?" Bagian mana dari keluaran `systemctl status` yang menjawabnya?
 
@@ -549,14 +524,14 @@ STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi p
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg05/stop-kunci.svg" alt="Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.10</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
+<figcaption markdown="span"><b>Gambar 5.9</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
 </figure>
 
 `sudo systemctl reload nginx` meminta nginx membaca ulang konfigurasinya tanpa berhenti, dengan mengirim sinyal ke proses master; `restart` menghentikan lalu menyalakan ulang layanan.
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy">
-<figcaption markdown="span"><b>Gambar 5.11</b> Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar.</figcaption>
+<figcaption markdown="span"><b>Gambar 5.10</b> Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar.</figcaption>
 </figure>
 
 ### Ringkasan keputusan
@@ -571,7 +546,7 @@ STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi p
 
 Tabel ini juga menjadi pola jawaban yang baik untuk laporan AFL-2: tindakan, alasan, dan risikonya bagi layanan.
 
-<div class="misi" data-id="mg05-19" data-pilihan="SIGTERM|SIGSTOP|SIGKILL" data-h="3176926234" markdown="1">
+<div class="misi" data-id="mg05-18" data-pilihan="SIGTERM|SIGSTOP|SIGKILL" data-h="3176926234" markdown="1">
 
 Anda ingin **menghentikan sementara** laporan berat tanpa membunuhnya, lalu melanjutkannya setelah jam sibuk. Sinyal apa?
 
@@ -579,7 +554,7 @@ Anda ingin **menghentikan sementara** laporan berat tanpa membunuhnya, lalu mela
 
 </div>
 
-<div class="misi" data-id="mg05-20" data-pilihan="Langsung kill -9 agar cepat|Restart seluruh server|Kirim TERM, tunggu beberapa saat, baru KILL bila tetap tidak berhenti" data-h="623071462" markdown="1">
+<div class="misi" data-id="mg05-19" data-pilihan="Langsung kill -9 agar cepat|Restart seluruh server|Kirim TERM, tunggu beberapa saat, baru KILL bila tetap tidak berhenti" data-h="623071462" markdown="1">
 
 Proses rekap BPJS di klinik macet dan membuat aplikasi pendaftaran pasien lambat. Urutan tindakan yang paling aman?
 
@@ -587,7 +562,7 @@ Proses rekap BPJS di klinik macet dan membuat aplikasi pendaftaran pasien lambat
 
 </div>
 
-<div class="misi" data-id="mg05-21" data-h="3258892019,4136468802,873244444" markdown="1">
+<div class="misi" data-id="mg05-20" data-h="3258892019,4136468802,873244444" markdown="1">
 
 Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya **tanpa memutus** tamu yang sedang memesan kamar. Sinyal apa yang dikirim `systemctl reload nginx` ke master nginx? Tulis namanya.
 
@@ -603,8 +578,8 @@ Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya **tanpa memutus**
 - Program adalah berkas pasif di disk; proses adalah program yang sedang berjalan, dengan PID, memori, status dan pemilik sendiri. SO mencatatnya di PCB.
 - Satu CPU hanya menjalankan satu proses pada satu waktu. Proses lain berstatus Siap (antre CPU) atau Menunggu (disk, jaringan, printer).
 - Di `ps`, STAT `R` berarti berjalan atau siap, `S` dan `D` menunggu, `T` dibekukan, `Z` zombie. Load average dibandingkan dengan jumlah CPU.
-- Setiap proses punya induk (PPID). Proses baru dibuat lewat fork lalu exec. `pstree -p` menampilkan pohonnya, dengan systemd (PID 1) di akarnya.
-- Zombie tidak bisa dibunuh; perbaiki induknya. Proses yatim diadopsi systemd.
+- Setiap proses punya induk (PPID), yang menunjukkan siapa yang menjalankannya. `pstree -p` menampilkan pohonnya, dengan systemd (PID 1) di akarnya.
+- Zombie adalah proses yang sudah selesai tetapi belum dibereskan induknya; yang diperbaiki adalah induknya.
 - Thread berbagi memori dalam satu proses: murah dan cepat berbagi data, tetapi satu thread rusak menjatuhkan seluruh proses dan data bersama perlu dikunci.
 - DBMS memakai banyak thread; nginx dan PHP-FPM memakai beberapa proses worker. `ps -eLf` (NLWP), `top -H` dan `/proc/PID/status` menampilkan thread.
 - Pekerjaan rutin sebaiknya dijalankan sebagai layanan atau jadwal systemd/cron, bukan dari terminal SSH dengan `&`.
@@ -622,7 +597,6 @@ Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya **tanpa memutus**
 | PID / PPID | Nomor proses / nomor proses induknya |
 | Pergantian konteks (*context switch*) | Menyimpan keadaan satu proses dan memuat proses lain ke CPU |
 | Load average | Rata-rata jumlah proses berstatus R atau D dalam 1, 5, 15 menit |
-| fork / exec | Menyalin proses / mengganti isi proses dengan program lain |
 | Zombie | Proses yang sudah selesai tetapi kode keluarnya belum dibaca induk |
 | Thread (LWP) | Jalur eksekusi dalam proses; berbagi memori dengan thread lain di proses yang sama |
 | Konkuren / paralel | Berlangsung dalam rentang waktu yang sama / benar-benar bersamaan di CPU berbeda |
@@ -634,17 +608,67 @@ Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya **tanpa memutus**
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- R2 OSTEP (gratis), bab 4 *The Abstraction: The Process* dan bab 5 *Interlude: Process API* (wajib; bagian kode C boleh dilewati).
-- R2 OSTEP, bab 26 *Concurrency: An Introduction*, bagian awal tentang thread (wajib).
-- R6 Shotts, *The Linux Command Line* (gratis), bab 10 "Processes": `ps`, `top`, job control, sinyal (wajib).
-- R3 Ubuntu Server documentation: bagian tentang layanan dan systemd (pendalaman).
-- R4 Silberschatz dkk., bab 3 "Processes" dan bab 4 "Threads & Concurrency" (pendalaman).
-- R1 Tomsho, bagian tentang proses dan thread pada SO (pendalaman, sudut pandang praktik TI).
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R6 Shotts, *The Linux Command Line* (gratis), bab 10 "Processes": `ps`, `top` dan sinyal. https://linuxcommand.org/tlcl.php
+- **Opsional.** R2 OSTEP (gratis), bab 4 *The Abstraction: The Process* dan bab 5 *Interlude: Process API* (bagian kode C boleh dilewati).
+- **Opsional.** R2 OSTEP, bab 26 *Concurrency: An Introduction*, bagian awal tentang thread.
+- **Opsional.** R3 Ubuntu Server documentation: bagian tentang layanan dan systemd.
+- **Opsional.** R4 Silberschatz dkk., bab 3 "Processes" dan bab 4 "Threads & Concurrency".
+- **Opsional.** R1 Tomsho, bagian tentang proses dan thread pada SO (sudut pandang praktik TI).
 
 </details>
 
 
 <div class="kode-selesai" data-week="5"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Cara proses dibuat (fork dan exec), zombie dan yatim <span class="sub-progres"></span></summary>
+
+### Cara proses baru dibuat
+
+Linux membuat proses baru dalam dua langkah: **fork** (induk membuat salinan dirinya) lalu **exec** (anak mengganti isinya dengan program lain). Contoh: dewi mengetik `python3 laporan_harian.py` di terminal.
+
+<figure class="gbr" markdown="1">
+<img src="../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.11</b> Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3.</figcaption>
+</figure>
+
+Karena itu PPID proses laporan adalah PID `bash` milik dewi. Server web memakai pola yang mirip: `nginx: master` membuat beberapa anak `nginx: worker` yang benar-benar melayani permintaan.
+
+### Zombie dan yatim
+
+Saat anak selesai, ia menyisakan kode keluarnya (berhasil atau gagal) dan menunggu induk membacanya. Selama belum dibaca, anak berstatus **zombie** (`Z`, ditandai `<defunct>`). Kebalikannya adalah **proses yatim** (*orphan*): induknya berakhir lebih dulu ketika anak masih berjalan.
+
+<figure class="gbr" markdown="1">
+<img src="../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy">
+<figcaption markdown="span"><b>Gambar 5.12</b> Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd.</figcaption>
+</figure>
+
+Satu-dua zombie tidak berbahaya. Ribuan zombie menandakan program induk yang buruk (tidak pernah membereskan anaknya) dan lama-lama bisa menghabiskan jatah PID sehingga proses baru gagal dibuat. Zombie **tidak bisa dibunuh**, karena ia memang sudah mati. Yang harus diperbaiki atau dijalankan ulang adalah induknya. Bila induk berhenti, zombie diadopsi oleh systemd yang lalu membereskannya.
+
+<div class="misi opsi" data-id="mg05-p1" data-dec="0" data-h="2998149653" markdown="1">
+
+Pada keluaran `ps` di subbab induk dan anak, proses mana yang zombie? Tulis PID-nya.
+
+<div class="petunjuk" markdown="1">Cari huruf <code>Z</code> di kolom STAT.</div>
+
+</div>
+
+<div class="misi opsi" data-id="mg05-p2" data-pilihan="Zombie hilang dan masalah selesai|Zombie tetap ada; yang perlu diperbaiki atau dijalankan ulang adalah induknya, PID 2280|Server harus di-restart karena zombie memakan CPU" data-h="1206359867" markdown="1">
+
+Staf TI menjalankan `sudo kill -9 2301` untuk membuang zombie tadi. Apa yang terjadi, dan apa yang seharusnya dilakukan?
+
+<div class="petunjuk" markdown="1">Zombie sudah mati; ia hanya menunggu induknya membaca kode keluarnya.</div>
+
+</div>
+
+</details>
+
 
 ## Di kelas
 

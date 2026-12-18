@@ -91,7 +91,7 @@
 .md-typeset details.sub > summary .sub-progres { float: right; margin-right: 1.6rem; font-size: .72rem; font-weight: 600; color: var(--w-ink2); }
 .md-typeset details.sub > summary .sub-progres.penuh { color: var(--w-ok); }
 .md-typeset details.sub > summary .sub-progres.penuh::before { content: "✓ "; }
-.md-typeset details.sub.akhir > summary { font-weight: 600; }
+.md-typeset details.sub.akhir > summary, .md-typeset details.sub.opsi > summary { font-weight: 600; }
 .md-typeset details.sub > :not(summary) { max-width: 46rem; }
 .md-typeset details.sub > .w, .md-typeset details.sub > .tw, .md-typeset details.sub > table { max-width: none; }
 .md-typeset .tujuan { border: 1px solid var(--w-line); border-radius: .6rem; padding: .3rem 1rem .5rem; margin: 1em 0; }
@@ -157,3 +157,9 @@ dialog.kuis-dialog .w-btn[disabled] { opacity: .45; cursor: default; }
 [data-md-color-scheme="slate"] .md-typeset figure img { filter: brightness(.93); }
 .md-typeset details.sub { font-size: inherit; }
 .md-typeset details.sub > summary { font-size: .9rem; }
+
+/* ---------------------------------------------------------------- incident priority labels */
+.md-typeset .prio { display: inline-block; border-radius: .3rem; padding: .05rem .5rem; font-size: .92em; font-weight: 700; white-space: nowrap; background: #e2e8f0; color: #1f2937; }
+.md-typeset .prio[hidden] { display: none; }
+.md-typeset .prio.kritis { background: #be123c; color: #fff; }
+.md-typeset .prio.segera { background: #fbbf24; color: #1f2937; }

@@ -356,10 +356,6 @@ Algoritme yang selalu mendahulukan kelompok tertentu (SJF untuk yang pendek, Pri
 
 Contoh aturan: setiap 3 satuan waktu menunggu, angka prioritas berkurang 1. Backup yang datang pada waktu 2 dengan prioritas 4 menjadi 3 pada waktu 5, dan terus naik sampai setara kasir. Karena datang lebih awal daripada kasir yang masih antre, ia akhirnya mendapat CPU. Harganya sedikit penundaan untuk kasir.
 
-### Bagaimana SO nyata menebak
-
-SO tidak tahu durasi pekerjaan maupun mana yang "kasir". **MLFQ** (*Multi-Level Feedback Queue*, OSTEP bab 8) mengamati perilaku: pekerjaan yang terus menghabiskan jatahnya diturunkan prioritasnya, yang sering melepas CPU untuk I/O tetap tinggi. Hasilnya mendekati SJF tanpa tahu durasi. Linux memakai pendekatan lain (subbab berikutnya).
-
 <div class="misi" data-id="mg06-12" data-goal="sched-all4" markdown="1">
 
 Jalankan **keempat** algoritme di simulator pada job mix yang sama.
@@ -393,13 +389,11 @@ Tantangan pemilik usaha: buat rata-rata respons kasir **≤ 1** di simulator, ta
 </details>
 
 <details class="sub" markdown="1">
-<summary><span class="sub-no">6.6</span> Penjadwalan di Linux: EEVDF, CFS, dan nice <span class="sub-progres"></span></summary>
+<summary><span class="sub-no">6.6</span> Penjadwalan di Linux: pembagian adil dan nice <span class="sub-progres"></span></summary>
 
-Linux tidak memakai FCFS, SJF, RR atau Priority murni. Sejak 2007 (versi 2.6.23) penjadwal proses biasa adalah **CFS** (*Completely Fair Scheduler*); mulai kernel 6.6 (2023) intinya diganti **EEVDF** (*Earliest Eligible Virtual Deadline First*). Ubuntu Server 24.04 (kernel 6.8) memakai EEVDF. Banyak tutorial masih menyebut CFS; gagasannya sama, dan cara mengatur `nice` tidak berubah.
+Linux tidak memakai FCFS, SJF, RR atau Priority murni. Penjadwalnya membagi CPU **secara adil sesuai bobot**: proses yang sejauh ini paling sedikit menerima CPU, dihitung menurut bobotnya, didahulukan. Transaksi kasir jarang menghabiskan bagiannya karena lebih banyak menunggu, sehingga begitu butuh CPU ia cepat dilayani tanpa perlu ditandai manual.
 
-### Gagasan dasar: pembagian adil berbobot
-
-Keduanya tidak menebak durasi, tetapi membagi CPU **secara adil sesuai bobot**. Setiap proses mencatat CPU yang sudah ia terima, disesuaikan bobotnya (*virtual runtime*); yang paling sedikit menerima didahulukan. EEVDF menambahkan "tenggat virtual": proses yang butuh jatah pendek, seperti transaksi kasir, mendapat tenggat lebih awal. Pekerjaan I/O-bound jarang menghabiskan bagiannya, sehingga saat bangun dari menunggu ia cepat mendapat CPU: prinsip "I/O-bound didahulukan" tanpa perlu ditandai manual.
+Penjadwal ini bernama **CFS** (*Completely Fair Scheduler*); sejak kernel 6.6 intinya diganti **EEVDF**. Cara mengatur `nice` sama di keduanya, jadi tutorial lama yang menyebut CFS tetap bisa diikuti.
 
 ### Nilai nice dan bobotnya
 
@@ -614,18 +608,40 @@ Uji race di server: stok awal 5000, dua kasir masing-masing menjual 1000 barang,
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- R2 OSTEP (gratis), bab 7 *Scheduling: Introduction* (FIFO, SJF, STCF, RR, metrik turnaround dan respons) (wajib).
-- R2 OSTEP, bab 8 *Scheduling: The Multi-Level Feedback Queue* (wajib, bagian awal sampai aturan dasar).
-- R2 OSTEP, bab 9 *Scheduling: Proportional Share*, bagian tentang CFS di Linux (pendalaman; EEVDF belum dibahas di sana).
-- R2 OSTEP, bab 26 *Concurrency: An Introduction*, bagian tentang data bersama dan race condition (wajib).
-- R6 Shotts, *The Linux Command Line* (gratis), bab 10 "Processes" (wajib, untuk `ps`, `top`, job control).
-- R4 Silberschatz dkk., bab 5 "CPU Scheduling" (pendalaman, banyak contoh Gantt chart).
-- R5 Stallings, bab 9 "Uniprocessor Scheduling" (pendalaman).
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R2 OSTEP (gratis), bab 7 *Scheduling: Introduction*, cukup bagian awal sampai SJF: metrik dan dua algoritme pertama.
+- **Opsional.** R2 OSTEP, bab 8 *Scheduling: The Multi-Level Feedback Queue* (bagian awal sampai aturan dasar).
+- **Opsional.** R2 OSTEP, bab 9 *Scheduling: Proportional Share*, bagian tentang CFS di Linux (EEVDF belum dibahas di sana).
+- **Opsional.** R2 OSTEP, bab 26 *Concurrency: An Introduction*, bagian tentang data bersama dan race condition.
+- **Opsional.** R6 Shotts, *The Linux Command Line* (gratis), bab 10 "Processes" (untuk `ps`, `top`, job control).
+- **Opsional.** R4 Silberschatz dkk., bab 5 "CPU Scheduling" (banyak contoh Gantt chart).
+- **Opsional.** R5 Stallings, bab 9 "Uniprocessor Scheduling".
 
 </details>
 
 
 <div class="kode-selesai" data-week="6"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Di balik penjadwal nyata (MLFQ, CFS dan EEVDF)</summary>
+
+### Bagaimana SO nyata menebak
+
+SO tidak tahu durasi pekerjaan maupun mana yang "kasir". **MLFQ** (*Multi-Level Feedback Queue*, OSTEP bab 8) mengamati perilaku: pekerjaan yang terus menghabiskan jatahnya diturunkan prioritasnya, yang sering melepas CPU untuk I/O tetap tinggi. Hasilnya mendekati SJF tanpa tahu durasi. Linux memakai pendekatan lain.
+
+### CFS dan EEVDF di Linux
+
+Sejak 2007 (versi 2.6.23) penjadwal proses biasa di Linux adalah CFS; mulai kernel 6.6 (2023) intinya diganti EEVDF (*Earliest Eligible Virtual Deadline First*). Ubuntu Server 24.04 (kernel 6.8) memakai EEVDF.
+
+Keduanya tidak menebak durasi, tetapi membagi CPU **secara adil sesuai bobot**. Setiap proses mencatat CPU yang sudah ia terima, disesuaikan bobotnya (*virtual runtime*); yang paling sedikit menerima didahulukan. EEVDF menambahkan "tenggat virtual": proses yang butuh jatah pendek, seperti transaksi kasir, mendapat tenggat lebih awal. Pekerjaan I/O-bound jarang menghabiskan bagiannya, sehingga saat bangun dari menunggu ia cepat mendapat CPU: prinsip "I/O-bound didahulukan" tanpa perlu ditandai manual.
+
+</details>
+
 
 ## Di kelas
 

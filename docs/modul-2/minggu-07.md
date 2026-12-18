@@ -26,7 +26,7 @@ Minggu lalu Anda membuat stok Sinar Jaya hilang: dua kasir menjual dua sak semen
 - Menggunakan penguncian berkas dengan `flock` dan menjelaskan penguncian baris pada transaksi database.
 - Menghitung harga penguncian (waktu tunggu, batas throughput) dan menimbangnya dengan kebenaran data.
 - Menganalisis deadlock dengan empat syarat Coffman dan graf alokasi sumber daya.
-- Membandingkan pencegahan, penghindaran, serta deteksi dan pemulihan deadlock, dan menyatakan batas setiap kebijakan.
+- Membandingkan pencegahan dengan deteksi dan pemulihan deadlock, dan menyatakan batas setiap kebijakan.
 </div>
 
 <div class="progres"></div>
@@ -332,10 +332,6 @@ Cara menulis trade-off-nya: "Tanpa kunci rata-rata 408,8 dari 2000 penjualan hil
 
 Satu kunci untuk seluruh stok (`stok.lock`) sederhana dan mudah diperiksa, tetapi kasir yang menjual barang berbeda pun saling menunggu. Satu kunci per barang (kunci baris InnoDB) membuat kasir hanya menunggu bila barangnya sama, tetapi membuka masalah berikutnya: begitu satu transaksi memegang lebih dari satu kunci, deadlock menjadi mungkin.
 
-### Semaphore: kunci yang menghitung
-
-Kadang sumber daya boleh dipakai beberapa pihak sekaligus tetapi dibatasi, misalnya paling banyak 20 koneksi database. Alatnya adalah **semaphore**, kunci berupa penghitung. Setiap yang masuk mengurangi penghitung; bila nol, berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.
-
 <div class="misi" data-id="mg07-10" data-dec="0" data-h="2313390249" markdown="1">
 
 Di toko online, setiap transaksi memegang kunci stok selama 25 milidetik, dan semua transaksi butuh kunci yang sama. Paling banyak berapa transaksi per **detik** yang bisa diproses?
@@ -440,7 +436,7 @@ Aturan baru di distributor: "transaksi harus meminta **semua** kunci yang dibutu
 <details class="sub" markdown="1">
 <summary><span class="sub-no">7.6</span> Menangani deadlock: cegah, hindari, atau deteksi dan pulihkan <span class="sub-progres"></span></summary>
 
-Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran** (*avoidance*), **deteksi dan pemulihan** (*detection and recovery*), atau **abaikan**. Pilihannya bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.
+Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran** (*avoidance*; jarang dipakai di aplikasi bisnis), **deteksi dan pemulihan** (*detection and recovery*), atau **abaikan**. Pilihannya bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg07/strategi.svg" alt="Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga." loading="lazy">
@@ -461,10 +457,6 @@ Ada empat sikap terhadap deadlock: **pencegahan** (*prevention*), **penghindaran
 
 Nyalakan **Aturan: kunci selalu berurutan** di simulator di atas, lalu coba lagi membuat deadlock. Simulator menolak permintaan yang melanggar urutan.
 
-### Penghindaran: algoritme Banker
-
-Penghindaran memberi sumber daya hanya bila sistem tetap dalam **keadaan aman** (*safe state*): masih ada urutan yang memungkinkan semua pihak selesai. Algoritme terkenalnya, **algoritme Banker**, meniru bank yang tidak memberi kredit bila sisa dananya tidak cukup untuk kebutuhan maksimum nasabah. Syaratnya berat: setiap transaksi harus menyatakan kebutuhan maksimumnya di awal, sehingga jarang dipakai di aplikasi bisnis.
-
 ### Deteksi dan pemulihan di database
 
 InnoDB memeriksa graf tunggu setiap kali transaksi harus menunggu kunci. Jika ada siklus, ia membatalkan (*rollback*) satu **korban**, biasanya yang paling sedikit mengubah data, dan melepas kuncinya. Aplikasi korban menerima pesan:
@@ -473,11 +465,7 @@ InnoDB memeriksa graf tunggu setiap kali transaksi harus menunggu kunci. Jika ad
 ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
 ```
 
-Transaksi lain jalan terus. Aplikasi harus **mengulang** transaksi korban, sebaiknya otomatis setelah jeda singkat; jika tidak, kasir melihat galat dan harus mengulang secara manual. Tombol "Batalkan (rollback)" di simulator meniru pemulihan ini.
-
-### Masalah serupa: livelock dan starvation
-
-Batas waktu dan pengulangan bisa menimbulkan **livelock**: dua transaksi terus menyerah dan mencoba lagi bersamaan, seperti dua orang yang saling memberi jalan di lorong sempit. Jeda acak sebelum mengulang mengatasinya. Korban yang selalu sama mengalami **starvation**: terus dibatalkan.
+Transaksi lain jalan terus. Aplikasi harus **mengulang** transaksi korban, sebaiknya otomatis setelah jeda singkat yang acak, agar dua transaksi tidak terus bertabrakan; jika tidak, kasir melihat galat dan harus mengulang secara manual. Tombol "Batalkan (rollback)" di simulator meniru pemulihan ini.
 
 ### Batas kebijakan
 
@@ -488,7 +476,7 @@ Contoh kebijakan Sinar Jaya yang bisa Anda tiru di laporan:
 | Kebijakan | Syarat yang dipatahkan | Bukti | Tidak berlaku bila |
 |---|---|---|---|
 | Semua transaksi mengunci Stok → Pesanan → Pembayaran | Menunggu melingkar | Uji di simulator: dengan aturan, T1 dan T2 selesai tanpa deadlock | Aplikasi kasir dari vendor tidak bisa diubah |
-| Batas tunggu kunci 5 detik, lalu ulangi | Tidak bisa direbut | Kasir tidak pernah menunggu lebih dari 5 detik | Batas terlalu pendek untuk transaksi besar, sehingga terus diulang (livelock) |
+| Batas tunggu kunci 5 detik, lalu ulangi | Tidak bisa direbut | Kasir tidak pernah menunggu lebih dari 5 detik | Batas terlalu pendek untuk transaksi besar, sehingga terus diulang |
 | Aplikasi mengulang otomatis bila ERROR 1213 | (pemulihan) | Deadlock yang tersisa tidak terlihat oleh kasir | Transaksi yang sudah mencetak struk sebelum gagal |
 
 <div class="misi" data-id="mg07-16" data-pilihan="Saling eksklusif|Memegang sambil menunggu|Tidak bisa direbut|Menunggu melingkar" data-h="2684740229" markdown="1">
@@ -534,7 +522,7 @@ Pesanan proyek distributor berisi banyak barang, dan setiap barang harus dikunci
 - Deadlock butuh empat syarat sekaligus: saling eksklusif, memegang sambil menunggu, tidak bisa direbut, menunggu melingkar. Siklus pada graf alokasi dengan sumber daya satu unit berarti deadlock.
 - Urutan penguncian yang sama mematahkan menunggu melingkar dan merupakan pencegahan paling praktis. Batas waktu mematahkan "tidak bisa direbut".
 - InnoDB mendeteksi deadlock dan membatalkan satu korban (ERROR 1213); aplikasi harus mengulang transaksi itu.
-- Setiap kebijakan punya batas: aplikasi pihak ketiga, sumber daya yang baru diketahui saat berjalan, livelock dan starvation.
+- Setiap kebijakan punya batas: aplikasi pihak ketiga, sumber daya yang baru diketahui saat berjalan, dan batas tunggu yang terlalu pendek.
 
 </details>
 
@@ -550,28 +538,50 @@ Pesanan proyek distributor berisi banyak barang, dan setiap barang harus dikunci
 | `flock` | Perintah Linux untuk mengunci berkas dari skrip; bersifat advisory |
 | Transaksi, ACID | Kumpulan perintah database yang berhasil atau batal bersama |
 | Kunci baris (*row lock*) | Kunci database pada satu baris, bukan seluruh tabel |
-| Semaphore | Kunci berupa penghitung yang mengizinkan N pihak sekaligus |
 | Deadlock | Sekelompok pihak saling menunggu sumber daya yang dipegang pihak lain dalam kelompok itu |
 | Syarat Coffman | Saling eksklusif, memegang sambil menunggu, tidak bisa direbut, menunggu melingkar |
 | Graf alokasi sumber daya | Graf transaksi dan sumber daya; siklus menandakan deadlock (sumber daya satu unit) |
 | Rollback | Membatalkan transaksi dan mengembalikan data ke keadaan sebelumnya |
-| Livelock | Pihak-pihak terus bereaksi satu sama lain tanpa ada yang maju |
 
 </details>
 
 <details class="sub akhir" markdown="1">
 <summary>Bacaan</summary>
 
-- R2 OSTEP (gratis), bab 28 *Locks*, bagian awal tentang gagasan dasar dan tujuan kunci (wajib; bagian implementasi perangkat keras boleh dilewati).
-- R2 OSTEP, bab 32 *Common Concurrency Problems*: bagian deadlock, empat syarat dan pencegahannya (wajib).
-- R2 OSTEP, bab 31 *Semaphores* (pendalaman).
-- R4 Silberschatz dkk., bab 6 "Synchronization Tools" dan bab 8 "Deadlocks" (pendalaman, termasuk algoritme Banker).
-- R5 Stallings, bab 5 "Concurrency: Mutual Exclusion and Synchronization" dan bab 6 "Concurrency: Deadlock and Starvation" (pendalaman).
+Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.
+
+- **Wajib, singkat.** R2 OSTEP (gratis), bab 32 *Common Concurrency Problems*, cukup bagian deadlock: empat syarat dan pencegahannya.
+- **Opsional.** R2 OSTEP (gratis), bab 28 *Locks*, bagian awal tentang gagasan dasar dan tujuan kunci (bagian implementasi perangkat keras boleh dilewati).
+- **Opsional.** R2 OSTEP, bab 31 *Semaphores*.
+- **Opsional.** R4 Silberschatz dkk., bab 6 "Synchronization Tools" dan bab 8 "Deadlocks" (termasuk algoritme Banker).
+- **Opsional.** R5 Stallings, bab 5 "Concurrency: Mutual Exclusion and Synchronization" dan bab 6 "Concurrency: Deadlock and Starvation".
 
 </details>
 
 
 <div class="kode-selesai" data-week="7"></div>
+
+## Pendalaman (opsional)
+
+Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.
+
+<details class="sub opsi" markdown="1">
+<summary>Semaphore, algoritme Banker dan livelock</summary>
+
+### Semaphore: kunci yang menghitung
+
+Kadang sumber daya boleh dipakai beberapa pihak sekaligus tetapi dibatasi, misalnya paling banyak 20 koneksi database. Alatnya adalah **semaphore**, kunci berupa penghitung. Setiap yang masuk mengurangi penghitung; bila nol, berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.
+
+### Penghindaran: algoritme Banker
+
+Penghindaran memberi sumber daya hanya bila sistem tetap dalam **keadaan aman** (*safe state*): masih ada urutan yang memungkinkan semua pihak selesai. Algoritme terkenalnya, **algoritme Banker**, meniru bank yang tidak memberi kredit bila sisa dananya tidak cukup untuk kebutuhan maksimum nasabah. Syaratnya berat: setiap transaksi harus menyatakan kebutuhan maksimumnya di awal, sehingga jarang dipakai di aplikasi bisnis.
+
+### Masalah serupa: livelock dan starvation
+
+Batas waktu dan pengulangan bisa menimbulkan **livelock**: dua transaksi terus menyerah dan mencoba lagi bersamaan, seperti dua orang yang saling memberi jalan di lorong sempit. Jeda acak sebelum mengulang mengatasinya. Korban yang selalu sama mengalami **starvation**: terus dibatalkan.
+
+</details>
+
 
 ## Di kelas
 
