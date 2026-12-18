@@ -309,15 +309,15 @@ Misalkan laporan harian Sinar Jaya biasanya memakai sekitar 3,4 inti (340%) sela
 <figcaption markdown="span"><b>Gambar 14.7</b> Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik.</figcaption>
 </figure>
 
-Tulis pertimbangan ini di laporan: pilih kuota yang melindungi kasir dan masih memenuhi kebutuhan pemilik, atau pakai `CPUWeight` agar laporan tetap cepat saat toko sudah tutup.
+Laporan ditunggu pukul 18.00, jadi waktunya hanya 60 menit dan kuotanya paling kecil 136 ÷ 60 ≈ 2,3 inti (230%). Untuk kasus ini `CPUWeight` lebih cocok: kasir didahulukan saat berebut, dan laporan tetap memakai CPU yang menganggur. Tulis pertimbangan seperti ini di laporan Anda, lengkap dengan jam selesainya.
 
 ### Contoh insiden CPU dengan tujuh langkah
 
-**Keluhan** pukul 17.04 dari Ani: kasir lambat sekali setiap laporan harian jalan. **Data**: `top` menunjukkan `laporan-harian` (PID 2280) sekitar 340% CPU dengan nice 0, respons kasir sekitar 2.300 ms (baseline 120 ms); RAM dan disk normal. **Akar masalah**: layanan laporan merebut hampir semua CPU dengan prioritas sama dengan kasir. **Prinsip SO**: penjadwal membagi CPU menurut bobot; pekerjaan yang tidak mendesak harus mengalah. **Tindakan**: `sudo systemctl set-property laporan.service CPUQuota=30%`. **Verifikasi**: respons kasir kembali sekitar 172 ms, laporan tetap berjalan. **Dampak dan pencegahan**: kuota tersimpan permanen sehingga laporan besok pukul 17.00 tetap dibatasi, dengan catatan laporan selesai lebih lama.
+**Keluhan** pukul 17.04 dari Ani: kasir lambat sekali setiap laporan harian jalan. **Data**: `top` menunjukkan `laporan-harian` (PID 2280) sekitar 340% CPU dengan nice 0, respons kasir sekitar 2.300 ms (baseline 120 ms); RAM dan disk normal. **Akar masalah**: layanan laporan merebut hampir semua CPU dengan prioritas sama dengan kasir. **Prinsip SO**: penjadwal membagi CPU menurut bobot; pekerjaan yang tidak mendesak harus mengalah. **Tindakan**: `sudo systemctl set-property laporan.service CPUWeight=20`. `CPUQuota=30%` juga memulihkan kasir, tetapi tidak dipilih karena laporan baru selesai lewat tengah malam, padahal pemilik menunggunya pukul 18.00. **Verifikasi**: respons kasir turun ke sekitar 230 ms (batas normal 300 ms), dan laporan selesai sebelum 18.00. **Dampak dan pencegahan**: bobot tersimpan permanen sehingga besok pukul 17.00 laporan kembali mengalah, tanpa memperlambatnya saat CPU longgar.
 
 ### Coba: kasir lambat saat laporan jalan
 
-Tangani insiden ini di simulator. Bandingkan hasil `renice` dengan `CPUQuota`: keduanya memulihkan kasir, tetapi hanya satu yang mendapat poin pencegahan.
+Tangani insiden ini di simulator. Bandingkan `renice`, `CPUQuota=30%` dan `CPUWeight=20`. Ketiganya memulihkan kasir; perhatikan mana yang bertahan sampai besok dan mana yang membuat laporan terlambat.
 
 <div class="w" data-widget="incident" data-scenario="cpu"></div>
 

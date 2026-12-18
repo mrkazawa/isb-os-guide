@@ -372,39 +372,39 @@ Kebutuhan disk satu tahun dihitung dari tiga komponen yang tumbuh dengan cara be
 Rumusnya: **kebutuhan disk = (data bulan ke-12 + backup) ÷ (1 − cadangan)**.
 
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB." loading="lazy">
-<figcaption markdown="span"><b>Gambar 10.7</b> Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup saja sudah melewati disk 500 GB.</figcaption>
+<img src="../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup bersama-sama jauh melewati disk /srv yang sekarang (200 GB)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.7</b> Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup bersama-sama jauh melewati disk `/srv` yang sekarang (200 GB).</figcaption>
 </figure>
 
 ### Contoh terhitung: Sinar Jaya dengan dua cabang
 
-Data sekarang 40 GB, pertumbuhan 3 GB per bulan per cabang, 2 cabang, 7 backup harian disimpan, kompresi 50%, cadangan 20%.
+Data sekarang 11 GB (hasil `du` di subbab sebelumnya), 2 cabang, 7 backup harian disimpan, kompresi 50%, cadangan 20%. Pertumbuhan diperkirakan 3 GB per bulan per cabang, lebih besar daripada yang terukur sekarang, karena foto bukti terima barang mulai ikut disimpan.
 
 | Komponen | Hitungan | Hasil |
 |---|---|---|
-| Data bulan ke-12 | 40 + 12 × 3 × 2 | 112 GB |
-| Backup | 7 × 112 × 50% | 392 GB |
-| Kebutuhan | (112 + 392) ÷ (1 − 0,20) | hitung di kuis |
+| Data bulan ke-12 | 11 + 12 × 3 × 2 | 83 GB |
+| Backup | 7 × 83 × 50% | 290,5 GB |
+| Kebutuhan | (83 + 290,5) ÷ (1 − 0,20) | hitung di kuis |
 | Disk standar | ukuran terkecil yang ≥ kebutuhan, dari 250/500/1000/2000/4000 | hitung di kuis |
 
-Jawaban untuk pemilik: disk 500 GB **tidak cukup**, dan backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Dalam rekomendasi, pisahkan disk data di server dari disk atau lokasi backup di tempat lain (alasannya di subbab berikutnya).
+Backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Disk `/srv` 200 GB tidak cukup untuk menampung keduanya. Tetapi bila backup dipindah ke disk lain, server hanya perlu menampung data: 83 ÷ 0,80 ≈ 104 GB, dan disk 200 GB yang sekarang masih cukup. Jadi sebelum menyarankan disk server yang lebih besar, periksa dulu apakah backup memang harus ada di sana (alasan pemisahannya di subbab berikutnya).
 
 ### Dampak bagi usaha jika salah hitung
 
 Jika disk data penuh, database tidak bisa menulis transaksi baru: kasir tidak bisa menyimpan penjualan, klinik tidak bisa mendaftarkan pasien. Jika disk backup penuh, backup malam gagal diam-diam. Karena itu analisis kapasitas yang baik menyebut juga **kapan** disk sekarang akan penuh.
 
-Hitungannya sederhana: **sisa ruang ÷ pertumbuhan per bulan**. Dengan begitu pembelian disk baru bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.
+Hitungannya sederhana: **sisa ruang ÷ pertumbuhan per bulan**. Di Sinar Jaya, data dua cabang bertambah 6 GB per bulan dan tujuh backup-nya bertambah 7 × 6 × 50% = 21 GB per bulan, jadi `/srv` terisi 27 GB setiap bulan. Dengan angka itu pembelian disk bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.
 
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup)." loading="lazy">
-<figcaption markdown="span"><b>Gambar 10.8</b> Ruang kosong `/srv` Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 10 GB per bulan (data ditambah backup).</figcaption>
+<img src="../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 27 GB per bulan (data ditambah backup)." loading="lazy">
+<figcaption markdown="span"><b>Gambar 10.8</b> Ruang kosong `/srv` Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 27 GB per bulan (data ditambah backup).</figcaption>
 </figure>
 
 Isi simulator dengan angka bawaan dulu dan cocokkan dengan tabel di atas, lalu ganti dengan perkiraan usaha kasus Anda.
 
 <div class="w" data-widget="capacity"></div>
 
-<div class="misi" data-id="mg10-14" data-dec="0" data-h="245295322" markdown="1">
+<div class="misi" data-id="mg10-14" data-dec="1" data-h="2833329858" markdown="1">
 
 Dengan angka bawaan, berapa GB disk yang dibutuhkan pada bulan ke-12 (termasuk ruang cadangan)?
 
@@ -412,9 +412,9 @@ Dengan angka bawaan, berapa GB disk yang dibutuhkan pada bulan ke-12 (termasuk r
 
 </div>
 
-<div class="misi" data-id="mg10-15" data-dec="0" data-h="580373188" markdown="1">
+<div class="misi" data-id="mg10-15" data-dec="0" data-h="731423408" markdown="1">
 
-Disk standar terkecil yang cukup berapa GB?
+Bila data dan backup tetap di satu disk, disk standar terkecil yang cukup berapa GB?
 
 <div class="petunjuk" markdown="1">Pilih ukuran terkecil dari 250/500/1000/2000/4000 yang tidak lebih kecil dari kebutuhan.</div>
 

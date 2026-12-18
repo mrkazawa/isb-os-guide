@@ -135,7 +135,8 @@
     ["ani", "penjualan.csv", "baca", true], ["ani", "penjualan.csv", "tulis", true],
     ["ani", "keuangan.csv", "baca", false], ["budi", "stok.csv", "tulis", true],
     ["budi", "penjualan.csv", "baca", false], ["citra", "keuangan.csv", "baca", true],
-    ["citra", "gaji.csv", "tulis", true], ["ani", "gaji.csv", "tulis", false],
+    ["citra", "gaji.csv", "tulis", true], ["ani", "gaji.csv", "baca", false],
+    ["ani", "gaji.csv", "tulis", false],
     ["dewi", "keuangan.csv", "baca", true]
   ];
   function permFiles0() { return FILES0.map(function (f) { return { name: f.name, owner: f.owner, group: f.group, mode: f.mode }; }); }
@@ -816,7 +817,7 @@
 
   /* ================================================================ 4. capacity */
   var CAP_IN = [
-    { k: "d0", lab: "Data sekarang (GB)", min: 0, max: 1000, step: 1, v: 40 },
+    { k: "d0", lab: "Data sekarang (GB)", min: 0, max: 1000, step: 1, v: 11 },
     { k: "g", lab: "Pertumbuhan per bulan per cabang (GB)", min: 0, max: 50, step: 0.5, v: 3 },
     { k: "c", lab: "Jumlah cabang", min: 1, max: 10, step: 1, v: 2 },
     { k: "h", lab: "Backup harian yang disimpan (hari)", min: 0, max: 30, step: 1, v: 7 },
@@ -956,7 +957,7 @@
       '<select data-r="a" aria-label="Aksi"><option>baca</option><option>tulis</option></select>' +
       '<select data-r="f" aria-label="File">' + files.map(function (f) { return "<option>" + f.name + "</option>"; }).join("") + "</select>" +
       '<button type="button" class="w-btn" data-r="test">Uji</button></div><div data-r="out"><p class="w-note">Pilih pengguna, aksi, dan file, lalu tekan Uji.</p></div><p class="w-note" data-r="tc"></p></div>' +
-      '<div class="w-panel"><strong>C. Uji wajib</strong><p class="w-note">9 aturan dari kasus. Ubah hak akses di panel A sampai semua lulus.</p>' +
+      '<div class="w-panel"><strong>C. Uji wajib</strong><p class="w-note">' + CHECKS.length + ' aturan dari kasus. Ubah hak akses di panel A sampai semua lulus.</p>' +
       '<button type="button" class="w-btn" data-r="run">Jalankan uji wajib</button><div class="m3-scroll" data-r="checks"></div><p data-r="sum"></p></div></div>';
     el.innerHTML = h;
 
@@ -1024,11 +1025,11 @@
           if (runTimer) { clearInterval(runTimer); runTimer = null; }
           var pass = res.filter(function (r) { return r.pass; }).length;
           if (pass === res.length) {
-            sum.className = "w-ok"; sum.textContent = "Semua 9 uji lulus. Setiap peran hanya bisa membuka file yang dibutuhkan.";
+            sum.className = "w-ok"; sum.textContent = "Semua " + res.length + " uji lulus. Setiap peran hanya bisa membuka file yang dibutuhkan.";
             if (!goalA) { goalA = true; Ebook.goal("perm-all-pass"); }
           } else {
             sum.className = "w-bad";
-            sum.textContent = pass + " dari 9 lulus. Uji yang gagal: nomor " + res.map(function (r, i) { return r.pass ? null : i + 1; }).filter(function (x) { return x !== null; }).join(", ") + ". Perbaiki di panel A, lalu jalankan lagi.";
+            sum.textContent = pass + " dari " + res.length + " lulus. Uji yang gagal: nomor " + res.map(function (r, i) { return r.pass ? null : i + 1; }).filter(function (x) { return x !== null; }).join(", ") + ". Perbaiki di panel A, lalu jalankan lagi.";
           }
           return true;
         }

@@ -153,7 +153,7 @@ Paragraf lemah dari sebuah draf laporan insiden disk:
 
 Versi yang memenuhi jenjang A:
 
-> "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 14 GB karena aplikasi kasir menulis log debug tanpa rotasi. Saya memilih `logrotate -f` dengan aturan harian, 7 salinan dan kompresi, bukan `rm`, karena `rm` tidak mencegah berkas tumbuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: log debug lebih dari 7 hari tidak tersedia lagi."
+> "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 14 GB karena rotasinya gagal sejak log lebih besar daripada sisa ruang. Saya memilih `truncate -s 0`, bukan `rm`, karena aplikasi kasir masih menulis ke berkas itu, lalu menguji aturan rotasi harian (7 salinan, kompresi) dengan `logrotate -f` agar tidak penuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: isi log debug lama hilang, dan selanjutnya hanya 7 hari yang tersimpan."
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg16/pola-paragraf.svg" alt="Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu." loading="lazy">
@@ -228,7 +228,7 @@ Database distributor di-backup setiap 6 jam (pukul 00.00, 06.00, 12.00, 18.00). 
 
 </div>
 
-<div class="misi" data-id="mg16-11" data-pilihan="Saya menjalankan logrotate karena disarankan.|Saya bisa menghapus debug.log atau merotasinya; saya memilih rotasi karena mencegah penuh lagi, dengan risiko log lama hanya tersimpan 7 hari, dan sudah saya periksa disk turun ke 65%.|Saya menghapus semua log agar disk lega dan server lebih cepat." data-h="2097282123" markdown="1">
+<div class="misi" data-id="mg16-11" data-pilihan="Saya menjalankan logrotate karena disarankan.|Saya bisa menghapus debug.log atau mengosongkannya; saya mengosongkannya agar kasir tidak perlu di-restart, lalu menguji rotasi agar tidak penuh lagi, dengan risiko isi log lama hilang, dan sudah saya periksa disk turun ke 65%.|Saya menghapus semua log agar disk lega dan server lebih cepat." data-h="3528700937" markdown="1">
 
 Pernyataan lisan mana yang menunjukkan jenjang **A** kriteria inisiatif pada insiden baru?
 

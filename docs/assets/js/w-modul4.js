@@ -100,10 +100,10 @@
       pWhy: "Penjadwal CPU membagi waktu prosesor menurut bobot (nice, CPUWeight) dan batas (CPUQuota). Laporan tidak mendesak, jadi bobotnya diturunkan atau dibatasi agar kasir didahulukan.",
       pWrong: "Sumber daya yang habis di sini adalah waktu CPU. Lihat baris %Cpu(s) dan kolom %CPU di top.",
       verify: ["top", "ps", "vmstat", "uptime"],
-      hint: "Turunkan prioritas laporan (renice) atau batasi CPU-nya (CPUQuota). Jangan matikan kasir.",
+      hint: "Turunkan prioritas laporan (renice, CPUWeight) atau batasi CPU-nya (CPUQuota). Laporan ditunggu pemilik pukul 18.00, dan kasir jangan dimatikan.",
       prevOk: "CPUQuota/CPUWeight pada laporan.service tersimpan permanen, jadi laporan besok jam 17.00 tetap dibatasi.",
       prevNo: "Belum ada. renice hanya berlaku untuk proses yang sedang jalan; besok laporan jalan lagi dengan nice 0.",
-      prevHint: "Saran: sudo systemctl set-property laporan.service CPUQuota=30%"
+      prevHint: "Saran: sudo systemctl set-property laporan.service CPUWeight=20"
     },
     mem: {
       clock: 13 * 3600 + 20 * 60 + 5, judul: "Aplikasi kasir mati sendiri", who: "Ani", role: "kasir", av: "A",
@@ -140,10 +140,10 @@
       pWhy: "Sistem berkas punya kapasitas tetap dan SO tidak menghapus apa pun sendiri. Log harus dirotasi, dikompres dan dibatasi (logrotate) agar ruang tidak habis.",
       pWrong: "Pesannya 'No space left on device'. Lihat df -h.",
       verify: ["df", "du"],
-      hint: "Bebaskan ruang dengan aman: rotasi log (logrotate) lebih baik daripada rm, karena mencegah penuh lagi.",
+      hint: "Dua langkah: kosongkan log yang masih ditulis (truncate), lalu pastikan rotasinya berjalan (logrotate) agar tidak penuh lagi. Rotasi menyalin berkas dulu, jadi gagal selama disk penuh.",
       prevOk: "logrotate aktif untuk /var/log/app: debug.log dirotasi dan dikompres, tidak bisa membengkak lagi.",
       prevNo: "Belum ada. Aplikasi terus menulis log debug, jadi disk akan penuh lagi tanpa rotasi.",
-      prevHint: "Saran: sudo logrotate -f /etc/logrotate.d/app"
+      prevHint: "Saran: setelah ruang kembali, sudo logrotate -f /etc/logrotate.d/app"
     },
     akses: {
       clock: 10 * 3600 + 30 * 60 + 40, judul: "Kasir bisa membuka data keuangan", who: "Dewi", role: "pemilik", av: "D",
@@ -201,16 +201,16 @@
   var DIAG_CHIPS = ["top -bn1 | head -15", "ps -eo pid,ni,%cpu,%mem,cmd --sort=-%cpu | head", "free -m", "vmstat 1 5", "df -h",
     "du -xh --max-depth=1 /var | sort -h", "journalctl -k --grep=oom | tail -5", "journalctl -u pos --since \"10 min ago\" | tail",
     "systemctl status pos", "ls -l /srv/kasus/data", "id ani", "sudo -u ani cat /srv/kasus/data/keuangan.csv"];
-  var ACT_CHIPS = ["sudo renice +15 -p 2280", "sudo systemctl set-property laporan.service CPUQuota=30%", "sudo kill 2280",
+  var ACT_CHIPS = ["sudo renice +15 -p 2280", "sudo systemctl set-property laporan.service CPUQuota=30%", "sudo systemctl set-property laporan.service CPUWeight=20", "sudo kill 2280",
     "sudo kill 1312", "sudo systemctl restart sinkron-stok", "sudo systemctl set-property sinkron-stok.service MemoryMax=512M",
-    "sudo journalctl --vacuum-size=200M", "sudo logrotate -f /etc/logrotate.d/app", "sudo rm /var/log/app/debug.log",
+    "sudo journalctl --vacuum-size=200M", "sudo truncate -s 0 /var/log/app/debug.log", "sudo logrotate -f /etc/logrotate.d/app", "sudo rm /var/log/app/debug.log",
     "sudo chmod 640 /srv/kasus/data/keuangan.csv", "sudo chgrp keuangan /srv/kasus/data/keuangan.csv",
     "sudo chmod 777 /srv/kasus/data/keuangan.csv", "sudo systemctl restart pos"];
   var EXTRA_CMDS = ["ps -eo pid,ni,%cpu,%mem,cmd --sort=-%mem | head", "ps aux --sort=-%cpu | head", "free -h", "uptime", "nproc",
     "sudo du -xh --max-depth=1 /var/log | sort -h", "ls -lh /var/log/app", "journalctl --disk-usage", "journalctl -u laporan | tail",
     "journalctl -u sinkron-stok | tail", "systemctl status laporan", "systemctl status sinkron-stok", "systemctl list-units --type=service --state=running",
     "id citra", "id dewi", "getent group keuangan", "sudo -u citra cat /srv/kasus/data/keuangan.csv", "cat /etc/logrotate.d/app",
-    "sudo systemctl set-property laporan.service CPUWeight=20", "sudo truncate -s 0 /var/log/app/debug.log", "help", "clear"];
+    "sudo logrotate -d /etc/logrotate.d/app", "help", "clear"];
 
   // =================================================================== simulation
   function wNice(n) { return 1024 / Math.pow(1.25, n); }
@@ -265,7 +265,8 @@
     function swapping() { return S.swap > 200 && ramPct() > 90; }
     function lapUse() { if (!S.lap.up) return 0; return Math.min(340, S.lap.quota != null ? S.lap.quota : 9999); }
     function ratio() {
-      var wl = wNice(S.lap.nice) * S.lap.weight / 100, wp = wNice(S.pos.nice) * S.pos.weight / 100;
+      // bobot cgroup berlaku untuk seluruh layanan (semua thread), jadi pengaruhnya lebih kuat daripada nice satu proses
+      var wl = wNice(S.lap.nice) * Math.pow(S.lap.weight / 100, 2.5), wp = wNice(S.pos.nice) * Math.pow(S.pos.weight / 100, 2.5);
       return Math.min(1, wl / wp);
     }
     function respModel() {
@@ -831,6 +832,8 @@
       }
       var r = act(L);
       if (runtime) note("hint", "--runtime: pengaturan hilang setelah reboot. Tanpa --runtime systemd menyimpannya di /etc/systemd/system.control/.");
+      if (u === "laporan" && scen === "cpu" && S.lap.quota != null && S.lap.quota < 230) note("warn", "Kasir aman, tetapi dengan kuota " + S.lap.quota + "% laporan baru selesai setelah pukul 18.00, padahal pemilik menunggunya jam itu.");
+      if (u === "laporan" && scen === "cpu" && S.lap.quota != null && S.lap.quota < 230) note("hint", "Bandingkan dengan CPUWeight=20. Untuk mencabut kuota: CPUQuota= (nilai kosong).");
       enforceLimits();
       if (u === "sinkron-stok" && S.sync.down === "cgroup") note("info", "Kernel langsung mematikan sinkron-stok karena melewati batas; systemd menghidupkannya lagi 5 detik kemudian dengan memori kecil.");
       return r;
@@ -967,7 +970,8 @@
           if (p !== "/var/log/app/app.log") {
             d.debug = 0;
             if (c === "rm") { S.warned.rmdebug = true; note("warn", "debug.log terhapus dan ruang kembali. Risiko: aplikasi terus menulis log debug, jadi disk akan penuh lagi tanpa rotasi. Di server nyata, ruang baru benar-benar kembali setelah aplikasi yang membuka file itu di-restart."); }
-            else note("info", "File dikosongkan tanpa dihapus: aman untuk aplikasi yang masih menulis. Tetapi tanpa rotasi file akan membesar lagi.");
+            else note("info", "File dikosongkan tanpa dihapus: aman untuk aplikasi yang masih menulis. Isi log lama hilang, dan tanpa rotasi file akan membesar lagi.");
+            if (c === "truncate" && scen === "disk") note("hint", "Sekarang ada ruang: uji rotasinya dengan logrotate -f.");
           }
           return;
         }
@@ -986,7 +990,13 @@
       if (args.indexOf("-d") >= 0) return diag(["reading config file " + conf, "Handling 1 logs", "rotating pattern: /var/log/app/*.log  forced from command line (7 rotations)",
         "considering log /var/log/app/debug.log", "  log needs rotating", "(debug mode: tidak ada yang diubah)"], "logrotate");
       if (!root) return R0(["error: error creating output file /var/lib/logrotate/status.tmp: Permission denied"], true);
-      var d = S.dsk; d.gz = Math.min(0.9, d.gz + d.debug * 0.05); d.debug = 0; d.rotate = true;
+      var d = S.dsk;
+      if (diskFree() < d.debug) {
+        note("warn", "Rotasi gagal: copytruncate menyalin log dulu, dan tidak ada ruang untuk salinan " + d.debug.toFixed(1).replace(".", ",") + " GB. Karena itu pula rotasi harian selalu gagal sejak log ini lebih besar daripada sisa ruang.");
+        note("hint", "Kosongkan log dulu (truncate), lalu jalankan logrotate lagi.");
+        return R0(["error: error writing to /var/log/app/debug.log.1: No space left on device"], true);
+      }
+      d.gz = Math.min(0.9, d.gz + d.debug * 0.05); d.debug = 0; d.rotate = true;
       var r = act([]);
       note("hint", "Tidak ada pesan berarti berhasil. debug.log dirotasi dan dikompres; jadwal logrotate (maxsize 500M) menjaganya tetap kecil. Periksa dengan df -h.");
       return r;

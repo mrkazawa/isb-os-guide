@@ -88,11 +88,11 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 
 ### 2. Penyimpanan, organisasi data dan backup
 
-**Pertumbuhan.** `du -sh /srv/kasus/data` pada 16 November 9,5G dan 16 Desember 11G: tumbuh 1,5 GB per bulan untuk satu cabang. Dengan dua cabang diperkirakan 3 GB per bulan per cabang (termasuk foto bukti terima barang yang mulai disimpan). Kalkulator: data bulan ke-12 112 GB, 7 backup terkompresi 50% 392 GB, cadangan 20%, kebutuhan 630 GB. Disk data 200 GB sekarang tidak cukup; pada laju 10 GB per bulan sisa 140 GB habis dalam sekitar 14 bulan.
+**Pertumbuhan.** `du -sh /srv/kasus/data` pada 16 November 9,5G dan 16 Desember 11G: tumbuh 1,5 GB per bulan untuk satu cabang. Dengan dua cabang diperkirakan 3 GB per bulan per cabang (termasuk foto bukti terima barang yang mulai disimpan). Kalkulator: data bulan ke-12 83 GB, 7 backup terkompresi 50% 290,5 GB, cadangan 20%, kebutuhan 466,9 GB. Disk `/srv` 200 GB sekarang tidak cukup untuk data dan backup sekaligus: terisi 27 GB per bulan (data 6, backup 21), sisa 140 GB habis dalam sekitar 5 bulan setelah cabang kedua buka. Untuk data saja kebutuhannya 83 ÷ 0,80 ≈ 104 GB.
 
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan." loading="lazy">
-<figcaption markdown="span"><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang dan disk yang direkomendasikan.</figcaption>
+<img src="../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang, dan pembagian disk yang direkomendasikan." loading="lazy">
+<figcaption markdown="span"><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang, dan pembagian disk yang direkomendasikan.</figcaption>
 </figure>
 
 **Temuan organisasi.** Backup disimpan di `/srv/kasus/backup`, di disk yang sama dengan data (`lsblk`: keduanya di `sdb`). Jika `sdb` rusak, data dan semua backup hilang.
@@ -103,7 +103,7 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 |---|---|---|---|---|---|
 | 16 Des | `backup-2026-12-16.tar.gz` | 4,9 GB | `~/pulih` | 6 menit | tidak ada perbedaan |
 
-**Rekomendasi.** Disk data 1000 GB untuk server; backup dipindah ke disk eksternal dan disalin ke cloud (3-2-1), seperti gambar di atas. Dengan backup harian pukul 23.00, data paling banyak hilang sekitar satu hari (RPO 24 jam), yang menurut pemilik bisa diterima karena nota kertas masih disimpan. Uji pulih dijadwalkan setiap awal bulan.
+**Rekomendasi.** Disk server 200 GB dipertahankan, khusus untuk data. Backup dipindah ke disk eksternal 500 GB (kebutuhan 290,5 ÷ 0,80 ≈ 363 GB) dan disalin ke cloud (3-2-1), seperti gambar di atas. Yang dibeli hanya satu disk eksternal, bukan disk server baru, dan backup tidak lagi hilang bersama datanya. Dengan backup harian pukul 23.00, data paling banyak hilang sekitar satu hari (RPO 24 jam), yang menurut pemilik bisa diterima karena nota kertas masih disimpan. Uji pulih dijadwalkan setiap awal bulan.
 
 ### Mengapa contoh ini kuat
 

@@ -584,7 +584,7 @@
   widget("vmhost", function (el) {
     title(el, "Satu server fisik, banyak mesin virtual");
     el.appendChild(txtEl("div", "w-note", "Server fisik: " + HOST.cpu + " core CPU, " + HOST.ram + " GB RAM, " + HOST.disk + " GB disk. Geser slider untuk mengatur jatah tiap VM."));
-    var vms = [{ name: "POS + database", cpu: 2, ram: 4, disk: 50 }, { name: "Toko online", cpu: 1, ram: 2, disk: 20 }];
+    var vms = [{ name: "POS + database", cpu: 2, ram: 4, disk: 50 }, { name: "Laporan + backup", cpu: 1, ram: 2, disk: 20 }];
     var nextNo = 3;
     var list = mk("div", "w-grid2"); el.appendChild(list);
     var row = mk("div", "w-row"), bAdd = btn("Tambah VM"); row.appendChild(bAdd); el.appendChild(row);
@@ -619,8 +619,8 @@
 
     /* cost panel */
     var cp = mk("div", "w-panel"); el.appendChild(cp);
-    cp.appendChild(txtEl("div", "w-title", "Biaya: server sendiri vs cloud"));
-    cp.appendChild(txtEl("div", "w-note", "Harga di bawah adalah angka contoh, ganti dengan harga resmi."));
+    cp.appendChild(txtEl("div", "w-title", "Biaya: membeli server baru vs cloud"));
+    cp.appendChild(txtEl("div", "w-note", "Harga di bawah adalah angka contoh, ganti dengan harga resmi. Bila server sudah ada dan masih longgar, harga belinya tidak dihitung lagi: bandingkan biaya tambahannya saja."));
     var cg = mk("div", "w-grid2"); cp.appendChild(cg);
     function field(parent, label, val, suffix) {
       var r = mk("div", "w-row"), i = numIn(val, 0, 1e12); i.className = "w-in m12-wide";

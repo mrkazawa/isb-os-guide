@@ -510,10 +510,12 @@ Angka di bawah **rekaan untuk latihan**, bukan harga sebenarnya. Sinar Jaya memb
 | Komponen (3 tahun) | A. Ubuntu Server LTS | B. Windows Server Standard | C. RHEL |
 |---|---|---|---|
 | Lisensi atau langganan | Rp 0 | Rp 15.000.000 (sekali) | Rp 6.000.000/tahun × 3 = Rp 18.000.000 |
-| CAL | – | 6 × Rp 700.000 = Rp 4.200.000 | – |
+| CAL | – | 3 × Rp 700.000 = Rp 2.100.000 | – |
 | Dukungan teknis | Rp 500.000/bulan × 36 = Rp 18.000.000 | Rp 300.000/bulan × 36 = Rp 10.800.000 | Rp 200.000/bulan × 36 = Rp 7.200.000 |
 | Pelatihan staf | Rp 3.000.000 | Rp 0 (staf sudah terbiasa) | Rp 3.000.000 |
-| **TCO 3 tahun** | ? | **Rp 30.000.000** | **Rp 28.200.000** |
+| **TCO 3 tahun** | ? | **Rp 27.900.000** | **Rp 28.200.000** |
+
+Jumlah CAL di tabel mengikuti jenis yang lebih hemat di kuis CAL pada subbab lisensi.
 
 Pilihan dengan lisensi nol belum tentu termurah, karena biaya dukungan bisa lebih tinggi. Sebaliknya, pilihan termurah belum tentu terbaik: bila aplikasi kasir Sinar Jaya hanya tersedia untuk Windows, pilihan A dan C tidak bisa dipakai sama sekali. TCO dipakai **setelah** syarat teknis terpenuhi.
 
@@ -525,7 +527,7 @@ Hitung TCO 3 tahun pilihan A (Ubuntu Server LTS) pada tabel di atas, dalam Rupia
 
 </div>
 
-<div class="misi" data-id="mg02-20" data-dec="0" data-h="1178570420" markdown="1">
+<div class="misi" data-id="mg02-20" data-dec="0" data-h="3951030816" markdown="1">
 
 Berapa Rupiah selisih TCO 3 tahun antara pilihan B dan pilihan A?
 

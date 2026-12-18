@@ -154,7 +154,7 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
     <span class="lbl wk">Mg 11</span> <span class="lbl kind">Belajar mandiri</span> Berlatih membaca rwx dan menerapkan least privilege tanpa takut merusak server.
 
     1. Uji akses beberapa staf di simulator hak akses.
-    2. Ubah pemilik, grup dan izin sampai sembilan uji wajib lolos.
+    2. Ubah pemilik, grup dan izin sampai sepuluh uji wajib lolos.
     3. Pelajari teori Bab 11 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.
 
     **Bukti:** Kode selesai Bab 11 (tidak dinilai).

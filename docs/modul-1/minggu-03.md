@@ -15,7 +15,7 @@ Pemilik Sinar Jaya mau membuka toko online. Pilihannya: beli server kedua, menum
 
 | Sebelum kelas (± 180 menit) | Di kelas (150 menit) | Setelah kelas |
 |---|---|---|
-| • Pelajari subbab 3.1–3.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf | Menindaklanjuti umpan balik check-in pada draf AFL-1 |
+| • Pelajari subbab 3.1–3.7, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas. | • Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf | Menindaklanjuti umpan balik check-in pada draf AFL-1 |
 
 </div>
 
@@ -375,7 +375,7 @@ Pertanyaan pemilik Sinar Jaya akhirnya adalah soal uang. Dua istilah akuntansi m
 
 ### Menghitung dengan simulator
 
-Panel biaya di simulator `vmhost` memakai angka contoh berikut. Ganti dengan harga resmi penyedia pilihan Anda saat mengerjakan AFL-1.
+Panel biaya di simulator `vmhost` membandingkan **membeli server baru** dengan menyewa cloud. Perbandingan ini cocok untuk usaha yang belum punya server, karena seluruh harga beli ikut dihitung. Angka contohnya sebagai berikut. Ganti dengan harga resmi penyedia pilihan Anda saat mengerjakan AFL-1.
 
 - **Cloud:** Rp 150.000 per vCPU, Rp 75.000 per GB RAM, Rp 1.500 per GB disk, per bulan.
 - **Server sendiri:** harga beli Rp 60.000.000 untuk umur 48 bulan, ditambah listrik dan perawatan Rp 1.000.000 per bulan.
@@ -390,6 +390,20 @@ Biaya server sendiri **tetap**, berapa pun VM yang diisikan. Biaya cloud **naik*
 <img src="../assets/img/mg03/titik-impas.svg" alt="Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah." loading="lazy">
 <figcaption markdown="span"><b>Gambar 3.9</b> Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah.</figcaption>
 </figure>
+
+### Kalau servernya sudah ada: hitung biaya tambahannya saja
+
+Sinar Jaya sudah punya host. Harga belinya tetap keluar, apa pun pilihan untuk toko online; biaya seperti ini disebut **biaya hangus** (*sunk cost*) dan tidak dipakai untuk memutuskan. Yang dibandingkan adalah **biaya tambahan** setiap pilihan:
+
+| Pilihan untuk VM toko online (2 vCPU, 8 GB RAM, 100 GB disk) | Biaya tambahan per bulan |
+|---|---|
+| Beli server kedua | harga beli ÷ umur + listrik dan perawatan server baru |
+| Menumpang di host yang ada | mendekati nol, karena host masih punya sisa CPU, RAM dan disk; listrik hanya naik sedikit |
+| Sewa cloud | 2 × 150.000 + 8 × 75.000 + 100 × 1.500 (hitung di kuis) |
+
+Jadi kedua vendor di awal bab sama-sama benar, tetapi untuk keadaan yang berbeda. Cloud lebih murah daripada **membeli server baru** untuk beban kecil. Untuk Sinar Jaya yang host-nya masih longgar, menumpang paling murah. Hitung ulang bila sisa host sudah habis atau host mendekati akhir umurnya.
+
+Murah belum tentu tepat: toko online yang menumpang di kantor ikut mati saat listrik atau internet kantor putus, dan semua VM berhenti bila host rusak.
 
 ### Faktor selain harga
 
@@ -418,7 +432,7 @@ Berapa biaya **server sendiri** per bulan?
 
 <div class="misi" data-id="mg03-16" data-dec="0" data-h="3685844533" markdown="1">
 
-Dengan dua VM awal, berapa Rupiah **per tahun** yang dihemat Sinar Jaya bila memilih cloud dibanding server sendiri?
+Sebuah usaha **belum punya server** dan butuh kapasitas sebesar dua VM awal. Berapa Rupiah **per tahun** yang dihemat bila memilih cloud dibanding membeli server sendiri?
 
 <div class="petunjuk" markdown="1">Hitung selisih per bulan, lalu kalikan 12.</div>
 
@@ -429,6 +443,14 @@ Dengan dua VM awal, berapa Rupiah **per tahun** yang dihemat Sinar Jaya bila mem
 Tahun depan toko online berkembang sehingga VM Sinar Jaya bertotal 8 vCPU, 24 GB RAM dan 300 GB disk. Berapa biaya cloud per bulan dengan harga contoh? (Setelah menghitung, bandingkan dengan biaya server sendiri.)
 
 <div class="petunjuk" markdown="1">8 × 150.000 + 24 × 75.000 + 300 × 1.500.</div>
+
+</div>
+
+<div class="misi" data-id="mg03-18" data-dec="0" data-h="1368776787" markdown="1">
+
+Host Sinar Jaya masih longgar. Berapa Rupiah **per bulan** biaya tambahan yang dihindari bila VM toko online menumpang di host itu, bukan disewa di cloud? (Anggap tambahan listrik nol.)
+
+<div class="petunjuk" markdown="1">Biaya tambahan menumpang mendekati nol, jadi yang dihindari adalah seluruh sewa cloud untuk VM 2 vCPU, 8 GB RAM dan 100 GB disk.</div>
 
 </div>
 
@@ -513,7 +535,7 @@ Pakai sebagai pemeriksaan silang, tetapi tetap sertakan `systemd-detect-virt` da
 
 Kriteria bukti pengamatan Linux jenjang A meminta perbandingan dua kondisi. Tabel LK3 Anda sebaiknya diakhiri tafsiran seperti ini: "Server kasir adalah VM KVM dengan 4 vCPU dan 3,8 GiB RAM yang dibagikan hypervisor. Kapasitasnya bisa dinaikkan tanpa membeli perangkat keras selama host masih punya sisa, tetapi semua VM di host itu ikut berhenti bila host rusak, sehingga backup VM wajib."
 
-<div class="misi" data-id="mg03-18" data-pilihan="Server berjalan di VM jenis KVM|Server sedang mati|Mesin fisik, bukan VM" data-h="4139844653" markdown="1">
+<div class="misi" data-id="mg03-19" data-pilihan="Server berjalan di VM jenis KVM|Server sedang mati|Mesin fisik, bukan VM" data-h="4139844653" markdown="1">
 
 Di PC lab, `systemd-detect-virt` menampilkan `none`. Artinya?
 
@@ -521,7 +543,7 @@ Di PC lab, `systemd-detect-virt` menampilkan `none`. Artinya?
 
 </div>
 
-<div class="misi" data-id="mg03-19" data-pilihan="Mesin ini adalah VM di KVM|Prosesor mesin ini mampu menjalankan VM sebagai host|Mesin ini adalah kontainer" data-h="3805218091" markdown="1">
+<div class="misi" data-id="mg03-20" data-pilihan="Mesin ini adalah VM di KVM|Prosesor mesin ini mampu menjalankan VM sebagai host|Mesin ini adalah kontainer" data-h="3805218091" markdown="1">
 
 `lscpu` di sebuah mesin menampilkan `Virtualization: AMD-V` dan tidak ada baris `Hypervisor vendor`. Apa kesimpulan yang benar?
 
@@ -529,7 +551,7 @@ Di PC lab, `systemd-detect-virt` menampilkan `none`. Artinya?
 
 </div>
 
-<div class="misi" data-id="mg03-20" data-h="4108455671" markdown="1">
+<div class="misi" data-id="mg03-21" data-h="4108455671" markdown="1">
 
 Anda memasang Ubuntu sebagai VM di VirtualBox pada laptop Anda, lalu menjalankan `systemd-detect-virt` di dalamnya. Apa keluaran yang Anda harapkan?
 
@@ -548,7 +570,7 @@ Anda memasang Ubuntu sebagai VM di VirtualBox pada laptop Anda, lalu menjalankan
 - Kontainer berbagi kernel host dan dipisah oleh namespace dan cgroup: ringan dan cepat, tetapi hanya untuk aplikasi yang cocok dengan kernel host. VM membawa kernel sendiri.
 - Cloud: layanan mandiri, akses jaringan, sumber daya digabung, elastis, terukur. IaaS menyewakan VM, PaaS platform, SaaS aplikasi jadi.
 - Tanggung jawab bersama: data dan hak akses pengguna selalu tanggung jawab usaha; di IaaS, SO juga tanggung jawab usaha.
-- Server sendiri = CapEx dengan biaya bulanan tetap; cloud = OpEx yang naik sesuai sumber daya. Cloud cenderung murah untuk beban kecil, server sendiri untuk beban besar yang stabil. Pertimbangkan juga internet, keterampilan, biaya tersembunyi dan lokasi data.
+- Server sendiri = CapEx dengan biaya bulanan tetap; cloud = OpEx yang naik sesuai sumber daya. Cloud cenderung murah untuk beban kecil, server sendiri untuk beban besar yang stabil. Bila server sudah ada dan masih longgar, bandingkan biaya tambahannya saja. Pertimbangkan juga internet, keterampilan, biaya tersembunyi dan lokasi data.
 - `systemd-detect-virt` dan baris `Hypervisor vendor` di `lscpu` membuktikan sebuah server adalah VM; bandingkan dengan mesin fisik untuk bukti yang kuat.
 
 </details>

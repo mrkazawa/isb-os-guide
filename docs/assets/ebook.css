@@ -12,7 +12,7 @@
 }
 
 /* ---------------------------------------------------------------- widget frame */
-.md-typeset .w {
+.md-typeset div.w {
   background: var(--w-bg); border: 1px solid var(--w-line); border-radius: .6rem;
   padding: .9rem 1rem; margin: 1.2em 0 1.6em; color: var(--w-ink); font-size: .8rem; line-height: 1.5;
 }
@@ -110,7 +110,7 @@
 .md-typeset .hook { font-size: .9rem; }
 .md-typeset details.sub > summary { font-size: .9rem; padding-top: .55rem; padding-bottom: .55rem; }
 .md-typeset details.sub > summary .sub-progres { font-size: .74rem; }
-.md-typeset .w { font-size: .8rem; }
+.md-typeset div.w { font-size: .8rem; }
 
 /* ---------------------------------------------------------------- calm "done" colour: blue check, no green blocks */
 .md-typeset .misi.selesai { border-color: var(--w-line); background: transparent; }

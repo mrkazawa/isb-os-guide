@@ -206,13 +206,13 @@ Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihny
 
 **Keluhan pengguna** → **Data (ukur dulu)** → **Akar masalah** → **Prinsip SO** → **Tindakan** → **Verifikasi sebelum–sesudah** → **Dampak dan pencegahan**
 
-<div class="tw wide" style="--c1:27.8%;--c2:1%;--ws2:nowrap;--c3:30.6%;--c4:41.6%;" markdown="1">
+<div class="tw wide" style="--c1:26.1%;--c2:1%;--ws2:nowrap;--c3:28.8%;--c4:45.0%;" markdown="1">
 
 | Keluhan (contoh) | Sumber daya | Ukur dengan | Mekanisme SO |
 |---|---|---|---|
 | Kasir lambat saat laporan berjalan | CPU | `top`, `ps -eo pid,ni,%cpu,cmd --sort=-%cpu` | `renice`, `systemctl set-property <layanan> CPUWeight=` atau `CPUQuota=` |
 | Layanan mati sendiri di siang hari | Memori | `free -h`, `vmstat 1`, `journalctl -k --grep=oom` | `MemoryMax=` pada layanan, perbaiki pemicu, swap |
-| Laporan gagal dibuat | Penyimpanan | `df -h`, `du -xh --max-depth=1 /` | hapus/rotasi log (`logrotate`, `journalctl --vacuum-size=`), pindahkan data |
+| Laporan gagal dibuat | Penyimpanan | `df -h`, `du -xh --max-depth=1 /` | kosongkan log (`truncate -s 0`), lalu rotasi (`logrotate`); batasi journal (`journalctl --vacuum-size=`); pindahkan data |
 | Staf melihat data yang bukan haknya | Akses | `ls -l`, `id <pengguna>`, `sudo -u <pengguna> cat ...` | `chown`, `chgrp`, `chmod`, keanggotaan grup |
 
 </div>
