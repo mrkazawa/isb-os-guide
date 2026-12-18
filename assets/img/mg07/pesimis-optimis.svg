@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Penguncian pesimis mengunci baris sebelum membaca dan mengubah; penguncian optimis membaca versi tanpa kunci lalu menyimpan hanya bila versi belum berubah</title>
+  <rect width="760" height="256" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="po-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- pessimistic -->
+  <text x="20" y="66" font-size="16" font-weight="700" fill="#1f2937">Pesimis</text>
+  <text x="20" y="88" font-size="14" fill="#475569">kunci dulu</text>
+  <g stroke-width="2">
+    <rect x="150" y="48" width="122" height="54" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="296" y="48" width="122" height="54" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="442" y="48" width="122" height="54" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="588" y="48" width="140" height="54" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <text x="211" y="71" fill="#1e40af">ambil kunci</text><text x="211" y="91" fill="#1e40af">baris</text>
+    <text x="357" y="81" fill="#1f2937">baca stok</text>
+    <text x="503" y="81" fill="#1f2937">ubah stok</text>
+    <text x="658" y="71" fill="#1e40af">COMMIT,</text><text x="658" y="91" fill="#1e40af">lepas kunci</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" fill="none">
+    <path d="M274 75 H290" marker-end="url(#po-a)"/><path d="M420 75 H436" marker-end="url(#po-a)"/><path d="M566 75 H582" marker-end="url(#po-a)"/>
+  </g>
+  <text x="439" y="124" font-size="14" fill="#9f1239" text-anchor="middle">selama itu pihak lain yang butuh baris ini menunggu</text>
+  <path d="M20 140 H740" stroke="#e8edf4" stroke-width="2"/>
+  <!-- optimistic -->
+  <text x="20" y="190" font-size="16" font-weight="700" fill="#1f2937">Optimis</text>
+  <text x="20" y="212" font-size="14" fill="#475569">periksa versi</text>
+  <g stroke-width="2">
+    <rect x="150" y="172" width="122" height="54" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="296" y="172" width="122" height="54" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="442" y="172" width="122" height="54" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="588" y="156" width="140" height="36" rx="10" fill="#ccfbf1" stroke="#0d9488"/>
+    <rect x="588" y="204" width="140" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+  </g>
+  <g font-size="15" text-anchor="middle">
+    <text x="211" y="195" fill="#1f2937">baca data</text><text x="211" y="215" fill="#1f2937">+ versi 7</text>
+    <text x="357" y="195" fill="#92400e">staf mengedit</text><text x="357" y="215" fill="#92400e">(bisa lama)</text>
+    <text x="503" y="195" fill="#1f2937">simpan bila</text><text x="503" y="215" fill="#1f2937">masih versi 7</text>
+    <text x="658" y="179" fill="#115e59">tersimpan</text>
+    <text x="658" y="227" fill="#9f1239" font-size="14">ditolak, ulangi</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" fill="none">
+    <path d="M274 199 H290" marker-end="url(#po-a)"/><path d="M420 199 H436" marker-end="url(#po-a)"/>
+    <path d="M566 192 L582 178" marker-end="url(#po-a)"/><path d="M566 206 L582 218" marker-end="url(#po-a)"/>
+  </g>
+</svg>

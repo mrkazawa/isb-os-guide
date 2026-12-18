@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Alur sudo: pengguna meminta, sudo memeriksa keanggotaan grup sudo, lalu perintah dijalankan sebagai root dan dicatat di auth.log atas nama orangnya</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <defs><marker id="su-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <!-- person -->
+  <circle cx="70" cy="58" r="20" fill="#f2c7a5"/>
+  <path d="M50 56 a20 20 0 0 1 40 0 v6 h-6 v-8 a14 10 0 0 0 -28 0 v8 h-6z" fill="#3b2f2f"/>
+  <rect x="36" y="82" width="68" height="70" rx="22" fill="#475569"/>
+  <text x="70" y="124" font-size="14" fill="#ffffff" text-anchor="middle">staf</text>
+  <rect x="20" y="166" width="140" height="44" rx="10" fill="#1f2937"/>
+  <text x="90" y="193" font-size="14" fill="#e2e8f0" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">sudo chmod …</text>
+  <!-- check -->
+  <rect x="200" y="70" width="170" height="80" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="285" y="100" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">anggota grup</text>
+  <text x="285" y="120" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">sudo?</text>
+  <text x="285" y="140" font-size="14" fill="#475569" text-anchor="middle">+ kata sandi sendiri</text>
+  <path d="M160 188 H180 V110 H194" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#su-a)"/>
+  <!-- no -->
+  <path d="M285 150 V184" stroke="#475569" stroke-width="2" marker-end="url(#su-a)"/>
+  <text x="297" y="172" font-size="14" fill="#6b7280">tidak</text>
+  <rect x="200" y="190" width="170" height="62" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="285" y="216" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">ditolak</text>
+  <text x="285" y="236" font-size="14" fill="#9f1239" text-anchor="middle">pesan "Sorry, user …"</text>
+  <!-- yes -->
+  <path d="M370 110 H414" stroke="#475569" stroke-width="2" marker-end="url(#su-a)"/>
+  <text x="392" y="100" font-size="14" fill="#6b7280" text-anchor="middle">ya</text>
+  <rect x="420" y="70" width="140" height="80" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="490" y="102" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">jalan sebagai</text>
+  <text x="490" y="124" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">root (UID 0)</text>
+  <path d="M560 110 H594" stroke="#475569" stroke-width="2" marker-end="url(#su-a)"/>
+  <rect x="600" y="40" width="140" height="140" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="670" y="68" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">auth.log</text>
+  <g font-size="14" fill="#475569">
+    <text x="616" y="94">siapa</text><text x="616" y="114">kapan</text><text x="616" y="134">di folder mana</text><text x="616" y="154">perintah apa</text>
+  </g>
+  <text x="600" y="214" font-size="14" fill="#475569">Anggota grup sudo</text>
+  <text x="600" y="234" font-size="14" fill="#475569">sama kuatnya</text>
+  <text x="600" y="254" font-size="14" fill="#475569">dengan root.</text>
+</svg>

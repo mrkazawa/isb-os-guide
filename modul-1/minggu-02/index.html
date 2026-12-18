@@ -1,0 +1,2357 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-1/minggu-02/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-01/">
+      
+      
+        <link rel="next" href="../minggu-03/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 2 · Bagaimana aplikasi meminta tolong ke SO - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-2-bagaimana-aplikasi-meminta-tolong-ke-so">Minggu 2 · Bagaimana aplikasi meminta tolong ke SO<a class="headerlink" href="#minggu-2-bagaimana-aplikasi-meminta-tolong-ke-so" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 2</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a></p>
+<div class="hook">
+<p>Bayangkan setiap aplikasi boleh menulis langsung ke disk. Satu aplikasi kasir yang salah ketik bisa menimpa data keuangan milik aplikasi lain. Karena itu SO memasang "loket": aplikasi harus antre di loket bernama <strong>system call</strong>, dan hanya SO yang boleh masuk ke ruang mesin. Minggu ini Anda melihat loket itu bekerja, lalu menjawab pertanyaan yang lebih mahal: SO mana, dengan lisensi apa, yang pantas dibayar oleh sebuah usaha?</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg02/sampul.svg" alt="Aplikasi antre di loket system call; hanya kernel yang boleh masuk ke ruang mesin, sementara Dewi memikirkan SO dan lisensinya." loading="lazy"></p>
+<figcaption>Aplikasi antre di loket system call; hanya kernel yang boleh masuk ke ruang mesin, sementara Dewi memikirkan SO dan lisensinya.</figcaption>
+</figure>
+<div class="tw" style="--c1:32.2%;--c2:43.3%;--c3:24.5%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 2.1–2.6, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 2<br>• Praktik di server kelas (LK2): strace satu aksi aplikasi dan menafsirkan hasilnya<br>• Membandingkan lisensi dan dukungan SO untuk kasus</td>
+<td>Tidak ada tugas baru: hasil strace dan tabel lisensi dari sesi menjadi bagian 3–4 AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menjelaskan layanan yang disediakan SO bagi aplikasi dan pengguna, dengan contoh aksi bisnis.</li>
+<li>Menjelaskan mekanisme system call dan perpindahan mode, serta menghitung jumlah system call dan perpindahan mode sebuah program.</li>
+<li>Membaca keluaran <code>strace</code> dan <code>strace -c</code> untuk membuktikan layanan SO yang dipakai sebuah aplikasi.</li>
+<li>Membedakan SO desktop, server, mobile dan tertanam, serta memilih jenis yang sesuai untuk perangkat usaha.</li>
+<li>Membandingkan model lisensi, siklus dukungan dan total biaya kepemilikan beberapa SO server untuk sebuah kasus.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">2.1</span> Layanan sistem operasi <span class="sub-progres"></span></summary>
+<p>Bab 1 menyebut SO sebagai pengelola sumber daya. Dari sisi aplikasi, pengelolaan itu terlihat sebagai <strong>layanan</strong> (<em>services</em>): hal-hal yang bisa diminta aplikasi atau pengguna kepada SO. Programmer aplikasi kasir tidak membuat sendiri cara membuka berkas, mengirim data ke jaringan, atau memeriksa kata sandi. Semuanya sudah disediakan SO, sama untuk semua aplikasi.</p>
+<h3 id="daftar-layanan-dan-contohnya-di-usaha">Daftar layanan dan contohnya di usaha<a class="headerlink" href="#daftar-layanan-dan-contohnya-di-usaha" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/layanan-so.svg" alt="Sembilan layanan SO dengan contohnya di Sinar Jaya. Perlindungan berarti SO memeriksa identitas pengguna dan hak aksesnya." loading="lazy"></p>
+<figcaption><b>Gambar 2.1</b> Sembilan layanan SO dengan contohnya di Sinar Jaya. Perlindungan berarti SO memeriksa identitas pengguna dan hak aksesnya.</figcaption>
+</figure>
+<p>Layanan di belakang layar justru yang menentukan apakah usaha aman dan lancar. Saat menulis laporan, pilih layanan yang benar-benar dipakai oleh aksi bisnis kasus Anda, jangan menyalin seluruh daftar.</p>
+<h3 id="dua-arti-kata-layanan">Dua arti kata "layanan"<a class="headerlink" href="#dua-arti-kata-layanan" title="Permanent link">&para;</a></h3>
+<p>Di Linux Anda juga akan bertemu kata <em>service</em> dalam arti lain: program latar belakang yang berjalan terus, misalnya <code>mariadb.service</code> atau <code>ssh.service</code>. Program seperti ini disebut <strong>daemon</strong>. Daemon adalah <em>pengguna</em> layanan SO, sama seperti aplikasi kasir: basis data MariaDB meminta SO membuka berkas data dan menerima koneksi jaringan. Jadi ketika laporan Anda menyebut "layanan SO", maksudnya kemampuan yang disediakan SO, bukan daftar daemon di <code>systemctl</code>.</p>
+<h3 id="di-linux-layanan-pencatatan">Di Linux: layanan pencatatan<a class="headerlink" href="#di-linux-layanan-pencatatan" title="Permanent link">&para;</a></h3>
+<p>Layanan pencatatan paling mudah dilihat. systemd mencatat setiap layanan yang dinyalakan, berhenti atau gagal ke dalam <em>journal</em>, dan Anda bisa membacanya per layanan:</p>
+<div class="highlight"><pre><span></span><code>$ journalctl -u pos --since today
+Feb 09 07:59:58 kasir-srv systemd[1]: Starting pos.service - Aplikasi kasir Sinar Jaya...
+Feb 09 08:00:01 kasir-srv systemd[1]: Started pos.service - Aplikasi kasir Sinar Jaya.
+</code></pre></div>
+<p>Dua baris ini menjawab pertanyaan pemilik "jam berapa POS siap tadi pagi?" dengan bukti, bukan perkiraan. Di Modul 4 Anda akan memakai log seperti ini untuk menelusuri insiden.</p>
+<h3 id="antarmuka-gui-cli-dan-mengapa-server-memakai-cli">Antarmuka: GUI, CLI, dan mengapa server memakai CLI<a class="headerlink" href="#antarmuka-gui-cli-dan-mengapa-server-memakai-cli" title="Permanent link">&para;</a></h3>
+<p>PC kasir membutuhkan GUI karena kasir bukan orang TI. Server sebaliknya umumnya dipasang tanpa GUI (<em>headless</em>): GUI memakan memori dan CPU yang lebih baik dipakai basis data, dan menambah perangkat lunak yang harus diperbarui (dan bisa diserang).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/gui-cli.svg" alt="Kasir memakai GUI; server tanpa GUI diatur dari jauh lewat SSH dengan CLI, shell yang sama dengan yang Anda pakai di LK1." loading="lazy"></p>
+<figcaption><b>Gambar 2.2</b> Kasir memakai GUI; server tanpa GUI diatur dari jauh lewat SSH dengan CLI, shell yang sama dengan yang Anda pakai di LK1.</figcaption>
+</figure>
+<div class="misi" data-h="2313339379" data-id="mg02-1" data-pilihan="Komunikasi|Perlindungan dan keamanan|Operasi I/O|Alokasi sumber daya">
+<p>Di klinik pratama, perawat bisa membuka data antrean tetapi ditolak saat membuka berkas rekam medis yang hanya untuk dokter. Layanan SO mana yang bekerja?</p>
+<div class="petunjuk">
+<p>SO memeriksa siapa pengguna dan apa haknya terhadap berkas itu.</p>
+</div>
+</div>
+<div class="misi" data-h="2128245075" data-id="mg02-2" data-pilihan="Ya, mariadb.service adalah salah satu layanan SO|Bukan; itu daemon yang memakai layanan SO|Bukan; itu bagian dari kernel">
+<p><code>systemctl status mariadb</code> menampilkan kata <em>service</em>. Apakah ini "layanan SO" dalam arti subbab ini?</p>
+<div class="petunjuk">
+<p>MariaDB adalah program biasa yang berjalan di latar belakang dan meminta SO membuka berkas serta menerima koneksi.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">2.2</span> System call: pintu resmi ke kernel <span class="sub-progres"></span></summary>
+<p>Bab 1 menjelaskan bahwa aplikasi berjalan di mode pengguna dan tidak boleh menyentuh perangkat keras. Satu-satunya cara aplikasi memakai layanan SO adalah <strong>system call</strong> (<em>panggilan sistem</em>): permintaan resmi kepada kernel, dengan nama dan aturan yang sudah ditentukan.</p>
+<h3 id="apa-yang-terjadi-saat-system-call">Apa yang terjadi saat system call<a class="headerlink" href="#apa-yang-terjadi-saat-system-call" title="Permanent link">&para;</a></h3>
+<p>Misalkan aplikasi kasir ingin menulis satu baris transaksi ke berkas. Urutannya:</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/syscall-alur.svg" alt="Lima langkah satu system call. Perpindahan ke mode kernel disebut trap." loading="lazy"></p>
+<figcaption><b>Gambar 2.3</b> Lima langkah satu system call. Perpindahan ke mode kernel disebut trap.</figcaption>
+</figure>
+<p>Pada langkah 1 aplikasi meminta "tulis baris transaksi ini ke berkas nomor 3". Pada langkah 3 kernel memeriksa apakah berkas nomor 3 memang dibuka oleh proses ini dan boleh ditulis. Pada langkah 5 kernel mengembalikan jumlah byte yang ditulis, atau kode kesalahan.</p>
+<p>Jadi setiap system call berarti <strong>dua perpindahan mode</strong>: masuk ke kernel dan kembali ke pengguna. Perpindahan ini ada biayanya: prosesor harus menyimpan keadaan aplikasi, memeriksa, lalu memulihkannya. Operasi biasa seperti menjumlahkan harga dikerjakan langsung di mode pengguna dan jauh lebih murah.</p>
+<h3 id="kategori-system-call">Kategori system call<a class="headerlink" href="#kategori-system-call" title="Permanent link">&para;</a></h3>
+<p>Linux punya ratusan system call. Untuk analis, cukup mengenali kategorinya dan beberapa nama yang sering muncul di <code>strace</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Contoh system call di Linux</th>
+<th>Contoh aksi bisnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pengendalian proses</td>
+<td><code>fork</code>/<code>clone</code>, <code>execve</code>, <code>exit_group</code>, <code>wait4</code></td>
+<td>systemd menjalankan aplikasi laporan</td>
+</tr>
+<tr>
+<td>Pengelolaan berkas</td>
+<td><code>openat</code>, <code>read</code>, <code>write</code>, <code>close</code></td>
+<td>menyimpan dan membaca transaksi</td>
+</tr>
+<tr>
+<td>Pengelolaan perangkat</td>
+<td><code>ioctl</code></td>
+<td>mengatur printer struk</td>
+</tr>
+<tr>
+<td>Informasi</td>
+<td><code>getpid</code>, <code>clock_gettime</code>, <code>uname</code></td>
+<td>mencatat jam transaksi</td>
+</tr>
+<tr>
+<td>Komunikasi</td>
+<td><code>socket</code>, <code>connect</code>, <code>sendto</code>, <code>recvfrom</code></td>
+<td>mengirim transaksi ke server basis data</td>
+</tr>
+<tr>
+<td>Perlindungan</td>
+<td><code>chmod</code>, <code>chown</code></td>
+<td>mengatur siapa boleh membaca berkas gaji</td>
+</tr>
+<tr>
+<td>Memori</td>
+<td><code>mmap</code>, <code>brk</code></td>
+<td>aplikasi meminta tambahan memori</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-dan-system-call">API dan system call<a class="headerlink" href="#api-dan-system-call" title="Permanent link">&para;</a></h3>
+<p>Programmer jarang memanggil system call secara langsung. Ia memakai fungsi bahasa pemrograman, misalnya <code>open()</code> dan <code>write()</code> di Python, yang disebut <strong>API</strong> (<em>application programming interface</em>). Fungsi itu kemudian memanggil pustaka sistem (di Linux, pustaka C <code>glibc</code>), dan pustaka itulah yang memanggil system call.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/api-syscall.svg" alt="Dari API ke system call. Python menampung data di memori (buffer) dan baru menulis saat penampungnya penuh atau berkas ditutup." loading="lazy"></p>
+<figcaption><b>Gambar 2.4</b> Dari API ke system call. Python menampung data di memori (<em>buffer</em>) dan baru menulis saat penampungnya penuh atau berkas ditutup.</figcaption>
+</figure>
+<p>Karena itu satu baris <code>f.write(...)</code> belum tentu langsung menjadi satu <code>write</code>. Penampungan ini sengaja dibuat untuk mengurangi jumlah perpindahan mode.</p>
+<h3 id="di-linux-waktu-di-mode-pengguna-dan-mode-kernel">Di Linux: waktu di mode pengguna dan mode kernel<a class="headerlink" href="#di-linux-waktu-di-mode-pengguna-dan-mode-kernel" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>time</code> menjalankan sebuah program dan melaporkan ke mana waktunya habis:</p>
+<div class="highlight"><pre><span></span><code>$ time python3 laporan_harian.py
+Laporan tersimpan: laporan-2026-02-09.csv
+
+real    0m2.413s
+user    0m1.902s
+sys     0m0.311s
+</code></pre></div>
+<p><code>real</code> adalah waktu yang dirasakan pengguna dari awal sampai akhir. <code>user</code> adalah waktu CPU menjalankan kode program di mode pengguna, dan <code>sys</code> adalah waktu CPU yang dipakai kernel untuk melayani system call program itu. Selisih <code>real</code> dengan jumlah <code>user</code> dan <code>sys</code> adalah waktu program <strong>menunggu</strong>, misalnya menunggu disk atau jaringan. Bagi analis, angka ini menunjukkan arah perbaikan: <code>user</code> besar berarti perhitungan program yang berat, <code>sys</code> besar berarti program terlalu sering meminta layanan SO, misalnya menulis ke disk sedikit demi sedikit.</p>
+<h3 id="coba-kapan-aplikasi-pindah-ke-mode-kernel">Coba: kapan aplikasi pindah ke mode kernel?<a class="headerlink" href="#coba-kapan-aplikasi-pindah-ke-mode-kernel" title="Permanent link">&para;</a></h3>
+<p>Susun operasi, lalu tekan <strong>Jalankan</strong>. Pilih contoh <em>Program simpan_transaksi.py</em> untuk melihat program yang akan Anda lacak di server pada LK2. Di simulator ini, operasi biasa memakan 1 satuan waktu dan system call 5 satuan.</p>
+<div class="w" data-widget="syscall"></div>
+<div class="misi" data-goal="sc-run" data-id="mg02-3">
+<p>Jalankan program yang memakai paling sedikit <strong>3 system call</strong>.</p>
+</div>
+<div class="misi" data-dec="0" data-h="856466825" data-id="mg02-4">
+<p>Pilih contoh <strong>Program simpan_transaksi.py</strong> lalu jalankan. Berapa system call yang dipanggil?</p>
+<div class="petunjuk">
+<p>Hitung operasi yang turun ke jalur "Mode kernel". "Hitung total" tidak termasuk.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="501951850" data-id="mg02-5">
+<p>Pada program yang sama, berapa kali CPU berpindah mode?</p>
+<div class="petunjuk">
+<p>Setiap system call = masuk ke kernel lalu kembali ke pengguna.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2247118416" data-id="mg02-6">
+<p>Masih pada program yang sama, berapa satuan waktu total yang dibutuhkan (operasi biasa 1 satuan, system call 5 satuan)?</p>
+<div class="petunjuk">
+<p>Ada 2 operasi "Hitung total" dan 6 system call. Bandingkan dengan angka waktu di simulator.</p>
+</div>
+</div>
+<div class="misi" data-goal="sc-user-only" data-id="mg02-7">
+<p>Susun program dengan paling sedikit 3 operasi yang <strong>sama sekali tidak</strong> membutuhkan SO.</p>
+</div>
+<div class="misi" data-dec="1" data-h="1333832947" data-id="mg02-8">
+<p>Dari keluaran <code>time python3 laporan_harian.py</code> di atas, berapa detik program menunggu (tidak memakai CPU sama sekali)?</p>
+<div class="petunjuk">
+<p>Kurangi <code>real</code> dengan jumlah <code>user</code> dan <code>sys</code>.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">2.3</span> Melacak system call dengan strace <span class="sub-progres"></span></summary>
+<p>Klaim "aplikasi memakai layanan berkas dari SO" baru menjadi bukti bila Anda bisa menunjukkannya. Alat untuk itu adalah <strong>strace</strong>: program yang menjalankan program lain dan mencetak setiap system call yang dipanggilnya, beserta argumen dan hasilnya. Bila belum terpasang, admin bisa memasangnya dengan <code>sudo apt install strace</code>.</p>
+<h3 id="membaca-satu-baris-strace">Membaca satu baris strace<a class="headerlink" href="#membaca-satu-baris-strace" title="Permanent link">&para;</a></h3>
+<p>Setiap baris berbentuk <code>nama(argumen) = hasil</code>:</p>
+<div class="highlight"><pre><span></span><code>openat(AT_FDCWD, "data/transaksi.csv", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0666) = 3
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/strace-baris.svg" alt="Membedah satu baris strace: OWRONLY berarti ditulis, OCREAT dibuat bila belum ada, OAPPEND ditambahkan di akhir." loading="lazy"></p>
+<figcaption><b>Gambar 2.5</b> Membedah satu baris strace: <code>O_WRONLY</code> berarti ditulis, <code>O_CREAT</code> dibuat bila belum ada, <code>O_APPEND</code> ditambahkan di akhir.</figcaption>
+</figure>
+<p>Kernel menjawab <code>3</code>: nomor <strong>deskriptor berkas</strong> (<em>file descriptor</em>), semacam nomor tiket yang dipakai program untuk berkas itu pada system call berikutnya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/fd-tiket.svg" alt="Nomor 0, 1 dan 2 sudah terpakai sejak program mulai, jadi berkas pertama yang dibuka biasanya mendapat 3." loading="lazy"></p>
+<figcaption><b>Gambar 2.6</b> Nomor 0, 1 dan 2 sudah terpakai sejak program mulai, jadi berkas pertama yang dibuka biasanya mendapat 3.</figcaption>
+</figure>
+<p>Bila gagal, hasilnya <code>-1</code> disertai kode kesalahan:</p>
+<div class="highlight"><pre><span></span><code>openat(AT_FDCWD, "/etc/pos/kasir.conf", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+</code></pre></div>
+<p><code>ENOENT</code> berarti berkas tidak ada. Kesalahan lain yang sering muncul adalah <code>EACCES</code> (<em>Permission denied</em>): berkas ada, tetapi SO menolak karena hak aksesnya tidak cukup. Bagi analis, baris seperti ini sangat berharga: ia menunjukkan dengan tepat mengapa aplikasi gagal.</p>
+<h3 id="melacak-simpan_transaksipy">Melacak simpan_transaksi.py<a class="headerlink" href="#melacak-simpan_transaksipy" title="Permanent link">&para;</a></h3>
+<p>Di LK2 Anda menjalankan skrip dosen yang mencatat satu penjualan. Python sendiri memanggil puluhan system call saat memuat dirinya, jadi pakai <code>-e trace=</code> untuk menyaring system call yang ingin dilihat:</p>
+<div class="highlight"><pre><span></span><code>$ strace -e trace=openat,read,write,close python3 simpan_transaksi.py
+...  (puluhan baris saat Python memuat dirinya, dipotong)
+openat(AT_FDCWD, "data/stok.csv", O_RDONLY|O_CLOEXEC) = 3
+read(3, "kode,nama,stok\nSB-01,Semen 40kg,"..., 4096) = 214
+read(3, "", 4096)                       = 0
+close(3)                                = 0
+openat(AT_FDCWD, "data/transaksi.csv", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0666) = 3
+write(3, "2026-02-09 08:15:02,ani,SB-01,2,"..., 39) = 39
+close(3)                                = 0
+write(1, "Transaksi tersimpan\n", 20)  = 20
++++ exited with 0 +++
+</code></pre></div>
+<p>Bacalah sebagai cerita: program membuka berkas stok, membacanya (214 byte, lalu <code>read</code> mengembalikan 0 yang berarti akhir berkas), menutupnya, membuka berkas transaksi, menulis satu baris transaksi, menutupnya, lalu menulis pesan ke layar (deskriptor 1). strace memotong isi data setelah 32 karakter dan menandainya dengan <code>...</code>. Di layar Anda, pesan "Transaksi tersimpan" dari program bisa tampak bercampur dengan baris strace, karena keduanya ditulis ke terminal yang sama.</p>
+<h3 id="ringkasan-dengan-strace-c">Ringkasan dengan <code>strace -c</code><a class="headerlink" href="#ringkasan-dengan-strace-c" title="Permanent link">&para;</a></h3>
+<p>Pilihan <code>-c</code> tidak mencetak setiap panggilan, melainkan tabel ringkasan setelah program selesai. Pilihan <code>-f</code> ikut melacak proses anak. Contoh keluaran <code>strace -c</code> dari sebuah program laporan:</p>
+<div class="highlight"><pre><span></span><code>% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 38.10    0.000080           5        16           mmap
+ 21.43    0.000045           3        14         1 openat
+ 14.29    0.000030           2        12           read
+  9.52    0.000020           2         9           close
+  7.14    0.000015           5         3           write
+...
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000210           3        68         1 total
+</code></pre></div>
+<p><code>calls</code> adalah jumlah panggilan, <code>errors</code> jumlah yang gagal, <code>% time</code> bagian waktu kernel untuk system call itu. Di LK2 Anda mengelompokkan baris-baris ini ke kategori (berkas, memori, proses, jaringan), lalu memilih tiga baris yang paling menjelaskan aksi bisnisnya.</p>
+<h3 id="dari-strace-ke-laporan">Dari strace ke laporan<a class="headerlink" href="#dari-strace-ke-laporan" title="Permanent link">&para;</a></h3>
+<p>Pengelompokan ringkasan di atas kira-kira seperti ini:</p>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>System call dari ringkasan</th>
+<th>Jumlah panggilan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berkas</td>
+<td><code>openat</code>, <code>read</code>, <code>close</code>, <code>write</code></td>
+<td>14 + 12 + 9 + 3 = 38</td>
+</tr>
+<tr>
+<td>Memori</td>
+<td><code>mmap</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td>Lainnya (dipotong)</td>
+<td>–</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>Sebagian besar panggilan berasal dari Python yang memuat dirinya dan pustakanya, bukan dari aksi bisnisnya. Karena itu ringkasan saja belum cukup sebagai bukti. Gabungkan dengan pelacakan tersaring, lalu tulis tafsiran seperti contoh berikut:</p>
+<blockquote>
+<p>Saat kasir menyimpan penjualan, <code>simpan_transaksi.py</code> memakai layanan sistem berkas dari SO: <code>openat</code> membuka <code>data/transaksi.csv</code> dengan mode tambah di akhir (<code>O_APPEND</code>) dan mendapat deskriptor 3, <code>write(3, ...)</code> menulis satu baris transaksi, dan <code>close(3)</code> menutupnya. Aplikasi tidak menyentuh disk sendiri; ketiga langkah itu dikerjakan kernel atas permintaannya. Bagi usaha, ini berarti hak akses berkas yang diatur SO menentukan siapa yang bisa menambah transaksi.</p>
+</blockquote>
+<p>Perhatikan polanya: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha. Pola yang sama dinilai di kriteria bukti pengamatan Linux.</p>
+<div class="misi" data-dec="0" data-h="906799682" data-id="mg02-9">
+<p>Pada keluaran <code>strace -c</code> di atas, berapa kali program menulis (<code>write</code>)?</p>
+<div class="petunjuk">
+<p>Lihat kolom <code>calls</code> pada baris <code>write</code>.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="873244444" data-id="mg02-10">
+<p>Ada pembukaan berkas yang gagal. Berapa kali <code>openat</code> gagal?</p>
+<div class="petunjuk">
+<p>Ada kolom <code>errors</code>.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2431672225" data-id="mg02-11">
+<p>Pada pelacakan <code>simpan_transaksi.py</code>, berapa byte yang ditulis ke berkas <code>transaksi.csv</code>?</p>
+<div class="petunjuk">
+<p>Cari baris <code>write(3, ...)</code> setelah <code>openat</code> berkas transaksi, lalu lihat angka setelah tanda sama dengan.</p>
+</div>
+</div>
+<div class="misi" data-h="3273941933" data-id="mg02-12" data-pilihan="Kernel menolak karena hak akses tidak cukup|Berkas yang diminta tidak ada|Disk penuh">
+<p>Aplikasi laporan di hotel gagal dan strace menampilkan <code>openat(AT_FDCWD, "/srv/hotel/tamu.csv", O_RDONLY) = -1 EACCES (Permission denied)</code>. Apa penyebabnya?</p>
+<div class="petunjuk">
+<p>Bandingkan dengan arti ENOENT. EACCES adalah kesalahan yang berbeda.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">2.4</span> Jenis sistem operasi bagi organisasi <span class="sub-progres"></span></summary>
+<p>Tidak ada satu SO untuk semua perangkat. Setiap jenis dirancang untuk tujuan yang berbeda, dan akibatnya bagi usaha juga berbeda: biaya, cara pembaruan, dan risikonya.</p>
+<h3 id="empat-jenis-utama">Empat jenis utama<a class="headerlink" href="#empat-jenis-utama" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/jenis-so.svg" alt="Empat jenis SO, contohnya, dan ciri utamanya. RHEL adalah Red Hat Enterprise Linux." loading="lazy"></p>
+<figcaption><b>Gambar 2.7</b> Empat jenis SO, contohnya, dan ciri utamanya. RHEL adalah Red Hat Enterprise Linux.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Pertimbangan bisnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SO desktop</strong></td>
+<td>kecocokan dengan aplikasi bisnis dan printer; pelatihan staf</td>
+</tr>
+<tr>
+<td><strong>SO server</strong></td>
+<td>stabilitas, masa dukungan panjang, lisensi per core atau per pengguna</td>
+</tr>
+<tr>
+<td><strong>SO mobile</strong></td>
+<td>pengelolaan perangkat perusahaan, risiko ponsel hilang berisi data pelanggan</td>
+</tr>
+<tr>
+<td><strong>SO tertanam</strong> (<em>embedded</em>)</td>
+<td>jarang diperbarui dan sering terlupa saat pembaruan keamanan; kata sandi bawaan harus diganti</td>
+</tr>
+</tbody>
+</table>
+<p>Batas antarjenis tidak kaku. Android, misalnya, memakai kernel Linux; banyak mesin kasir dan EDC modern menjalankan Android. Tetapi bagi analis yang penting adalah pertanyaannya: siapa yang memakai perangkat ini, untuk apa, dan siapa yang bertanggung jawab memperbaruinya?</p>
+<h3 id="contoh-pada-kartu-kasus">Contoh pada kartu kasus<a class="headerlink" href="#contoh-pada-kartu-kasus" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kasus</th>
+<th>Desktop</th>
+<th>Server</th>
+<th>Mobile</th>
+<th>Tertanam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klinik pratama</td>
+<td>PC pendaftaran dan apotek</td>
+<td>server rekam medis</td>
+<td>tablet dokter</td>
+<td>mesin antrean, alat medis</td>
+</tr>
+<tr>
+<td>Kafe dengan pesanan online</td>
+<td>PC kasir</td>
+<td>server pesanan (sering di cloud)</td>
+<td>ponsel kurir</td>
+<td>printer dapur, router</td>
+</tr>
+<tr>
+<td>Lembaga bimbingan belajar</td>
+<td>laptop admin dan pengajar</td>
+<td>server LMS</td>
+<td>ponsel siswa</td>
+<td>proyektor pintar</td>
+</tr>
+<tr>
+<td>Distributor makanan</td>
+<td>PC keuangan</td>
+<td>server ERP</td>
+<td>tablet sales</td>
+<td>pemindai gudang, timbangan digital</td>
+</tr>
+<tr>
+<td>Hotel kecil</td>
+<td>PC resepsionis</td>
+<td>server reservasi</td>
+<td>ponsel manajer</td>
+<td>kunci kamar elektronik, CCTV</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mengapa-server-berbeda-dari-desktop">Mengapa server berbeda dari desktop<a class="headerlink" href="#mengapa-server-berbeda-dari-desktop" title="Permanent link">&para;</a></h3>
+<p>Server memakai SO khusus karena tuntutannya berbeda. Server harus menyala berbulan-bulan, melayani puluhan koneksi sekaligus, dan diatur dari jauh. SO server menyediakan layanan yang tidak dibutuhkan desktop: pengelolaan banyak pengguna, layanan berkas dan basis data, pemantauan, dan dukungan vendor dalam jangka panjang. Sebaliknya, SO server biasanya tidak menyertakan aplikasi hiburan dan GUI yang tidak perlu.</p>
+<p>Server yang disewa di cloud pun tetap menjalankan SO server. Saat kafe menyewa mesin virtual untuk pesanan online, kafe masih harus memilih Ubuntu Server, Windows Server atau SO lain, dan masih bertanggung jawab memperbaruinya. Yang berubah hanyalah siapa pemilik perangkat kerasnya. Bab 3 membahas pembagian tanggung jawab ini secara rinci.</p>
+<h3 id="kriteria-memilih-so-untuk-sebuah-perangkat">Kriteria memilih SO untuk sebuah perangkat<a class="headerlink" href="#kriteria-memilih-so-untuk-sebuah-perangkat" title="Permanent link">&para;</a></h3>
+<p>Saat menyarankan SO untuk satu perangkat usaha, jawab pertanyaan berikut secara berurutan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/kriteria-so.svg" alt="Enam kriteria memilih SO. Dua yang teratas bisa langsung menggugurkan pilihan; biaya total (subbab terakhir bab ini) baru dibandingkan di akhir." loading="lazy"></p>
+<figcaption><b>Gambar 2.8</b> Enam kriteria memilih SO. Dua yang teratas bisa langsung menggugurkan pilihan; biaya total (subbab terakhir bab ini) baru dibandingkan di akhir.</figcaption>
+</figure>
+<h3 id="perangkat-mobile-milik-usaha">Perangkat mobile milik usaha<a class="headerlink" href="#perangkat-mobile-milik-usaha" title="Permanent link">&para;</a></h3>
+<p>Ponsel kurir kafe atau tablet sales distributor berisi data pelanggan. Bila hilang, data itu ikut hilang dan bisa disalahgunakan. Usaha yang serius memakai fitur <strong>pengelolaan perangkat mobile</strong> (<em>mobile device management</em>, MDM), misalnya untuk mewajibkan kunci layar dan menghapus data dari jauh. Ini juga layanan yang bergantung pada SO mobile-nya.</p>
+<div class="misi" data-h="2127171513" data-id="mg02-13" data-pilihan="SO desktop|SO server|SO mobile|SO tertanam">
+<p>Mesin absensi sidik jari di gudang distributor hanya punya satu fungsi: merekam jam masuk dan keluar pegawai. Jenis SO apa yang dijalankannya?</p>
+<div class="petunjuk">
+<p>Perangkat khusus dengan satu fungsi tetap.</p>
+</div>
+</div>
+<div class="misi" data-h="2555049445" data-id="mg02-14" data-pilihan="Mengganti SO tablet dengan SO server|Memasang pengelolaan perangkat mobile agar data bisa dihapus dari jauh|Melarang sales memakai tablet">
+<p>Tablet sales distributor berisi daftar harga khusus pelanggan. Manajer khawatir bila tablet hilang. Langkah yang paling tepat?</p>
+<div class="petunjuk">
+<p>Cari langkah yang tetap memungkinkan sales bekerja tetapi melindungi data bila perangkat hilang.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">2.5</span> Open source, proprietary dan lisensi <span class="sub-progres"></span></summary>
+<p>Setiap SO datang dengan <strong>lisensi</strong> (<em>license</em>): perjanjian hukum yang mengatur apa yang boleh Anda lakukan dengan perangkat lunak itu. Bagi usaha, lisensi menentukan dua hal: berapa yang harus dibayar, dan apa kewajiban atau batasannya.</p>
+<h3 id="proprietary-dan-open-source">Proprietary dan open source<a class="headerlink" href="#proprietary-dan-open-source" title="Permanent link">&para;</a></h3>
+<p><strong>Perangkat lunak proprietary</strong> (<em>proprietary software</em>) dimiliki penuh oleh vendornya. Anda tidak membeli perangkat lunaknya, melainkan hak memakainya sesuai perjanjian lisensi pengguna (<em>EULA</em>). Kode sumbernya tertutup, dan Anda tidak boleh menyalin atau mengubahnya. Contoh: Windows, Windows Server, macOS.</p>
+<p><strong>Perangkat lunak open source</strong> (<em>open-source software</em>) menyertakan kode sumbernya dan memberi hak untuk memakai, mempelajari, mengubah dan membagikannya. Contoh: kernel Linux, Ubuntu, Debian, MariaDB, nginx. Perhatikan: <em>open source</em> berarti <strong>bebas</strong>, tidak selalu <strong>gratis</strong>. Banyak usaha membayar langganan dukungan untuk SO open source, misalnya RHEL.</p>
+<h3 id="dua-keluarga-lisensi-open-source">Dua keluarga lisensi open source<a class="headerlink" href="#dua-keluarga-lisensi-open-source" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/lisensi-keluarga.svg" alt="Proprietary dibandingkan dua keluarga open source. Pada copyleft (kernel Linux memakai GPL versi 2), versi ubahan yang dibagikan harus tetap terbuka dengan lisensi yang sama; pada permisif, versi ubahan boleh dijadikan produk tertutup." loading="lazy"></p>
+<figcaption><b>Gambar 2.9</b> Proprietary dibandingkan dua keluarga open source. Pada <strong>copyleft</strong> (kernel Linux memakai GPL versi 2), versi ubahan yang dibagikan harus tetap terbuka dengan lisensi yang sama; pada <strong>permisif</strong>, versi ubahan boleh dijadikan produk tertutup.</figcaption>
+</figure>
+<p>Salah paham yang sering muncul: "pakai Linux berarti semua aplikasi kita harus open source". Tidak benar. Kewajiban GPL muncul saat Anda <strong>mendistribusikan</strong> perangkat lunak GPL yang diubah. Memakai Ubuntu di server sendiri untuk menjalankan aplikasi kasir milik sendiri tidak mewajibkan Anda membuka kode aplikasi kasir itu.</p>
+<h3 id="model-lisensi-so-yang-akan-anda-temui">Model lisensi SO yang akan Anda temui<a class="headerlink" href="#model-lisensi-so-yang-akan-anda-temui" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Cara kerja</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gratis, dukungan opsional</td>
+<td>SO boleh dipakai tanpa biaya; dukungan dan perpanjangan pembaruan keamanan dijual terpisah</td>
+<td>Ubuntu Server LTS (opsional Ubuntu Pro), Debian</td>
+</tr>
+<tr>
+<td>Langganan</td>
+<td>membayar per tahun per server; termasuk pembaruan dan dukungan vendor</td>
+<td>RHEL, SUSE Linux Enterprise Server</td>
+</tr>
+<tr>
+<td>Per core + lisensi akses klien</td>
+<td>membeli lisensi untuk setiap core prosesor server, ditambah <strong>CAL</strong> (<em>Client Access License</em>) untuk setiap pengguna atau perangkat yang mengakses server</td>
+<td>Windows Server Standard dan Datacenter</td>
+</tr>
+<tr>
+<td>OEM / per perangkat</td>
+<td>lisensi melekat pada satu perangkat, biasanya sudah termasuk saat membeli PC</td>
+<td>Windows 11 di PC kasir baru</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk Windows Server model per core punya aturan minimum: setiap prosesor dihitung paling sedikit 8 core dan setiap server paling sedikit 16 core, walaupun prosesornya lebih kecil. Edisi Standard mengizinkan dua mesin virtual per server yang seluruh core-nya berlisensi, sedangkan Datacenter tidak membatasi jumlah mesin virtual. CAL bisa dibeli per pengguna (<em>User CAL</em>) atau per perangkat (<em>Device CAL</em>); pilih yang jumlahnya lebih sedikit untuk pola kerja usaha Anda.</p>
+<h3 id="lisensi-tidak-berhenti-di-so">Lisensi tidak berhenti di SO<a class="headerlink" href="#lisensi-tidak-berhenti-di-so" title="Permanent link">&para;</a></h3>
+<p>Pilihan SO sering menyeret lisensi lain. Basis data komersial untuk Windows Server umumnya juga berlisensi per core, aplikasi akuntansi bisa berlisensi per pengguna, dan antivirus server dijual per perangkat. Sebaliknya, server Ubuntu biasanya dipasangkan dengan basis data open source seperti MariaDB atau PostgreSQL tanpa biaya lisensi. Saat membandingkan pilihan untuk kasus Anda, daftar seluruh perangkat lunak yang ikut terbawa, bukan hanya SO-nya.</p>
+<p>Angka dan syarat lisensi berubah dari waktu ke waktu. Untuk AFL-1, ambil dari situs resmi masing-masing vendor, cantumkan tanggal aksesnya, dan jangan mengutip angka dari blog atau dari jawaban AI.</p>
+<div class="misi" data-h="672597864" data-id="mg02-15" data-pilihan="Windows Server Datacenter|Red Hat Enterprise Linux dengan dukungan premium|Ubuntu Server LTS">
+<p>Usaha kecil tanpa staf TI tetap, anggaran lisensi nol, aplikasinya berbasis web di Linux. Pilihan SO server yang paling masuk akal?</p>
+<div class="petunjuk">
+<p>Tiga syaratnya: biaya nol, aplikasi Linux, tidak wajib dukungan vendor.</p>
+</div>
+</div>
+<div class="misi" data-h="359512785" data-id="mg02-16" data-pilihan="Ya, karena Ubuntu memakai kernel GPL|Tidak, karena kewajiban GPL muncul saat perangkat lunak GPL yang diubah dibagikan|Ya, bila server terhubung ke internet">
+<p>Kafe menjalankan aplikasi pesanan buatan sendiri (kode tertutup) di server Ubuntu. Apakah kafe wajib membuka kode aplikasinya?</p>
+<div class="petunjuk">
+<p>Aplikasi kafe bukan versi ubahan dari kernel Linux, dan kafe tidak membagikan kernel yang diubah kepada siapa pun.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="434841374" data-id="mg02-17">
+<p>Server Sinar Jaya punya 1 prosesor dengan 4 core. Dengan aturan minimum di atas, berapa lisensi core Windows Server yang harus dibeli?</p>
+<div class="petunjuk">
+<p>Minimum 8 per prosesor dan 16 per server. Ambil yang terbesar.</p>
+</div>
+</div>
+<div class="misi" data-h="3974662644" data-id="mg02-18" data-pilihan="User CAL, karena ada 6 kasir|Device CAL, karena hanya 3 PC yang mengakses server|Tidak perlu CAL sama sekali">
+<p>Enam kasir bergantian shift memakai 3 PC kasir yang mengakses Windows Server. Hanya PC kasir yang mengakses server. Jenis CAL mana yang lebih hemat?</p>
+<div class="petunjuk">
+<p>Hitung berapa CAL yang dibutuhkan pada masing-masing jenis: per orang atau per perangkat.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">2.6</span> Siklus dukungan dan total biaya kepemilikan <span class="sub-progres"></span></summary>
+<p>Harga lisensi hanyalah sebagian biaya. Dua hal lain sering menentukan: berapa lama SO itu didukung vendor, dan berapa biaya totalnya selama dipakai.</p>
+<h3 id="siklus-dukungan-lts-dan-akhir-masa-dukungan">Siklus dukungan: LTS dan akhir masa dukungan<a class="headerlink" href="#siklus-dukungan-lts-dan-akhir-masa-dukungan" title="Permanent link">&para;</a></h3>
+<p>Setiap versi SO punya <strong>siklus dukungan</strong> (<em>support lifecycle</em>): selama periode tertentu vendor mengirim pembaruan keamanan dan perbaikan. Setelah periode itu, versi tersebut mencapai <strong>akhir masa dukungan</strong> (<em>end of life</em>, EOL). SO tetap menyala, tetapi celah keamanan baru tidak lagi ditambal.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/siklus-dukungan.svg" alt="Siklus dukungan empat SO. Ubuntu LTS terbit setiap April tahun genap; setelah EOL, Windows 10 hanya mendapat program pembaruan keamanan berbayar." loading="lazy"></p>
+<figcaption><b>Gambar 2.10</b> Siklus dukungan empat SO. Ubuntu LTS terbit setiap April tahun genap; setelah EOL, Windows 10 hanya mendapat program pembaruan keamanan berbayar.</figcaption>
+</figure>
+<p><strong>LTS</strong> (<em>long-term support</em>) adalah versi yang sengaja didukung lama. Untuk server usaha, pilih versi LTS: Anda tidak ingin memutakhirkan SO server setiap enam bulan.</p>
+<p>Mengapa EOL masalah bisnis? PC kasir yang masih memakai SO tanpa dukungan menjadi pintu masuk serangan, misalnya <em>ransomware</em> yang mengunci data penjualan. Bagi klinik dan hotel yang menyimpan data pribadi pasien dan tamu, menjalankan sistem tanpa pembaruan keamanan juga berlawanan dengan kewajiban melindungi data pribadi menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Karena itu laporan yang baik selalu menyebut sampai kapan SO yang disarankan didukung.</p>
+<h3 id="di-linux-memeriksa-pembaruan-keamanan">Di Linux: memeriksa pembaruan keamanan<a class="headerlink" href="#di-linux-memeriksa-pembaruan-keamanan" title="Permanent link">&para;</a></h3>
+<p>Masa dukungan baru berguna bila pembaruannya benar-benar dipasang. Di Ubuntu, daftar paket yang punya versi baru bisa dilihat setelah memperbarui katalog paket:</p>
+<div class="highlight"><pre><span></span><code>$ sudo apt update
+$ apt list --upgradable
+Listing... Done
+openssl/noble-updates,noble-security 3.0.13-0ubuntu3.6 amd64 [upgradable from: 3.0.13-0ubuntu3.5]
+</code></pre></div>
+<p>Kata <code>noble-security</code> berarti versi baru itu berasal dari saluran pembaruan keamanan Ubuntu 24.04 (nama sandinya <em>noble</em>). Paket <code>openssl</code> dipakai untuk enkripsi koneksi, jadi pembaruan seperti ini sebaiknya segera dipasang dengan <code>sudo apt upgrade</code> pada jam sepi. Ubuntu Server juga dapat memasang pembaruan keamanan secara otomatis lewat paket <code>unattended-upgrades</code>. Bagi pemilik usaha, kalimat yang tepat di laporan adalah: "server masih dalam masa dukungan dan pembaruan keamanannya dipasang secara berkala", lalu buktikan dengan keluaran perintah.</p>
+<h3 id="total-biaya-kepemilikan">Total biaya kepemilikan<a class="headerlink" href="#total-biaya-kepemilikan" title="Permanent link">&para;</a></h3>
+<p><strong>Total biaya kepemilikan</strong> (<em>total cost of ownership</em>, TCO) adalah seluruh biaya memakai suatu pilihan selama periode tertentu, bukan hanya harga beli.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg02/tco-gunung-es.svg" alt="TCO seperti gunung es: lisensi (termasuk CAL) hanya puncaknya; dukungan teknis dari vendor, konsultan atau gaji staf, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawahnya." loading="lazy"></p>
+<figcaption><b>Gambar 2.11</b> TCO seperti gunung es: lisensi (termasuk CAL) hanya puncaknya; dukungan teknis dari vendor, konsultan atau gaji staf, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawahnya.</figcaption>
+</figure>
+<h3 id="contoh-hitung-angka-rekaan">Contoh hitung (angka rekaan)<a class="headerlink" href="#contoh-hitung-angka-rekaan" title="Permanent link">&para;</a></h3>
+<p>Angka di bawah <strong>rekaan untuk latihan</strong>, bukan harga sebenarnya. Sinar Jaya membandingkan tiga pilihan untuk 3 tahun. Perangkat keras sama untuk ketiganya, jadi tidak dihitung.</p>
+<table>
+<thead>
+<tr>
+<th>Komponen (3 tahun)</th>
+<th>A. Ubuntu Server LTS</th>
+<th>B. Windows Server Standard</th>
+<th>C. RHEL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lisensi atau langganan</td>
+<td>Rp 0</td>
+<td>Rp 15.000.000 (sekali)</td>
+<td>Rp 6.000.000/tahun × 3 = Rp 18.000.000</td>
+</tr>
+<tr>
+<td>CAL</td>
+<td>–</td>
+<td>3 × Rp 700.000 = Rp 2.100.000</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Dukungan teknis</td>
+<td>Rp 500.000/bulan × 36 = Rp 18.000.000</td>
+<td>Rp 300.000/bulan × 36 = Rp 10.800.000</td>
+<td>Rp 200.000/bulan × 36 = Rp 7.200.000</td>
+</tr>
+<tr>
+<td>Pelatihan staf</td>
+<td>Rp 3.000.000</td>
+<td>Rp 0 (staf sudah terbiasa)</td>
+<td>Rp 3.000.000</td>
+</tr>
+<tr>
+<td><strong>TCO 3 tahun</strong></td>
+<td>?</td>
+<td><strong>Rp 27.900.000</strong></td>
+<td><strong>Rp 28.200.000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Jumlah CAL di tabel mengikuti jenis yang lebih hemat di kuis CAL pada subbab lisensi.</p>
+<p>Pilihan dengan lisensi nol belum tentu termurah, karena biaya dukungan bisa lebih tinggi. Sebaliknya, pilihan termurah belum tentu terbaik: bila aplikasi kasir Sinar Jaya hanya tersedia untuk Windows, pilihan A dan C tidak bisa dipakai sama sekali. TCO dipakai <strong>setelah</strong> syarat teknis terpenuhi.</p>
+<div class="misi" data-dec="0" data-h="712715116" data-id="mg02-19">
+<p>Hitung TCO 3 tahun pilihan A (Ubuntu Server LTS) pada tabel di atas, dalam Rupiah.</p>
+<div class="petunjuk">
+<p>Jumlahkan lisensi, dukungan teknis dan pelatihan pada kolom A.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="3951030816" data-id="mg02-20">
+<p>Berapa Rupiah selisih TCO 3 tahun antara pilihan B dan pilihan A?</p>
+<div class="petunjuk">
+<p>Kurangi TCO B dengan TCO A yang baru Anda hitung.</p>
+</div>
+</div>
+<div class="misi" data-h="2944797435" data-id="mg02-21" data-pilihan="Tetap pakai karena komputernya masih menyala|Rencanakan pembaruan atau penggantian SO karena tidak ada lagi tambalan keamanan|Matikan antivirus agar lebih cepat">
+<p>Komputer pendaftaran klinik menyimpan data pasien dan masih memakai SO yang sudah mencapai akhir masa dukungan. Rekomendasi yang tepat?</p>
+<div class="petunjuk">
+<p>Apa yang hilang setelah EOL, dan data apa yang dipegang komputer itu?</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>SO menyediakan layanan: antarmuka, menjalankan program, I/O, sistem berkas, komunikasi, deteksi kesalahan, alokasi sumber daya, pencatatan, perlindungan.</li>
+<li>Daemon seperti <code>mariadb.service</code> adalah pengguna layanan SO, bukan layanan SO itu sendiri.</li>
+<li>System call adalah satu-satunya pintu aplikasi ke kernel. Setiap system call berarti dua perpindahan mode, sehingga lebih mahal daripada operasi biasa.</li>
+<li>Programmer memakai API; pustaka sistem yang memanggil system call, sering setelah menampung data di buffer.</li>
+<li><code>strace</code> membuktikan layanan SO yang dipakai aplikasi: baca <code>nama(argumen) = hasil</code>, deskriptor berkas, dan kode kesalahan seperti <code>ENOENT</code> dan <code>EACCES</code>. <code>strace -c</code> meringkas jumlah panggilan dan kesalahan.</li>
+<li>Jenis SO: desktop, server, mobile, tertanam. Pilih menurut pengguna, fungsi, dan siapa yang memperbarui.</li>
+<li>Open source berarti bebas, tidak selalu gratis. GPL mewajibkan pembagian kode hanya saat perangkat lunak GPL yang diubah didistribusikan.</li>
+<li>Model lisensi: gratis dengan dukungan opsional, langganan, per core + CAL, OEM. Verifikasi selalu di situs resmi.</li>
+<li>Pilih versi LTS untuk server, perhatikan tanggal EOL, dan bandingkan pilihan dengan TCO setelah syarat teknis terpenuhi.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layanan SO</td>
+<td>kemampuan yang disediakan SO bagi aplikasi dan pengguna</td>
+</tr>
+<tr>
+<td>Daemon</td>
+<td>program latar belakang yang berjalan terus, misalnya basis data</td>
+</tr>
+<tr>
+<td>System call</td>
+<td>permintaan resmi aplikasi kepada kernel</td>
+</tr>
+<tr>
+<td>Trap</td>
+<td>perpindahan terkendali dari mode pengguna ke mode kernel</td>
+</tr>
+<tr>
+<td>API</td>
+<td>fungsi yang dipakai programmer; di belakangnya memanggil system call</td>
+</tr>
+<tr>
+<td>Deskriptor berkas</td>
+<td>nomor yang diberikan kernel untuk berkas yang sedang dibuka</td>
+</tr>
+<tr>
+<td>strace</td>
+<td>alat yang menampilkan system call sebuah program</td>
+</tr>
+<tr>
+<td>SO tertanam</td>
+<td>SO pada perangkat khusus dengan fungsi tetap</td>
+</tr>
+<tr>
+<td>MDM</td>
+<td>pengelolaan perangkat mobile milik organisasi dari jauh</td>
+</tr>
+<tr>
+<td>Proprietary</td>
+<td>perangkat lunak tertutup milik vendor, dipakai sesuai EULA</td>
+</tr>
+<tr>
+<td>Open source</td>
+<td>perangkat lunak yang kode sumbernya terbuka dan boleh diubah serta dibagikan</td>
+</tr>
+<tr>
+<td>GPL / copyleft</td>
+<td>lisensi yang mewajibkan versi ubahan yang dibagikan tetap terbuka</td>
+</tr>
+<tr>
+<td>CAL</td>
+<td>lisensi akses klien untuk setiap pengguna atau perangkat yang mengakses Windows Server</td>
+</tr>
+<tr>
+<td>LTS</td>
+<td>versi yang didukung dalam jangka panjang</td>
+</tr>
+<tr>
+<td>EOL</td>
+<td>akhir masa dukungan; tidak ada lagi tambalan keamanan</td>
+</tr>
+<tr>
+<td>TCO</td>
+<td>total biaya kepemilikan selama periode tertentu</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> Halaman siklus rilis Ubuntu: sampai kapan setiap versi didukung. Anda memakainya di tabel lisensi AFL-1. https://ubuntu.com/about/release-cycle</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 6 "Mechanism: Limited Direct Execution": mode pengguna, mode kernel, trap dan system call.</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 5 "Interlude: Process API": contoh system call pengendalian proses (<code>fork</code>, <code>exec</code>, <code>wait</code>).</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em>, bab 14 "Package Management": cara SO Linux memasang dan memperbarui perangkat lunak (dasar memahami siklus dukungan).</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 2 "Operating-System Structures": layanan SO, system call dan jenisnya.</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian tentang jenis SO desktop, server dan mobile serta pertimbangan memilihnya.</li>
+<li><strong>Sumber resmi untuk tugas</strong> (cek tanggal akses): Microsoft Lifecycle (learn.microsoft.com/lifecycle), kebijakan siklus RHEL (access.redhat.com), teks lisensi GPL (gnu.org/licenses).</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="2"></div>
+
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK2: Melacak system call satu aksi aplikasi</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Melihat layanan SO yang dipakai aplikasi saat melakukan satu aksi bisnis.</p>
+<ol>
+<li>Pilih satu aksi yang mirip aksi di kasus Anda, misalnya menyimpan transaksi ke berkas: <code>strace -c -f python3 simpan_transaksi.py</code> (skrip disediakan dosen).</li>
+<li>Ulangi dengan <code>strace -f -e trace=openat,read,write python3 simpan_transaksi.py</code> dan cari baris yang membuka dan menulis berkas data.</li>
+<li>Kelompokkan system call yang muncul: berkas, memori, proses, jaringan.</li>
+<li>Bandingkan biaya lisensi dan dukungan 2–3 SO server untuk kasus Anda (mis. Ubuntu Server LTS, Windows Server, RHEL). Sumber: situs resmi.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Ringkasan <code>strace -c</code>, 3 baris system call yang Anda jelaskan, tabel perbandingan SO.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO</li>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-01/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 1 · Di mana sistem operasi dalam bisnis Anda?">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-03/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

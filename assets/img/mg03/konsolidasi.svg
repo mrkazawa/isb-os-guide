@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Konsolidasi: tiga server fisik yang sebagian besar menganggur digabung menjadi tiga VM di satu server</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ko-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+    <g id="ko-rack">
+      <rect width="64" height="110" rx="8" fill="#334155"/>
+      <rect x="8" y="10" width="48" height="20" rx="3" fill="#475569"/><rect x="8" y="38" width="48" height="20" rx="3" fill="#475569"/><rect x="8" y="66" width="48" height="20" rx="3" fill="#475569"/>
+      <circle cx="16" cy="20" r="3" fill="#38bdf8"/><circle cx="16" cy="48" r="3" fill="#64748b"/><circle cx="16" cy="76" r="3" fill="#64748b"/>
+    </g>
+  </defs>
+
+  <!-- before -->
+  <rect x="20" y="16" width="330" height="258" rx="14" fill="#f1f5f9"/>
+  <text x="185" y="44" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Dulu: satu aplikasi, satu server</text>
+  <use href="#ko-rack" x="46" y="70"/>
+  <use href="#ko-rack" x="153" y="70"/>
+  <use href="#ko-rack" x="260" y="70"/>
+  <text x="78" y="204" font-size="14" fill="#1f2937" text-anchor="middle">kasir</text>
+  <text x="185" y="204" font-size="14" fill="#1f2937" text-anchor="middle">email</text>
+  <text x="292" y="204" font-size="14" fill="#1f2937" text-anchor="middle">situs web</text>
+  <text x="185" y="240" font-size="15" fill="#9f1239" text-anchor="middle">sebagian besar waktu menganggur,</text>
+  <text x="185" y="262" font-size="15" fill="#9f1239" text-anchor="middle">listrik dan ruang tetap dibayar</text>
+
+  <path d="M358 140 H 398" stroke="#475569" stroke-width="3" marker-end="url(#ko-s)"/>
+
+  <!-- after -->
+  <rect x="410" y="16" width="330" height="258" rx="14" fill="#f1f5f9"/>
+  <text x="575" y="44" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Kini: satu server, tiga VM</text>
+  <rect x="455" y="62" width="240" height="150" rx="12" fill="#334155"/>
+  <rect x="467" y="74" width="68" height="86" rx="8" fill="#dbeafe"/>
+  <rect x="541" y="74" width="68" height="86" rx="8" fill="#dbeafe"/>
+  <rect x="615" y="74" width="68" height="86" rx="8" fill="#dbeafe"/>
+  <text x="501" y="112" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">VM</text>
+  <text x="501" y="134" font-size="14" fill="#1e40af" text-anchor="middle">kasir</text>
+  <text x="575" y="112" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">VM</text>
+  <text x="575" y="134" font-size="14" fill="#1e40af" text-anchor="middle">email</text>
+  <text x="649" y="112" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">VM</text>
+  <text x="649" y="134" font-size="14" fill="#1e40af" text-anchor="middle">web</text>
+  <rect x="467" y="168" width="216" height="32" rx="6" fill="#2563eb"/>
+  <text x="575" y="189" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">hypervisor</text>
+  <text x="575" y="240" font-size="15" fill="#1e40af" text-anchor="middle">lebih sedikit perangkat keras,</text>
+  <text x="575" y="262" font-size="15" fill="#1e40af" text-anchor="middle">tetapi bergantung pada satu host</text>
+</svg>

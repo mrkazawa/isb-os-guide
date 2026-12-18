@@ -1,0 +1,2485 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-2/minggu-05/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../minggu-06/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 5 · Proses: pekerja di balik aplikasi bisnis - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-5-proses-pekerja-di-balik-aplikasi-bisnis">Minggu 5 · Proses: pekerja di balik aplikasi bisnis<a class="headerlink" href="#minggu-5-proses-pekerja-di-balik-aplikasi-bisnis" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 5</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a></p>
+<div class="hook">
+<p>Server Toko Bangunan Sinar Jaya hanya punya 4 CPU, tetapi <code>ps</code> menampilkan lebih dari 150 proses. Bagaimana mungkin semuanya "berjalan"? Jawabannya: sebagian besar sedang menunggu. Pukul 17.00 pemilik mengeluh kasir lambat, dan staf TI ingin "mematikan saja proses yang berat". Sebelum mematikan apa pun, Anda harus tahu proses mana yang melayani pelanggan, mana yang bekerja di belakang layar, dan apa akibatnya bila salah satunya dihentikan.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg05/sampul.svg" alt="Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server" loading="lazy"></p>
+<figcaption>Pukul 17.00 di Sinar Jaya: antrean di kasir, pemilik mengeluh, staf TI ingin mematikan proses di server</figcaption>
+</figure>
+<div class="tw" style="--c1:31.5%;--c2:48.8%;--c3:19.7%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 5.1–5.6, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang</td>
+<td>Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Membedakan program, proses dan thread, serta menjelaskan mengapa DBMS dan layanan web memakai banyak thread atau proses.</li>
+<li>Menjelaskan lima status proses dan membaca kode STAT pada keluaran <code>ps</code>.</li>
+<li>Membaca hubungan induk-anak (PID, PPID) dengan <code>ps</code> dan <code>pstree</code> untuk mengetahui siapa yang menjalankan sebuah proses.</li>
+<li>Membedakan proses latar depan, latar belakang dan layanan (<em>daemon</em>), serta membaca keluaran <code>systemctl status</code>.</li>
+<li>Memilih sinyal yang tepat (TERM, KILL, STOP, CONT, HUP) untuk situasi bisnis dan menjelaskan akibatnya.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">5.1</span> Program, proses, dan apa yang dicatat sistem operasi <span class="sub-progres"></span></summary>
+<p><strong>Program</strong> adalah berkas berisi instruksi yang tersimpan di disk, misalnya <code>/usr/sbin/mariadbd</code> atau <code>/opt/sinarjaya/pos</code>. Program itu pasif: selama tidak dijalankan, ia tidak memakai CPU maupun RAM. <strong>Proses</strong> (<em>process</em>) adalah program yang sedang dijalankan. Proses punya memori sendiri, status sendiri, berkas yang sedang dibuka, dan pemilik (pengguna yang menjalankannya).</p>
+<p>Perbandingan sederhananya: program adalah resep, proses adalah kegiatan memasak dengan resep itu. Satu resep bisa dimasak tiga koki sekaligus. Begitu pula, jika tiga kasir Sinar Jaya (ani, budi, citra) membuka aplikasi POS di server yang sama, ada <strong>satu</strong> program POS tetapi <strong>tiga</strong> proses POS. Masing-masing memegang keranjang belanja pelanggannya sendiri, sehingga transaksi ani tidak tercampur dengan transaksi budi.</p>
+<h3 id="apa-yang-dicatat-so-untuk-setiap-proses">Apa yang dicatat SO untuk setiap proses<a class="headerlink" href="#apa-yang-dicatat-so-untuk-setiap-proses" title="Permanent link">&para;</a></h3>
+<p>Agar bisa mengatur ratusan proses, SO menyimpan catatan untuk setiap proses yang disebut <strong>PCB</strong> (<em>process control block</em>). Isinya muncul lagi di <code>ps</code> dan <code>top</code>: PID untuk memantau atau menghentikan proses, PPID untuk tahu siapa yang menjalankannya, pemilik untuk hak akses, memori untuk perencanaan RAM (Modul 3), dan prioritas untuk bagian CPU (bab 6).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/program-proses.svg" alt="Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB." loading="lazy"></p>
+<figcaption><b>Gambar 5.1</b> Program POS di disk menjadi proses saat dijalankan; SO mencatat proses itu di PCB.</figcaption>
+</figure>
+<h3 id="proses-pada-aplikasi-bisnis">Proses pada aplikasi bisnis<a class="headerlink" href="#proses-pada-aplikasi-bisnis" title="Permanent link">&para;</a></h3>
+<p>Aplikasi bisnis jarang terdiri dari satu proses. Sistem kasir berbasis web biasanya terdiri dari beberapa komponen yang masing-masing berjalan sebagai proses tersendiri:</p>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Proses yang terlihat di server</th>
+<th>Melayani</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DBMS (MariaDB, PostgreSQL)</td>
+<td><code>mariadbd</code>, <code>postgres</code></td>
+<td>Menyimpan dan membaca data transaksi, stok, pelanggan</td>
+</tr>
+<tr>
+<td>Server web</td>
+<td><code>nginx: master process</code>, <code>nginx: worker process</code></td>
+<td>Menerima permintaan dari peramban atau aplikasi kasir</td>
+</tr>
+<tr>
+<td>Aplikasi (ERP, POS)</td>
+<td><code>php-fpm</code>, <code>python3</code>, <code>java</code></td>
+<td>Logika bisnis: hitung total, potong stok</td>
+</tr>
+<tr>
+<td>Pekerjaan latar</td>
+<td><code>python3 laporan_harian.py</code>, <code>rsync</code></td>
+<td>Laporan, sinkronisasi cabang, backup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="satu-transaksi-banyak-proses">Satu transaksi, banyak proses<a class="headerlink" href="#satu-transaksi-banyak-proses" title="Permanent link">&para;</a></h3>
+<p>Ikuti satu klik "Bayar" dari kasir ani pada gambar berikut. Di dalam <code>mariadbd</code>, satu thread khusus melayani koneksi ani.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/satu-transaksi.svg" alt="Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur." loading="lazy"></p>
+<figcaption><b>Gambar 5.2</b> Satu klik Bayar melewati beberapa proses; laporan yang berebut CPU memperlambat seluruh jalur.</figcaption>
+</figure>
+<p>Jika salah satu proses di jalur itu lambat, ani merasakan seluruh transaksi lambat. Karena itu analisis kinerja selalu dimulai dengan peta proses: dari mana permintaan masuk, proses mana yang dilewati, dan proses lain mana yang berebut CPU dengan jalur itu. Klinik (rekam medis, database pasien, rekap BPJS) dan hotel (reservasi, database tamu, laporan okupansi) punya pola yang sama.</p>
+<h3 id="di-linux">Di Linux<a class="headerlink" href="#di-linux" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>ps</code> menampilkan proses. Opsi <code>-e</code> berarti semua proses, <code>-o</code> memilih kolom, dan <code>--sort=-%cpu</code> mengurutkan dari pemakai CPU terbesar:</p>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-eo<span class="w"> </span>pid,user,stat,%cpu,%mem,cmd<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-6
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    PID USER     STAT %CPU %MEM CMD
+   2280 dewi     R    96.4  0.3 python3 laporan_harian.py
+    902 mysql    Ssl   8.1  4.6 /usr/sbin/mariadbd
+   1312 pos      Ssl   4.0  2.2 /opt/sinarjaya/pos --port 8080
+   1311 www-data S     0.6  0.1 nginx: worker process
+   1105 root     Ss    0.0  0.2 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+</code></pre></div>
+<p>Kolom <code>%CPU</code> dihitung per satu CPU, sehingga proses yang memakai satu CPU penuh tampil mendekati 100. Di server 4 CPU, total semua proses bisa mencapai 400. Anda juga akan sering melihat dua bentuk lain untuk menampilkan semua proses: <code>ps aux</code> (gaya BSD) dan <code>ps -ef</code> (gaya standar). Isinya sama; susunan kolomnya berbeda.</p>
+<div class="misi" data-dec="0" data-h="906799682" data-id="mg05-1">
+<p>Tiga kasir Sinar Jaya membuka aplikasi POS yang sama di satu server. Berapa <strong>proses</strong> POS yang dibuat SO?</p>
+<div class="petunjuk">
+<p>Satu program bisa dijalankan berkali-kali; setiap kali dijalankan menjadi proses tersendiri.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="906799682" data-id="mg05-2">
+<p>Pada contoh "Satu transaksi, banyak proses", minimal berapa <strong>proses</strong> berbeda yang dilewati klik "Bayar" ani (tidak termasuk peramban)?</p>
+<div class="petunjuk">
+<p>Hitung: server web, aplikasi POS, database.</p>
+</div>
+</div>
+<div class="misi" data-h="2500597458" data-id="mg05-3">
+<p>Pada keluaran <code>ps</code> di atas, pengguna siapa yang menjalankan proses yang paling banyak memakai CPU? Tulis nama penggunanya.</p>
+<div class="petunjuk">
+<p>Lihat baris pertama (sudah diurutkan dari %CPU terbesar), kolom USER.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">5.2</span> Status proses dan pergantian konteks <span class="sub-progres"></span></summary>
+<p>Selama hidupnya, proses berpindah antara beberapa <strong>status</strong> (<em>process state</em>). Model lima status ini dipakai di hampir semua buku SO:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Arti</th>
+<th>Contoh di kasir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baru (<em>New</em>)</td>
+<td>Proses sedang dibuat</td>
+<td>Kasir baru mengklik ikon POS</td>
+</tr>
+<tr>
+<td>Siap (<em>Ready</em>)</td>
+<td>Siap bekerja, antre menunggu CPU</td>
+<td>Transaksi siap dihitung, CPU sedang dipakai laporan</td>
+</tr>
+<tr>
+<td>Berjalan (<em>Running</em>)</td>
+<td>Sedang memakai CPU</td>
+<td>Total belanja sedang dihitung</td>
+</tr>
+<tr>
+<td>Menunggu (<em>Waiting/Blocked</em>)</td>
+<td>Menunggu sesuatu selain CPU</td>
+<td>Menunggu printer struk atau jawaban database</td>
+</tr>
+<tr>
+<td>Selesai (<em>Terminated</em>)</td>
+<td>Sudah selesai, tinggal dibereskan</td>
+<td>Aplikasi POS ditutup</td>
+</tr>
+</tbody>
+</table>
+<p>Aturan terpenting: <strong>satu CPU hanya menjalankan satu proses pada satu waktu</strong>. Ratusan proses lain berada di Siap atau Menunggu. Itulah jawaban teka-teki di awal bab: sebagian besar dari 150 proses itu sedang menunggu permintaan, disk atau jaringan, tanpa memakai CPU.</p>
+<h3 id="perpindahan-antarstatus">Perpindahan antarstatus<a class="headerlink" href="#perpindahan-antarstatus" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/status-proses.svg" alt="Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain." loading="lazy"></p>
+<figcaption><b>Gambar 5.3</b> Lima status proses dan peristiwa yang memindahkan proses dari satu status ke status lain.</figcaption>
+</figure>
+<p>Perhatikan bahwa proses yang I/O-nya selesai <strong>tidak</strong> langsung berjalan. Ia kembali ke Siap dan antre. Siapa yang mendapat CPU berikutnya ditentukan oleh <strong>penjadwal</strong> (<em>scheduler</em>), topik bab 6.</p>
+<h3 id="contoh-perjalanan-satu-proses-kasir">Contoh: perjalanan satu proses kasir<a class="headerlink" href="#contoh-perjalanan-satu-proses-kasir" title="Permanent link">&para;</a></h3>
+<p>Server Sinar Jaya disederhanakan menjadi 1 CPU. Pukul 17.00 laporan harian sedang memakai CPU ketika budi menekan "Bayar":</p>
+<table>
+<thead>
+<tr>
+<th>Waktu (md)</th>
+<th>Proses kasir budi</th>
+<th>Laporan</th>
+<th>Yang terjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Baru → Siap</td>
+<td>Berjalan</td>
+<td>Permintaan budi masuk, CPU sedang dipakai laporan</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Siap → Berjalan</td>
+<td>Berjalan → Siap</td>
+<td>Jatah waktu laporan habis (interupsi timer); penjadwal memilih kasir</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Berjalan → Menunggu</td>
+<td>Siap → Berjalan</td>
+<td>Kasir menunggu MariaDB menulis ke disk; CPU kembali ke laporan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Menunggu → Siap</td>
+<td>Berjalan</td>
+<td>Data tersimpan, kasir antre lagi</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Siap → Berjalan</td>
+<td>Berjalan → Siap</td>
+<td>Jatah laporan habis lagi</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Berjalan → Selesai</td>
+<td>Siap → Berjalan</td>
+<td>Struk terkirim ke kasir</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/perjalanan-kasir.svg" alt="Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre." loading="lazy"></p>
+<figcaption><b>Gambar 5.4</b> Tabel di atas sebagai garis waktu: kasir budi hanya sebentar berjalan; sisanya menunggu disk dan antre.</figcaption>
+</figure>
+<p>Dari 13 milidetik, kasir hanya memakai CPU 2 milidetik; sisanya menunggu disk dan antre di Siap. Waktu antre itulah yang membengkak ketika ada pekerjaan berat yang berebut CPU, dan itulah yang dikendalikan penjadwalan di bab 6.</p>
+<p>Setiap segitiga merah pada gambar adalah <strong>pergantian konteks</strong> (<em>context switch</em>): SO menyimpan keadaan proses lama (isi register, posisi instruksi) ke PCB-nya dan memuat keadaan proses baru. Satu pergantian hanya butuh beberapa mikrodetik, tetapi terjadi ribuan kali per detik, sehingga terlalu sering berganti juga ada harganya.</p>
+<p>Coba sendiri: buat beberapa proses, lalu tekan tombol peristiwa, termasuk yang <em>tidak sah</em> (misalnya I/O selesai untuk proses yang tidak sedang Menunggu), dan baca penjelasannya.</p>
+<div class="w" data-widget="procstate"></div>
+<h3 id="di-linux-kolom-stat">Di Linux: kolom STAT<a class="headerlink" href="#di-linux-kolom-stat" title="Permanent link">&para;</a></h3>
+<p>Linux tidak memakai nama status di atas, tetapi huruf pada kolom STAT di <code>ps</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Huruf</th>
+<th>Arti</th>
+<th>Padanan model lima status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td><em>Running</em> atau <em>runnable</em></td>
+<td>Berjalan atau Siap (Linux tidak membedakan)</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Tidur, bisa dibangunkan (menunggu jaringan, input, timer)</td>
+<td>Menunggu</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Tidur yang tidak bisa diganggu, biasanya menunggu disk</td>
+<td>Menunggu</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>Dihentikan sementara (oleh sinyal STOP atau Ctrl+Z)</td>
+<td>(tidak ada di model)</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>Zombie: sudah selesai, belum dibereskan induknya</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>Thread kernel yang menganggur</td>
+<td>Menunggu</td>
+</tr>
+</tbody>
+</table>
+<p>Huruf tambahan setelahnya memberi keterangan: <code>s</code> pemimpin sesi, <code>l</code> punya banyak thread, <code>+</code> berjalan di latar depan terminal, <code>&lt;</code> prioritas tinggi, <code>N</code> prioritas rendah (nice positif).</p>
+<h3 id="load-average">Load average<a class="headerlink" href="#load-average" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>uptime</code> dan baris pertama <code>top</code> menampilkan <strong>load average</strong>: rata-rata jumlah proses yang berstatus R atau D selama 1, 5 dan 15 menit terakhir. Bandingkan angka ini dengan jumlah CPU.</p>
+<div class="highlight"><pre><span></span><code> 17:05:12 up 12 days,  3:41,  2 users,  load average: 6.12, 3.40, 1.85
+</code></pre></div>
+<p>Di server Sinar Jaya yang punya 4 CPU, load 1 menit 6,12 berarti rata-rata ada lebih banyak proses yang ingin bekerja daripada CPU yang tersedia; sebagian harus antre. Urutan 1,85 → 3,40 → 6,12 (dari 15 menit ke 1 menit) menunjukkan beban sedang naik, cocok dengan laporan yang mulai pukul 17.00.</p>
+<div class="misi" data-dec="0" data-h="873244444" data-id="mg05-4">
+<p>Server dengan <strong>satu</strong> CPU. Berapa proses yang bisa berstatus <em>Berjalan</em> pada saat yang sama?</p>
+<div class="petunjuk">
+<p>Coba dispatch dua proses berturut-turut di simulator.</p>
+</div>
+</div>
+<div class="misi" data-goal="ps-io" data-id="mg05-5">
+<p>Bawa satu proses melewati <strong>Berjalan → Menunggu → Siap</strong> (misalnya proses yang mencetak struk).</p>
+</div>
+<div class="misi" data-goal="ps-done3" data-id="mg05-6">
+<p>Selesaikan <strong>tiga</strong> proses sampai status <em>Selesai</em>.</p>
+</div>
+<div class="misi" data-h="4127999362" data-id="mg05-7" data-pilihan="R|S|Z|T">
+<p>Proses database sedang diam menunggu permintaan berikutnya dari aplikasi kasir melalui jaringan. Huruf STAT-nya di <code>ps</code>?</p>
+<div class="petunjuk">
+<p>Menunggu jaringan adalah tidur yang bisa dibangunkan.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="839689206" data-id="mg05-8">
+<p>Pada tabel perjalanan proses kasir budi di atas, berapa milidetik total proses kasir berada di status <strong>Siap</strong> (antre CPU)?</p>
+<div class="petunjuk">
+<p>Jumlahkan rentang waktu saat kolom kasir berstatus Siap: dari 0 sampai 4, dan dari 9 sampai 12.</p>
+</div>
+</div>
+<div class="misi" data-h="1420978043" data-id="mg05-9" data-pilihan="Server santai; CPU lebih banyak menganggur|Lebih banyak proses ingin bekerja daripada CPU yang ada, dan beban sedang naik|Beban sedang turun karena angka 15 menit paling kecil">
+<p>Server 4 CPU menampilkan <code>load average: 6.12, 3.40, 1.85</code>. Kesimpulan yang tepat?</p>
+<div class="petunjuk">
+<p>Urutan angka adalah 1, 5, 15 menit. Bandingkan angka pertama dengan jumlah CPU.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">5.3</span> Induk, anak, dan pohon proses <span class="sub-progres"></span></summary>
+<p>Setiap proses di Linux dibuat oleh proses lain. Proses pembuat disebut <strong>induk</strong> (<em>parent</em>), proses yang dibuat disebut <strong>anak</strong> (<em>child</em>). Setiap proses punya <strong>PID</strong> (<em>process ID</em>) dan mencatat <strong>PPID</strong> (<em>parent process ID</em>), yaitu PID induknya. Proses pertama yang dijalankan kernel saat boot adalah <code>systemd</code> dengan PID 1; semua layanan seperti MariaDB, nginx dan SSH adalah keturunannya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/pohon-proses.svg" alt="Pohon proses di server Sinar Jaya. Induk sebuah proses menunjukkan siapa yang menjalankannya: layanan, jadwal, atau orang yang login." loading="lazy"></p>
+<figcaption><b>Gambar 5.5</b> Pohon proses di server Sinar Jaya. Induk sebuah proses menunjukkan siapa yang menjalankannya: layanan, jadwal, atau orang yang login.</figcaption>
+</figure>
+<p>Bagi usaha, PPID menunjukkan <strong>siapa</strong> yang menjalankan proses berat: terminal SSH seseorang, jadwal otomatis (<code>cron</code>), atau layanan. Menghentikan induk bisa berdampak pada anak-anaknya, dan hanya layanan yang diatur dengan <code>Restart=</code> yang dinyalakan ulang systemd bila berhenti.</p>
+<h3 id="di-linux_1">Di Linux<a class="headerlink" href="#di-linux_1" title="Permanent link">&para;</a></h3>
+<p>Keluaran <code>ps -eo pid,ppid,stat,nlwp,cmd</code> di server kelas (dipotong):</p>
+<div class="highlight"><pre><span></span><code>    PID    PPID STAT NLWP CMD
+      1       0 Ss      1 /sbin/init
+    902       1 Ssl     9 /usr/sbin/mariadbd
+   1310       1 Ss      1 nginx: master process /usr/sbin/nginx
+   1311    1310 S       1 nginx: worker process
+   2280       1 R       1 python3 laporan_harian.py
+   2301    2280 Z       1 [gzip] &lt;defunct&gt;
+</code></pre></div>
+<p><code>/sbin/init</code> adalah nama lain systemd. Baris berstatus <code>Z</code> (<em>zombie</em>) adalah proses yang sudah selesai tetapi belum dibereskan induknya. Satu-dua zombie tidak berbahaya; bila jumlahnya terus bertambah, yang diperbaiki adalah program induknya. Perintah <code>pstree -p</code> menggambar hubungan yang sama sebagai pohon (dipotong):</p>
+<div class="highlight"><pre><span></span><code>systemd(1)─┬─cron(820)
+           ├─mariadbd(902)─┬─{mariadbd}(905)
+           │               ├─{mariadbd}(906)
+           │               └─...
+           ├─nginx(1310)───nginx(1311)
+           ├─python3(2280)───gzip(2301)
+           └─sshd(1105)───sshd(3001)───sshd(3050)───bash(3051)───pstree(3120)
+</code></pre></div>
+<p>Nama dalam kurung kurawal, misalnya <code>{mariadbd}(905)</code>, adalah thread, bukan proses terpisah. Baris terakhir menunjukkan rantai sesi SSH: daemon <code>sshd</code> membuat proses untuk koneksi, yang menjalankan <code>bash</code>, yang menjalankan <code>pstree</code>.</p>
+<h3 id="contoh-siapa-yang-menjalankan-laporan-berat">Contoh: siapa yang menjalankan laporan berat?<a class="headerlink" href="#contoh-siapa-yang-menjalankan-laporan-berat" title="Permanent link">&para;</a></h3>
+<p>Induk <code>laporan_harian.py</code> (PID 2280) adalah PID 1, bukan shell seseorang. Artinya laporan dijalankan systemd (layanan atau timer), atau dari terminal yang sudah ditutup sehingga diadopsi systemd. <code>systemctl status 2280</code> menampilkan unit yang memuat proses itu. Laporan yang dijalankan manual akan tampil di <code>pstree -p</code> sebagai <code>sshd───bash───python3</code>. Pekerjaan terjadwal bisa dipindah jamnya; pekerjaan manual perlu aturan bagi staf.</p>
+<div class="misi" data-dec="0" data-h="1482379388" data-id="mg05-10">
+<p><code>nginx: worker process</code> adalah anak dari proses mana? Tulis PID induknya.</p>
+<div class="petunjuk">
+<p>Kolom <code>PPID</code> = PID induk.</p>
+</div>
+</div>
+<div class="misi" data-h="2999777719" data-id="mg05-11" data-pilihan="Pindahkan jam jadwal laporan di cron|Sepakati dengan staf kapan laporan boleh dijalankan, karena laporan ini dijalankan orang lewat SSH|Restart systemd agar laporan berhenti sendiri">
+<p>Di server distributor, <code>pstree -p</code> menampilkan <code>sshd(1105)───sshd(3001)───bash(3051)───python3(3200)</code>. Proses 3200 adalah laporan berat yang membuat input pesanan lambat. Saran mana yang tepat?</p>
+<div class="petunjuk">
+<p>Siapa induk python3: jadwal otomatis, layanan, atau shell seseorang?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">5.4</span> Thread: banyak jalur kerja dalam satu proses <span class="sub-progres"></span></summary>
+<p>Bayangkan database Sinar Jaya harus melayani 3 kasir, 1 staf gudang dan 1 laporan sekaligus. Jika database hanya punya satu jalur kerja, permintaan kasir kedua harus menunggu permintaan pertama selesai, termasuk saat permintaan pertama sedang menunggu disk. Solusinya adalah <strong>thread</strong>: jalur eksekusi di dalam satu proses. Satu proses bisa punya banyak thread yang bekerja bergantian atau, di server multi-CPU, benar-benar bersamaan.</p>
+<p>Semua thread dalam satu proses <strong>berbagi</strong> memori dan berkas yang dibuka proses itu. Setiap thread hanya punya miliknya sendiri: posisi instruksi, register, <em>stack</em> (catatan pemanggilan fungsi), dan status. Di Linux, setiap thread dijadwalkan kernel secara terpisah, seperti proses kecil, sehingga disebut <strong>LWP</strong> (<em>light-weight process</em>).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/proses-thread.svg" alt="Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori." loading="lazy"></p>
+<figcaption><b>Gambar 5.6</b> Nginx memakai beberapa proses worker dengan memori masing-masing; MariaDB memakai satu proses dengan banyak thread yang berbagi memori.</figcaption>
+</figure>
+<h3 id="proses-atau-thread">Proses atau thread?<a class="headerlink" href="#proses-atau-thread" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Banyak proses</th>
+<th>Banyak thread dalam satu proses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memori</td>
+<td>Terpisah, masing-masing punya sendiri</td>
+<td>Dipakai bersama</td>
+</tr>
+<tr>
+<td>Biaya membuat</td>
+<td>Lebih mahal</td>
+<td>Lebih murah</td>
+</tr>
+<tr>
+<td>Berbagi data</td>
+<td>Harus lewat mekanisme khusus (berkas, soket)</td>
+<td>Langsung, karena memorinya sama</td>
+</tr>
+<tr>
+<td>Jika satu rusak (<em>crash</em>)</td>
+<td>Yang lain tetap hidup</td>
+<td>Seluruh proses ikut berhenti</td>
+</tr>
+<tr>
+<td>Risiko data bersama</td>
+<td>Kecil</td>
+<td>Besar: perlu penguncian (bab 7)</td>
+</tr>
+</tbody>
+</table>
+<p>MariaDB secara bawaan membuat satu thread untuk setiap koneksi klien, ditambah thread latar untuk menulis ke disk. Bila satu worker nginx rusak, master membuat penggantinya dan pelanggan lain tidak terganggu. PHP-FPM juga memakai sekumpulan proses; aplikasi ERP berbasis Java biasanya satu proses JVM dengan puluhan sampai ratusan thread.</p>
+<h3 id="konkuren-dan-paralel">Konkuren dan paralel<a class="headerlink" href="#konkuren-dan-paralel" title="Permanent link">&para;</a></h3>
+<p><strong>Konkuren</strong> (<em>concurrent</em>) berarti beberapa pekerjaan berlangsung dalam rentang waktu yang sama, walaupun bergantian di satu CPU. <strong>Paralel</strong> (<em>parallel</em>) berarti benar-benar dikerjakan pada saat yang sama di CPU yang berbeda.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/konkuren-paralel.svg" alt="Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan)." loading="lazy"></p>
+<figcaption><b>Gambar 5.7</b> Dua kasir konkuren di satu CPU (bergantian) dan paralel di dua CPU (bersamaan).</figcaption>
+</figure>
+<p>Proses dengan banyak thread menjalankan semua thread-nya secara konkuren, tetapi jumlah yang berjalan paralel pada satu saat dibatasi jumlah CPU.</p>
+<h3 id="thread-dan-batas-koneksi">Thread dan batas koneksi<a class="headerlink" href="#thread-dan-batas-koneksi" title="Permanent link">&para;</a></h3>
+<p>Karena satu koneksi berarti satu thread, jumlah koneksi menentukan jumlah thread dan memorinya. MariaDB membatasinya dengan <code>max_connections</code> (bawaan 151), jauh di atas kebutuhan 3 kasir. Masalah muncul bila aplikasi membuka koneksi baru untuk setiap permintaan tanpa menutupnya: thread menumpuk dan kasir mendapat pesan <em>Too many connections</em>. Catat berapa pengguna terhubung bersamaan pada jam sibuk kasus Anda; angka itu memperkirakan jumlah thread database.</p>
+<p>Harga dari berbagi memori adalah risiko. Jika dua thread mengubah data yang sama pada saat yang sama, hasilnya bisa salah: stok berkurang satu padahal terjual dua. Masalah ini disebut <em>race condition</em>; Anda akan membuatnya sendiri di bab 6, lalu mencegahnya di bab 7.</p>
+<h3 id="di-linux_2">Di Linux<a class="headerlink" href="#di-linux_2" title="Permanent link">&para;</a></h3>
+<p><code>ps -eLf</code> menampilkan satu baris per thread. Kolom <code>LWP</code> adalah nomor thread, <code>NLWP</code> adalah jumlah thread proses itu:</p>
+<div class="highlight"><pre><span></span><code>UID          PID    PPID     LWP  C NLWP STIME TTY          TIME CMD
+mysql        902       1     902  0    9 08:01 ?        00:00:01 /usr/sbin/mariadbd
+mysql        902       1     905  0    9 08:01 ?        00:00:00 /usr/sbin/mariadbd
+mysql        902       1     906  0    9 08:01 ?        00:00:00 /usr/sbin/mariadbd
+mysql        902       1     907  0    9 08:01 ?        00:00:03 /usr/sbin/mariadbd
+...
+</code></pre></div>
+<p>Baris pertama (LWP sama dengan PID) adalah thread utama. Cara lain melihat jumlah thread:</p>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>Threads<span class="w"> </span>/proc/902/status
+top<span class="w"> </span>-H<span class="w"> </span>-p<span class="w"> </span><span class="m">902</span>
+</code></pre></div>
+<p>Perintah pertama mencetak jumlah thread proses itu. Perintah kedua membuka <code>top</code> dalam mode thread (<code>-H</code>) hanya untuk proses MariaDB, sehingga Anda bisa melihat thread mana yang sedang sibuk. Tekan <code>q</code> untuk keluar. Di aktivitas kelas LK4 Anda memakai perintah-perintah ini untuk memetakan proses dan thread aplikasi kasus Anda.</p>
+<div class="misi" data-dec="0" data-h="1007465396" data-id="mg05-12">
+<p>Berapa thread yang dimiliki proses MariaDB pada keluaran <code>ps -eLf</code> di atas?</p>
+<div class="petunjuk">
+<p>Kolom <code>NLWP</code> = jumlah thread (light-weight process).</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="923577301" data-id="mg05-13">
+<p>MariaDB di server cabang punya 9 thread, dan server cabang itu hanya punya 2 CPU. Paling banyak berapa thread MariaDB yang bisa berjalan <strong>paralel</strong> pada saat yang sama?</p>
+<div class="petunjuk">
+<p>Paralel berarti benar-benar bersamaan; dibatasi jumlah CPU.</p>
+</div>
+</div>
+<div class="misi" data-h="973720385" data-id="mg05-14" data-pilihan="Seluruh proses MariaDB berhenti, semua kasir terputus|Hanya koneksi kasir itu yang terputus, kasir lain aman|Tidak ada akibat karena thread terpisah dari proses">
+<p>Sebuah <em>bug</em> membuat thread MariaDB yang melayani kasir-2 rusak (<em>crash</em>) dan mengakhiri proses. Apa akibatnya?</p>
+<div class="petunjuk">
+<p>Thread berbagi satu proses. Bandingkan dengan model banyak proses seperti nginx worker.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">5.5</span> Latar depan, latar belakang, dan layanan <span class="sub-progres"></span></summary>
+<p>Saat Anda mengetik perintah di terminal, perintah itu berjalan di <strong>latar depan</strong> (<em>foreground</em>): terminal menunggu sampai perintah selesai dan Anda tidak bisa mengetik perintah lain. Jika perintah diakhiri <code>&amp;</code>, ia berjalan di <strong>latar belakang</strong> (<em>background</em>) dan terminal langsung bisa dipakai lagi.</p>
+<div class="highlight"><pre><span></span><code>$ ./laporan.sh &amp;
+[1] 3120
+$ jobs
+[1]+  Running                 ./laporan.sh &amp;
+</code></pre></div>
+<p><code>[1]</code> adalah nomor <em>job</em> di shell itu dan <code>3120</code> adalah PID-nya. <code>jobs</code> menampilkan job di shell ini; kendali lainnya ada pada gambar.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/job-control.svg" alt="Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan." loading="lazy"></p>
+<figcaption><b>Gambar 5.8</b> Ctrl+C menghentikan, Ctrl+Z membekukan, bg melanjutkan di latar belakang, fg membawa job ke latar depan.</figcaption>
+</figure>
+<h3 id="jebakan-menutup-terminal">Jebakan: menutup terminal<a class="headerlink" href="#jebakan-menutup-terminal" title="Permanent link">&para;</a></h3>
+<p>Job latar belakang tetap milik sesi terminal. Bila sesi SSH ditutup, shell mengirim sinyal HUP (<em>hang up</em>) ke job-nya dan sebagian besar program akan berhenti. Kejadian yang sering terjadi di usaha kecil: staf menjalankan laporan bulanan lewat SSH dengan <code>&amp;</code>, menutup laptop, dan keesokan paginya laporan tidak ada. <code>nohup ./laporan.sh &amp;</code> mencegah hal itu, tetapi untuk pekerjaan rutin cara yang benar adalah menjadikannya layanan atau jadwal yang diatur systemd atau <code>cron</code>.</p>
+<h3 id="daemon-dan-systemd">Daemon dan systemd<a class="headerlink" href="#daemon-dan-systemd" title="Permanent link">&para;</a></h3>
+<p><strong>Daemon</strong> adalah proses latar belakang yang tidak terikat ke terminal, biasanya berjalan sejak server menyala sampai dimatikan. Namanya sering berakhiran <code>d</code>: <code>sshd</code>, <code>mariadbd</code>, <code>systemd</code>. Di Ubuntu Server, daemon dikelola sebagai <strong>layanan</strong> (<em>service</em>) oleh <strong>systemd</strong>. Setiap layanan dijelaskan oleh berkas <em>unit</em> yang menyebut program yang dijalankan, pengguna yang menjalankannya, dan apa yang dilakukan bila ia berhenti.</p>
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl status mariadb</code></td>
+<td>Melihat keadaan layanan</td>
+</tr>
+<tr>
+<td><code>sudo systemctl start</code> / <code>stop</code> / <code>restart</code></td>
+<td>Menyalakan, menghentikan, menyalakan ulang</td>
+</tr>
+<tr>
+<td><code>sudo systemctl reload nginx</code></td>
+<td>Membaca ulang konfigurasi tanpa memutus layanan</td>
+</tr>
+<tr>
+<td><code>sudo systemctl enable mariadb</code></td>
+<td>Menyala otomatis saat boot</td>
+</tr>
+<tr>
+<td><code>journalctl -u mariadb</code></td>
+<td>Membaca log layanan</td>
+</tr>
+</tbody>
+</table>
+<p>Keluaran <code>systemctl status mariadb</code> di server kelas:</p>
+<div class="highlight"><pre><span></span><code>● mariadb.service - MariaDB 10.11.13 database server
+     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-12-14 08:01:22 WIB; 3 days ago
+       Docs: man:mariadbd(8)
+             https://mariadb.com/kb/en/library/systemd/
+   Main PID: 902 (mariadbd)
+     Status: "Taking your SQL requests now..."
+      Tasks: 9 (limit: 4558)
+     Memory: 182.4M (peak: 201.7M)
+        CPU: 6min 12.384s
+     CGroup: /system.slice/mariadb.service
+             └─902 /usr/sbin/mariadbd
+</code></pre></div>
+<p>Cara membacanya: <code>enabled</code> berarti layanan menyala otomatis saat boot. <code>active (running)</code> berarti sedang berjalan. <code>Main PID</code> adalah proses utamanya. <code>Tasks</code> menghitung semua proses dan thread milik layanan, sehingga angkanya sama dengan NLWP yang Anda lihat di <code>ps</code>. <code>CPU</code> adalah total waktu CPU yang sudah dipakai sejak layanan menyala. <code>CGroup</code> adalah kelompok proses milik layanan; di Modul 4 Anda akan membatasi CPU dan memori lewat kelompok ini.</p>
+<h3 id="menjadwalkan-pekerjaan-latar">Menjadwalkan pekerjaan latar<a class="headerlink" href="#menjadwalkan-pekerjaan-latar" title="Permanent link">&para;</a></h3>
+<p>Pekerjaan rutin seperti laporan harian dan backup sebaiknya dijalankan oleh penjadwal, bukan oleh orang. Cara paling sederhana adalah <code>cron</code>. Baris berikut di <code>crontab -e</code> menjalankan laporan setiap hari pukul 21.00 (kolom: menit, jam, tanggal, bulan, hari):</p>
+<div class="highlight"><pre><span></span><code>0 21 * * * /opt/sinarjaya/laporan.sh
+</code></pre></div>
+<p>Alternatif modern adalah <em>timer</em> systemd, yang mencatat setiap eksekusi di <code>journalctl</code> dan bisa dibatasi CPU-nya. Keduanya menjawab pertanyaan bisnis yang sama: <strong>kapan</strong> pekerjaan berat dijalankan agar tidak berebut CPU dengan pelanggan. Bab 6 menghitungnya secara kuantitatif.</p>
+<div class="misi" data-dec="0" data-h="3754612698" data-id="mg05-15">
+<p>Pada keluaran <code>systemctl status mariadb</code> di atas, berapa PID proses utama MariaDB?</p>
+<div class="petunjuk">
+<p>Baris <code>Main PID</code>.</p>
+</div>
+</div>
+<div class="misi" data-h="1549523308" data-id="mg05-16" data-pilihan="Rekap tetap jalan karena memakai &amp;|Rekap kemungkinan ikut berhenti; jadikan pekerjaan terjadwal (cron atau timer systemd)|Rekap pindah otomatis menjadi layanan systemd">
+<p>Staf keuangan distributor menjalankan <code>./rekap_piutang.sh &amp;</code> lewat SSH, lalu menutup laptop dan pulang. Apa yang paling mungkin terjadi, dan apa sarannya?</p>
+<div class="petunjuk">
+<p>Menutup sesi mengirim sinyal HUP ke job di sesi itu.</p>
+</div>
+</div>
+<div class="misi" data-h="49525662" data-id="mg05-17" data-pilihan="active (running)|enabled|Tasks: 9">
+<p>Pemilik bertanya: "Kalau server mati lampu lalu menyala lagi, apakah database ikut menyala sendiri?" Bagian mana dari keluaran <code>systemctl status</code> yang menjawabnya?</p>
+<div class="petunjuk">
+<p>Satu bagian menjelaskan keadaan sekarang, satu bagian menjelaskan perilaku saat boot.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">5.6</span> Sinyal: mengendalikan proses yang sedang berjalan <span class="sub-progres"></span></summary>
+<p><strong>Sinyal</strong> (<em>signal</em>) adalah pesan singkat yang dikirim ke proses, oleh kernel atau oleh pengguna, untuk memberi tahu ada kejadian. Sebagian sinyal bisa ditangkap program sehingga program sempat bereaksi dengan rapi; sebagian lain langsung dijalankan kernel tanpa bisa ditolak.</p>
+<table>
+<thead>
+<tr>
+<th>Sinyal</th>
+<th>No.</th>
+<th>Arti</th>
+<th>Bisa ditangkap?</th>
+<th>Contoh bisnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIGHUP</td>
+<td>1</td>
+<td>"Sambungan putus" atau "baca ulang konfigurasi"</td>
+<td>Ya</td>
+<td>Nginx membaca ulang konfigurasi tanpa memutus pelanggan</td>
+</tr>
+<tr>
+<td>SIGINT</td>
+<td>2</td>
+<td>Interupsi dari keyboard (<code>Ctrl+C</code>)</td>
+<td>Ya</td>
+<td>Membatalkan perintah yang salah ketik</td>
+</tr>
+<tr>
+<td>SIGKILL</td>
+<td>9</td>
+<td>Matikan seketika</td>
+<td>Tidak</td>
+<td>Laporan macet yang tidak merespons TERM</td>
+</tr>
+<tr>
+<td>SIGTERM</td>
+<td>15</td>
+<td>Mohon berhenti dengan rapi</td>
+<td>Ya</td>
+<td>Menghentikan aplikasi: simpan data, tutup berkas, lalu keluar</td>
+</tr>
+<tr>
+<td>SIGCONT</td>
+<td>18</td>
+<td>Lanjutkan yang dibekukan</td>
+<td>Ya, tetapi proses tetap dilanjutkan</td>
+<td>Laporan dilanjutkan setelah jam sibuk</td>
+</tr>
+<tr>
+<td>SIGSTOP</td>
+<td>19</td>
+<td>Bekukan sementara</td>
+<td>Tidak</td>
+<td>Laporan berat dibekukan saat antrean kasir panjang</td>
+</tr>
+</tbody>
+</table>
+<p>Nomor di atas berlaku untuk Linux di server x86 dan ARM pada umumnya; tetap lebih aman menulis nama sinyal daripada nomornya.</p>
+<h3 id="mengirim-sinyal">Mengirim sinyal<a class="headerlink" href="#mengirim-sinyal" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>kill</code> mengirim sinyal ke PID. Tanpa pilihan, yang dikirim adalah TERM. <code>pkill</code> dan <code>killall</code> memilih proses berdasarkan nama. Pengguna biasa hanya bisa mengirim sinyal ke prosesnya sendiri; untuk proses pengguna lain atau layanan dibutuhkan <code>sudo</code>. Latihan LK4 memakai proses aman <code>sleep</code>:</p>
+<div class="highlight"><pre><span></span><code>$ sleep 600 &amp;
+[1] 4211
+$ ps -o pid,stat,cmd -p 4211
+    PID STAT CMD
+   4211 S    sleep 600
+$ kill -STOP 4211
+[1]+  Stopped                 sleep 600
+$ ps -o pid,stat,cmd -p 4211
+    PID STAT CMD
+   4211 T    sleep 600
+$ kill -CONT 4211
+$ kill -TERM 4211
+[1]+  Terminated              sleep 600
+</code></pre></div>
+<h3 id="akibat-bisnis-dari-setiap-sinyal">Akibat bisnis dari setiap sinyal<a class="headerlink" href="#akibat-bisnis-dari-setiap-sinyal" title="Permanent link">&para;</a></h3>
+<p>Urutan yang aman untuk menghentikan proses adalah <strong>TERM dulu, tunggu, baru KILL</strong>. TERM memberi kesempatan program menyimpan pekerjaannya. KILL menghentikan seketika: transaksi yang setengah jalan dibatalkan, berkas sementara tertinggal, dan database harus memulihkan diri dari log saat dinyalakan lagi, yang bisa memakan waktu di jam buka toko. <code>systemctl stop</code> sudah mengikuti urutan ini: ia mengirim TERM, menunggu (bawaan 90 detik), lalu mengirim KILL bila layanan belum berhenti.</p>
+<p>STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi proses yang dibekukan tetap memegang semua sumber dayanya, termasuk memori dan kunci data. Hubungan ini akan Anda lihat lagi di bab 7.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/stop-kunci.svg" alt="Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu." loading="lazy"></p>
+<figcaption><b>Gambar 5.9</b> Laporan dibekukan saat memegang kunci stok: semua kasir yang butuh stok ikut menunggu.</figcaption>
+</figure>
+<p><code>sudo systemctl reload nginx</code> meminta nginx membaca ulang konfigurasinya tanpa berhenti, dengan mengirim sinyal ke proses master; <code>restart</code> menghentikan lalu menyalakan ulang layanan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/reload-restart.svg" alt="Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar." loading="lazy"></p>
+<figcaption><b>Gambar 5.10</b> Reload membiarkan worker lama menyelesaikan permintaan; restart memutus semua koneksi sebentar.</figcaption>
+</figure>
+<h3 id="ringkasan-keputusan">Ringkasan keputusan<a class="headerlink" href="#ringkasan-keputusan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situasi</th>
+<th>Tindakan yang dianjurkan</th>
+<th>Yang perlu diwaspadai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laporan berat memperlambat kasir, laporan masih dibutuhkan hari ini</td>
+<td>Turunkan prioritasnya (bab 6) atau <code>kill -STOP</code>, lalu <code>kill -CONT</code> setelah jam sibuk</td>
+<td>Proses yang dibekukan tetap memegang memori dan kunci</td>
+</tr>
+<tr>
+<td>Proses macet, tidak merespons</td>
+<td><code>kill -TERM</code>, tunggu, lalu <code>kill -KILL</code></td>
+<td>Pekerjaan yang belum tersimpan hilang</td>
+</tr>
+<tr>
+<td>Layanan perlu dimatikan untuk perawatan</td>
+<td><code>sudo systemctl stop nama</code></td>
+<td>Pelanggan terputus; lakukan di luar jam buka</td>
+</tr>
+<tr>
+<td>Konfigurasi layanan diubah</td>
+<td><code>sudo systemctl reload nama</code> bila didukung</td>
+<td>Tidak semua layanan mendukung reload</td>
+</tr>
+<tr>
+<td>Banyak zombie</td>
+<td>Perbaiki atau jalankan ulang induknya</td>
+<td>Membunuh zombie tidak berpengaruh</td>
+</tr>
+</tbody>
+</table>
+<p>Tabel ini juga menjadi pola jawaban yang baik untuk laporan AFL-2: tindakan, alasan, dan risikonya bagi layanan.</p>
+<div class="misi" data-h="3176926234" data-id="mg05-18" data-pilihan="SIGTERM|SIGSTOP|SIGKILL">
+<p>Anda ingin <strong>menghentikan sementara</strong> laporan berat tanpa membunuhnya, lalu melanjutkannya setelah jam sibuk. Sinyal apa?</p>
+<div class="petunjuk">
+<p>Pasangannya adalah SIGCONT untuk melanjutkan.</p>
+</div>
+</div>
+<div class="misi" data-h="623071462" data-id="mg05-19" data-pilihan="Langsung kill -9 agar cepat|Restart seluruh server|Kirim TERM, tunggu beberapa saat, baru KILL bila tetap tidak berhenti">
+<p>Proses rekap BPJS di klinik macet dan membuat aplikasi pendaftaran pasien lambat. Urutan tindakan yang paling aman?</p>
+<div class="petunjuk">
+<p>Sinyal mana yang memberi kesempatan program menyimpan pekerjaannya?</p>
+</div>
+</div>
+<div class="misi" data-h="3258892019,4136468802,873244444" data-id="mg05-20">
+<p>Admin hotel mengubah konfigurasi nginx dan ingin menerapkannya <strong>tanpa memutus</strong> tamu yang sedang memesan kamar. Sinyal apa yang dikirim <code>systemctl reload nginx</code> ke master nginx? Tulis namanya.</p>
+<div class="petunjuk">
+<p>Cari di tabel sinyal: sinyal mana yang dipakai daemon untuk membaca ulang konfigurasi?</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Program adalah berkas pasif di disk; proses adalah program yang sedang berjalan, dengan PID, memori, status dan pemilik sendiri. SO mencatatnya di PCB.</li>
+<li>Satu CPU hanya menjalankan satu proses pada satu waktu. Proses lain berstatus Siap (antre CPU) atau Menunggu (disk, jaringan, printer).</li>
+<li>Di <code>ps</code>, STAT <code>R</code> berarti berjalan atau siap, <code>S</code> dan <code>D</code> menunggu, <code>T</code> dibekukan, <code>Z</code> zombie. Load average dibandingkan dengan jumlah CPU.</li>
+<li>Setiap proses punya induk (PPID), yang menunjukkan siapa yang menjalankannya. <code>pstree -p</code> menampilkan pohonnya, dengan systemd (PID 1) di akarnya.</li>
+<li>Zombie adalah proses yang sudah selesai tetapi belum dibereskan induknya; yang diperbaiki adalah induknya.</li>
+<li>Thread berbagi memori dalam satu proses: murah dan cepat berbagi data, tetapi satu thread rusak menjatuhkan seluruh proses dan data bersama perlu dikunci.</li>
+<li>DBMS memakai banyak thread; nginx dan PHP-FPM memakai beberapa proses worker. <code>ps -eLf</code> (NLWP), <code>top -H</code> dan <code>/proc/PID/status</code> menampilkan thread.</li>
+<li>Pekerjaan rutin sebaiknya dijalankan sebagai layanan atau jadwal systemd/cron, bukan dari terminal SSH dengan <code>&amp;</code>.</li>
+<li>Hentikan proses dengan TERM dulu, KILL hanya bila perlu. STOP membekukan proses beserta semua sumber daya yang dipegangnya. HUP dipakai untuk membaca ulang konfigurasi.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proses (<em>process</em>)</td>
+<td>Program yang sedang dijalankan</td>
+</tr>
+<tr>
+<td>PCB (<em>process control block</em>)</td>
+<td>Catatan SO tentang satu proses: PID, status, memori, berkas, prioritas</td>
+</tr>
+<tr>
+<td>PID / PPID</td>
+<td>Nomor proses / nomor proses induknya</td>
+</tr>
+<tr>
+<td>Pergantian konteks (<em>context switch</em>)</td>
+<td>Menyimpan keadaan satu proses dan memuat proses lain ke CPU</td>
+</tr>
+<tr>
+<td>Load average</td>
+<td>Rata-rata jumlah proses berstatus R atau D dalam 1, 5, 15 menit</td>
+</tr>
+<tr>
+<td>Zombie</td>
+<td>Proses yang sudah selesai tetapi kode keluarnya belum dibaca induk</td>
+</tr>
+<tr>
+<td>Thread (LWP)</td>
+<td>Jalur eksekusi dalam proses; berbagi memori dengan thread lain di proses yang sama</td>
+</tr>
+<tr>
+<td>Konkuren / paralel</td>
+<td>Berlangsung dalam rentang waktu yang sama / benar-benar bersamaan di CPU berbeda</td>
+</tr>
+<tr>
+<td>Daemon</td>
+<td>Proses latar belakang tanpa terminal, biasanya dikelola sebagai layanan systemd</td>
+</tr>
+<tr>
+<td>Sinyal (<em>signal</em>)</td>
+<td>Pesan singkat ke proses: TERM, KILL, STOP, CONT, HUP, INT</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> R6 Shotts, <em>The Linux Command Line</em> (gratis), bab 10 "Processes": <code>ps</code>, <code>top</code> dan sinyal. https://linuxcommand.org/tlcl.php</li>
+<li><strong>Opsional.</strong> R2 OSTEP (gratis), bab 4 <em>The Abstraction: The Process</em> dan bab 5 <em>Interlude: Process API</em> (bagian kode C boleh dilewati).</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 26 <em>Concurrency: An Introduction</em>, bagian awal tentang thread.</li>
+<li><strong>Opsional.</strong> R3 Ubuntu Server documentation: bagian tentang layanan dan systemd.</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 3 "Processes" dan bab 4 "Threads &amp; Concurrency".</li>
+<li><strong>Opsional.</strong> R1 Tomsho, bagian tentang proses dan thread pada SO (sudut pandang praktik TI).</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="5"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Cara proses dibuat (fork dan exec), zombie dan yatim <span class="sub-progres"></span></summary>
+<h3 id="cara-proses-baru-dibuat">Cara proses baru dibuat<a class="headerlink" href="#cara-proses-baru-dibuat" title="Permanent link">&para;</a></h3>
+<p>Linux membuat proses baru dalam dua langkah: <strong>fork</strong> (induk membuat salinan dirinya) lalu <strong>exec</strong> (anak mengganti isinya dengan program lain). Contoh: dewi mengetik <code>python3 laporan_harian.py</code> di terminal.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/fork-exec.svg" alt="Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3." loading="lazy"></p>
+<figcaption><b>Gambar 5.11</b> Shell bash milik dewi melakukan fork, lalu anaknya melakukan exec menjadi python3.</figcaption>
+</figure>
+<p>Karena itu PPID proses laporan adalah PID <code>bash</code> milik dewi. Server web memakai pola yang mirip: <code>nginx: master</code> membuat beberapa anak <code>nginx: worker</code> yang benar-benar melayani permintaan.</p>
+<h3 id="zombie-dan-yatim">Zombie dan yatim<a class="headerlink" href="#zombie-dan-yatim" title="Permanent link">&para;</a></h3>
+<p>Saat anak selesai, ia menyisakan kode keluarnya (berhasil atau gagal) dan menunggu induk membacanya. Selama belum dibaca, anak berstatus <strong>zombie</strong> (<code>Z</code>, ditandai <code>&lt;defunct&gt;</code>). Kebalikannya adalah <strong>proses yatim</strong> (<em>orphan</em>): induknya berakhir lebih dulu ketika anak masih berjalan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg05/zombie-yatim.svg" alt="Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd." loading="lazy"></p>
+<figcaption><b>Gambar 5.12</b> Zombie menunggu induk membaca kode keluarnya; anak yatim diadopsi systemd.</figcaption>
+</figure>
+<p>Satu-dua zombie tidak berbahaya. Ribuan zombie menandakan program induk yang buruk (tidak pernah membereskan anaknya) dan lama-lama bisa menghabiskan jatah PID sehingga proses baru gagal dibuat. Zombie <strong>tidak bisa dibunuh</strong>, karena ia memang sudah mati. Yang harus diperbaiki atau dijalankan ulang adalah induknya. Bila induk berhenti, zombie diadopsi oleh systemd yang lalu membereskannya.</p>
+<div class="misi opsi" data-dec="0" data-h="2998149653" data-id="mg05-p1">
+<p>Pada keluaran <code>ps</code> di subbab induk dan anak, proses mana yang zombie? Tulis PID-nya.</p>
+<div class="petunjuk">
+<p>Cari huruf <code>Z</code> di kolom STAT.</p>
+</div>
+</div>
+<div class="misi opsi" data-h="1206359867" data-id="mg05-p2" data-pilihan="Zombie hilang dan masalah selesai|Zombie tetap ada; yang perlu diperbaiki atau dijalankan ulang adalah induknya, PID 2280|Server harus di-restart karena zombie memakan CPU">
+<p>Staf TI menjalankan <code>sudo kill -9 2301</code> untuk membuang zombie tadi. Apa yang terjadi, dan apa yang seharusnya dilakukan?</p>
+<div class="petunjuk">
+<p>Zombie sudah mati; ia hanya menunggu induknya membaca kode keluarnya.</p>
+</div>
+</div>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK4: Proses dan thread aplikasi bisnis</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Memetakan proses dan thread yang melayani aplikasi kasus.</p>
+<ol>
+<li>Di server kelas, lihat layanan DBMS dan web: <code>ps -eLf | grep -E 'mysql|mariadb|postgres|nginx|apache'</code> (kolom LWP dan NLWP = thread).</li>
+<li>Lihat hubungan induk-anak: <code>pstree -p</code>. Pantau thread aktif: <code>top -H</code> lalu tekan <code>q</code>.</li>
+<li>Kirim sinyal ke proses latihan milik Anda: <code>sleep 600 &amp;</code>, lalu <code>kill -STOP</code>, <code>kill -CONT</code>, <code>kill -TERM</code> dan amati statusnya dengan <code>ps -o pid,stat,cmd</code>.</li>
+<li>Tentukan untuk kasus Anda: proses mana yang melayani pelanggan langsung dan mana yang bekerja di belakang layar.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Peta proses/thread aplikasi kasus + keluaran yang mendukung.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Modul 2 · Manajemen proses dan beban kerja">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Modul 2 · Manajemen proses dan beban kerja
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-06/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,132 @@
+{
+ "afl-1": {
+  "nama": "AFL-1",
+  "kriteria": [
+   {
+    "ind": "3.1",
+    "nama": "Penjelasan konsep SO",
+    "w": 50,
+    "aspek": "Ketepatan penjelasan konsep dasar SO (peran, struktur, layanan dan system call, jenis dan lisensi SO, virtualisasi dan cloud) dalam konteks sistem informasi kasus bisnis",
+    "D": "Penjelasan banyak keliru atau hanya menyalin definisi tanpa kaitan dengan kasus.",
+    "C": "Sebagian besar konsep benar, tetapi sedikitnya satu konsep inti keliru atau tidak dikaitkan dengan sistem informasi kasus.",
+    "B": "Semua konsep inti dijelaskan dengan benar memakai kata-kata sendiri dan dikaitkan dengan sistem informasi kasus.",
+    "A": "Seperti B, ditambah alasan pilihan SO atau virtualisasi/cloud bagi organisasi dijelaskan dengan pertimbangan biaya, lisensi atau dukungan."
+   },
+   {
+    "ind": "3.2",
+    "nama": "Bukti pengamatan Linux",
+    "w": 30,
+    "aspek": "Akurasi bukti pengamatan dari sistem Linux yang mendukung setiap penjelasan",
+    "D": "Tidak ada bukti, atau bukti tidak berkaitan dengan klaim.",
+    "C": "Bukti ada, tetapi sebagian tidak cocok dengan klaim atau tidak ditafsirkan.",
+    "B": "Setiap klaim didukung keluaran perintah yang tepat dan ditafsirkan dengan benar.",
+    "A": "Seperti B, ditambah bukti dibandingkan pada dua kondisi (mis. mesin fisik dan mesin virtual) dan perbedaannya dijelaskan."
+   },
+   {
+    "ind": "2.1",
+    "nama": "Keterlibatan dalam eksplorasi",
+    "w": 20,
+    "aspek": "Inisiatif dan intensitas partisipasi dalam eksplorasi sistem Linux (lembar kerja dan diskusi kasus)",
+    "D": "Kurang dari separuh lembar kerja diselesaikan.",
+    "C": "Lembar kerja belum lengkap, atau lengkap tetapi umpan balik check-in tidak ditindaklanjuti.",
+    "B": "Semua lembar kerja lengkap tepat waktu dan umpan balik check-in ditindaklanjuti.",
+    "A": "Seperti B, ditambah eksplorasi di luar langkah wajib yang terdokumentasi (perintah atau pertanyaan baru yang diselidiki sendiri)."
+   }
+  ]
+ },
+ "afl-2": {
+  "nama": "AFL-2",
+  "kriteria": [
+   {
+    "ind": "3.2",
+    "nama": "Analisis penjadwalan",
+    "w": 50,
+    "aspek": "Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)",
+    "D": "Perhitungan sebagian besar salah atau tidak memakai job mix kasus.",
+    "C": "Perhitungan benar untuk sebagian algoritma, atau tidak dicocokkan dengan simulator/eksperimen.",
+    "B": "Perhitungan semua algoritma benar, cocok dengan simulator, dan eksperimen Linux ditafsirkan dengan benar.",
+    "A": "Seperti B, ditambah perbedaan antara teori, simulator dan Linux dijelaskan penyebabnya."
+   },
+   {
+    "ind": "3.3",
+    "nama": "Kajian konkurensi dan kebijakan",
+    "w": 50,
+    "aspek": "Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)",
+    "D": "Race condition atau risiko deadlock tidak dikenali pada kasus; rekomendasi tidak ada.",
+    "C": "Masalah dikenali, tetapi rekomendasi tidak didukung data atau tidak membahas trade-off.",
+    "B": "Masalah dibuktikan dengan uji, solusi diuji ulang, dan rekomendasi didukung data dengan trade-off dan dampaknya pada layanan.",
+    "A": "Seperti B, ditambah alternatif dibandingkan dan batasan rekomendasi (kapan tidak berlaku) dinyatakan."
+   }
+  ]
+ },
+ "afl-3": {
+  "nama": "AFL-3",
+  "kriteria": [
+   {
+    "ind": "3.2",
+    "nama": "Analisis kapasitas",
+    "w": 40,
+    "aspek": "Ketepatan analisis memori dan kapasitas (perilaku memori virtual, simulasi penggantian halaman, tafsiran free/vmstat/df, kebutuhan RAM dan penyimpanan kasus)",
+    "D": "Analisis sebagian besar salah atau tidak memakai data kasus.",
+    "C": "Sebagian analisis benar, atau keluaran alat tidak ditafsirkan dengan benar.",
+    "B": "Simulasi dan tafsiran keluaran alat benar, dan kebutuhan kapasitas kasus disimpulkan dari data.",
+    "A": "Seperti B, ditambah dampak kekurangan kapasitas pada layanan bisnis dianalisis beserta pilihan biayanya."
+   },
+   {
+    "ind": "3.3",
+    "nama": "Kajian proteksi data",
+    "w": 40,
+    "aspek": "Kedalaman telaah kritis organisasi dan proteksi data bisnis (backup, hak akses per peran organisasi, uji akses, rekomendasi least privilege)",
+    "D": "Hak akses tidak dianalisis atau akses berlebih tidak dikenali.",
+    "C": "Akses berlebih dikenali, tetapi tidak diuji atau rekomendasinya tidak lengkap untuk semua peran.",
+    "B": "Hak akses semua peran dianalisis dan diuji positif dan negatif, dan rekomendasi least privilege terbukti benar.",
+    "A": "Seperti B, ditambah risiko sisa (mis. backup, akun bersama) dikritisi beserta usulan perbaikannya."
+   },
+   {
+    "ind": "9.1",
+    "nama": "Literasi digital",
+    "w": 20,
+    "aspek": "Literasi digital dan strategi belajar (sumber terverifikasi seperti man page dan dokumentasi resmi, verifikasi jawaban AI, sitasi)",
+    "D": "Tidak ada sumber, atau jawaban AI dipakai tanpa verifikasi.",
+    "C": "Sumber dicantumkan, tetapi verifikasi jawaban AI atau sitasi tidak konsisten.",
+    "B": "Setiap klaim teknis bersumber terverifikasi; jawaban AI yang dipakai dicatat dan diuji di sistem.",
+    "A": "Seperti B, ditambah contoh jawaban AI/online yang keliru beserta cara menemukannya."
+   }
+  ]
+ },
+ "alp": {
+  "nama": "ALP",
+  "kriteria": [
+   {
+    "ind": "3.1",
+    "nama": "Penerapan mekanisme SO",
+    "w": 40,
+    "aspek": "Ketepatan penerapan prinsip dan mekanisme SO dalam menangani insiden layanan kasus (pilihan mekanisme, dasar konsep, bukti sebelum–sesudah, laporan dampak bagi organisasi)",
+    "D": "Insiden tidak tertangani atau tindakan tidak berkaitan dengan akar masalah.",
+    "C": "Sebagian insiden tertangani, tetapi tindakan tidak dibenarkan dengan prinsip SO atau tidak dibuktikan dengan data.",
+    "B": "Semua insiden tertangani dengan mekanisme yang tepat, dibenarkan dengan prinsip SO, dibuktikan dengan data sebelum–sesudah, dan dampaknya dilaporkan.",
+    "A": "Seperti B, ditambah pencegahan agar insiden tidak berulang (batas sumber daya, pemantauan, rotasi log, backup) diterapkan dan diuji."
+   },
+   {
+    "ind": "2.1",
+    "nama": "Inisiatif pada insiden baru",
+    "w": 30,
+    "aspek": "Inisiatif dan adaptasi dalam menangani insiden baru secara mandiri (penanganan langsung minggu 16)",
+    "D": "Tidak mampu memulai penanganan tanpa bantuan.",
+    "C": "Insiden baru ditangani sebagian dengan banyak bantuan, atau langkahnya tidak runtut.",
+    "B": "Insiden baru didiagnosis dan ditangani secara mandiri dengan langkah runtut dan bukti.",
+    "A": "Seperti B, ditambah alternatif penanganan dipertimbangkan dan risikonya bagi layanan dijelaskan."
+   },
+   {
+    "ind": "9.1",
+    "nama": "Strategi belajar mandiri",
+    "w": 30,
+    "aspek": "Strategi belajar mandiri (log belajar: sumber, verifikasi jawaban AI/online, masalah dan solusinya, refleksi)",
+    "D": "Log belajar tidak ada atau dibuat sekaligus di akhir.",
+    "C": "Log ada, tetapi tidak berkala atau tanpa verifikasi sumber dan refleksi.",
+    "B": "Log berkala selama modul, setiap sumber dan jawaban AI diverifikasi, refleksi menyebut apa yang akan diubah.",
+    "A": "Seperti B, ditambah strategi belajar yang dipakai dievaluasi dan dibandingkan efektivitasnya."
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Kendali job di shell: latar depan, latar belakang, dibekukan, berhenti, dengan Ctrl+C, Ctrl+Z, bg dan fg</title>
+  <rect width="760" height="296" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="jc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- commands -->
+  <g font-size="14" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace" text-anchor="middle">
+    <text x="240" y="34">$ ./laporan.sh</text>
+    <text x="560" y="34">$ ./laporan.sh &amp;</text>
+  </g>
+  <!-- states -->
+  <rect x="150" y="76" width="180" height="60" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="240" y="101" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Latar depan</text>
+  <text x="240" y="123" font-size="14" fill="#1e40af" text-anchor="middle">terminal menunggu</text>
+  <rect x="470" y="76" width="180" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="560" y="101" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Latar belakang</text>
+  <text x="560" y="123" font-size="14" fill="#92400e" text-anchor="middle">terminal bebas</text>
+  <rect x="320" y="216" width="160" height="60" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="241" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">Dibekukan</text>
+  <text x="400" y="263" font-size="14" fill="#475569" text-anchor="middle">STAT T</text>
+  <rect x="60" y="216" width="160" height="60" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="140" y="241" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">Berhenti</text>
+  <text x="140" y="263" font-size="14" fill="#9f1239" text-anchor="middle">sinyal INT</text>
+  <!-- arrows -->
+  <g stroke="#475569" stroke-width="2.5" fill="none">
+    <path d="M240 42 V70" marker-end="url(#jc-a)"/>
+    <path d="M560 42 V70" marker-end="url(#jc-a)"/>
+    <path d="M466 106 H336" marker-end="url(#jc-a)"/>
+    <path d="M186 138 L150 210" marker-end="url(#jc-a)"/>
+    <path d="M284 138 L344 210" marker-end="url(#jc-a)"/>
+    <path d="M456 214 L516 142" marker-end="url(#jc-a)"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="401" y="96" text-anchor="middle">fg</text>
+    <text x="158" y="182" text-anchor="end">Ctrl+C</text>
+    <text x="306" y="182" text-anchor="end">Ctrl+Z</text>
+    <text x="500" y="186">bg</text>
+  </g>
+</svg>

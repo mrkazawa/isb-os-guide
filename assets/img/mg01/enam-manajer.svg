@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Enam sumber daya yang dikelola SO, kerja SO pada masing-masing, dan akibat bagi usaha bila gagal</title>
+  <rect width="760" height="370" rx="18" fill="#ffffff"/>
+  <text x="380" y="34" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">Yang dikelola SO, dan akibatnya bila gagal</text>
+
+  <!-- card 1: CPU -->
+  <rect x="20" y="56" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="38" y="74" width="22" height="22" rx="3" fill="#2563eb"/>
+  <path d="M43 70 v4 M49 70 v4 M55 70 v4 M43 96 v4 M49 96 v4 M55 96 v4 M34 79 h4 M34 85 h4 M34 91 h4 M60 79 h4 M60 85 h4 M60 91 h4" stroke="#2563eb" stroke-width="2"/>
+  <text x="74" y="92" font-size="16" font-weight="700" fill="#1e40af">Proses dan CPU</text>
+  <text x="36" y="126" font-size="15" fill="#475569">giliran memakai CPU</text>
+  <rect x="32" y="144" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="52" cy="162" r="9" fill="#e11d48"/><text x="52" y="167" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="68" y="167" font-size="14" fill="#9f1239">kasir menunggu lama</text>
+
+  <!-- card 2: Memori -->
+  <rect x="265" y="56" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="280" y="76" width="32" height="16" rx="2" fill="#2563eb"/>
+  <path d="M284 92 v5 M290 92 v5 M296 92 v5 M302 92 v5 M308 92 v5" stroke="#2563eb" stroke-width="2"/>
+  <rect x="284" y="80" width="6" height="8" fill="#dbeafe"/><rect x="293" y="80" width="6" height="8" fill="#dbeafe"/><rect x="302" y="80" width="6" height="8" fill="#dbeafe"/>
+  <text x="322" y="92" font-size="16" font-weight="700" fill="#1e40af">Memori</text>
+  <text x="281" y="126" font-size="15" fill="#475569">membagi RAM</text>
+  <rect x="277" y="144" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="297" cy="162" r="9" fill="#e11d48"/><text x="297" y="167" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="313" y="167" font-size="14" fill="#9f1239">transaksi gagal</text>
+
+  <!-- card 3: Berkas -->
+  <rect x="510" y="56" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M526 76 h10 l4 4 h16 v16 h-30z" fill="#2563eb"/>
+  <text x="568" y="92" font-size="16" font-weight="700" fill="#1e40af">Berkas dan disk</text>
+  <text x="526" y="126" font-size="15" fill="#475569">berkas, folder, izin</text>
+  <rect x="522" y="144" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="542" cy="162" r="9" fill="#e11d48"/><text x="542" y="167" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="558" y="167" font-size="14" fill="#9f1239">data stok hilang</text>
+
+  <!-- card 4: I/O -->
+  <rect x="20" y="212" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="230" width="18" height="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="34" y="238" width="30" height="14" rx="3" fill="#2563eb"/>
+  <rect x="40" y="250" width="18" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="74" y="248" font-size="16" font-weight="700" fill="#1e40af">Perangkat I/O</text>
+  <text x="36" y="282" font-size="15" fill="#475569">printer, pemindai</text>
+  <rect x="32" y="300" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="52" cy="318" r="9" fill="#e11d48"/><text x="52" y="323" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="68" y="323" font-size="14" fill="#9f1239">struk tidak tercetak</text>
+
+  <!-- card 5: Jaringan -->
+  <rect x="265" y="212" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M284 250 L297 236 L310 250" stroke="#2563eb" stroke-width="2" fill="none"/>
+  <circle cx="284" cy="250" r="5" fill="#2563eb"/><circle cx="297" cy="236" r="5" fill="#2563eb"/><circle cx="310" cy="250" r="5" fill="#2563eb"/>
+  <text x="322" y="248" font-size="16" font-weight="700" fill="#1e40af">Jaringan</text>
+  <text x="281" y="282" font-size="15" fill="#475569">kirim-terima data</text>
+  <rect x="277" y="300" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="297" cy="318" r="9" fill="#e11d48"/><text x="297" y="323" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="313" y="323" font-size="14" fill="#9f1239">PC kasir terputus</text>
+
+  <!-- card 6: Keamanan -->
+  <rect x="510" y="212" width="230" height="140" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M533 238 v-6 a8 8 0 0 1 16 0 v6" stroke="#2563eb" stroke-width="3" fill="none"/>
+  <rect x="528" y="238" width="26" height="18" rx="3" fill="#2563eb"/>
+  <circle cx="541" cy="247" r="3" fill="#dbeafe"/>
+  <text x="568" y="248" font-size="16" font-weight="700" fill="#1e40af">Keamanan</text>
+  <text x="526" y="282" font-size="15" fill="#475569">cek pengguna dan hak</text>
+  <rect x="522" y="300" width="206" height="36" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="542" cy="318" r="9" fill="#e11d48"/><text x="542" y="323" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">!</text>
+  <text x="558" y="323" font-size="14" fill="#9f1239">data pelanggan bocor</text>
+</svg>

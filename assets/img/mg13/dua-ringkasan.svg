@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua cara melapor kepada Dewi, pemilik toko: ringkasan penuh istilah teknis membuatnya bingung, ringkasan berbahasa bisnis langsung dipahami</title>
+  <rect width="760" height="330" rx="18" fill="#f5f7fa"/>
+  <!-- panel 1 -->
+  <rect x="16" y="14" width="356" height="302" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="194" y="42" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">Kurang tepat</text>
+  <rect x="30" y="56" width="328" height="84" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-size="14" fill="#1f2937">
+    <text x="44" y="80">Load average 5,84 dan iowait 29%</text>
+    <text x="44" y="102">karena gzip dan tar dari backup-harian.</text>
+    <text x="44" y="124">Timer di-override ke 22:00.</text>
+  </g>
+  <path d="M84 139 L100 139 L88 162z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="85" y="136" width="14" height="5" fill="#f1f5f9"/>
+  <g transform="translate(90 196)">
+    <circle r="20" fill="#c98b5e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="84" rx="22" fill="#7c3aed"/>
+    <text y="72" font-size="14" fill="#ffffff" text-anchor="middle">Anda</text>
+  </g>
+  <g transform="translate(296 196)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="84" rx="22" fill="#d97706"/>
+    <text y="72" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  </g>
+  <circle cx="232" cy="176" r="20" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="232" y="184" font-size="22" font-weight="700" fill="#e11d48" text-anchor="middle">?</text>
+  <!-- panel 2 -->
+  <rect x="388" y="14" width="356" height="302" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="566" y="42" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">Tepat</text>
+  <rect x="402" y="56" width="328" height="84" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-size="14" fill="#1f2937">
+    <text x="416" y="80">10.00–10.25 kasir lambat karena</text>
+    <text x="416" y="102">backup jalan di jam sibuk. Tidak ada</text>
+    <text x="416" y="124">transaksi hilang. Backup kini 22.00.</text>
+  </g>
+  <path d="M456 139 L472 139 L460 162z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="457" y="136" width="14" height="5" fill="#f1f5f9"/>
+  <g transform="translate(462 196)">
+    <circle r="20" fill="#c98b5e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="84" rx="22" fill="#7c3aed"/>
+    <text y="72" font-size="14" fill="#ffffff" text-anchor="middle">Anda</text>
+  </g>
+  <g transform="translate(668 196)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="84" rx="22" fill="#d97706"/>
+    <text y="72" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  </g>
+  <rect x="540" y="160" width="86" height="36" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="583" y="184" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Jelas.</text>
+  <path d="M626 184 L644 192" stroke="#2563eb" stroke-width="2"/>
+</svg>

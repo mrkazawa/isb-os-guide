@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Patokan kerja kelas: RAM cukup jika available sekitar 20 persen atau lebih dan swap diam; RAM kurang jika available di bawah 10 persen dan si/so tidak nol</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+  <text x="30" y="34" font-size="17" font-weight="700" fill="#1f2937">available, dalam persen dari total RAM</text>
+  <!-- markers -->
+  <path d="M79 70 V 84" stroke="#9f1239" stroke-width="2.5"/>
+  <text x="70" y="64" font-size="14" font-weight="700" fill="#9f1239">saat beban</text>
+  <path d="M461 70 V 84" stroke="#1e40af" stroke-width="2.5"/>
+  <text x="461" y="64" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">tenang</text>
+  <!-- bar -->
+  <rect x="60" y="86" width="64" height="30" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <rect x="124" y="86" width="64" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="188" y="86" width="512" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="300" y="107" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">cukup</text>
+  <circle cx="79" cy="101" r="7" fill="#e11d48"/>
+  <circle cx="461" cy="101" r="7" fill="#2563eb"/>
+  <!-- ticks -->
+  <text x="60" y="138" font-size="14" fill="#475569" text-anchor="middle">0%</text>
+  <text x="124" y="138" font-size="14" fill="#475569" text-anchor="middle">10%</text>
+  <text x="188" y="138" font-size="14" fill="#475569" text-anchor="middle">20%</text>
+  <text x="380" y="138" font-size="14" fill="#475569" text-anchor="middle">50%</text>
+  <text x="700" y="138" font-size="14" fill="#475569" text-anchor="middle">100%</text>
+  <text x="80" y="160" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">kurang</text>
+  <text x="176" y="160" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">waspada</text>
+  <!-- rule cards -->
+  <rect x="30" y="182" width="340" height="102" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="48" y="210" font-size="16" font-weight="700" fill="#1e40af">RAM cukup</text>
+  <text x="48" y="234" font-size="15" fill="#1e40af">available ≥ sekitar 20%</text>
+  <text x="48" y="258" font-size="15" fill="#1e40af">dan si/so 0 atau sesekali</text>
+  <rect x="390" y="182" width="340" height="102" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="408" y="210" font-size="16" font-weight="700" fill="#9f1239">RAM kurang</text>
+  <text x="408" y="234" font-size="15" fill="#9f1239">available &lt; 10%</text>
+  <text x="408" y="258" font-size="15" fill="#9f1239">dan si/so ≠ 0 hampir tiap baris</text>
+  <text x="380" y="314" font-size="14" fill="#6b7280" text-anchor="middle">Patokan kerja kelas, bukan aturan resmi. Penentu akhirnya: dampak pada layanan kasir.</text>
+</svg>

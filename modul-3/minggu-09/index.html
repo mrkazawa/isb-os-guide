@@ -1,0 +1,2365 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-3/minggu-09/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../minggu-10/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-9-ram-swap-dan-kenapa-server-tiba-tiba-lambat">Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat<a class="headerlink" href="#minggu-9-ram-swap-dan-kenapa-server-tiba-tiba-lambat" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 9</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a></p>
+<div class="hook">
+<p>Setiap akhir bulan, server Toko Bangunan Sinar Jaya tiba-tiba lambat padahal CPU santai. Kasir menunggu beberapa detik setiap kali menekan "Bayar", dan antrean pelanggan memanjang sampai pintu. Teknisi langganan berkata, "RAM-nya kurang, jadi swap. Tambah RAM saja, Bu." Pemilik ragu: apa itu swap, dan bagaimana tahu teknisi itu benar sebelum mengeluarkan uang? Bab ini mengajari Anda membaca tanda-tandanya sendiri, dari angka di layar server sampai keputusan untuk pemilik usaha.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg09/sampul.svg" alt="Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk" loading="lazy"></p>
+<figcaption>Akhir bulan di Sinar Jaya: antrean memanjang, CPU santai, tetapi disk server sibuk</figcaption>
+</figure>
+<div class="tw" style="--c1:30.5%;--c2:44.6%;--c3:24.9%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 9.1–9.7, jalankan simulatornya dan kerjakan 17 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free</td>
+<td>Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menjelaskan hierarki memori (register, cache, RAM, SSD, HDD) dan akibat perbedaan kecepatannya bagi layanan bisnis.</li>
+<li>Menjelaskan cara memori virtual dan paging memberi setiap proses ruang alamatnya sendiri.</li>
+<li>Menjelaskan apa yang dilakukan SO bila data yang dibutuhkan ada di RAM, di swap, atau di luar ruang alamat proses.</li>
+<li>Membedakan page fault, swap dan OOM, serta mengenali tandanya di log dan keluaran perintah.</li>
+<li>Membaca keluaran <code>free</code>, <code>vmstat</code>, <code>/proc/meminfo</code> dan <code>ps</code> untuk menilai apakah RAM server cukup, dan memverifikasi jawaban AI tentang memori dengan man page.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">9.1</span> Hierarki memori: cepat, mahal, dan kecil <span class="sub-progres"></span></summary>
+<p>Setiap transaksi kasir melibatkan data yang berpindah-pindah: dari disk ke RAM, dari RAM ke CPU, lalu kembali lagi. Masalahnya, tidak ada satu jenis penyimpanan yang sekaligus cepat, besar, murah, dan tahan mati listrik. Karena itu komputer memakai beberapa tingkat penyimpanan yang disebut <strong>hierarki memori</strong> (<em>memory hierarchy</em>). Semakin dekat ke CPU, semakin cepat, semakin kecil, dan semakin mahal per gigabyte.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/hierarki.svg" alt="Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan." loading="lazy"></p>
+<figcaption><b>Gambar 9.1</b> Hierarki memori. Tiga tingkat teratas kehilangan isinya saat listrik padam; SSD dan HDD tetap menyimpan.</figcaption>
+</figure>
+<p>Satuan waktunya perlu dibaca dengan teliti: 1 ms (milidetik) = 1.000 µs (mikrodetik) = 1.000.000 ns (nanodetik). Selisih antartingkat bukan dua atau tiga kali, melainkan ratusan sampai ratusan ribu kali.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/skala-waktu.svg" alt="Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms." loading="lazy"></p>
+<figcaption><b>Gambar 9.2</b> Selisih kecepatan dalam ukuran manusia: RAM sekitar 100 ns, SSD sekitar 100 µs, HDD sekitar 10 ms.</figcaption>
+</figure>
+<p>Kasir yang harus ke gudang untuk setiap barang akan membuat antrean panjang, sebagus apa pun kasirnya. Itulah yang terjadi ketika data yang dibutuhkan aplikasi tidak muat di RAM.</p>
+<h3 id="mengapa-ini-urusan-bisnis">Mengapa ini urusan bisnis<a class="headerlink" href="#mengapa-ini-urusan-bisnis" title="Permanent link">&para;</a></h3>
+<p>Pertama, <strong>RAM bersifat <em>volatile</em></strong>: transaksi yang baru ada di RAM dan belum ditulis ke disk ikut hilang saat listrik padam. Karena itu MariaDB menulis log transaksi ke disk sebelum mengatakan "tersimpan", dan UPS penting untuk server toko. Kedua, <strong>kekurangan RAM membuat SO memakai disk sebagai perpanjangan RAM</strong>, sehingga layanan lambat walaupun CPU menganggur, persis gejala di cerita pembuka.</p>
+<p>Harga juga mengikuti hierarki: menambah RAM mahal tetapi mempercepat, menambah disk murah tetapi tidak menolong kecepatan. Periksa harga terkini di situs penjual resmi; jangan memakai angka dari ingatan atau dari jawaban AI.</p>
+<h3 id="di-linux">Di Linux<a class="headerlink" href="#di-linux" title="Permanent link">&para;</a></h3>
+<p>Anda bisa melihat ukuran cache CPU dan jenis disk di server:</p>
+<div class="highlight"><pre><span></span><code>lscpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'L1d|L2|L3'</span>
+lsblk<span class="w"> </span>-d<span class="w"> </span>-o<span class="w"> </span>NAME,ROTA,SIZE,TYPE
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>L1d:                    192 KiB (4 instances)
+L2:                     5 MiB (4 instances)
+L3:                     12 MiB (1 instance)
+NAME ROTA  SIZE TYPE
+sda     0   40G disk
+sdb     1  200G disk
+</code></pre></div>
+<p>Kolom <code>ROTA</code> (<em>rotational</em>) bernilai 1 untuk HDD dan 0 untuk SSD; di mesin virtual nilainya kadang tidak akurat. Cache L3 server ini hanya 12 MiB, sementara database toko bisa puluhan GB: sebagian besar data memang tinggal di RAM atau disk.</p>
+<div class="misi" data-dec="0" data-h="1692573508" data-id="mg09-1">
+<p>Akses RAM sekitar 100 ns dan akses HDD sekitar 10 ms. Berapa <strong>kali</strong> lebih lambat HDD dibanding RAM?</p>
+<div class="petunjuk">
+<p>Samakan satuannya dulu: 10 ms = 10 × 1.000.000 ns. Lalu bagi dengan 100 ns.</p>
+</div>
+</div>
+<div class="misi" data-h="3488951654" data-id="mg09-2" data-pilihan="Transaksi yang sudah ditulis ke SSD|Transaksi yang baru ada di RAM dan belum ditulis ke disk|Berkas laporan bulan lalu di HDD">
+<p>Listrik toko padam tiba-tiba dan server tidak memakai UPS. Data mana yang <strong>paling mungkin hilang</strong>?</p>
+<div class="petunjuk">
+<p>Tingkat mana di hierarki yang isinya hilang ketika listrik padam?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.2</span> Ruang alamat dan memori virtual <span class="sub-progres"></span></summary>
+<p>Server Sinar Jaya menjalankan MariaDB, aplikasi POS, server web, laporan harian, dan sinkronisasi stok bersamaan dengan satu RAM. SO harus menjamin bahwa setiap proses mendapat memori, tidak bisa merusak memori proses lain, dan tidak perlu tahu di bagian RAM mana ia ditempatkan.</p>
+<p>Jawabannya adalah <strong>memori virtual</strong> (<em>virtual memory</em>). Setiap proses diberi <strong>ruang alamat</strong> (<em>address space</em>) sendiri: deretan alamat yang dimulai dari 0 sampai batas tertentu, seolah-olah seluruh memori miliknya. Alamat yang dipakai program disebut <strong>alamat virtual</strong>. Alamat sebenarnya di keping RAM disebut <strong>alamat fisik</strong>. Perangkat keras khusus di CPU, <strong>MMU</strong> (<em>memory management unit</em>), menerjemahkan alamat virtual ke alamat fisik pada setiap akses, memakai tabel yang disiapkan SO.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/ruang-alamat.svg" alt="Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar." loading="lazy"></p>
+<figcaption><b>Gambar 9.3</b> Dua proses sama-sama mulai dari alamat 0, tetapi MMU menempatkan bagian-bagiannya di frame RAM yang berbeda dan terpencar.</figcaption>
+</figure>
+<h3 id="isi-ruang-alamat-sebuah-proses">Isi ruang alamat sebuah proses<a class="headerlink" href="#isi-ruang-alamat-sebuah-proses" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Isi</th>
+<th>Contoh pada aplikasi POS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kode (<em>text</em>)</td>
+<td>Instruksi program</td>
+<td>Fungsi hitung total, cetak struk</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Variabel global</td>
+<td>Tarif pajak, nama toko</td>
+</tr>
+<tr>
+<td><em>Heap</em></td>
+<td>Memori yang diminta saat berjalan</td>
+<td>Daftar barang di keranjang, hasil query</td>
+</tr>
+<tr>
+<td><em>Stack</em></td>
+<td>Data sementara pemanggilan fungsi</td>
+<td>Variabel di dalam fungsi hitung diskon</td>
+</tr>
+</tbody>
+</table>
+<p><em>Heap</em> bisa membesar selama program berjalan. Program yang terus meminta memori tetapi tidak pernah mengembalikannya disebut mengalami <strong>kebocoran memori</strong> (<em>memory leak</em>). Pemakaiannya naik pelan-pelan dari hari ke hari sampai RAM habis. Kasus seperti ini akan Anda tangani di Modul 4.</p>
+<h3 id="mengapa-memori-virtual-menguntungkan-usaha">Mengapa memori virtual menguntungkan usaha<a class="headerlink" href="#mengapa-memori-virtual-menguntungkan-usaha" title="Permanent link">&para;</a></h3>
+<p>Pertama, <strong>isolasi</strong>: jika proses laporan berisi bug dan menulis ke alamat yang bukan miliknya, MMU menolak dan SO menghentikannya dengan pesan <em>segmentation fault</em>, sementara POS tetap berjalan. Kedua, <strong>keamanan</strong>: proses milik kasir tidak bisa mengintip memori database yang berisi data gaji. Ketiga, <strong>fleksibilitas</strong>: total ruang alamat semua proses boleh melebihi RAM fisik, karena bagian yang jarang dipakai bisa disimpan sementara di disk. Karena itu "proses ini memakai 1,8 GB" bisa berarti ruang alamatnya 1,8 GB, padahal yang benar-benar menempati RAM jauh lebih kecil.</p>
+<h3 id="di-linux-vsz-dan-rss">Di Linux: VSZ dan RSS<a class="headerlink" href="#di-linux-vsz-dan-rss" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>ps</code> menampilkan dua ukuran memori untuk setiap proses:</p>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-o<span class="w"> </span>pid,vsz,rss,cmd<span class="w"> </span>-p<span class="w"> </span><span class="m">902</span>,1312
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    PID    VSZ   RSS CMD
+    902 1834512 612340 /usr/sbin/mariadbd
+   1312 1092800 248116 /opt/sinarjaya/pos --port 8080
+</code></pre></div>
+<p><strong>VSZ</strong> (<em>virtual size</em>) adalah ukuran ruang alamat virtual dalam KiB: semua yang sudah dipesan proses, termasuk yang belum pernah dipakai. <strong>RSS</strong> (<em>resident set size</em>) adalah bagian yang benar-benar sedang berada di RAM, juga dalam KiB. Untuk perencanaan RAM, yang relevan adalah RSS. MariaDB di atas memesan jauh lebih banyak ruang alamat (VSZ) daripada yang benar-benar menempati RAM (RSS).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/vsz-rss.svg" alt="Angka VSZ dan RSS dari keluaran ps di atas, digambar dengan skala yang sama." loading="lazy"></p>
+<figcaption><b>Gambar 9.4</b> Angka VSZ dan RSS dari keluaran <code>ps</code> di atas, digambar dengan skala yang sama.</figcaption>
+</figure>
+<p>RSS pun bukan angka yang bisa dijumlahkan begitu saja. Pustaka bersama (<em>shared library</em>) seperti pustaka C dipakai oleh banyak proses tetapi hanya ada satu salinan di RAM, sehingga ikut dihitung di RSS setiap proses. Jumlah RSS semua proses biasanya sedikit lebih besar daripada pemakaian RAM sebenarnya. Untuk perkiraan kasar di laporan, RSS proses-proses utama sudah memadai.</p>
+<div class="misi" data-h="3956123471" data-id="mg09-3" data-pilihan="VSZ, karena mencakup seluruh ruang alamat|RSS, karena menunjukkan bagian yang benar-benar ada di RAM|Jumlah VSZ dan RSS">
+<p>Anda ingin tahu berapa RAM yang benar-benar dipakai MariaDB untuk laporan kapasitas. Kolom <code>ps</code> mana yang dipakai?</p>
+<div class="petunjuk">
+<p>Satu kolom menghitung semua yang dipesan, satu lagi menghitung yang sedang menempati RAM.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="702376595" data-id="mg09-4">
+<p>Dari keluaran <code>ps</code> di atas, berapa <strong>MiB</strong> RSS proses POS (PID 1312)? Bulatkan ke bilangan bulat.</p>
+<div class="petunjuk">
+<p>RSS ditulis dalam KiB. 1 MiB = 1024 KiB, jadi bagi 248116 dengan 1024.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.3</span> Paging: page, frame, dan page table <span class="sub-progres"></span></summary>
+<p>Bagaimana MMU menerjemahkan alamat? Menerjemahkan setiap byte satu per satu terlalu mahal. Linux dan hampir semua SO modern memakai <strong>paging</strong>: ruang alamat virtual dipotong menjadi potongan berukuran sama yang disebut <strong>page</strong>, dan RAM fisik dipotong menjadi potongan berukuran sama yang disebut <strong>frame</strong>. Ukuran page dan frame sama, di server x86-64 biasanya 4 KB (4096 byte). SO cukup mencatat, untuk setiap page, di frame mana page itu berada. Catatan itu adalah <strong>page table</strong>, dan setiap proses punya page table sendiri.</p>
+<p>Dengan paging, page-page milik satu proses tidak perlu berurutan di RAM. RAM bisa diisi penuh tanpa sisa celah, dan memindahkan satu page ke disk atau kembali ke RAM cukup dilakukan dengan mengubah satu baris page table.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/paging-tabel.svg" alt="Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap." loading="lazy"></p>
+<figcaption><b>Gambar 9.5</b> Page 0–4 dari page table proses POS yang dipakai di contoh dan simulator bab ini. Page 3 sedang berada di swap.</figcaption>
+</figure>
+<h3 id="tiga-kemungkinan-saat-proses-memakai-sebuah-alamat">Tiga kemungkinan saat proses memakai sebuah alamat<a class="headerlink" href="#tiga-kemungkinan-saat-proses-memakai-sebuah-alamat" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Page ada di RAM.</strong> MMU menemukan frame-nya dan data langsung dibaca.</li>
+<li><strong>Page bertanda "di swap".</strong> Data harus diambil dulu dari disk. Itulah <strong>page fault</strong>, topik subbab berikutnya.</li>
+<li><strong>Alamat di luar ruang alamat proses.</strong> MMU menolak dan SO menghentikan proses itu dengan <em>segmentation fault</em>. Proses lain tidak terganggu.</li>
+</ul>
+<h3 id="coba-ke-mana-sebuah-alamat-dibawa">Coba: ke mana sebuah alamat dibawa<a class="headerlink" href="#coba-ke-mana-sebuah-alamat-dibawa" title="Permanent link">&para;</a></h3>
+<p>Simulator mengerjakan hitungannya untuk Anda; perhatikan mana dari tiga kemungkinan tadi yang terjadi. Satu page berisi 4096 alamat: page 0 berisi alamat 0–4095, page 1 berisi 4096–8191, dan seterusnya. Mulailah dengan alamat 9000, lalu coba alamat yang page-nya ada di swap dan alamat di luar ruang alamat.</p>
+<div class="w" data-widget="paging"></div>
+<div class="misi" data-goal="pg-fault" data-id="mg09-5">
+<p>Terjemahkan alamat yang page-nya ada di <strong>swap</strong> sehingga terjadi page fault.</p>
+</div>
+<div class="misi" data-goal="pg-segv" data-id="mg09-6">
+<p>Coba alamat di <strong>luar</strong> ruang alamat proses. Apa yang terjadi?</p>
+</div>
+<div class="misi" data-h="345866708" data-id="mg09-7" data-pilihan="Proses laporan dihentikan dengan segmentation fault|SO memuat page itu dari disk ke RAM, lalu laporan berlanjut dengan lebih lambat|Data laporan hilang karena sudah keluar dari RAM">
+<p>Proses laporan membutuhkan data di sebuah page yang sedang berada di swap. Apa yang terjadi?</p>
+<div class="petunjuk">
+<p>Swap adalah tempat di disk. Page-nya masih sah milik proses itu.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.4</span> Page fault, swap, dan OOM <span class="sub-progres"></span></summary>
+<p><strong>Page fault</strong> terjadi ketika proses mengakses page yang tidak sedang berada di RAM. MMU menghentikan sebentar proses itu dan menyerahkan kendali ke SO, yang memuat page tersebut lalu menjalankan ulang instruksi yang tadi gagal.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/page-fault.svg" alt="Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain." loading="lazy"></p>
+<figcaption><b>Gambar 9.6</b> Penanganan page fault langkah demi langkah. Page fault ringan terjadi misalnya ketika page pustaka sudah dimuat untuk proses lain.</figcaption>
+</figure>
+<h3 id="swap">Swap<a class="headerlink" href="#swap" title="Permanent link">&para;</a></h3>
+<p>Ketika RAM hampir penuh dan sebuah proses membutuhkan frame, SO menyalin page yang jarang dipakai ke area khusus di disk yang disebut <strong>swap</strong> (<em>swap out</em>), lalu memakai frame itu. Mengembalikan page ke RAM disebut <em>swap in</em>. Cara SO memilih page yang dikeluarkan adalah topik bab 10.</p>
+<p>Swap adalah jaring pengaman, bukan RAM tambahan. Sedikit swap untuk page yang jarang disentuh tidak masalah. Yang berbahaya adalah <strong>swap in dan swap out yang terus-menerus</strong>: server sibuk memindahkan page, CPU menunggu disk, dan kasir menunggu lama untuk setiap transaksi.</p>
+<h3 id="seberapa-mahal-page-fault">Seberapa mahal page fault?<a class="headerlink" href="#seberapa-mahal-page-fault" title="Permanent link">&para;</a></h3>
+<p>Misalkan akses RAM 100 ns dan satu page fault berat butuh 10 ms. Jika 1 dari 1.000 akses memori menghasilkan page fault, rata-rata waktu akses adalah:</p>
+<p>0,999 × 100 ns + 0,001 × 10.000.000 ns = 99,9 + 10.000 = 10.099,9 ns.</p>
+<p>Hanya 0,1% akses yang gagal, tetapi rata-ratanya menjadi sekitar 100 kali lebih lambat. Itulah sebabnya angka swap kecil di layar tidak boleh diremehkan jika terjadi terus-menerus.</p>
+<h3 id="oom-ketika-ram-dan-swap-habis">OOM: ketika RAM dan swap habis<a class="headerlink" href="#oom-ketika-ram-dan-swap-habis" title="Permanent link">&para;</a></h3>
+<p>Jika RAM dan swap sama-sama habis, kernel tidak punya tempat lagi. Linux lalu menjalankan <strong>OOM killer</strong> (<em>out of memory killer</em>): kernel memilih satu proses, biasanya yang memakai memori paling besar, dan menghentikannya secara paksa agar sistem tetap hidup. Bagi usaha, ini bisa berarti aplikasi POS atau database mati di tengah jam sibuk, dan transaksi yang sedang berjalan gagal. Jejaknya tercatat di log kernel:</p>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-k<span class="w"> </span>-g<span class="w"> </span><span class="s2">"out of memory"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Dec 16 17:42:09 kasir-srv kernel: Out of memory: Killed process 1312 (pos) total-vm:2215936kB, anon-rss:1203340kB, file-rss:1024kB, shmem-rss:0kB, UID:998 pgtables:2600kB oom_score_adj:0
+</code></pre></div>
+<p>Ruang swap di server bisa dilihat dengan:</p>
+<div class="highlight"><pre><span></span><code>swapon<span class="w"> </span>--show
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>NAME      TYPE SIZE USED PRIO
+/swap.img file   2G   0B   -2
+</code></pre></div>
+<p>Ubuntu Server memakai berkas <code>/swap.img</code> sebagai swap secara bawaan. <code>USED</code> 0B berarti saat ini tidak ada page yang dipindah ke disk.</p>
+<h3 id="bagaimana-kekurangan-memori-terlihat-oleh-usaha">Bagaimana kekurangan memori terlihat oleh usaha<a class="headerlink" href="#bagaimana-kekurangan-memori-terlihat-oleh-usaha" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/tahap-memori.svg" alt="Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha." loading="lazy"></p>
+<figcaption><b>Gambar 9.7</b> Empat tahap kekurangan memori: apa yang terjadi di server dan apa yang dirasakan usaha.</figcaption>
+</figure>
+<p>Klinik dengan aplikasi rekam medis atau kafe dengan pesanan online mengalami pola yang sama: tahap ketiga biasanya muncul pada jam tersibuk (pendaftaran pasien pagi, jam makan siang). Untuk kasus Anda sendiri, catat kapan jam sibuknya, karena di jam itulah pengukuran memori paling berarti.</p>
+<div class="misi" data-dec="0" data-h="1748227631" data-id="mg09-8">
+<p>Akses RAM 100 ns, page fault berat 10 ms, dan 1 dari 1.000 akses menghasilkan page fault. Rata-rata waktu akses kira-kira berapa <strong>kali</strong> lebih lambat dibanding tanpa page fault? Bulatkan.</p>
+<div class="petunjuk">
+<p>Rata-rata = 0,999 × 100 + 0,001 × 10.000.000 ns. Bagi hasilnya dengan 100 ns.</p>
+</div>
+</div>
+<div class="misi" data-h="294427524" data-id="mg09-9" data-pilihan="CPU server terlalu lambat|RAM dan swap habis, kernel menghentikan proses POS|Disk penuh sehingga POS tidak bisa menulis">
+<p>Pemilik melapor aplikasi kasir mendadak tertutup pukul 17.42. Di log kernel ada baris <code>Out of memory: Killed process 1312 (pos)</code>. Apa penjelasan yang tepat?</p>
+<div class="petunjuk">
+<p>Siapa yang menulis pesan itu dan dalam kondisi apa ia bertindak?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.5</span> Membaca pemakaian memori di Linux <span class="sub-progres"></span></summary>
+<p>Empat alat dipakai di aktivitas kelas minggu ini: <code>free</code>, <code>/proc/meminfo</code>, <code>vmstat</code>, dan <code>ps</code>. Keempatnya membaca sumber yang sama di kernel, hanya menyajikannya dengan cara berbeda.</p>
+<h3 id="free-jangan-tertipu-kolom-free">free: jangan tertipu kolom free<a class="headerlink" href="#free-jangan-tertipu-kolom-free" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>free<span class="w"> </span>-m
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/free-m.svg" alt="Keluaran free -m server Sinar Jaya. Opsi -m menampilkan MiB; available adalah angka utama untuk menilai cukup atau tidak." loading="lazy"></p>
+<figcaption><b>Gambar 9.8</b> Keluaran <code>free -m</code> server Sinar Jaya. Opsi <code>-m</code> menampilkan MiB; <code>available</code> adalah angka utama untuk menilai cukup atau tidak.</figcaption>
+</figure>
+<p><code>total</code> adalah kapasitas terpasang dikurangi bagian untuk kernel, dan <code>used</code> adalah memori yang tidak bisa segera dilepas. Pada baris <code>Swap</code>, angka terpakai yang besar dan terus naik adalah tanda bahaya.</p>
+<p>Linux sengaja memakai RAM yang menganggur sebagai <strong>cache</strong> isi disk agar pembacaan berikutnya secepat RAM, sehingga <code>free</code> yang kecil bukan tanda kekurangan. Server di atas hanya punya 812 MiB <code>free</code>, tetapi 2462 MiB <code>available</code>, atau sekitar 63% dari total. Server ini sehat.</p>
+<h3 id="procmeminfo-sumber-aslinya">/proc/meminfo: sumber aslinya<a class="headerlink" href="#procmeminfo-sumber-aslinya" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'MemTotal|MemFree|MemAvailable|^Buffers|^Cached|SReclaimable|SwapTotal|SwapFree'</span><span class="w"> </span>/proc/meminfo
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>MemTotal:        4030464 kB
+MemFree:          831488 kB
+MemAvailable:    2521088 kB
+Buffers:           98304 kB
+Cached:          1758208 kB
+SwapTotal:       2096128 kB
+SwapFree:        2096128 kB
+SReclaimable:     103424 kB
+</code></pre></div>
+<p><code>free</code> mengambil angkanya dari sini. Misalnya <code>available</code> = MemAvailable ÷ 1024 = 2521088 ÷ 1024 = 2462 MiB, dan <code>buff/cache</code> = Buffers + Cached + SReclaimable = 1959936 kB = 1914 MiB. Satuan "kB" di berkas ini sebenarnya berarti KiB (1024 byte).</p>
+<h3 id="vmstat-memori-yang-bergerak">vmstat: memori yang bergerak<a class="headerlink" href="#vmstat-memori-yang-bergerak" title="Permanent link">&para;</a></h3>
+<p><code>free</code> adalah foto sesaat. <code>vmstat</code> menunjukkan gerakan, satu baris per interval:</p>
+<div class="highlight"><pre><span></span><code>vmstat<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<p>Perintah ini mencetak lima baris, satu per detik. Kolom yang paling penting untuk memori adalah <code>si</code> dan <code>so</code>: banyaknya data (KiB per detik) yang dibaca dari swap ke RAM dan ditulis dari RAM ke swap. Kolom pendukungnya adalah <code>wa</code> (persentase waktu CPU menunggu disk) dan <code>b</code> (proses yang tertahan menunggu I/O).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/vmstat.svg" alt="Beberapa kolom vmstat 1 5 dari skenario simulator, saat tenang dan saat beban berat." loading="lazy"></p>
+<figcaption><b>Gambar 9.9</b> Beberapa kolom <code>vmstat 1 5</code> dari skenario simulator, saat tenang dan saat beban berat.</figcaption>
+</figure>
+<p>Di Ubuntu 24.04 <code>vmstat</code> juga punya kolom <code>gu</code> (waktu untuk mesin virtual tamu) di ujung kanan; untuk server toko nilainya 0.</p>
+<h3 id="ps-siapa-pemakai-terbesar">ps: siapa pemakai terbesar<a class="headerlink" href="#ps-siapa-pemakai-terbesar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-eo<span class="w"> </span>pid,rss,cmd<span class="w"> </span>--sort<span class="o">=</span>-rss<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    PID   RSS CMD
+    902 612340 /usr/sbin/mariadbd
+   1312 248116 /opt/sinarjaya/pos --port 8080
+   2280 131072 python3 laporan_harian.py
+   2417  84220 /opt/sinarjaya/sinkron-stok
+</code></pre></div>
+<p>Urutan <code>--sort=-rss</code> (tanda minus berarti dari besar ke kecil) langsung menunjukkan proses mana yang perlu diperhatikan. Jika satu proses terus naik dari hari ke hari padahal bebannya sama, curigai kebocoran memori.</p>
+<h3 id="coba-pembaca-keluaran">Coba: pembaca keluaran<a class="headerlink" href="#coba-pembaca-keluaran" title="Permanent link">&para;</a></h3>
+<p>Simulator berikut menampilkan <code>free -m</code> dan <code>vmstat</code> untuk skenario normal dan beban berat. Klik setiap judul kolom untuk membaca artinya, lalu bandingkan kedua skenario. Satu catatan: simulator ini menghitung <code>used</code> dengan rumus lama (total − free − buff/cache), seperti <code>free</code> di Ubuntu 22.04. Di server kelas Ubuntu 24.04, <code>used</code> = total − available, sehingga angkanya berbeda. Kolom lain sama. Perbedaan seperti ini dibahas di subbab berikutnya.</p>
+<div class="w" data-widget="meminfo"></div>
+<div class="misi" data-goal="mem-explored" data-id="mg09-10">
+<p>Buka penjelasan paling sedikit <strong>enam</strong> kolom berbeda.</p>
+</div>
+<div class="misi" data-dec="0" data-h="1966483773" data-id="mg09-11">
+<p>Pada skenario <strong>beban berat</strong>, berapa MiB memori yang masih tersedia untuk aplikasi baru tanpa swap?</p>
+<div class="petunjuk">
+<p>Kolom mana yang memperkirakan memori untuk aplikasi baru tanpa swap? Bukan kolom free.</p>
+</div>
+</div>
+<div class="misi" data-h="1731512020" data-id="mg09-12" data-pilihan="us dan sy|si dan so|in dan cs">
+<p>Kolom <code>vmstat</code> mana yang menunjukkan data sedang dipindah dari dan ke swap?</p>
+<div class="petunjuk">
+<p>Nama kedua kolom itu adalah singkatan swap in dan swap out.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="3115272329" data-id="mg09-13">
+<p>Pada keluaran <code>ps --sort=-rss</code> di atas, berapa <strong>MiB</strong> RAM yang ditempati <code>mariadbd</code>? Bulatkan ke bilangan bulat.</p>
+<div class="petunjuk">
+<p>Kolom RSS dalam KiB. Bagi dengan 1024.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.6</span> Dari angka ke keputusan: apakah RAM perlu ditambah? <span class="sub-progres"></span></summary>
+<p>Di aktivitas kelas (LK6) Anda mengukur server dua kali: saat tenang dan saat aplikasi diberi beban oleh skrip dosen. Angka mentah belum berguna bagi pemilik usaha. Yang ia butuhkan adalah jawaban: cukup atau tidak, kapan mulai kurang, apa akibatnya bagi pelanggan, dan berapa biaya tiap pilihan. Subbab ini menunjukkan cara mengubah angka menjadi jawaban itu.</p>
+<h3 id="tabel-sebelum-dan-sesudah-beban">Tabel sebelum dan sesudah beban<a class="headerlink" href="#tabel-sebelum-dan-sesudah-beban" title="Permanent link">&para;</a></h3>
+<p>Bandingkan selalu kondisi yang sama dengan satuan yang sama. Contoh dari server Sinar Jaya (angka dari skenario simulator di atas):</p>
+<table>
+<thead>
+<tr>
+<th>Indikator</th>
+<th>Sumber</th>
+<th>Kondisi tenang</th>
+<th>Saat beban</th>
+<th>Tafsiran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>available</td>
+<td><code>free -m</code></td>
+<td>2462 MiB (62,6% dari 3936)</td>
+<td>sangat kecil (hitung di kuis)</td>
+<td>Hampir tidak ada ruang untuk aplikasi</td>
+</tr>
+<tr>
+<td>Swap terpakai</td>
+<td><code>free -m</code></td>
+<td>0 MiB</td>
+<td>1290 MiB (63,0% dari 2047)</td>
+<td>Page aplikasi sudah dipindah ke disk</td>
+</tr>
+<tr>
+<td>si / so</td>
+<td><code>vmstat 1 5</code></td>
+<td>0 / 0</td>
+<td>1840 / 2610 KiB/s</td>
+<td>Swap bergerak terus: tanda RAM kurang</td>
+</tr>
+<tr>
+<td>wa</td>
+<td><code>vmstat 1 5</code></td>
+<td>1%</td>
+<td>35%</td>
+<td>CPU banyak menunggu disk</td>
+</tr>
+<tr>
+<td>Proses terbesar</td>
+<td><code>ps --sort=-rss</code></td>
+<td>mariadbd</td>
+<td>mariadbd, laporan</td>
+<td>Siapa yang menekan memori</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/patokan.svg" alt="Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban." loading="lazy"></p>
+<figcaption><b>Gambar 9.10</b> Patokan kerja yang dipakai di kelas ini untuk menilai RAM, dengan posisi kira-kira server Sinar Jaya saat tenang dan saat beban.</figcaption>
+</figure>
+<h3 id="menulis-tafsiran">Menulis tafsiran<a class="headerlink" href="#menulis-tafsiran" title="Permanent link">&para;</a></h3>
+<p>Tafsiran yang baik menyebut angka, mekanismenya, dan akibat bisnisnya dalam beberapa kalimat. Contoh: "Saat laporan harian berjalan bersamaan dengan jam sibuk kasir, <code>available</code> turun dari 62,6% ke 3,0% dan swap bergerak 1840–2610 KiB/s setiap detik. Artinya page aplikasi POS terus dipindah ke disk dan diambil lagi, sehingga setiap transaksi menunggu disk (<code>wa</code> 35%). Pelanggan merasakannya sebagai kasir yang lambat pada pukul 17.00–18.00." Bandingkan dengan tafsiran lemah: "RAM penuh, perlu ditambah." Yang kedua tidak bisa diperiksa dan tidak membantu pemilik memilih.</p>
+<h3 id="pilihan-untuk-pemilik-usaha">Pilihan untuk pemilik usaha<a class="headerlink" href="#pilihan-untuk-pemilik-usaha" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Kapan tepat</th>
+<th>Sifat biaya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menambah RAM fisik</td>
+<td>Kekurangan terjadi di jam sibuk biasa, bukan karena satu pekerjaan</td>
+<td>Biaya modal sekali, server perlu dimatikan sebentar</td>
+</tr>
+<tr>
+<td>Memindahkan pekerjaan berat ke luar jam sibuk</td>
+<td>Kekurangan hanya muncul saat laporan atau backup berjalan</td>
+<td>Hampir tanpa biaya, perlu perubahan jadwal</td>
+</tr>
+<tr>
+<td>Membatasi memori satu layanan</td>
+<td>Satu proses rakus atau bocor</td>
+<td>Tanpa biaya, perlu diuji (Modul 4)</td>
+</tr>
+<tr>
+<td>Menaikkan ukuran VM di cloud</td>
+<td>Server berjalan di layanan cloud</td>
+<td>Biaya bulanan naik</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk kriteria Analisis kapasitas, jenjang A meminta dampak kekurangan pada layanan bisnis dan pilihan biayanya: tabel seperti ini, diisi angka kasus Anda sendiri. Distributor makanan atau bimbingan belajar akan punya jam sibuk dan pilihan yang berbeda dari Sinar Jaya.</p>
+<div class="misi" data-dec="1" data-h="3242306012" data-id="mg09-14">
+<p>Saat beban, <code>available</code> 118 MiB dari total 3936 MiB. Berapa <strong>persen</strong>? Tulis dengan satu angka desimal.</p>
+<div class="petunjuk">
+<p>118 ÷ 3936 × 100.</p>
+</div>
+</div>
+<div class="misi" data-h="3117663550" data-id="mg09-15" data-pilihan="Segera membeli RAM dua kali lipat|Memindahkan laporan harian ke setelah toko tutup, lalu mengukur ulang|Mematikan swap agar server tidak memakai disk">
+<p>Pengukuran menunjukkan RAM hanya kurang ketika <code>laporan_harian.py</code> berjalan pukul 17.00, bersamaan dengan jam sibuk kasir. Di luar itu <code>available</code> di atas 50%. Rekomendasi pertama yang paling masuk akal?</p>
+<div class="petunjuk">
+<p>Kekurangan hanya muncul pada satu kejadian terjadwal. Pilihan mana yang menyelesaikannya dengan biaya paling kecil, dan bagaimana membuktikannya?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">9.7</span> Cek AI: memverifikasi jawaban tentang memori <span class="sub-progres"></span></summary>
+<p>Asisten AI dan forum internet sangat membantu untuk memahami keluaran perintah, tetapi jawabannya tidak selalu benar untuk versi sistem Anda. Di AFL-3, 20% nilai (kriteria Literasi digital) diberikan untuk kebiasaan ini: setiap jawaban AI atau sumber internet yang Anda pakai diuji dengan sumber resmi dan dengan hasil perintah di server, lalu dicatat.</p>
+<h3 id="tiga-sumber-pembanding">Tiga sumber pembanding<a class="headerlink" href="#tiga-sumber-pembanding" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sumber</th>
+<th>Contoh</th>
+<th>Kekuatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Man page di server</td>
+<td><code>man free</code>, <code>man vmstat</code>, <code>man 5 proc</code></td>
+<td>Sesuai versi program yang benar-benar terpasang</td>
+</tr>
+<tr>
+<td>Dokumentasi resmi</td>
+<td>Ubuntu Server documentation, dokumentasi kernel</td>
+<td>Ditulis pembuat sistem, diperbarui per rilis</td>
+</tr>
+<tr>
+<td>Hasil perintah</td>
+<td><code>free -m</code>, isi <code>/proc/meminfo</code></td>
+<td>Bukti langsung; bisa dihitung ulang</td>
+</tr>
+</tbody>
+</table>
+<p>Versi itu penting. Cek dengan <code>free -V</code>. Di Ubuntu 24.04 hasilnya <code>free from procps-ng 4.0.4</code>.</p>
+<h3 id="contoh-klaim-yang-terdengar-benar">Contoh: klaim yang terdengar benar<a class="headerlink" href="#contoh-klaim-yang-terdengar-benar" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/cek-ai.svg" alt="Alur verifikasi dan satu contohnya: klaim rumus used diuji dengan angka free -m server Sinar Jaya dan dengan man free." loading="lazy"></p>
+<figcaption><b>Gambar 9.11</b> Alur verifikasi dan satu contohnya: klaim rumus <code>used</code> diuji dengan angka <code>free -m</code> server Sinar Jaya dan dengan <code>man free</code>.</figcaption>
+</figure>
+<p>Banyak tutorial lama dan jawaban AI menyatakan bahwa used + free + buff/cache selalu sama dengan total. Klaim itu benar untuk versi <code>free</code> yang lebih lama (misalnya di Ubuntu 22.04), dan itulah rumus yang dipakai simulator di subbab sebelumnya. Untuk server Ubuntu 24.04 klaim itu tidak cocok, sehingga statusnya <strong>kurang tepat</strong>.</p>
+<p>Contoh kedua lebih berbahaya. Pertanyaan "bagaimana mengosongkan RAM Linux?" sering dijawab dengan saran menjalankan perintah pembuang cache (<code>echo 3 &gt; /proc/sys/vm/drop_caches</code>) secara berkala. Setelah subbab sebelumnya Anda tahu cache adalah RAM yang bisa dilepas kapan saja, dan membuangnya hanya membuat pembacaan berikutnya lambat karena harus ke disk lagi. Angka <code>free</code> memang naik, tetapi masalah sebenarnya (proses yang memakai terlalu banyak memori) tidak tersentuh. Jawaban seperti ini dicatat sebagai <strong>salah untuk tujuan itu</strong>.</p>
+<h3 id="format-log-verifikasi">Format log verifikasi<a class="headerlink" href="#format-log-verifikasi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Pertanyaan</th>
+<th>Inti jawaban AI</th>
+<th>Pembanding</th>
+<th>Hasil uji</th>
+<th>Status</th>
+<th>Yang saya pakai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 Des</td>
+<td>Arti kolom available?</td>
+<td>Memori yang bisa dipakai aplikasi baru</td>
+<td><code>man free</code>, <code>free -m</code></td>
+<td>Definisi sama dengan man page</td>
+<td>Benar</td>
+<td>Definisi dari man page</td>
+</tr>
+<tr>
+<td>9 Des</td>
+<td>Rumus used?</td>
+<td>used + free + buff/cache = total</td>
+<td><code>man free</code>, <code>free -m</code></td>
+<td>1474 + 812 + 1914 ≠ 3936</td>
+<td>Kurang tepat</td>
+<td>Rumus man page 4.0.4</td>
+</tr>
+</tbody>
+</table>
+<p>Kolom terakhir penting: yang Anda kutip di laporan adalah sumber resmi, bukan jawaban AI. Log ini menjadi bagian 5 AFL-3. Entri yang paling bernilai adalah entri yang menemukan kesalahan dan menjelaskan cara menemukannya, karena itulah pembeda jenjang A pada kriteria Literasi digital.</p>
+<div class="misi" data-dec="0" data-h="3152203159" data-id="mg09-16">
+<p>Pada keluaran <code>free -m</code> Sinar Jaya, sebuah jawaban AI menyatakan available = free + buff/cache. Hitung free + buff/cache, lalu kurangi dengan nilai available yang sebenarnya. Berapa MiB selisihnya?</p>
+<div class="petunjuk">
+<p>812 + 1914, lalu dikurangi 2462. Selisih ini ada karena tidak semua cache bisa dilepas.</p>
+</div>
+</div>
+<div class="misi" data-h="291121417" data-id="mg09-17" data-pilihan="Benar, karena RAM free bertambah setelah perintah dijalankan|Salah untuk tujuan itu: cache bisa dilepas sendiri, membuangnya justru memperlambat|Kurang tepat, cukup dijalankan sebulan sekali">
+<p>AI menyarankan menjadwalkan perintah pembuang cache setiap jam agar server kasir "lebih lega". Status apa yang Anda tulis di log verifikasi?</p>
+<div class="petunjuk">
+<p>Ingat arti buff/cache dan available. Apa yang terjadi pada pembacaan berkas berikutnya setelah cache dibuang?</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Hierarki memori: register dan cache sangat cepat tetapi kecil, RAM cepat tetapi hilang saat listrik padam, SSD dan HDD besar dan permanen tetapi ribuan sampai ratusan ribu kali lebih lambat.</li>
+<li>Memori virtual memberi setiap proses ruang alamat sendiri. MMU menerjemahkan alamat virtual ke alamat fisik; proses terisolasi satu sama lain.</li>
+<li>VSZ adalah ukuran ruang alamat; RSS adalah bagian yang benar-benar di RAM. Perencanaan RAM memakai RSS.</li>
+<li>Paging memotong ruang alamat menjadi page dan RAM menjadi frame (4 KB). Page table mencatat page mana ada di frame mana dan mana yang sedang di swap.</li>
+<li>Page fault berat terjadi saat page harus dibaca dari disk. Sedikit page fault sudah cukup untuk memperlambat rata-rata akses puluhan kali.</li>
+<li>Swap adalah jaring pengaman. Swap in dan out yang terus-menerus (kolom <code>si</code>/<code>so</code> tidak nol) berarti RAM kurang. Jika RAM dan swap habis, OOM killer menghentikan proses.</li>
+<li><code>free</code> kecil itu wajar; nilailah dari <code>available</code>. Di Ubuntu 24.04, <code>used</code> = total − available.</li>
+<li>Rekomendasi RAM ditarik dari tabel sebelum–sesudah beban: angka, mekanisme, akibat bagi pelanggan, lalu pilihan beserta sifat biayanya.</li>
+<li>Setiap jawaban AI tentang perintah Linux diuji dengan man page versi terpasang dan hasil perintah, lalu dicatat di log verifikasi.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hierarki memori (<em>memory hierarchy</em>)</td>
+<td>Susunan tingkat penyimpanan dari yang tercepat dan terkecil sampai yang terlambat dan terbesar</td>
+</tr>
+<tr>
+<td>Memori virtual (<em>virtual memory</em>)</td>
+<td>Teknik yang memberi setiap proses ruang alamat sendiri, diterjemahkan ke RAM fisik</td>
+</tr>
+<tr>
+<td>Ruang alamat (<em>address space</em>)</td>
+<td>Deretan alamat yang bisa dipakai satu proses</td>
+</tr>
+<tr>
+<td>MMU</td>
+<td>Perangkat keras di CPU yang menerjemahkan alamat virtual ke alamat fisik</td>
+</tr>
+<tr>
+<td>Page / frame</td>
+<td>Potongan ruang alamat virtual / potongan RAM fisik, berukuran sama</td>
+</tr>
+<tr>
+<td>Page table</td>
+<td>Tabel per proses yang mencatat frame tempat setiap page berada</td>
+</tr>
+<tr>
+<td>Page fault</td>
+<td>Akses ke page yang tidak ada di RAM; SO harus memuatnya</td>
+</tr>
+<tr>
+<td>Swap</td>
+<td>Area di disk untuk menampung page yang dikeluarkan dari RAM</td>
+</tr>
+<tr>
+<td>OOM killer</td>
+<td>Mekanisme kernel yang menghentikan proses ketika RAM dan swap habis</td>
+</tr>
+<tr>
+<td>VSZ / RSS</td>
+<td>Ukuran ruang alamat virtual / bagian proses yang ada di RAM</td>
+</tr>
+<tr>
+<td>Cache halaman (<em>page cache</em>)</td>
+<td>RAM yang menyimpan salinan isi disk dan bisa dilepas bila perlu</td>
+</tr>
+<tr>
+<td>available</td>
+<td>Perkiraan RAM yang bisa dipakai aplikasi baru tanpa swap</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> <code>man free</code> di server, bagian penjelasan kolom. Anda memakainya di kelas untuk menguji jawaban AI.</li>
+<li><strong>Opsional.</strong> R2 OSTEP (gratis), bab 13 "The Abstraction: Address Spaces" dan bab 18 "Paging: Introduction": ruang alamat dan terjemahan alamat. Bagian kode C boleh dilewati.</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 21 "Beyond Physical Memory: Mechanisms": swap, page fault, dan apa yang terjadi ketika memori penuh.</li>
+<li><strong>Opsional.</strong> Man page di server: <code>man vmstat</code> dan bagian <code>/proc/meminfo</code> di <code>man 5 proc</code> (di versi Ubuntu yang lebih baru: <code>man 5 proc_meminfo</code>), sumber pembanding lain untuk log verifikasi.</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em> (PDF gratis), bab 10 "Processes": membaca <code>ps</code> dan <code>top</code>.</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 9 "Main Memory" dan bab 10 "Virtual Memory".</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian manajemen memori dan memori virtual dari sudut pandang praktik TI.</li>
+<li><strong>Opsional.</strong> R5 Stallings: topik manajemen memori dan memori virtual.</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="9"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Menghitung alamat fisik <span class="sub-progres"></span></summary>
+<h3 id="rumus-terjemahan-alamat">Rumus terjemahan alamat<a class="headerlink" href="#rumus-terjemahan-alamat" title="Permanent link">&para;</a></h3>
+<p>Sebuah alamat virtual dibaca sebagai dua bagian: nomor page dan posisi di dalam page itu (<strong>offset</strong>). Nomor page = alamat ÷ ukuran page, dibulatkan ke bawah; offset = sisa pembagian itu; alamat fisik = nomor frame × ukuran page + offset.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg09/terjemahan.svg" alt="Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat." loading="lazy"></p>
+<figcaption><b>Gambar 9.12</b> Terjemahan alamat oleh MMU. Hanya nomor page yang diganti menjadi nomor frame; offset tidak berubah, sehingga perangkat keras bisa mengerjakannya sangat cepat.</figcaption>
+</figure>
+<h3 id="contoh-terhitung">Contoh terhitung<a class="headerlink" href="#contoh-terhitung" title="Permanent link">&para;</a></h3>
+<p>Proses POS mengakses alamat virtual <strong>9000</strong>, ukuran page 4096 byte, dengan page table seperti gambar di subbab paging (page 5 dan seterusnya tidak digambar).</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Hitungan</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nomor page</td>
+<td>9000 ÷ 4096 = 2,19 → dibulatkan ke bawah</td>
+<td>page 2</td>
+</tr>
+<tr>
+<td>Offset</td>
+<td>9000 − 2 × 4096 = 9000 − 8192</td>
+<td>808</td>
+</tr>
+<tr>
+<td>Cari di page table</td>
+<td>page 2 → frame 7</td>
+<td>frame 7</td>
+</tr>
+<tr>
+<td>Alamat fisik</td>
+<td>7 × 4096 + 808 = 28672 + 808</td>
+<td>29480</td>
+</tr>
+</tbody>
+</table>
+<p>Cache terjemahan <strong>TLB</strong> (<em>translation lookaside buffer</em>) di CPU membuat paging tidak memperlambat setiap akses; Anda tidak perlu mengaturnya.</p>
+<h3 id="di-linux_1">Di Linux<a class="headerlink" href="#di-linux_1" title="Permanent link">&para;</a></h3>
+<p>Ukuran page bisa dicek dengan:</p>
+<div class="highlight"><pre><span></span><code>getconf<span class="w"> </span>PAGESIZE
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>4096
+</code></pre></div>
+<div class="misi opsi" data-dec="0" data-h="873244444" data-id="mg09-p1">
+<p>Ukuran page 4 KB. Alamat virtual <strong>6000</strong> ada di page nomor berapa?</p>
+<div class="petunjuk">
+<p>6000 ÷ 4096, dibulatkan ke bawah.</p>
+</div>
+</div>
+<div class="misi opsi" data-dec="0" data-h="4175594667" data-id="mg09-p2">
+<p>Alamat virtual 6000 menjadi alamat fisik berapa? Pakai page table pada gambar di subbab paging.</p>
+<div class="petunjuk">
+<p>Lihat frame untuk page itu di page table, lalu frame × 4096 + offset.</p>
+</div>
+</div>
+<div class="misi opsi" data-dec="0" data-h="1716920312" data-id="mg09-p3">
+<p>Tekan <strong>Reset</strong> di simulator pada subbab paging, lalu terjemahkan alamat <strong>13000</strong> (4 KB). Setelah page fault diselesaikan, alamat fisiknya berapa?</p>
+<div class="petunjuk">
+<p>Page 3 ada di swap. SO memuatnya ke frame kosong terkecil, lalu hitung frame × 4096 + offset.</p>
+</div>
+</div>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK6: Memori saat aplikasi diberi beban</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Membaca pemakaian memori dan tanda kekurangan memori.</p>
+<ol>
+<li>Catat kondisi awal: <code>free -h</code>, <code>vmstat 1 5</code>, <code>grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo</code>.</li>
+<li>Jalankan <code>beban-memori.sh</code> (skrip dosen) dan ulangi pengamatan. Perhatikan kolom <code>si</code>/<code>so</code> di <code>vmstat</code>.</li>
+<li>Lihat proses terbesar: <code>ps -eo pid,rss,cmd --sort=-rss | head</code>.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel sebelum–sesudah beban + tafsiran.</p>
+</details>
+<details class="sub kelas">
+<summary>Cek AI: Menguji jawaban AI tentang memori</summary>
+<p><span class="lbl kind">Latihan literasi</span> Membiasakan memeriksa jawaban AI dengan sumber resmi dan hasil perintah.</p>
+<ol>
+<li>Tanyakan ke AI: "Apa arti kolom available pada perintah free di Linux?"</li>
+<li>Bandingkan jawabannya dengan <code>man free</code> dan keluaran <code>free -h</code> di server.</li>
+<li>Catat di log: jawaban AI, sumber pembanding, benar/salah/kurang tepat, dan apa yang Anda pakai.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Satu entri log verifikasi AI.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Modul 3 · Memori, penyimpanan dan hak akses">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Modul 3 · Memori, penyimpanan dan hak akses
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-10/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

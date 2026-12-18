@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Gunung es total biaya kepemilikan: lisensi terlihat di atas air, sedangkan dukungan, pelatihan, perangkat keras, migrasi dan gangguan tersembunyi di bawah</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+  <path d="M0 110 H 760 V 322 a18 18 0 0 1 -18 18 H 18 a18 18 0 0 1 -18 -18z" fill="#dbeafe"/>
+  <path d="M0 110 H 760" stroke="#2563eb" stroke-width="2"/>
+
+  <!-- tip -->
+  <path d="M300 110 L 338 52 L 376 38 L 420 58 L 462 110z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="381" y="94" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">lisensi</text>
+
+  <!-- under water -->
+  <path d="M232 112 L 528 112 L 600 196 L 566 296 L 380 322 L 196 298 L 160 196z" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <g font-size="15" fill="#1f2937" text-anchor="middle">
+    <text x="380" y="150">dukungan teknis</text>
+    <text x="380" y="180">pelatihan staf</text>
+    <text x="380" y="210">perangkat keras</text>
+    <text x="380" y="240">migrasi dari sistem lama</text>
+    <text x="380" y="270">gangguan (downtime)</text>
+  </g>
+
+  <!-- side labels -->
+  <text x="40" y="62" font-size="15" font-weight="700" fill="#92400e">terlihat:</text>
+  <text x="40" y="84" font-size="14" fill="#92400e">harga beli</text>
+  <text x="30" y="176" font-size="15" font-weight="700" fill="#1e40af">tersembunyi:</text>
+  <text x="30" y="198" font-size="14" fill="#1e40af">biaya selama</text>
+  <text x="30" y="218" font-size="14" fill="#1e40af">dipakai</text>
+  <text x="682" y="184" font-size="18" font-weight="700" fill="#1e40af" text-anchor="middle">TCO</text>
+  <text x="682" y="208" font-size="14" fill="#1e40af" text-anchor="middle">jumlah</text>
+  <text x="682" y="228" font-size="14" fill="#1e40af" text-anchor="middle">seluruhnya</text>
+</svg>

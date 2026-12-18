@@ -1,0 +1,2382 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-1/minggu-01/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../minggu-02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 1 · Di mana sistem operasi dalam bisnis Anda? - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-1-di-mana-sistem-operasi-dalam-bisnis-anda">Minggu 1 · Di mana sistem operasi dalam bisnis Anda?<a class="headerlink" href="#minggu-1-di-mana-sistem-operasi-dalam-bisnis-anda" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 1</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a></p>
+<div class="hook">
+<p>Kasir Toko Bangunan Sinar Jaya menekan <strong>Simpan</strong>. Dalam 0,3 detik, belasan pihak bekerja: aplikasi kasir, sistem operasi, prosesor, memori, disk, printer. Kalau satu saja tersendat, antrean pelanggan memanjang dan pemilik kehilangan penjualan. Bab ini menunjukkan di mana sistem operasi (SO) bekerja di antara semua itu, dan bagaimana Anda membuktikannya di server Linux.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg01/sampul.svg" alt="Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel." loading="lazy"></p>
+<figcaption>Kasir Ani melayani pembeli di Sinar Jaya, sementara server Ubuntu bekerja di ruang belakang dan pemilik memantau dari ponsel.</figcaption>
+</figure>
+<div class="tw" style="--c1:34.8%;--c2:45.6%;--c3:19.5%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 1.1 sebelum pertemuan pertama.<br>• Sisa bab (sampai 1.6, 18 soal kuis) dipelajari setelah kelas; kode selesai dimasukkan di e-Learn sebelum kelas minggu 2.</td>
+<td>• Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus</td>
+<td>Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menempatkan sistem operasi di antara komponen sistem informasi sebuah usaha (orang, prosedur, data, perangkat lunak, perangkat keras, jaringan).</li>
+<li>Menjelaskan enam hal yang dikelola SO beserta akibatnya bagi usaha bila pengelolaannya gagal.</li>
+<li>Membedakan kernel, shell dan aplikasi, serta mode kernel dan mode pengguna.</li>
+<li>Menjelaskan urutan booting sampai layanan bisnis siap dipakai, dan peran systemd sebagai proses pertama.</li>
+<li>Membaca dan menafsirkan keluaran <code>uname</code>, <code>/etc/os-release</code>, <code>lscpu</code>, <code>free</code>, <code>lsblk</code>, <code>ps</code> dan <code>pstree</code>.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri">Belajar mandiri<a class="headerlink" href="#belajar-mandiri" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">1.1</span> Sistem informasi dan letak sistem operasi <span class="sub-progres"></span></summary>
+<p><strong>Sistem informasi</strong> (<em>information system</em>) adalah gabungan orang, prosedur, data, perangkat lunak, perangkat keras dan jaringan yang bekerja sama untuk mengumpulkan, mengolah, menyimpan dan menyebarkan informasi bagi organisasi. Teknologi informasi (TI) hanyalah sebagian darinya. Sistem kasir yang canggih tetap gagal bila kasirnya tidak dilatih atau prosedur tutup kas tidak jelas.</p>
+<p>Sebagai analis sistem informasi, Anda akan sering diminta menggambar komponen itu untuk pemilik usaha. Bagi Toko Bangunan Sinar Jaya, petanya kira-kira seperti ini:</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/komponen-si.svg" alt="Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem." loading="lazy"></p>
+<figcaption><b>Gambar 1.1</b> Enam komponen sistem informasi Sinar Jaya. Sistem operasi termasuk perangkat lunak sistem.</figcaption>
+</figure>
+<p>Perangkat lunak terbagi dua. <strong>Perangkat lunak aplikasi</strong> (<em>application software</em>) mengerjakan tugas bisnis: mencatat penjualan, menghitung stok. <strong>Perangkat lunak sistem</strong> (<em>system software</em>) menjalankan dan mengelola komputernya sendiri. Sistem operasi adalah perangkat lunak sistem yang paling penting: tanpa SO, aplikasi kasir tidak bisa berjalan sama sekali.</p>
+<h3 id="satu-usaha-banyak-sistem-operasi">Satu usaha, banyak sistem operasi<a class="headerlink" href="#satu-usaha-banyak-sistem-operasi" title="Permanent link">&para;</a></h3>
+<p>Hal yang sering terlewat di laporan mahasiswa: usaha kecil pun menjalankan banyak SO sekaligus. Setiap perangkat yang punya prosesor dan menjalankan program biasanya punya SO sendiri.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/banyak-so.svg" alt="Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri." loading="lazy"></p>
+<figcaption><b>Gambar 1.2</b> Empat jenis perangkat di Sinar Jaya, masing-masing dengan SO dan perannya sendiri.</figcaption>
+</figure>
+<p>Kalau Anda memegang kartu kasus klinik pratama, perangkatnya berbeda (komputer pendaftaran, komputer apotek, tablet dokter), tetapi pola pikirnya sama: sebut perangkatnya, sebut SO-nya, lalu tulis satu kalimat peran SO di perangkat itu. Itu persis isi aktivitas Peta di kelas minggu ini.</p>
+<h3 id="di-mana-so-dalam-lapisan-sistem">Di mana SO dalam lapisan sistem<a class="headerlink" href="#di-mana-so-dalam-lapisan-sistem" title="Permanent link">&para;</a></h3>
+<p>Cara paling ringkas membayangkan letak SO adalah sebagai lapisan. Pengguna memakai aplikasi, aplikasi meminta tolong SO, dan hanya SO yang langsung mengatur perangkat keras.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/lapisan.svg" alt="Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali." loading="lazy"></p>
+<figcaption><b>Gambar 1.3</b> Permintaan turun dari pengguna lewat aplikasi dan SO ke perangkat keras; hasilnya naik kembali.</figcaption>
+</figure>
+<p>Lapisan ini menjelaskan banyak keluhan sehari-hari. "Aplikasi kasir lambat" bisa berasal dari aplikasinya, tetapi bisa juga karena SO sedang membagi CPU ke pekerjaan lain, atau memori habis. Analis yang mengerti lapisan ini tahu di mana harus mencari.</p>
+<h3 id="mengapa-analis-sistem-informasi-perlu-memahami-so">Mengapa analis sistem informasi perlu memahami SO<a class="headerlink" href="#mengapa-analis-sistem-informasi-perlu-memahami-so" title="Permanent link">&para;</a></h3>
+<p>Lulusan Sistem Informasi jarang menulis kode kernel. Tetapi Anda akan duduk di antara pemilik usaha dan teknisi atau vendor. Pemilik bertanya "perlu beli server baru atau tidak?", vendor menawarkan "lisensi per core" atau "cloud per bulan", teknisi melapor "memori server penuh". Tanpa memahami SO, Anda hanya bisa meneruskan kata-kata mereka. Dengan memahaminya, Anda bisa memeriksa klaim itu sendiri di server, lalu menerjemahkannya menjadi keputusan bisnis: biaya, risiko, dan apa yang harus dilakukan.</p>
+<div class="misi" data-dec="0" data-h="856466825" data-id="mg01-1">
+<p>Sinar Jaya punya 3 PC kasir (Windows), 1 server (Ubuntu Server) dan 2 ponsel pemilik (Android). Berapa sistem operasi yang sedang bekerja di perangkat-perangkat ini?</p>
+<div class="petunjuk">
+<p>Setiap perangkat menjalankan SO-nya sendiri. Hitung perangkatnya.</p>
+</div>
+</div>
+<div class="misi" data-h="1116414447" data-id="mg01-2" data-pilihan="Perangkat lunak aplikasi|Perangkat lunak sistem|Data|Prosedur">
+<p>Di klinik pratama, aturan "rekam medis harus dicetak dan ditandatangani dokter sebelum pasien pulang" termasuk komponen sistem informasi yang mana?</p>
+<div class="petunjuk">
+<p>Ini bukan program dan bukan isi basis data, melainkan aturan kerja yang diikuti orang.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">1.2</span> SO sebagai pengelola sumber daya <span class="sub-progres"></span></summary>
+<p>Definisi yang paling berguna bagi analis: <strong>sistem operasi</strong> (<em>operating system</em>) adalah perangkat lunak yang <strong>mengelola sumber daya komputer</strong> dan <strong>menyediakan layanan</strong> bagi aplikasi. Sumber daya itu terbatas: satu server punya sejumlah inti CPU, sejumlah GB memori, satu atau beberapa disk. Banyak aplikasi dan banyak pengguna memperebutkannya, dan SO yang menjadi wasitnya.</p>
+<p>SO juga punya peran kedua: menyembunyikan kerumitan perangkat keras. Programmer aplikasi kasir cukup menulis "simpan ke berkas transaksi.csv". Ia tidak perlu tahu merek disknya, letak data di piringan, atau cara kerja pengendali SSD. SO menyediakan bentuk yang lebih mudah dipakai, yang disebut <strong>abstraksi</strong> (<em>abstraction</em>): berkas, proses, soket jaringan.</p>
+<h3 id="enam-hal-yang-dikelola-so">Enam hal yang dikelola SO<a class="headerlink" href="#enam-hal-yang-dikelola-so" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/enam-manajer.svg" alt="Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal." loading="lazy"></p>
+<figcaption><b>Gambar 1.4</b> Enam sumber daya yang dikelola SO. Kotak merah menunjukkan akibatnya bagi usaha bila pengelolaannya gagal.</figcaption>
+</figure>
+<p>Modul-modul berikutnya membahas setiap baris tabel ini secara mendalam: proses dan CPU di Modul 2, memori, penyimpanan dan hak akses di Modul 3, dan semuanya sekaligus saat menangani insiden di Modul 4. Minggu ini cukup kenali keenamnya dan akibat bisnisnya.</p>
+<h3 id="mengapa-aplikasi-tidak-boleh-langsung-ke-perangkat-keras">Mengapa aplikasi tidak boleh langsung ke perangkat keras<a class="headerlink" href="#mengapa-aplikasi-tidak-boleh-langsung-ke-perangkat-keras" title="Permanent link">&para;</a></h3>
+<p>Bayangkan aplikasi kasir dan aplikasi laporan sama-sama boleh menulis langsung ke disk. Bila keduanya menulis ke tempat yang sama di saat yang sama, data saling menimpa. Bila aplikasi laporan punya kesalahan program, ia bisa merusak data milik aplikasi kasir. SO mencegahnya dengan satu aturan: <strong>hanya SO yang boleh menyentuh perangkat keras</strong>. Aplikasi harus meminta, dan SO yang memutuskan dan mengerjakannya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/langsung-vs-so.svg" alt="Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan." loading="lazy"></p>
+<figcaption><b>Gambar 1.5</b> Tanpa wasit, dua aplikasi bisa saling menimpa data. Dengan SO sebagai wasit, usaha mendapat isolasi, keadilan dan keamanan.</figcaption>
+</figure>
+<p><strong>Isolasi</strong> berarti satu aplikasi yang rusak tidak menjatuhkan aplikasi lain. <strong>Keadilan</strong> berarti CPU dan memori dibagi sesuai kebijakan, misalnya kasir didahulukan. <strong>Keamanan</strong> berarti permintaan yang tidak sah, misalnya kasir membaca berkas gaji, ditolak.</p>
+<h3 id="so-sebagai-landasan-aplikasi">SO sebagai landasan aplikasi<a class="headerlink" href="#so-sebagai-landasan-aplikasi" title="Permanent link">&para;</a></h3>
+<p>Karena aplikasi meminta semua layanan kepada SO, aplikasi dibuat untuk SO tertentu. Aplikasi kasir yang dibuat untuk Windows tidak bisa langsung dijalankan di Ubuntu, dan sebaliknya, karena cara memintanya berbeda. Inilah sebabnya pilihan SO sering ditentukan oleh aplikasi bisnis yang ingin dipakai, bukan sebaliknya. Bila klinik Anda membeli aplikasi rekam medis yang hanya tersedia untuk Windows, server dan PC-nya pun harus Windows, beserta biaya lisensinya. Bab 2 membahas pertimbangan ini.</p>
+<p>Simulator di bawah memperlihatkan satu aksi bisnis turun melewati lapisan. Pilih aksi, tekan <strong>Jalankan</strong>, dan perhatikan manajer SO dan perangkat keras mana yang menyala.</p>
+<div class="w" data-widget="layers"></div>
+<div class="misi" data-goal="layers-all" data-id="mg01-3">
+<p>Jalankan <strong>keempat</strong> aksi bisnis di simulator di atas.</p>
+</div>
+<div class="misi" data-h="3744351505" data-id="mg01-4" data-pilihan="Proses|Memori|Berkas|Perangkat I/O|Jaringan">
+<p>Saat kasir menekan <strong>Cetak struk</strong>, manajer SO mana yang bekerja?</p>
+<div class="petunjuk">
+<p>Printer adalah perangkat keluaran. Jalankan lagi aksi "Cetak struk" dan lihat kotak SO yang menyala.</p>
+</div>
+</div>
+<div class="misi" data-h="2550851579" data-id="mg01-5" data-pilihan="Aplikasi POS langsung menulis ke disk|SO yang menulis, atas permintaan aplikasi|Kasir yang menulis">
+<p>Aplikasi POS ingin menyimpan transaksi ke disk. Siapa yang benar-benar menulis ke disk?</p>
+<div class="petunjuk">
+<p>Lihat log langkah pada aksi "Simpan transaksi": aplikasi <em>meminta</em> SO.</p>
+</div>
+</div>
+<div class="misi" data-h="2837356828" data-id="mg01-6" data-pilihan="Proses dan Perangkat I/O|Memori dan Perangkat I/O|Berkas dan Jaringan|Hanya Jaringan">
+<p>Setiap malam aplikasi laporan membaca berkas penjualan dari disk lalu mengirimkannya lewat email ke pemilik. Dua manajer SO mana yang terutama bekerja?</p>
+<div class="petunjuk">
+<p>Jalankan aksi "Kirim laporan ke pemilik" di simulator: data diambil dari disk, lalu dikirim lewat kartu jaringan.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">1.3</span> Kernel, mode kernel dan mode pengguna <span class="sub-progres"></span></summary>
+<p>Kata "sistem operasi" dalam percakapan sehari-hari mencakup banyak hal: tampilan desktop, pengelola berkas, aplikasi bawaan. Secara teknis, inti SO adalah <strong>kernel</strong>: bagian yang selalu berada di memori sejak komputer menyala sampai dimatikan, dan yang memegang kendali penuh atas perangkat keras. Semua pengelolaan di subbab sebelumnya (CPU, memori, berkas, perangkat, jaringan, perlindungan) dikerjakan oleh kernel.</p>
+<h3 id="dua-mode-prosesor">Dua mode prosesor<a class="headerlink" href="#dua-mode-prosesor" title="Permanent link">&para;</a></h3>
+<p>Prosesor modern punya paling sedikit dua tingkat hak. Pada <strong>mode kernel</strong> (<em>kernel mode</em>), kode boleh menjalankan semua instruksi, termasuk mengatur memori, membaca disk dan menghentikan program lain. Pada <strong>mode pengguna</strong> (<em>user mode</em>), kode hanya boleh menghitung dan memakai memori miliknya sendiri. Instruksi yang berbahaya, misalnya langsung mengirim perintah ke disk, ditolak oleh prosesor.</p>
+<p>Kernel berjalan di mode kernel. Semua aplikasi, termasuk aplikasi kasir, berjalan di mode pengguna. Bila aplikasi butuh sesuatu yang hanya boleh dikerjakan kernel, ia mengajukan permintaan resmi yang disebut <strong>system call</strong>. Bab 2 membahas mekanisme ini secara rinci.</p>
+<p>Analogi bank membantu. Teller memeriksa hak nasabah, mengerjakan permintaannya, lalu mengembalikan hasilnya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/analogi-bank.svg" alt="Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri." loading="lazy"></p>
+<figcaption><b>Gambar 1.6</b> Analogi bank: aplikasi menyerahkan permintaan lewat system call, kernel yang membuka perangkat keras, dan prosesor menolak aplikasi yang mencoba masuk sendiri.</figcaption>
+</figure>
+<h3 id="kernel-shell-utilitas-dan-aplikasi">Kernel, shell, utilitas dan aplikasi<a class="headerlink" href="#kernel-shell-utilitas-dan-aplikasi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Di mode apa</th>
+<th>Contoh di Ubuntu Server</th>
+<th>Tugasnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>kernel</td>
+<td>Linux 6.8</td>
+<td>mengelola sumber daya, melayani system call</td>
+</tr>
+<tr>
+<td>Proses sistem dan layanan</td>
+<td>pengguna</td>
+<td>systemd, sshd, cron</td>
+<td>menyalakan dan menjaga layanan, menerima login</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>pengguna</td>
+<td>bash</td>
+<td>menerima perintah yang Anda ketik dan menjalankannya</td>
+</tr>
+<tr>
+<td>Utilitas</td>
+<td>pengguna</td>
+<td>ls, ps, free, lscpu</td>
+<td>program kecil untuk melihat dan mengatur sistem</td>
+</tr>
+<tr>
+<td>Aplikasi bisnis</td>
+<td>pengguna</td>
+<td>pos, mariadbd, nginx</td>
+<td>mengerjakan pekerjaan usaha</td>
+</tr>
+</tbody>
+</table>
+<p>Perhatikan: <strong>shell bukan kernel</strong>. <strong>Shell</strong> (<em>shell</em>) hanyalah program biasa yang membaca perintah Anda, lalu meminta kernel menjalankan program yang Anda sebut. Saat Anda mengetik <code>free -h</code>, bash meminta kernel membuat proses baru untuk program <code>free</code>; program <code>free</code> membaca angka memori yang disediakan kernel, lalu mencetaknya.</p>
+<h3 id="mengapa-pemisahan-ini-penting-bagi-usaha">Mengapa pemisahan ini penting bagi usaha<a class="headerlink" href="#mengapa-pemisahan-ini-penting-bagi-usaha" title="Permanent link">&para;</a></h3>
+<p>Bila aplikasi laporan mengalami kesalahan dan berhenti, hanya aplikasi itu yang mati; kasir tetap bisa bertransaksi. Ini karena aplikasi berada di mode pengguna dan kernel melindunginya dari aplikasi lain. Sebaliknya, kesalahan di dalam kernel, misalnya driver kartu jaringan yang buruk, bisa menjatuhkan <strong>seluruh</strong> server. Di Windows dikenal sebagai layar biru, di Linux disebut <em>kernel panic</em>. Akibatnya semua kasir berhenti bersamaan.</p>
+<p>Pelajaran praktisnya: pasang driver dan pembaruan kernel hanya dari sumber resmi, dan jadwalkan pembaruan kernel di luar jam toko karena biasanya membutuhkan nyala ulang (<em>reboot</em>). Beberapa layanan berbayar menyediakan <em>livepatch</em> agar perbaikan keamanan kernel bisa dipasang tanpa nyala ulang.</p>
+<h3 id="di-linux">Di Linux<a class="headerlink" href="#di-linux" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>top</code> menunjukkan berapa persen waktu CPU dipakai di setiap mode. Baris ini diambil dari server kasir pada jam normal:</p>
+<div class="highlight"><pre><span></span><code>%Cpu(s):  5.0 us,  2.0 sy,  0.0 ni, 92.0 id,  1.0 wa,  0.0 hi,  0.0 si,  0.0 st
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/top-cpu.svg" alt="Empat kolom terpenting baris %Cpu: us (user), sy (system), id (idle) dan wa (wait)." loading="lazy"></p>
+<figcaption><b>Gambar 1.7</b> Empat kolom terpenting baris %Cpu: us (<em>user</em>), sy (<em>system</em>), id (<em>idle</em>) dan wa (<em>wait</em>).</figcaption>
+</figure>
+<p>Anda akan memakai baris ini lagi di Modul 3 dan 4.</p>
+<div class="misi" data-h="1774452558" data-id="mg01-7" data-pilihan="bash|Aplikasi pos|Kernel Linux|Program free">
+<p>Di server kasir, bagian mana yang berjalan di <strong>mode kernel</strong>?</p>
+<div class="petunjuk">
+<p>Shell, utilitas dan aplikasi semuanya program biasa. Hanya satu bagian yang memegang kendali penuh atas perangkat keras.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2498929796" data-id="mg01-8">
+<p>Dari baris <code>top</code> di atas, CPU sedang menjalankan kode selama <code>us</code> + <code>sy</code> persen waktu. Dari waktu itu, berapa persen dikerjakan oleh kernel? Bulatkan ke bilangan bulat.</p>
+<div class="petunjuk">
+<p>Bagi nilai <code>sy</code> dengan jumlah <code>us</code> dan <code>sy</code>, lalu kalikan 100.</p>
+</div>
+</div>
+<div class="misi" data-h="1102244462" data-id="mg01-9" data-pilihan="Hanya aplikasi laporan yang berhenti|Tidak ada akibat karena kernel selalu aman|Seluruh server bisa berhenti, termasuk kasir">
+<p>Teknisi memasang driver kartu jaringan dari situs tidak resmi. Driver itu punya kesalahan. Apa risiko terbesarnya?</p>
+<div class="petunjuk">
+<p>Driver berjalan sebagai bagian dari kernel, di mode kernel, tanpa perlindungan seperti aplikasi.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">1.4</span> Dari tombol daya sampai layanan siap: booting <span class="sub-progres"></span></summary>
+<p>Setelah listrik padam, pemilik Sinar Jaya bertanya: "Berapa lama sampai kasir bisa bertransaksi lagi?" Jawabannya bergantung pada proses <strong>booting</strong> (<em>boot process</em>): urutan langkah dari tombol daya ditekan sampai layanan bisnis siap.</p>
+<h3 id="urutan-booting-di-server-linux">Urutan booting di server Linux<a class="headerlink" href="#urutan-booting-di-server-linux" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/booting.svg" alt="Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login." loading="lazy"></p>
+<figcaption><b>Gambar 1.8</b> Enam langkah booting: firmware di papan induk (dulu BIOS), bootloader GRUB, kernel, systemd, layanan bisnis, lalu login.</figcaption>
+</figure>
+<p><em>Initramfs</em> adalah sistem berkas kecil sementara yang berisi driver yang dibutuhkan kernel untuk menemukan disk utama. Setelah disk utama terpasang, kernel menjalankan program pertama di ruang pengguna.</p>
+<h3 id="systemd-proses-nomor-1">systemd: proses nomor 1<a class="headerlink" href="#systemd-proses-nomor-1" title="Permanent link">&para;</a></h3>
+<p>Setiap program yang berjalan disebut <strong>proses</strong> (<em>process</em>) dan diberi nomor unik, <strong>PID</strong> (<em>process ID</em>). Proses pertama yang dijalankan kernel di ruang pengguna selalu mendapat PID 1. Di Ubuntu, proses itu adalah <strong>systemd</strong>. Semua proses lain di ruang pengguna adalah keturunannya: systemd menyalakan layanan, layanan menyalakan proses anak, dan seterusnya. Jika PID 1 berhenti, kernel menganggap sistem rusak.</p>
+<p>systemd mengatur layanan dalam satuan yang disebut <em>unit</em>. Layanan POS, misalnya, didefinisikan dalam berkas <code>pos.service</code>. Bagi usaha, dua pertanyaan penting adalah: apakah layanan itu <strong>otomatis menyala</strong> setelah nyala ulang, dan apakah ia <strong>sedang berjalan</strong> sekarang.</p>
+<div class="highlight"><pre><span></span><code>$ systemctl is-enabled pos
+enabled
+$ systemctl is-active pos
+active
+</code></pre></div>
+<p><code>enabled</code> berarti layanan otomatis dinyalakan saat booting. Bila hasilnya <code>disabled</code>, setelah listrik padam server menyala tetapi POS tidak, dan kasir menelepon teknisi. Ini kesalahan yang sangat umum pada server usaha kecil.</p>
+<p>Listrik padam juga berbahaya karena data yang sedang ditulis bisa terputus di tengah jalan. Sistem berkas Linux modern memakai <em>journal</em> (catatan perubahan) sehingga bisa dipulihkan ke keadaan konsisten saat booting berikutnya, tetapi transaksi yang belum selesai ditulis tetap bisa hilang. Karena itu server usaha sebaiknya dipasangi UPS yang memberi waktu untuk mematikan server dengan benar.</p>
+<h3 id="kernel-juga-punya-proses">Kernel juga punya proses<a class="headerlink" href="#kernel-juga-punya-proses" title="Permanent link">&para;</a></h3>
+<p>Selain proses di ruang pengguna, kernel menjalankan pekerjaan internalnya sendiri sebagai <strong>thread kernel</strong> (<em>kernel thread</em>), misalnya untuk menulis data ke disk di latar belakang. Thread kernel diturunkan dari <code>kthreadd</code> (PID 2). Di keluaran <code>ps</code>, namanya ditulis dalam kurung siku, misalnya <code>[kthreadd]</code>. Anda akan menandainya di LK1.</p>
+<h3 id="mengukur-waktu-booting">Mengukur waktu booting<a class="headerlink" href="#mengukur-waktu-booting" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ systemd-analyze
+Startup finished in 3.104s (kernel) + 18.512s (userspace) = 21.616s
+multi-user.target reached after 18.204s in userspace.
+</code></pre></div>
+<p>Baris pertama membagi waktu booting: 3,1 detik untuk kernel menyiapkan perangkat keras, 18,5 detik untuk systemd menyalakan layanan di ruang pengguna. <code>multi-user.target</code> adalah titik ketika server siap menerima login dan layanan jaringan. Waktu firmware tidak tampil di sini karena server ini adalah mesin virtual. Untuk mencari layanan mana yang paling lama, gunakan <code>systemd-analyze blame</code>.</p>
+<div class="misi" data-h="306922600,2965447711" data-id="mg01-10">
+<p>Apa nama proses dengan PID 1 di Ubuntu Server?</p>
+<div class="petunjuk">
+<p>Proses pertama di ruang pengguna yang menyalakan semua layanan lain.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="88431697" data-id="mg01-11">
+<p>Menurut <code>systemd-analyze</code> di atas, kernel butuh 3,104 detik, lalu <code>multi-user.target</code> tercapai 18,204 detik kemudian. Aplikasi POS butuh 6 detik lagi setelah itu sampai siap melayani. Berapa detik sejak kernel mulai dimuat sampai kasir bisa bertransaksi?</p>
+<div class="petunjuk">
+<p>Jumlahkan waktu kernel, waktu sampai multi-user.target, dan waktu persiapan POS.</p>
+</div>
+</div>
+<div class="misi" data-h="400597505" data-id="mg01-12" data-pilihan="Server tidak bisa menyala sama sekali|POS berjalan, tetapi lebih lambat|Server menyala, tetapi POS tidak berjalan sampai dinyalakan manual">
+<p><code>systemctl is-enabled pos</code> menampilkan <code>disabled</code>. Apa yang terjadi setelah listrik padam lalu menyala lagi?</p>
+<div class="petunjuk">
+<p><code>enabled</code> dan <code>disabled</code> menentukan apakah systemd menyalakan layanan itu otomatis saat booting.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">1.5</span> Mengamati identitas dan sumber daya server <span class="sub-progres"></span></summary>
+<p>Laporan AFL-1 menilai bukti dari Linux, bukan hanya penjelasan. Di LK1 Anda akan masuk ke server kelas dan menjalankan perintah berikut. Subbab ini mengajarkan cara membaca keluarannya sebelum Anda di kelas. Contohnya diambil dari server kasir Sinar Jaya, <code>kasir-srv</code>, sebuah mesin virtual Ubuntu Server 24.04.</p>
+<h3 id="uname-a-identitas-kernel"><code>uname -a</code>: identitas kernel<a class="headerlink" href="#uname-a-identitas-kernel" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ uname -a
+Linux kasir-srv 6.8.0-87-generic #88-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 11 09:28:41 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+</code></pre></div>
+<p>Bacalah dari kiri: nama kernel (<code>Linux</code>), nama host (<code>kasir-srv</code>), <strong>versi rilis kernel</strong> (kolom ketiga), nomor dan tanggal build, lalu arsitektur prosesor (<code>x86_64</code>, yaitu 64-bit). Yang dilaporkan <code>uname</code> adalah kernel, bukan distribusinya.</p>
+<h3 id="cat-etcos-release-identitas-distribusi"><code>cat /etc/os-release</code>: identitas distribusi<a class="headerlink" href="#cat-etcos-release-identitas-distribusi" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/distro-kernel.svg" alt="Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan." loading="lazy"></p>
+<figcaption><b>Gambar 1.9</b> Distribusi adalah paket lengkap: kernel Linux ditambah systemd, shell, utilitas, pengelola paket dan dukungan pembaruan.</figcaption>
+</figure>
+<p>Ubuntu 24.04 LTS memakai kernel Linux 6.8. Distribusi dan kernel punya nomor versi sendiri, dan laporan yang baik menyebut keduanya. <code>LTS</code> berarti <em>long-term support</em>: versi yang mendapat pembaruan keamanan dalam jangka panjang (dibahas di bab 2).</p>
+<h3 id="lscpu-prosesor"><code>lscpu</code>: prosesor<a class="headerlink" href="#lscpu-prosesor" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ lscpu
+Architecture:             x86_64
+  CPU op-mode(s):         32-bit, 64-bit
+CPU(s):                   4
+  On-line CPU(s) list:    0-3
+Vendor ID:                GenuineIntel
+  Model name:             Intel Xeon Processor (Icelake)
+    Thread(s) per core:   1
+    Core(s) per socket:   4
+    Socket(s):            1
+Virtualization features:
+  Hypervisor vendor:      KVM
+  Virtualization type:    full
+</code></pre></div>
+<p><code>CPU(s): 4</code> adalah jumlah CPU logis yang bisa dijadwalkan kernel. Angka ini sama dengan <em>Thread(s) per core</em> × <em>Core(s) per socket</em> × <em>Socket(s)</em> = 1 × 4 × 1. Baris <code>Hypervisor vendor: KVM</code> menunjukkan server ini mesin virtual (bab 3). Beberapa baris keluaran asli dipotong di sini.</p>
+<h3 id="free-h-memori"><code>free -h</code>: memori<a class="headerlink" href="#free-h-memori" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.2Gi       812Mi        24Mi       1.9Gi       2.4Gi
+Swap:          2.0Gi          0B       2.0Gi
+</code></pre></div>
+<p>Kolom yang sering disalahpahami adalah <code>free</code> dan <code>available</code>. Linux memakai memori yang menganggur sebagai <em>cache</em> disk (<code>buff/cache</code>) agar baca berkas lebih cepat, dan melepaskannya bila aplikasi membutuhkan. Karena itu yang penting bagi usaha adalah <code>available</code>: perkiraan memori yang masih bisa dipakai aplikasi baru. <code>free</code> yang kecil bukan tanda bahaya. <strong>Swap</strong> adalah ruang disk cadangan bila RAM habis; <code>0B</code> terpakai berarti RAM masih cukup.</p>
+<h3 id="lsblk-perangkat-penyimpanan"><code>lsblk</code>: perangkat penyimpanan<a class="headerlink" href="#lsblk-perangkat-penyimpanan" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ lsblk
+NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sr0                        11:0    1 1024M  0 rom
+vda                       253:0    0   40G  0 disk
+├─vda1                    253:1    0    1M  0 part
+├─vda2                    253:2    0    2G  0 part /boot
+└─vda3                    253:3    0   38G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   38G  0 lvm  /
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/lsblk-disk.svg" alt="Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas." loading="lazy"></p>
+<figcaption><b>Gambar 1.10</b> Keluaran lsblk sebagai gambar: satu disk 40G, tiga partisi, dan data utama di volume yang dipasang di akar sistem berkas.</figcaption>
+</figure>
+<p>Nama <code>vda</code> (bukan <code>sda</code>) adalah ciri disk virtual.</p>
+<h3 id="siapa-mengelola-apa">Siapa mengelola apa<a class="headerlink" href="#siapa-mengelola-apa" title="Permanent link">&para;</a></h3>
+<p>Langkah keempat LK1 meminta Anda menulis, untuk setiap keluaran, sumber daya apa yang ditunjukkan dan siapa yang mengelolanya. Tabel ini bisa menjadi kerangkanya:</p>
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Sumber daya yang ditunjukkan</th>
+<th>Yang mengelola</th>
+<th>Pertanyaan usaha yang dijawab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uname -a</code></td>
+<td>kernel yang sedang berjalan</td>
+<td>kernel sendiri</td>
+<td>apakah kernel masih versi yang didukung?</td>
+</tr>
+<tr>
+<td><code>cat /etc/os-release</code></td>
+<td>distribusi dan versinya</td>
+<td>pengelola paket distribusi</td>
+<td>sampai kapan SO ini mendapat pembaruan keamanan?</td>
+</tr>
+<tr>
+<td><code>lscpu</code></td>
+<td>CPU logis</td>
+<td>penjadwal CPU di kernel</td>
+<td>berapa pekerjaan bisa berjalan bersamaan?</td>
+</tr>
+<tr>
+<td><code>free -h</code></td>
+<td>RAM dan swap</td>
+<td>pengelola memori di kernel</td>
+<td>masih cukupkah memori untuk aplikasi tambahan?</td>
+</tr>
+<tr>
+<td><code>lsblk</code></td>
+<td>disk dan partisi</td>
+<td>sistem berkas dan driver penyimpanan</td>
+<td>di mana data usaha disimpan dan berapa kapasitasnya?</td>
+</tr>
+</tbody>
+</table>
+<p>Semua angka itu tidak dihitung sendiri oleh program <code>free</code> atau <code>lscpu</code>. Program-program itu hanya membaca informasi yang disediakan kernel melalui berkas khusus di folder <code>/proc</code> dan <code>/sys</code>, misalnya <code>/proc/meminfo</code>. Ini contoh kecil layanan SO: kernel memberi tahu aplikasi keadaan sumber daya yang ia kelola.</p>
+<h3 id="membuat-tafsiran-bukan-tempelan">Membuat tafsiran, bukan tempelan<a class="headerlink" href="#membuat-tafsiran-bukan-tempelan" title="Permanent link">&para;</a></h3>
+<p>Bukti di laporan dinilai dari tafsirannya. Bandingkan dua cara menulis:</p>
+<table>
+<thead>
+<tr>
+<th>Lemah</th>
+<th>Kuat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Hasil free -h: (tangkapan layar)"</td>
+<td>"<code>free -h</code> menunjukkan … GiB memori <code>available</code> dari … GiB (angka dari server Anda). Sebagian besar sisanya adalah cache disk yang dapat dilepas, jadi server kasir masih punya ruang untuk satu aplikasi tambahan."</td>
+</tr>
+</tbody>
+</table>
+<div class="misi" data-h="4076265041,144567417" data-id="mg01-13">
+<p>Dari keluaran <code>uname -a</code>, apa versi rilis kernel server ini?</p>
+<div class="petunjuk">
+<p>Kolom ketiga, setelah nama host.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="740168975" data-id="mg01-14">
+<p>Berapa Gi memori yang masih bisa dipakai aplikasi baru tanpa mengganggu yang lain?</p>
+<div class="petunjuk">
+<p>Bukan kolom <code>free</code>. Cari kolom yang artinya "tersedia".</p>
+</div>
+</div>
+<div class="misi" data-h="1379561611" data-id="mg01-15" data-pilihan="Memori hampir habis, segera tambah RAM|Swap sedang dipakai berat|Normal: Linux memakai memori menganggur sebagai cache yang bisa dilepas">
+<p>Pemilik melihat kolom <code>free</code> hanya 812Mi dan panik. Apa tanggapan yang benar berdasarkan seluruh keluaran <code>free -h</code> di atas?</p>
+<div class="petunjuk">
+<p>Lihat kolom <code>buff/cache</code>, <code>available</code> dan baris Swap.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">1.6</span> Mengamati proses yang sedang bekerja <span class="sub-progres"></span></summary>
+<p>Sumber daya baru bermakna bila Anda tahu <strong>siapa</strong> yang memakainya. Dua perintah terakhir di LK1, <code>ps</code> dan <code>pstree</code>, memperlihatkan proses yang sedang dikelola SO.</p>
+<p>Bedakan <strong>program</strong> dan <strong>proses</strong>. Program adalah berkas di disk, misalnya <code>/opt/pos/bin/pos</code>. Proses adalah program yang sedang dijalankan: ia punya PID, memakai memori, dan dijadwalkan ke CPU oleh kernel. Satu program bisa menjadi banyak proses; tiga kasir yang membuka program yang sama di tiga PC menghasilkan tiga proses terpisah.</p>
+<h3 id="pipa-dan-head">Pipa dan <code>head</code><a class="headerlink" href="#pipa-dan-head" title="Permanent link">&para;</a></h3>
+<p>Di server sungguhan, <code>ps -ef</code> bisa menghasilkan ratusan baris. Karena itu LK1 memakai <code>ps -ef | head -20</code>. Tanda <code>|</code> disebut <strong>pipa</strong> (<em>pipe</em>): keluaran perintah di kiri menjadi masukan perintah di kanan. <code>head -20</code> hanya mengambil 20 baris pertama. Untuk mencari satu layanan tertentu, gunakan <code>grep</code>:</p>
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>mariadb
+</code></pre></div>
+<p>Pipa sendiri adalah layanan SO: kernel menyediakan saluran sementara di memori yang menghubungkan dua proses.</p>
+<h3 id="ps-ef-daftar-proses"><code>ps -ef</code>: daftar proses<a class="headerlink" href="#ps-ef-daftar-proses" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 07:58 ?        00:00:04 /sbin/init
+root           2       0  0 07:58 ?        00:00:00 [kthreadd]
+root           3       2  0 07:58 ?        00:00:00 [pool_workqueue_release]
+root          15       2  0 07:58 ?        00:00:00 [ksoftirqd/0]
+...
+root         402       1  0 07:58 ?        00:00:01 /usr/lib/systemd/systemd-journald
+mysql        902       1  1 07:59 ?        00:03:12 /usr/sbin/mariadbd
+pos         1312       1  4 08:00 ?        00:08:40 /opt/pos/bin/pos --port 8080
+ani         2391    2390  0 09:12 pts/0    00:00:00 -bash
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Arti</th>
+<th>Contoh tafsiran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UID</code></td>
+<td>pengguna pemilik proses</td>
+<td>layanan seperti basis data sebaiknya berjalan dengan akun khusus, bukan <code>root</code>: bila dibobol, hak penyerang terbatas</td>
+</tr>
+<tr>
+<td><code>PID</code></td>
+<td>nomor proses</td>
+<td><code>pos</code> adalah PID 1312</td>
+</tr>
+<tr>
+<td><code>PPID</code></td>
+<td>nomor proses induk</td>
+<td>layanan dinyalakan oleh PID 1 (systemd)</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>pemakaian CPU (persen, rata-rata)</td>
+<td><code>pos</code> memakai CPU paling banyak di daftar ini</td>
+</tr>
+<tr>
+<td><code>STIME</code></td>
+<td>waktu mulai</td>
+<td><code>pos</code> mulai pukul 08.00, saat toko buka</td>
+</tr>
+<tr>
+<td><code>TTY</code></td>
+<td>terminal</td>
+<td><code>?</code> berarti layanan latar belakang; <code>pts/0</code> berarti sesi SSH</td>
+</tr>
+<tr>
+<td><code>TIME</code></td>
+<td>total waktu CPU yang sudah dipakai</td>
+<td><code>pos</code> sudah memakai 8 menit 40 detik waktu CPU</td>
+</tr>
+<tr>
+<td><code>CMD</code></td>
+<td>perintah yang dijalankan</td>
+<td>nama dalam <code>[ ]</code> adalah thread kernel</td>
+</tr>
+</tbody>
+</table>
+<p>Perhatikan PID 1 tampil sebagai <code>/sbin/init</code>. Di Ubuntu, <code>/sbin/init</code> adalah tautan ke systemd; <code>ps -p 1 -o comm</code> akan menampilkan <code>systemd</code>. Proses dengan nama dalam kurung siku dan PPID 2 adalah thread kernel. Itulah "proses milik kernel" yang diminta LK1.</p>
+<h3 id="pstree-p-hubungan-induk-dan-anak"><code>pstree -p</code>: hubungan induk dan anak<a class="headerlink" href="#pstree-p-hubungan-induk-dan-anak" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>$ pstree -p
+systemd(1)-+-cron(702)
+           |-mariadbd(902)-+-{mariadbd}(931)
+           |               |-{mariadbd}(932)
+           |               `-{mariadbd}(940)
+           |-nginx(1021)-+-nginx(1022)
+           |             `-nginx(1023)
+           |-pos(1312)-+-{pos}(1318)
+           |           `-{pos}(1319)
+           |-sshd(1105)---sshd(2301)---sshd(2390)---bash(2391)---pstree(2455)
+           |-systemd-journal(402)
+           |-systemd-logind(640)
+           `-systemd-udevd(455)
+</code></pre></div>
+<p>Nama dalam kurung kurawal, seperti <code>{mariadbd}(931)</code>, adalah <strong>thread</strong>: alur kerja di dalam satu proses yang berbagi memori dengan prosesnya (Modul 2). Baris <code>sshd</code> memperlihatkan perjalanan login Anda sampai <code>pstree</code>: perintah yang Anda ketik pun menjadi proses.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/pohon-proses.svg" alt="Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd." loading="lazy"></p>
+<figcaption><b>Gambar 1.11</b> Dua keluarga proses: layanan di mode pengguna diturunkan dari systemd, thread kernel diturunkan dari kthreadd.</figcaption>
+</figure>
+<h3 id="menghubungkan-ke-usaha">Menghubungkan ke usaha<a class="headerlink" href="#menghubungkan-ke-usaha" title="Permanent link">&para;</a></h3>
+<p>Daftar proses adalah inventaris layanan yang sedang berjalan. Di laporan, Anda bisa menulis: "Server menjalankan tiga layanan bisnis (POS, basis data MariaDB, web nginx) yang semuanya dinyalakan dan dijaga oleh systemd; jika salah satunya berhenti, systemd dapat menyalakannya ulang." Kalimat seperti itu menghubungkan keluaran, konsep (PID 1, layanan), dan akibatnya bagi usaha. Lakukan hal yang sama untuk kartu kasus Anda: layanan apa yang menurut Anda akan berjalan di server klinik, kafe atau hotel Anda?</p>
+<div class="misi" data-dec="0" data-h="923577301" data-id="mg01-16">
+<p>Pada keluaran <code>ps -ef</code>, berapa PPID yang dimiliki thread kernel seperti <code>[ksoftirqd/0]</code>?</p>
+<div class="petunjuk">
+<p>Lihat kolom PPID pada baris yang namanya dalam kurung siku. Induknya adalah kthreadd.</p>
+</div>
+</div>
+<div class="misi" data-h="1785357245" data-id="mg01-17">
+<p>Pengguna (UID) apa yang menjalankan basis data <code>mariadbd</code>?</p>
+<div class="petunjuk">
+<p>Kolom pertama pada baris <code>/usr/sbin/mariadbd</code>.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2815022867" data-id="mg01-18">
+<p>Dari <code>pstree -p</code>, apa PID induk dari shell <code>bash</code> milik ani?</p>
+<div class="petunjuk">
+<p>Lihat proses tepat di sebelah kiri <code>bash(2391)</code>. Cocokkan juga dengan kolom PPID di <code>ps -ef</code>.</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Sistem informasi terdiri dari orang, prosedur, data, perangkat lunak, perangkat keras dan jaringan. SO adalah perangkat lunak sistem yang berada di antara aplikasi dan perangkat keras.</li>
+<li>Satu usaha menjalankan banyak SO: PC kasir, server, ponsel dan router masing-masing punya SO.</li>
+<li>SO mengelola proses dan CPU, memori, berkas, perangkat I/O, jaringan, serta keamanan. Kegagalan pengelolaan langsung terasa sebagai kasir lambat, data hilang atau data bocor.</li>
+<li>Kernel berjalan di mode kernel dengan kendali penuh; aplikasi, shell dan utilitas berjalan di mode pengguna dan harus meminta lewat system call.</li>
+<li>Booting: firmware → GRUB → kernel → systemd (PID 1) → layanan. Layanan bisnis harus <code>enabled</code> agar menyala sendiri setelah listrik padam.</li>
+<li><code>uname</code> melaporkan kernel, <code>/etc/os-release</code> melaporkan distribusi, <code>lscpu</code> CPU, <code>free</code> memori (baca <code>available</code>), <code>lsblk</code> disk, <code>ps</code> dan <code>pstree</code> proses.</li>
+<li>Bukti yang kuat selalu disertai tafsiran: sumber daya apa, siapa yang mengelola, apa artinya bagi usaha.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistem informasi</td>
+<td>orang, prosedur, data, perangkat lunak, perangkat keras dan jaringan yang bersama-sama mengolah informasi bagi organisasi</td>
+</tr>
+<tr>
+<td>Sistem operasi (SO)</td>
+<td>perangkat lunak sistem yang mengelola sumber daya komputer dan menyediakan layanan bagi aplikasi</td>
+</tr>
+<tr>
+<td>Abstraksi</td>
+<td>bentuk sederhana yang disediakan SO (berkas, proses) untuk menyembunyikan kerumitan perangkat keras</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>inti SO yang selalu ada di memori dan berjalan di mode kernel</td>
+</tr>
+<tr>
+<td>Mode kernel / mode pengguna</td>
+<td>tingkat hak prosesor: penuh untuk kernel, terbatas untuk aplikasi</td>
+</tr>
+<tr>
+<td>System call</td>
+<td>permintaan resmi aplikasi kepada kernel</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>program yang membaca perintah pengguna dan menjalankannya, misalnya bash</td>
+</tr>
+<tr>
+<td>Booting</td>
+<td>urutan langkah dari tombol daya sampai layanan siap</td>
+</tr>
+<tr>
+<td>systemd</td>
+<td>proses pertama (PID 1) di Ubuntu yang menyalakan dan menjaga layanan</td>
+</tr>
+<tr>
+<td>Proses / PID / PPID</td>
+<td>program yang sedang berjalan / nomornya / nomor proses induknya</td>
+</tr>
+<tr>
+<td>Thread kernel</td>
+<td>pekerjaan internal kernel, tampil dalam kurung siku di <code>ps</code></td>
+</tr>
+<tr>
+<td>Distribusi</td>
+<td>paket lengkap kernel Linux dan perangkat lunak pendukung, misalnya Ubuntu</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> R6 Shotts, <em>The Linux Command Line</em>, bab 1 "What Is the Shell?" (beberapa halaman, PDF gratis): mengenal terminal sebelum praktik di server. https://linuxcommand.org/tlcl.php</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 2 "Introduction to Operating Systems" (gratis di situs OSTEP): SO sebagai pengelola dan penyedia abstraksi sumber daya.</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em>, bab 3 "Exploring the System" dan bab 10 "Processes" (PDF gratis): menjelajah sistem, membaca <code>ps</code>.</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian pengantar tentang fungsi dan komponen SO dari sudut pandang praktik TI.</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 1 "Introduction" dan bab 2 "Operating-System Structures": peran SO, mode ganda, struktur kernel.</li>
+<li><strong>Opsional.</strong> R5 Stallings, bab 2 "Operating System Overview".</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="1"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Struktur kernel (monolitik, mikrokernel, hibrida) <span class="sub-progres"></span></summary>
+<p>Semua kernel mengerjakan tugas yang sama, tetapi cara menyusunnya berbeda. Perbedaan ini menjelaskan mengapa sebagian SO lebih cepat, sebagian lebih tahan kesalahan, dan mengapa pembaruan tertentu mengharuskan server dinyalakan ulang.</p>
+<h3 id="tiga-pendekatan">Tiga pendekatan<a class="headerlink" href="#tiga-pendekatan" title="Permanent link">&para;</a></h3>
+<p>Pada <strong>kernel monolitik</strong> (<em>monolithic kernel</em>), hampir semua layanan SO (penjadwal CPU, pengelola memori, sistem berkas, driver, tumpukan jaringan) berada dalam satu program besar yang berjalan di mode kernel. Bagian-bagiannya bisa saling memanggil langsung, sehingga cepat. Kekurangannya, kesalahan di satu bagian, misalnya driver, bisa menjatuhkan seluruh kernel. Linux memakai pendekatan ini.</p>
+<p>Pada <strong>mikrokernel</strong> (<em>microkernel</em>), kernel dibuat sekecil mungkin: hanya pengaturan memori dasar, penjadwalan dan komunikasi antarproses. Driver dan sistem berkas dijalankan sebagai program terpisah di mode pengguna. Bila driver rusak, ia bisa dinyalakan ulang tanpa menjatuhkan sistem. Harganya, lebih banyak komunikasi antarbagian sehingga cenderung lebih lambat. Contohnya QNX, yang banyak dipakai di sistem kendaraan dan mesin industri.</p>
+<p><strong>Kernel hibrida</strong> (<em>hybrid kernel</em>) mengambil jalan tengah: strukturnya dirancang modular, tetapi sebagian besar layanan tetap berjalan di mode kernel demi kecepatan. Windows (keluarga NT) dan macOS (kernel XNU) biasanya digolongkan di sini.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg01/struktur-kernel.svg" alt="Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna." loading="lazy"></p>
+<figcaption><b>Gambar 1.12</b> Tiga struktur kernel. Perhatikan letak kotak driver: di mode kernel atau di mode pengguna.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Monolitik</th>
+<th>Mikrokernel</th>
+<th>Hibrida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kecepatan</td>
+<td>tinggi</td>
+<td>lebih rendah</td>
+<td>tinggi</td>
+</tr>
+<tr>
+<td>Bila driver rusak</td>
+<td>seluruh sistem bisa jatuh</td>
+<td>hanya driver itu yang dinyalakan ulang</td>
+<td>seluruh sistem bisa jatuh</td>
+</tr>
+<tr>
+<td>Cocok untuk</td>
+<td>server, desktop, cloud</td>
+<td>sistem yang tidak boleh berhenti (kendaraan, alat medis)</td>
+<td>desktop dan server umum</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modul-kernel-monolitik-yang-bisa-ditambah">Modul kernel: monolitik yang bisa ditambah<a class="headerlink" href="#modul-kernel-monolitik-yang-bisa-ditambah" title="Permanent link">&para;</a></h3>
+<p>Linux memang monolitik, tetapi tidak kaku. Driver dan fitur bisa dimuat dan dilepas saat sistem berjalan sebagai <strong>modul kernel</strong> (<em>loadable kernel module</em>). Saat Anda mencolokkan printer struk USB, kernel memuat modul driver yang cocok tanpa perlu nyala ulang. Daftar modul yang sedang dimuat dapat dilihat dengan:</p>
+<div class="highlight"><pre><span></span><code>lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div>
+<p>Modul tetap berjalan di mode kernel. Jadi modul yang buruk tetap bisa menjatuhkan server, sama seperti driver di subbab tentang mode kernel.</p>
+<h3 id="apa-artinya-bagi-keputusan-usaha">Apa artinya bagi keputusan usaha<a class="headerlink" href="#apa-artinya-bagi-keputusan-usaha" title="Permanent link">&para;</a></h3>
+<p>Pemilik usaha tidak memilih jenis kernel secara langsung. Ia memilih SO, dan jenis kernel ikut terbawa. Yang perlu Anda sampaikan dalam laporan adalah akibatnya:</p>
+<ul>
+<li><strong>Driver perangkat</strong> harus berasal dari vendor resmi dan cocok dengan versi kernel. Perangkat murah tanpa driver Linux resmi bisa membuat server toko tidak stabil.</li>
+<li><strong>Perangkat yang tidak boleh berhenti</strong>, seperti alat medis di klinik atau mesin kendali di gudang distributor, umumnya memakai SO tertanam yang desainnya mengutamakan keandalan.</li>
+</ul>
+<div class="misi opsi" data-h="1030038026" data-id="mg01-p1" data-pilihan="Kernel monolitik|Kernel hibrida|Mikrokernel">
+<p>Sebuah alat medis di klinik harus tetap berjalan walaupun driver sensornya mengalami kesalahan; driver itu cukup dinyalakan ulang sendiri. Struktur kernel mana yang paling sesuai?</p>
+<div class="petunjuk">
+<p>Cari struktur yang menjalankan driver sebagai program terpisah di luar kernel.</p>
+</div>
+</div>
+<div class="misi opsi" data-h="223306726" data-id="mg01-p2" data-pilihan="Tidak, karena modul berjalan di mode pengguna|Ya, karena modul berjalan di mode kernel|Tidak, karena Linux adalah mikrokernel">
+<p>Modul driver printer di server Linux punya kesalahan program. Apakah kesalahan itu bisa membuat seluruh server berhenti?</p>
+<div class="petunjuk">
+<p>Modul kernel dimuat ke dalam kernel monolitik. Di mode apa ia berjalan?</p>
+</div>
+</div>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK1: Mengamati SO yang sedang bekerja</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Membuktikan bahwa SO mengelola CPU, memori, proses dan perangkat.</p>
+<ol>
+<li>Masuk ke server kelas dengan akun Anda (<code>ssh nim@server-kelas</code>).</li>
+<li>Catat identitas sistem: <code>uname -a</code>, <code>cat /etc/os-release</code>, <code>lscpu</code>, <code>free -h</code>, <code>lsblk</code>.</li>
+<li>Lihat proses yang berjalan: <code>ps -ef | head -20</code>, lalu <code>pstree -p | head -30</code>. Tandai satu proses milik kernel dan satu milik pengguna.</li>
+<li>Tulis untuk setiap keluaran: sumber daya apa yang ditunjukkan dan siapa yang mengelolanya.</li>
+<li>Opsional: selidiki satu perintah atau pertanyaan baru sendiri dan catat hasilnya.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Keluaran perintah + tafsiran 1–2 kalimat per perintah.</p>
+</details>
+<details class="sub kelas">
+<summary>Peta: Peta komponen sistem informasi kasus</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Menempatkan SO di antara pengguna, aplikasi, data dan perangkat keras usaha Anda.</p>
+<ol>
+<li>Gambar diagram 1 halaman: pengguna (peran) → aplikasi bisnis → data → SO → perangkat keras/jaringan.</li>
+<li>Beri label SO pada setiap perangkat (server, PC kasir, ponsel).</li>
+<li>Tulis satu kalimat peran SO untuk setiap perangkat.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Diagram 1 halaman (menjadi bagian 1 laporan).</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO</li>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Modul 1 · Konsep dasar SO dalam sistem informasi">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Modul 1 · Konsep dasar SO dalam sistem informasi
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-02/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 2 · Bagaimana aplikasi meminta tolong ke SO">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tanpa setgid, berkas baru Citra di folder laporan ikut grup pribadinya; dengan setgid, berkas baru otomatis ikut grup keuangan</title>
+  <rect width="760" height="280" rx="18" fill="#ffffff"/>
+  <!-- left -->
+  <rect x="16" y="14" width="356" height="252" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="194" y="42" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">Tanpa setgid</text>
+  <text x="194" y="64" font-size="14" fill="#475569" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">chmod 770 laporan</text>
+  <path d="M40 86 h70 l12 14 h210 v120 h-292z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+  <text x="56" y="120" font-size="14" fill="#475569">laporan/  grup: keuangan</text>
+  <rect x="64" y="138" width="248" height="62" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="80" y="162" font-size="14" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">rekap-12.pdf</text>
+  <text x="80" y="188" font-size="15" fill="#9f1239">grup: <tspan font-weight="700">citra</tspan></text>
+  <text x="194" y="248" font-size="15" fill="#9f1239" text-anchor="middle">Rekan keuangan tidak bisa membaca</text>
+  <!-- right -->
+  <rect x="388" y="14" width="356" height="252" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="566" y="42" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">Dengan setgid</text>
+  <text x="566" y="64" font-size="14" fill="#475569" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">chmod 2770 laporan</text>
+  <path d="M412 86 h70 l12 14 h210 v120 h-292z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>
+  <text x="428" y="120" font-size="14" fill="#475569">laporan/  grup: keuangan</text>
+  <rect x="436" y="138" width="248" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="452" y="162" font-size="14" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">rekap-12.pdf</text>
+  <text x="452" y="188" font-size="15" fill="#1e40af">grup: <tspan font-weight="700">keuangan</tspan></text>
+  <text x="566" y="248" font-size="15" fill="#1e40af" text-anchor="middle">Berkas baru otomatis ikut grup folder</text>
+</svg>

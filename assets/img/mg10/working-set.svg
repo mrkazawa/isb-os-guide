@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Working set dalam jendela lima akses terakhir, dan perbandingan jumlah working set dengan RAM pada jam biasa dan saat laporan akhir bulan yang memicu thrashing</title>
+  <rect width="760" height="365" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="wsA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <!-- window example -->
+  <text x="222" y="34" font-size="14" fill="#1e40af" text-anchor="middle">jendela: 5 akses terakhir</text>
+  <path d="M96 52 V 44 H 348 V 52" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="60" width="44" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="62" y="88" font-size="17" fill="#6b7280" text-anchor="middle">…</text>
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+    <rect x="100" y="60" width="44" height="44" rx="8"/><rect x="150" y="60" width="44" height="44" rx="8"/><rect x="200" y="60" width="44" height="44" rx="8"/><rect x="250" y="60" width="44" height="44" rx="8"/><rect x="300" y="60" width="44" height="44" rx="8"/>
+  </g>
+  <g font-size="18" font-weight="700" fill="#1e40af" text-anchor="middle">
+    <text x="122" y="89">5</text><text x="172" y="89">1</text><text x="222" y="89">5</text><text x="272" y="89">5</text><text x="322" y="89">8</text>
+  </g>
+  <text x="222" y="128" font-size="14" fill="#6b7280" text-anchor="middle">akses page, dari lama ke baru</text>
+  <path d="M362 82 H 420" stroke="#2563eb" stroke-width="2.5" marker-end="url(#wsA)"/>
+  <rect x="430" y="50" width="300" height="64" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="446" y="78" font-size="17" font-weight="700" fill="#1e40af">working set = {1, 5, 8}</text>
+  <text x="446" y="100" font-size="14" fill="#1e40af">3 page yang sedang aktif dipakai</text>
+  <!-- scenarios -->
+  <path d="M600 178 V 326" stroke="#5b21b6" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="600" y="172" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">kapasitas RAM</text>
+  <text x="24" y="224" font-size="15" font-weight="700" fill="#1f2937">Jam biasa</text>
+  <rect x="160" y="200" width="100" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="210" y="224" font-size="14" fill="#92400e" text-anchor="middle">POS</text>
+  <rect x="260" y="200" width="130" height="36" rx="6" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/><text x="325" y="224" font-size="14" fill="#1f2937" text-anchor="middle">MariaDB</text>
+  <rect x="390" y="200" width="70" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="425" y="224" font-size="14" fill="#1f2937" text-anchor="middle">web</text>
+  <text x="160" y="258" font-size="14" fill="#1e40af">jumlah working set &lt; RAM: hampir tanpa page fault</text>
+  <text x="24" y="304" font-size="15" font-weight="700" fill="#1f2937">Akhir bulan</text>
+  <rect x="160" y="280" width="100" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="210" y="304" font-size="14" fill="#92400e" text-anchor="middle">POS</text>
+  <rect x="260" y="280" width="130" height="36" rx="6" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/><text x="325" y="304" font-size="14" fill="#1f2937" text-anchor="middle">MariaDB</text>
+  <rect x="390" y="280" width="70" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="425" y="304" font-size="14" fill="#1f2937" text-anchor="middle">web</text>
+  <rect x="460" y="280" width="250" height="36" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><text x="530" y="304" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">laporan bulanan</text>
+  <text x="160" y="342" font-size="14" font-weight="700" fill="#9f1239">jumlah working set &gt; RAM: thrashing, server seperti hang</text>
+</svg>

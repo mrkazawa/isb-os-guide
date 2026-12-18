@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Perbandingan systemctl reload dan restart pada nginx: reload tidak memutus pelanggan, restart memutus semua koneksi sebentar</title>
+  <rect width="760" height="250" rx="18" fill="#ffffff"/>
+  <!-- reload -->
+  <text x="20" y="70" font-size="16" font-weight="700" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">reload</text>
+  <text x="20" y="94" font-size="14" fill="#475569">tanpa putus</text>
+  <rect x="180" y="44" width="300" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="330" y="65" font-size="14" fill="#92400e" text-anchor="middle">worker lama: selesaikan permintaan</text>
+  <rect x="330" y="84" width="410" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="535" y="105" font-size="14" fill="#1e40af" text-anchor="middle">worker baru: konfigurasi baru</text>
+  <path d="M20 136 H740" stroke="#e8edf4" stroke-width="2"/>
+  <!-- restart -->
+  <text x="20" y="176" font-size="16" font-weight="700" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">restart</text>
+  <text x="20" y="200" font-size="14" fill="#475569">semua koneksi putus</text>
+  <rect x="180" y="166" width="210" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="285" y="187" font-size="14" fill="#92400e" text-anchor="middle">layanan lama</text>
+  <rect x="396" y="166" width="88" height="32" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="440" y="187" font-size="14" fill="#9f1239" text-anchor="middle">putus</text>
+  <rect x="490" y="166" width="250" height="32" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="615" y="187" font-size="14" fill="#1e40af" text-anchor="middle">layanan baru</text>
+  <!-- time axis -->
+  <path d="M180 226 H660" stroke="#64748b" stroke-width="2"/>
+  <path d="M660 221 l9 5 l-9 5z" fill="#64748b"/>
+  <text x="740" y="231" font-size="14" fill="#475569" text-anchor="end">waktu</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Matriks peran kali data Sinar Jaya: hak baca dan tulis setiap peran terhadap empat berkas, disusun dari proses bisnis</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <!-- column headers -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="275" y="40" fill="#92400e">Pemilik</text><text x="275" y="58" font-size="14" font-weight="400" fill="#92400e">dewi</text>
+    <text x="405" y="40" fill="#1e40af">Kasir</text><text x="405" y="58" font-size="14" font-weight="400" fill="#1e40af">ani</text>
+    <text x="535" y="40" fill="#475569">Gudang</text><text x="535" y="58" font-size="14" font-weight="400" fill="#475569">budi</text>
+    <text x="665" y="40" fill="#475569">Keuangan</text><text x="665" y="58" font-size="14" font-weight="400" fill="#475569">citra</text>
+  </g>
+  <!-- row labels -->
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="15" fill="#1f2937">
+    <text x="30" y="101">penjualan.csv</text><text x="30" y="155">stok.csv</text><text x="30" y="209">keuangan.csv</text><text x="30" y="263">gaji.csv</text>
+  </g>
+  <!-- cells: rw = blue filled, r = light blue, none = muted -->
+  <g stroke-width="1.5">
+    <rect x="215" y="74" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="345" y="74" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="475" y="74" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="605" y="74" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="215" y="128" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="345" y="128" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="475" y="128" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="605" y="128" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="215" y="182" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="345" y="182" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="475" y="182" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="605" y="182" width="120" height="42" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="215" y="236" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+    <rect x="345" y="236" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="475" y="236" width="120" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="605" y="236" width="120" height="42" rx="10" fill="#2563eb" stroke="#2563eb"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="275" y="100" fill="#ffffff">baca, tulis</text><text x="405" y="100" fill="#ffffff">baca, tulis</text><text x="535" y="100" fill="#6b7280">tidak</text><text x="665" y="100" fill="#6b7280">tidak</text>
+    <text x="275" y="154" fill="#ffffff">baca, tulis</text><text x="405" y="154" fill="#6b7280">tidak</text><text x="535" y="154" fill="#ffffff">baca, tulis</text><text x="665" y="154" fill="#6b7280">tidak</text>
+    <text x="275" y="208" fill="#ffffff">baca, tulis</text><text x="405" y="208" fill="#6b7280">tidak</text><text x="535" y="208" fill="#6b7280">tidak</text><text x="665" y="208" fill="#1e40af">baca</text>
+    <text x="275" y="262" fill="#ffffff">baca, tulis</text><text x="405" y="262" fill="#6b7280">tidak</text><text x="535" y="262" fill="#6b7280">tidak</text><text x="665" y="262" fill="#ffffff">baca, tulis</text>
+  </g>
+  <text x="30" y="306" font-size="14" fill="#475569">Disusun dari wawancara proses bisnis, bukan dari izin yang sudah ada di server.</text>
+</svg>

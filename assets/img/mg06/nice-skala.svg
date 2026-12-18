@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Skala nice dari -20 sampai 19 dan bagian CPU laporan dengan nice 0, 5 dan 19 ketika bersaing dengan transaksi nice 0 di satu CPU</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- scale: x = 60 + 16.41 (n + 20) -->
+  <text x="60" y="36" font-size="15" font-weight="700" fill="#1e40af">lebih diutamakan</text>
+  <text x="700" y="36" font-size="15" font-weight="700" fill="#92400e" text-anchor="end">lebih mengalah</text>
+  <rect x="60" y="50" width="328" height="12" rx="6" fill="#dbeafe"/>
+  <rect x="388" y="50" width="312" height="12" rx="6" fill="#fef3c7"/>
+  <g stroke="#475569" stroke-width="2">
+    <path d="M60 46 v20"/><path d="M224 46 v20"/><path d="M388 42 v28"/><path d="M552 46 v20"/><path d="M700 46 v20"/>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="60" y="88">−20</text><text x="224" y="88">−10</text><text x="552" y="88">10</text><text x="700" y="88">19</text>
+  </g>
+  <text x="388" y="90" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">0</text>
+  <text x="388" y="108" font-size="14" fill="#475569" text-anchor="middle">bawaan</text>
+  <path d="M20 126 H740" stroke="#e8edf4" stroke-width="2"/>
+  <!-- legend -->
+  <g font-size="14" fill="#475569">
+    <rect x="120" y="140" width="18" height="16" rx="3" fill="#d97706"/><text x="146" y="153">laporan, nice di kiri</text>
+    <rect x="360" y="140" width="18" height="16" rx="3" fill="#2563eb"/><text x="386" y="153">transaksi, nice 0</text>
+  </g>
+  <!-- bars: x = 120 .. 700 -->
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="20" y="190">nice 0</text>
+    <text x="20" y="232">nice 5</text>
+    <text x="20" y="274">nice 19</text>
+  </g>
+  <rect x="120" y="170" width="290" height="30" rx="5" fill="#d97706"/>
+  <rect x="410" y="170" width="290" height="30" rx="5" fill="#2563eb"/>
+  <rect x="120" y="212" width="143" height="30" rx="5" fill="#d97706"/>
+  <rect x="263" y="212" width="437" height="30" rx="5" fill="#2563eb"/>
+  <rect x="120" y="254" width="8" height="30" rx="2" fill="#d97706"/>
+  <rect x="128" y="254" width="572" height="30" rx="5" fill="#2563eb"/>
+  <g font-size="14" fill="#ffffff" text-anchor="middle">
+    <text x="265" y="190">50%</text><text x="555" y="190">50%</text>
+    <text x="191" y="232">24,7%</text><text x="481" y="232">75,3%</text>
+    <text x="414" y="274">98,6%</text>
+  </g>
+</svg>

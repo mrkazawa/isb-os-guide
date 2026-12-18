@@ -1,0 +1,2168 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-1/minggu-04/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-03/">
+      
+      
+        <link rel="next" href="../../tugas/afl-1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 4 · Presentasi AFL-1 dan umpan balik rekan - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-4-presentasi-afl-1-dan-umpan-balik-rekan">Minggu 4 · Presentasi AFL-1 dan umpan balik rekan<a class="headerlink" href="#minggu-4-presentasi-afl-1-dan-umpan-balik-rekan" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 4</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a></p>
+<div class="hook">
+<p>Minggu ini tidak ada materi baru. Anda mempresentasikan AFL-1 dan menilai pekerjaan rekan dengan rubrik yang sama dengan yang dipakai dosen. Menilai orang lain adalah cara tercepat melihat kekurangan laporan sendiri. Bab ini merangkai bab 1–3 menjadi satu peta, memperlihatkan contoh jawaban yang kuat, dan menguji apakah Anda siap.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg04/sampul.svg" alt="Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya." loading="lazy"></p>
+<figcaption>Anda mempresentasikan profil infrastruktur, sementara rekan menilai dengan rubrik dan menanyakan asal angka biaya.</figcaption>
+</figure>
+<div class="tw" style="--c1:38.0%;--c2:47.0%;--c3:14.9%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 4.1–4.6, jalankan simulatornya dan kerjakan 16 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Presentasi AFL-1 bergilir per kelompok<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Kuis kilat kelas: satu aksi bisnis dari pengguna sampai perangkat keras</td>
+<td>Mengumpulkan laporan dan video AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menghubungkan setiap topik Modul 1 dengan pertanyaan bisnis, bukti Linux, dan bagian laporan AFL-1 yang memakainya.</li>
+<li>Membedakan jawaban yang lemah dan kuat berdasarkan rubrik AFL-1.</li>
+<li>Mengenali dan memperbaiki kesalahan yang sering muncul di laporan profil infrastruktur.</li>
+<li>Menyelesaikan soal terpadu yang menggabungkan peran SO, system call, lisensi, virtualisasi dan cloud.</li>
+<li>Menilai draf sendiri atau rekan dengan rubrik AFL-1 sebelum presentasi.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">4.1</span> Peta konsep Modul 1</summary>
+<p>Modul 1 menjawab empat pertanyaan pemilik usaha yang tertulis di tugas AFL-1. Gambar berikut meringkas topik tiap bab dan bagian laporan yang memakainya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/peta-konsep.svg" alt="Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya." loading="lazy"></p>
+<figcaption><b>Gambar 4.1</b> Peta konsep Modul 1: topik bab 1–3 dan bagian laporan AFL-1 yang memakainya.</figcaption>
+</figure>
+<p>Tabel berikut merincinya dengan pertanyaan bisnis dan bukti yang bisa Anda tunjukkan.</p>
+<table>
+<thead>
+<tr>
+<th>Topik (bab)</th>
+<th>Pertanyaan bisnis</th>
+<th>Bukti atau alat</th>
+<th>Bagian laporan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Komponen sistem informasi (1)</td>
+<td>apa saja yang membentuk sistem informasi usaha saya, dan di mana SO-nya?</td>
+<td>peta komponen dari aktivitas Peta</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SO sebagai pengelola sumber daya (1)</td>
+<td>apa kerja SO di setiap perangkat, dan apa akibatnya bila gagal?</td>
+<td>simulator lapisan; <code>lscpu</code>, <code>free -h</code>, <code>lsblk</code></td>
+<td>1 dan 2</td>
+</tr>
+<tr>
+<td>Kernel, mode kernel dan pengguna, struktur kernel (1)</td>
+<td>mengapa satu aplikasi rusak tidak menjatuhkan yang lain, tetapi driver rusak bisa?</td>
+<td><code>ps -ef</code> (thread kernel dalam <code>[ ]</code>), <code>top</code> (<code>us</code> dan <code>sy</code>)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Booting dan systemd (1)</td>
+<td>apakah layanan bisnis menyala sendiri setelah listrik padam?</td>
+<td><code>pstree -p</code>, <code>systemctl is-enabled</code>, <code>systemd-analyze</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Layanan SO dan system call (2)</td>
+<td>layanan SO apa yang dipakai aksi bisnis saya? buktinya?</td>
+<td>simulator system call; <code>strace -c</code>, <code>strace -e trace=...</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Jenis SO (2)</td>
+<td>SO apa yang cocok untuk tiap perangkat usaha?</td>
+<td>tabel perangkat dan SO-nya</td>
+<td>1 dan 3</td>
+</tr>
+<tr>
+<td>Lisensi, siklus dukungan, TCO (2)</td>
+<td>berapa biaya dan risikonya selama beberapa tahun?</td>
+<td>situs resmi vendor (dengan tanggal akses), tabel TCO</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Virtualisasi, hypervisor, overcommit (3)</td>
+<td>cukupkah satu server untuk semua beban kerja saya?</td>
+<td>simulator <code>vmhost</code>, <code>systemd-detect-virt</code>, <code>lscpu</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Kontainer (3)</td>
+<td>perlukah VM, atau cukup kontainer?</td>
+<td>tabel perbandingan, contoh aplikasi kasus</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Cloud dan tanggung jawab bersama (3)</td>
+<td>apa yang tetap menjadi tanggung jawab saya bila pindah ke cloud?</td>
+<td>tabel tanggung jawab bersama</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CapEx, OpEx dan titik impas (3)</td>
+<td>server sendiri atau cloud, mana yang lebih masuk akal?</td>
+<td>panel biaya simulator dengan harga resmi</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Fisik dan VM (3)</td>
+<td>apakah server saya mesin fisik atau VM, dan apa artinya?</td>
+<td>LK3: <code>systemd-detect-virt</code>, <code>lscpu</code>, <code>free -h</code>, <code>df -h</code> di dua mesin</td>
+<td>2 dan 3</td>
+</tr>
+</tbody>
+</table>
+<p>Hubungan antartopik juga penting. Hypervisor membagi komputer kepada SO, sebagaimana SO membagi komputer kepada proses. Cloud adalah virtualisasi yang disewakan. Lisensi dan TCO menentukan pilihan mana yang layak dari semua yang secara teknis bisa. Laporan yang kuat memperlihatkan alur ini, bukan sekadar daftar topik.</p>
+<p>Sebelum presentasi, salin tabel di atas dan ganti kolom "Pertanyaan bisnis" dengan versi kasus Anda. Untuk kafe dengan pesanan online, pertanyaan pada baris booting menjadi "apakah aplikasi pesanan menyala sendiri setelah listrik padam saat jam makan siang?". Baris yang belum bisa Anda isi dengan bukti adalah bagian laporan yang masih lemah.</p>
+<h3 id="tiga-kriteria-yang-dinilai">Tiga kriteria yang dinilai<a class="headerlink" href="#tiga-kriteria-yang-dinilai" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/kriteria-bobot.svg" alt="Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing." loading="lazy"></p>
+<figcaption><b>Gambar 4.2</b> Bobot tiga kriteria AFL-1 dan syarat jenjang A masing-masing.</figcaption>
+</figure>
+<p>Selain syarat jenjang A itu, penilai mencari konsep yang benar dengan kata sendiri dan dikaitkan dengan kasus, setiap klaim dengan keluaran perintah yang tepat dan ditafsirkan, serta lembar kerja lengkap dengan umpan balik check-in yang ditindaklanjuti.</p>
+</details>
+<details class="sub">
+<summary><span class="sub-no">4.2</span> Contoh jawaban kuat: bagian 2 untuk Sinar Jaya</summary>
+<p>Berikut contoh potongan bagian 2 laporan ("Peran, struktur dan layanan SO, dengan bukti") untuk Toko Bangunan Sinar Jaya. Kasusnya bukan kasus Anda, jadi jangan disalin; perhatikan polanya.</p>
+<h3 id="versi-lemah">Versi lemah<a class="headerlink" href="#versi-lemah" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Sistem operasi adalah perangkat lunak yang mengelola perangkat keras dan menyediakan layanan untuk program. Kernel adalah inti dari sistem operasi. Berikut hasil perintah di server:
+(tangkapan layar <code>uname -a</code>, <code>free -h</code>, <code>ps -ef</code>, <code>strace -c</code> tanpa keterangan)</p>
+</blockquote>
+<p>Definisinya benar, tetapi disalin dari buku, tidak menyebut usaha sama sekali, dan buktinya hanya ditempel. Di rubrik, ini jenjang D sampai C untuk penjelasan konsep dan C untuk bukti.</p>
+<h3 id="versi-kuat">Versi kuat<a class="headerlink" href="#versi-kuat" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>2.1 Server toko dan SO-nya.</strong> Server kasir Sinar Jaya menjalankan Ubuntu Server 24.04.3 LTS dengan kernel Linux 6.8.0-87-generic (<code>/etc/os-release</code> dan <code>uname -a</code>). Versi LTS ini menerima pembaruan keamanan standar sampai 2029, sehingga aman dipakai selama umur server.</p>
+<p><strong>2.2 SO mengelola sumber daya yang dipakai kasir.</strong> <code>lscpu</code> menunjukkan 4 CPU logis dan <code>free -h</code> menunjukkan 3,8 GiB RAM dengan 2,4 GiB <code>available</code>. Kernel membagi keempat CPU itu di antara layanan POS, basis data dan web. Memori yang tersisa cukup untuk satu layanan tambahan; kolom <code>free</code> yang hanya 812 MiB bukan tanda kekurangan karena 1,9 GiB dipakai sebagai cache yang dapat dilepas.</p>
+<p><strong>2.3 Kernel dan mode pengguna.</strong> <code>ps -ef</code> memperlihatkan dua kelompok proses: thread kernel bertanda kurung siku dengan PPID 2 (misalnya <code>[ksoftirqd/0]</code>), dan layanan di mode pengguna yang dinyalakan systemd (PID 1), yaitu <code>mariadbd</code> (pengguna <code>mysql</code>) dan <code>pos</code> (pengguna <code>pos</code>). Karena POS berjalan di mode pengguna, kesalahan di aplikasi laporan tidak dapat merusak memori POS; sebaliknya, driver yang buruk di kernel dapat menghentikan seluruh toko, sehingga kami menyarankan hanya memasang driver dari vendor resmi.</p>
+<p><strong>2.4 Layanan SO saat menyimpan transaksi.</strong> <code>strace -e trace=openat,read,write,close python3 simpan_transaksi.py</code> menunjukkan:
+<code>openat(AT_FDCWD, "data/transaksi.csv", O_WRONLY|O_CREAT|O_APPEND|O_CLOEXEC, 0666) = 3</code>
+<code>write(3, "2026-02-09 08:15:02,ani,SB-01,2,"..., 39) = 39</code>
+Aplikasi meminta kernel membuka berkas transaksi untuk ditambah di akhir, lalu menulis satu baris 39 byte. Aplikasi tidak menulis ke disk sendiri; layanan sistem berkas SO yang mengerjakannya. Artinya, hak akses yang diatur SO pada <code>transaksi.csv</code> menentukan siapa yang bisa menambah atau mengubah penjualan.</p>
+</blockquote>
+<h3 id="mengapa-versi-kuat-dinilai-tinggi">Mengapa versi kuat dinilai tinggi<a class="headerlink" href="#mengapa-versi-kuat-dinilai-tinggi" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/pola-bukti.svg" alt="Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha." loading="lazy"></p>
+<figcaption><b>Gambar 4.3</b> Pola paragraf 2.4: baris bukti, artinya, siapa yang mengerjakan, dan akibatnya bagi usaha.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Ciri</th>
+<th>Kriteria yang terpenuhi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setiap paragraf dimulai dari usaha (kasir, transaksi), bukan dari definisi</td>
+<td>Penjelasan konsep: dikaitkan dengan kasus</td>
+</tr>
+<tr>
+<td>Konsep dijelaskan dengan kata sendiri dan dipakai untuk menjelaskan sesuatu (cache, mode pengguna)</td>
+<td>Penjelasan konsep: jenjang B</td>
+</tr>
+<tr>
+<td>Ada alasan dukungan (LTS sampai 2029) dan saran driver resmi</td>
+<td>Penjelasan konsep: menuju jenjang A</td>
+</tr>
+<tr>
+<td>Setiap klaim menyebut perintah dan baris keluarannya</td>
+<td>Bukti: tepat dan ditafsirkan (jenjang B)</td>
+</tr>
+<tr>
+<td>Hanya baris yang relevan yang dikutip, bukan ratusan baris</td>
+<td>Bukti: akurat, mudah diperiksa</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk jenjang A pada kriteria bukti, bagian 3 perlu menambahkan perbandingan dua kondisi dari LK3, misalnya <code>systemd-detect-virt</code> di PC lab (<code>none</code>) dan di server kasir (<code>kvm</code>), lalu menjelaskan artinya bagi biaya dan pemeliharaan.</p>
+</details>
+<details class="sub">
+<summary><span class="sub-no">4.3</span> Kesalahan yang sering muncul</summary>
+<p>Kesalahan berikut sering ditemukan pada laporan profil infrastruktur. Periksa draf Anda satu per satu; empat yang paling sering ada di gambar.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/kesalahan-umum.svg" alt="Empat kesalahan yang paling sering muncul di laporan dan perbaikannya." loading="lazy"></p>
+<figcaption><b>Gambar 4.4</b> Empat kesalahan yang paling sering muncul di laporan dan perbaikannya.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Mengapa salah</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menempel keluaran tanpa tafsiran</td>
+<td>penilai tidak tahu apa yang Anda pahami</td>
+<td>setiap bukti: baris yang dikutip, artinya, akibatnya bagi usaha</td>
+</tr>
+<tr>
+<td>Menyebut bash sebagai kernel</td>
+<td>shell adalah program di mode pengguna</td>
+<td>kernel hanya Linux itu sendiri; bash, ps, pos berjalan di mode pengguna</td>
+</tr>
+<tr>
+<td>Menyalin daftar sembilan layanan SO</td>
+<td>tidak menunjukkan layanan yang benar-benar dipakai</td>
+<td>pilih layanan yang dipakai aksi bisnis kasus Anda, buktikan dengan strace</td>
+</tr>
+<tr>
+<td>"Open source berarti gratis dan tanpa dukungan"</td>
+<td>dukungan bisa dibeli; ada biaya staf dan pelatihan</td>
+<td>bandingkan dengan TCO, bukan hanya harga lisensi</td>
+</tr>
+<tr>
+<td>"Di cloud keamanannya urusan penyedia"</td>
+<td>data dan hak akses selalu tanggung jawab usaha</td>
+<td>sebut lapisan yang tetap Anda urus menurut model layanannya</td>
+</tr>
+<tr>
+<td>Membandingkan cloud dan server sendiri hanya per bulan</td>
+<td>mengabaikan ketergantungan internet, keterampilan, lokasi data</td>
+<td>tambahkan minimal dua faktor selain harga</td>
+</tr>
+<tr>
+<td>Memakai keluaran dari server atau laporan orang lain</td>
+<td>bukti harus dari perintah yang Anda jalankan</td>
+<td>jalankan sendiri; data buatan AI dianggap pemalsuan</td>
+</tr>
+<tr>
+<td>Tidak menulis tindak lanjut check-in</td>
+<td>syarat jenjang B kriteria keterlibatan</td>
+<td>daftar umpan balik dan perubahan yang Anda buat</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contoh-perbaikan-satu-kalimat">Contoh perbaikan satu kalimat<a class="headerlink" href="#contoh-perbaikan-satu-kalimat" title="Permanent link">&para;</a></h3>
+<p>Lemah: "Cloud lebih murah daripada server sendiri."</p>
+<p>Kuat: "Dengan dua VM sekarang, cloud (harga resmi penyedia X, diakses 2 Maret) lebih murah per bulan daripada server sendiri. Tetapi kasir kami bergantung pada server setiap saat, dan internet toko putus beberapa kali sebulan, sehingga kami menyarankan server kasir tetap di toko dan hanya toko online di cloud."</p>
+<p>Kalimat kedua memuat angka dengan sumber, faktor selain harga, dan keputusan yang jelas. Itu yang dicari jenjang A.</p>
+</details>
+<details class="sub">
+<summary><span class="sub-no">4.4</span> Latihan terpadu: konsep <span class="sub-progres"></span></summary>
+<p>Soal berikut mencampur topik bab 1–3. Kerjakan tanpa membuka bab lain dulu; buka hanya bila petunjuk muncul.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/campur-bab.svg" alt="Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu." loading="lazy"></p>
+<figcaption><b>Gambar 4.5</b> Soal terpadu mengambil topik dari ketiga bab: jawab sendiri dulu, buka petunjuk hanya bila perlu.</figcaption>
+</figure>
+<div class="misi" data-h="553489342" data-id="mg04-1" data-pilihan="Aplikasi → SO → perangkat keras|Aplikasi → perangkat keras → SO|SO → aplikasi → perangkat keras">
+<p>Kuis kilat. Urutan yang benar saat aplikasi kasir menyimpan transaksi ke disk?</p>
+<div class="petunjuk">
+<p>Aplikasi tidak boleh menyentuh perangkat keras. Siapa perantaranya?</p>
+</div>
+</div>
+<div class="misi" data-h="4233985043" data-id="mg04-2" data-pilihan="uname -a|cat /etc/os-release|lscpu|lsblk">
+<p>Pemilik klinik bertanya, "Server kita Ubuntu versi berapa, dan masih didukung sampai kapan?" Perintah mana yang memberi versi distribusinya?</p>
+<div class="petunjuk">
+<p><code>uname</code> melaporkan kernel, bukan distribusi.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1024243015" data-id="mg04-3">
+<p>Sebuah program menjalankan 3 operasi hitung dan 4 system call. Berapa kali CPU berpindah mode?</p>
+<div class="petunjuk">
+<p>Hanya system call yang memindahkan mode, masing-masing dua kali.</p>
+</div>
+</div>
+<div class="misi" data-h="2741050382" data-id="mg04-4" data-pilihan="Kesalahan di kernel bisa menghentikan seluruh server|Aplikasi lain ikut berhenti karena berbagi memori|Tidak ada yang terjadi karena driver berjalan di mode pengguna">
+<p>Distributor memasang driver timbangan digital buatan pihak ketiga di server Linux. Apa risiko yang harus dijelaskan analis kepada manajer?</p>
+<div class="petunjuk">
+<p>Driver berjalan sebagai bagian dari kernel, di mode kernel.</p>
+</div>
+</div>
+<div class="misi" data-h="461245038" data-id="mg04-5" data-pilihan="Masih aman selama antivirus terpasang|Tidak menerima tambalan keamanan lagi, sehingga perlu direncanakan penggantiannya|Otomatis diperbarui ke versi baru">
+<p>Di akhir 2026, kasir kafe masih memakai Windows 10 tanpa program pembaruan berbayar. Apa yang benar?</p>
+<div class="petunjuk">
+<p>Dukungan Windows 10 berakhir 14 Oktober 2025.</p>
+</div>
+</div>
+<div class="misi" data-h="3441255984" data-id="mg04-6" data-pilihan="Mesin virtual|Kontainer">
+<p>Kafe ingin menjalankan tiga salinan aplikasi pesanan berbasis Linux saat jam makan siang dan mematikannya sore hari. Yang paling ringan dan cepat dinyalakan?</p>
+<div class="petunjuk">
+<p>Mana yang berbagi kernel host dan tidak perlu booting SO?</p>
+</div>
+</div>
+<div class="misi" data-h="2106353373" data-id="mg04-7" data-pilihan="Penyedia SaaS|Hotel|Penyedia internet">
+<p>Hotel memakai aplikasi reservasi SaaS. Seorang resepsionis yang sudah berhenti bekerja masih bisa masuk karena akunnya tidak dinonaktifkan. Menurut model tanggung jawab bersama, siapa yang lalai?</p>
+<div class="petunjuk">
+<p>Baris "Data dan hak akses pengguna" berlaku di semua model.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">4.5</span> Latihan terpadu: bukti dan keputusan <span class="sub-progres"></span></summary>
+<p>Soal berikut meminta Anda membaca keluaran dan menghitung, seperti di laporan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/bukti-keputusan.svg" alt="Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan." loading="lazy"></p>
+<figcaption><b>Gambar 4.6</b> Alur yang sama dengan laporan: baca keluaran, tunjuk baris yang relevan, hitung, lalu putuskan.</figcaption>
+</figure>
+<div class="highlight"><pre><span></span><code>$ pstree -p
+systemd(1)-+-apache2(811)-+-apache2(830)
+           |              `-apache2(831)
+           |-cron(640)
+           |-postgres(760)-+-postgres(790)
+           |               `-postgres(791)
+           `-sshd(702)---sshd(1450)---sshd(1502)---bash(1503)---pstree(1530)
+</code></pre></div>
+<div class="misi" data-dec="0" data-h="906799682" data-id="mg04-8">
+<p>Keluaran di atas berasal dari server rekam medis klinik. Berapa proses <code>apache2</code> yang berjalan (induk dan anaknya)?</p>
+<div class="petunjuk">
+<p>Hitung semua nama <code>apache2</code>, termasuk PID 811.</p>
+</div>
+</div>
+<div class="misi" data-h="682757816" data-id="mg04-9" data-pilihan="Berkas rekam_medis.csv tidak ada|SO menolak karena pengguna proses tidak punya hak baca|Disk server penuh">
+<p>Aplikasi laporan klinik gagal, dan strace menampilkan <code>openat(AT_FDCWD, "/srv/klinik/rekam_medis.csv", O_RDONLY) = -1 EACCES (Permission denied)</code>. Apa artinya?</p>
+<div class="petunjuk">
+<p>EACCES berbeda dengan ENOENT.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2314375987" data-id="mg04-10">
+<p>Server distributor punya 2 prosesor, masing-masing 12 core. Dengan aturan minimum Windows Server (8 core per prosesor, 16 core per server), berapa lisensi core yang dibutuhkan?</p>
+<div class="petunjuk">
+<p>Hitung per prosesor dulu (ambil yang lebih besar dari jumlah core dan 8), jumlahkan, lalu bandingkan dengan 16.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="364927899" data-id="mg04-11">
+<p>Pilihan SO server X untuk hotel (angka rekaan): lisensi Rp 12.000.000 sekali bayar, dukungan Rp 250.000 per bulan. Berapa TCO selama 4 tahun?</p>
+<div class="petunjuk">
+<p>Lisensi ditambah dukungan selama 48 bulan.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1368776787" data-id="mg04-12">
+<p>Dengan harga contoh simulator (Rp 150.000/vCPU, Rp 75.000/GB RAM, Rp 1.500/GB disk per bulan), berapa biaya cloud per bulan untuk satu VM LMS bimbingan belajar berukuran 2 vCPU, 8 GB RAM dan 100 GB disk?</p>
+<div class="petunjuk">
+<p>Kalikan setiap sumber daya dengan harganya, lalu jumlahkan.</p>
+</div>
+</div>
+<div class="misi" data-h="2590482696" data-id="mg04-13" data-pilihan="Ya, masih tersisa ruang|Tidak, karena total RAM menjadi 68 GB, melebihi RAM fisik|Ya, karena RAM boleh overcommit seperti vCPU">
+<p>Host hotel punya 64 GB RAM dan menjalankan VM dengan RAM 16, 16 dan 24 GB. Manajer ingin menambah VM CCTV dengan 12 GB RAM. Apakah aman?</p>
+<div class="petunjuk">
+<p>Jumlahkan RAM semua VM termasuk yang baru, lalu bandingkan dengan RAM fisik.</p>
+</div>
+</div>
+<div class="misi" data-h="1418884598" data-id="mg04-14" data-pilihan="Mesin fisik dengan prosesor Microsoft|VM yang berjalan di Hyper-V atau Azure|Kontainer Docker">
+<p>Di server yang disewa distributor, <code>systemd-detect-virt</code> menampilkan <code>microsoft</code>. Apa kesimpulannya?</p>
+<div class="petunjuk">
+<p>Perintah ini menyebut jenis virtualisasi; lihat tabel keluarannya di bab 3.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">4.6</span> Menyiapkan laporan, video dan presentasi <span class="sub-progres"></span></summary>
+<h3 id="laporan-pdf-maks-5-halaman-tanpa-lampiran">Laporan (PDF maks. 5 halaman tanpa lampiran)<a class="headerlink" href="#laporan-pdf-maks-5-halaman-tanpa-lampiran" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Halaman</th>
+<th>Isi minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Peta komponen sistem informasi kasus</td>
+<td>1</td>
+<td>diagram pengguna → aplikasi → data → SO → perangkat keras/jaringan; SO di tiap perangkat dengan satu kalimat perannya</td>
+</tr>
+<tr>
+<td>2. Peran, struktur dan layanan SO, dengan bukti</td>
+<td>2</td>
+<td>bukti LK1 dan LK2, masing-masing ditafsirkan</td>
+</tr>
+<tr>
+<td>3. Pilihan SO dan virtualisasi/cloud, dengan implikasinya</td>
+<td>1,5</td>
+<td>perbandingan 2–3 SO server dari situs resmi; server sendiri vs VM vs cloud dengan bukti LK3 dan hitungan biaya</td>
+</tr>
+<tr>
+<td>4. Sumber</td>
+<td>0,5</td>
+<td>situs resmi dengan tanggal akses, bab buku yang dipakai</td>
+</tr>
+<tr>
+<td>Lampiran</td>
+<td>–</td>
+<td>penggunaan AI dan hasil pendeteksi AI</td>
+</tr>
+</tbody>
+</table>
+<p>Tugas ini memakai AI level 3: AI boleh merapikan bahasa tulisan Anda sendiri, tetapi tidak boleh menulis penjelasan konsep atau perbandingan SO. Keluaran perintah harus dari perintah yang Anda jalankan sendiri.</p>
+<h3 id="video-maks-5-menit">Video (maks. 5 menit)<a class="headerlink" href="#video-maks-5-menit" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg04/video-timeline.svg" alt="Susunan video lima menit yang bekerja baik." loading="lazy"></p>
+<figcaption><b>Gambar 4.7</b> Susunan video lima menit yang bekerja baik.</figcaption>
+</figure>
+<p>Gunakan suara dan rekaman layar Anda sendiri.</p>
+<h3 id="presentasi-di-kelas">Presentasi di kelas<a class="headerlink" href="#presentasi-di-kelas" title="Permanent link">&para;</a></h3>
+<p>Bayangkan pendengar Anda adalah pemilik usaha di kartu kasus, bukan dosen. Mulai dari masalah usaha, tunjukkan satu bukti, tutup dengan satu saran. Siapkan jawaban untuk dua pertanyaan yang hampir selalu muncul: "dari mana angka biayanya?" dan "apa yang terjadi bila internet atau server mati?"</p>
+<h3 id="nilai-draf-sendiri-atau-rekan">Nilai draf sendiri atau rekan<a class="headerlink" href="#nilai-draf-sendiri-atau-rekan" title="Permanent link">&para;</a></h3>
+<p>Pilih jenjang yang paling jujur untuk setiap kriteria, lalu tulis buktinya. Jika ada kriteria di bawah B, perbaiki dulu sebelum mengumpulkan.</p>
+<div class="w" data-src="../../assets/data/rubrik.json" data-task="afl-1" data-widget="rubric"></div>
+<div class="misi" data-h="1776141887" data-id="mg04-15" data-pilihan="Hanya menempel keluaran perintah|Mengutip definisi dari buku|Menunjuk baris keluaran dan menjelaskan artinya bagi usaha">
+<p>Bukti pengamatan Linux yang dinilai tinggi di rubrik AFL-1 adalah ...</p>
+<div class="petunjuk">
+<p>Baca deskripsi jenjang B kriteria bukti pada penilai rubrik di atas.</p>
+</div>
+</div>
+<div class="misi" data-goal="rubric-done" data-id="mg04-16">
+<p>Isi penilaian <strong>untuk diri sendiri atau satu rekan</strong>: setiap kriteria punya pilihan jenjang dan komentar bukti (minimal 5 kata).</p>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Modul 1 menjawab empat pertanyaan pemilik: komponen dan letak SO, layanan SO yang dipakai, SO dan lisensi yang cocok, serta server sendiri, VM atau cloud.</li>
+<li>Setiap topik punya bukti Linux atau simulator yang bisa ditunjukkan dan tempat di laporan.</li>
+<li>Jawaban kuat dimulai dari usaha, menjelaskan konsep dengan kata sendiri, mengutip baris keluaran yang tepat, dan menafsirkan akibatnya.</li>
+<li>Jenjang A menuntut alasan biaya, lisensi atau dukungan untuk konsep, dan perbandingan dua kondisi untuk bukti.</li>
+<li>Kesalahan umum: menempel tanpa tafsiran, menyamakan kernel dengan distribusi, membaca <code>free</code> alih-alih <code>available</code>, harga tanpa sumber resmi, menganggap cloud otomatis aman.</li>
+<li>Laporan maks. 5 halaman, video maks. 5 menit, catatan tindak lanjut check-in, dan lampiran penggunaan AI.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profil infrastruktur</td>
+<td>gambaran komponen TI sebuah usaha, termasuk SO di tiap perangkat, beserta buktinya</td>
+</tr>
+<tr>
+<td>Bukti pengamatan</td>
+<td>keluaran perintah yang Anda jalankan sendiri, dikutip seperlunya dan ditafsirkan</td>
+</tr>
+<tr>
+<td>Tafsiran</td>
+<td>penjelasan arti sebuah keluaran dan akibatnya bagi usaha</td>
+</tr>
+<tr>
+<td>Perbandingan dua kondisi</td>
+<td>bukti yang sama diambil di dua keadaan (mis. fisik dan VM) lalu dibandingkan</td>
+</tr>
+<tr>
+<td>Tanggal akses</td>
+<td>tanggal Anda membuka sumber di internet, wajib untuk harga dan lisensi</td>
+</tr>
+<tr>
+<td>Tindak lanjut check-in</td>
+<td>catatan umpan balik dosen dan perubahan yang Anda buat</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.</p>
+<ul>
+<li><strong>Bila perlu mengulang:</strong> R2 OSTEP bab 2 "Introduction to Operating Systems", bab 6 "Mechanism: Limited Direct Execution" dan lampiran "Virtual Machine Monitors"; R6 Shotts bab 3 "Exploring the System" dan bab 10 "Processes"; R3 Ubuntu Server documentation, "Introduction to virtualization".</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian pengantar SO, jenis SO, dan virtualisasi, sebagai contoh cara menulis penjelasan SO untuk praktisi TI.</li>
+<li>Brief dan rubrik AFL-1 di halaman tugas situs ini.</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="4"></div>
+
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Presentasi AFL-1 bergilir per kelompok</li>
+<li>Umpan balik rekan memakai penilai rubrik di ebook</li>
+<li>Kuis kilat kelas: satu aksi bisnis dari pengguna sampai perangkat keras</li>
+</ul>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Minggu ini <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a> dinilai. Yang dikumpulkan:</p>
+<ul>
+<li>Laporan PDF maks. 5 halaman (tanpa lampiran)</li>
+<li>Tautan video maks. 5 menit</li>
+<li>Catatan tindak lanjut check-in (maks. 1 halaman)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-03/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../tugas/afl-1/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Tugas AFL-1">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Tugas AFL-1
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

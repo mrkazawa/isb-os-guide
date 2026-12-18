@@ -1,0 +1,2359 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/rencana/">
+      
+      
+      
+      
+        <link rel="prev" href="../rps/">
+      
+      
+        <link rel="next" href="../tugas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Rencana 16 minggu - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+      <link rel="stylesheet" href="../assets/ebook.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Rencana 16 minggu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rincian-per-minggu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rincian per minggu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rincian-per-minggu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rincian per minggu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="rencana-16-minggu">Rencana 16 minggu<a class="headerlink" href="#rencana-16-minggu" title="Permanent link">&para;</a></h1>
+<p>Pola <em>flipped</em>, semua pertemuan luring. Sebelum kelas Anda mempelajari <a href="../belajar/">bab ebook</a> minggu itu (teori, simulator, kuis; ± 180 menit) dan memasukkan kode selesainya di e-Learn. Di kelas (150 menit) Anda langsung mengerjakan aktivitas. Tidak ada tugas mingguan terpisah: hasil aktivitas kelas langsung menjadi bahan satu tugas per modul, yang dikumpulkan di minggu 4, 8, 12 dan 16.</p>
+<p>Setiap aktivitas menyebut kriteria rubrik dan indikator CPL yang dilatihnya, beserta alasannya. Kolom "Melatih" diturunkan dari aktivitas minggu itu. Arti label: <a href="../#cara-membaca-label">Beranda</a>.</p>
+<figure class="viz-fig"><svg class="viz" viewBox="0 0 1000 408" role="img" aria-label="Kapan setiap kriteria dilatih (lingkaran, warna = CPL yang diukur) dan dinilai (belah ketupat). Setiap kriteria dilatih beberapa kali sebelum minggu asesmennya. Arahkan kursor ke titik untuk melihat aktivitasnya." xmlns="http://www.w3.org/2000/svg"><text class="ts" x="292.5" y="34" text-anchor="middle">1</text><text class="ts" x="337.5" y="34" text-anchor="middle">2</text><text class="ts" x="382.5" y="34" text-anchor="middle">3</text><text class="ts" x="427.5" y="34" text-anchor="middle">4</text><text class="ts" x="472.5" y="34" text-anchor="middle">5</text><text class="ts" x="517.5" y="34" text-anchor="middle">6</text><text class="ts" x="562.5" y="34" text-anchor="middle">7</text><text class="ts" x="607.5" y="34" text-anchor="middle">8</text><text class="ts" x="652.5" y="34" text-anchor="middle">9</text><text class="ts" x="697.5" y="34" text-anchor="middle">10</text><text class="ts" x="742.5" y="34" text-anchor="middle">11</text><text class="ts" x="787.5" y="34" text-anchor="middle">12</text><text class="ts" x="832.5" y="34" text-anchor="middle">13</text><text class="ts" x="877.5" y="34" text-anchor="middle">14</text><text class="ts" x="922.5" y="34" text-anchor="middle">15</text><text class="ts" x="967.5" y="34" text-anchor="middle">16</text><rect class="modbar m1" x="273.0" y="4" width="174.0" height="16" rx="4"/><text class="tm" x="360.0" y="16" text-anchor="middle">Modul 1</text><rect class="modbar m2" x="453.0" y="4" width="174.0" height="16" rx="4"/><text class="tm" x="540.0" y="16" text-anchor="middle">Modul 2</text><rect class="modbar m3" x="633.0" y="4" width="174.0" height="16" rx="4"/><text class="tm" x="720.0" y="16" text-anchor="middle">Modul 3</text><rect class="modbar m4" x="813.0" y="4" width="174.0" height="16" rx="4"/><text class="tm" x="900.0" y="16" text-anchor="middle">Modul 4</text><text class="tl" x="10" y="64.0">CPL-3.1</text><text class="ts" x="74" y="64.0">Penjelasan konsep SO</text><line class="grid" x1="270" x2="990" y1="60.0" y2="60.0"/><circle class="dot c3" cx="292.5" cy="60.0" r="8"><title>Penjelasan konsep SO · minggu 1: Peta, Bab 1</title></circle><circle class="dot c3" cx="337.5" cy="60.0" r="8"><title>Penjelasan konsep SO · minggu 2: Bab 2, LK2</title></circle><circle class="dot c3" cx="382.5" cy="60.0" r="10"><title>Penjelasan konsep SO · minggu 3: Bab 3, LK3, Check-in</title></circle><rect class="asmt" x="419.5" y="52.0" width="16" height="16" rx="3" transform="rotate(45 427.5 60.0)"><title>Penjelasan konsep SO dinilai di AFL-1, minggu 4</title></rect><text class="tl" x="10" y="92.0">CPL-3.2</text><text class="ts" x="74" y="92.0">Bukti pengamatan Linux</text><line class="grid" x1="270" x2="990" y1="88.0" y2="88.0"/><circle class="dot c3" cx="292.5" cy="88.0" r="6"><title>Bukti pengamatan Linux · minggu 1: LK1</title></circle><circle class="dot c3" cx="337.5" cy="88.0" r="6"><title>Bukti pengamatan Linux · minggu 2: LK2</title></circle><circle class="dot c3" cx="382.5" cy="88.0" r="6"><title>Bukti pengamatan Linux · minggu 3: LK3</title></circle><rect class="asmt" x="419.5" y="80.0" width="16" height="16" rx="3" transform="rotate(45 427.5 88.0)"><title>Bukti pengamatan Linux dinilai di AFL-1, minggu 4</title></rect><text class="tl" x="10" y="120.0">CPL-2.1</text><text class="ts" x="74" y="120.0">Keterlibatan dalam eksplorasi</text><line class="grid" x1="270" x2="990" y1="116.0" y2="116.0"/><circle class="dot c2" cx="292.5" cy="116.0" r="8"><title>Keterlibatan dalam eksplorasi · minggu 1: LK1, Bab 1</title></circle><circle class="dot c2" cx="337.5" cy="116.0" r="6"><title>Keterlibatan dalam eksplorasi · minggu 2: LK2</title></circle><circle class="dot c2" cx="382.5" cy="116.0" r="10"><title>Keterlibatan dalam eksplorasi · minggu 3: Bab 3, LK3, Check-in</title></circle><rect class="asmt" x="419.5" y="108.0" width="16" height="16" rx="3" transform="rotate(45 427.5 116.0)"><title>Keterlibatan dalam eksplorasi dinilai di AFL-1, minggu 4</title></rect><line class="sep" x1="8" x2="990" y1="134" y2="134"/><text class="tl" x="10" y="156.0">CPL-3.2</text><text class="ts" x="74" y="156.0">Analisis penjadwalan</text><line class="grid" x1="270" x2="990" y1="152.0" y2="152.0"/><circle class="dot c3" cx="472.5" cy="152.0" r="8"><title>Analisis penjadwalan · minggu 5: Bab 5, LK4</title></circle><circle class="dot c3" cx="517.5" cy="152.0" r="8"><title>Analisis penjadwalan · minggu 6: Bab 6, LK5</title></circle><circle class="dot c3" cx="562.5" cy="152.0" r="6"><title>Analisis penjadwalan · minggu 7: Check-in</title></circle><rect class="asmt" x="599.5" y="144.0" width="16" height="16" rx="3" transform="rotate(45 607.5 152.0)"><title>Analisis penjadwalan dinilai di AFL-2, minggu 8</title></rect><text class="tl" x="10" y="184.0">CPL-3.3</text><text class="ts" x="74" y="184.0">Kajian konkurensi dan kebijakan</text><line class="grid" x1="270" x2="990" y1="180.0" y2="180.0"/><circle class="dot c3" cx="517.5" cy="180.0" r="6"><title>Kajian konkurensi dan kebijakan · minggu 6: Uji race</title></circle><circle class="dot c3" cx="562.5" cy="180.0" r="10"><title>Kajian konkurensi dan kebijakan · minggu 7: Bab 7, Uji kunci, Graf, Check-in</title></circle><rect class="asmt" x="599.5" y="172.0" width="16" height="16" rx="3" transform="rotate(45 607.5 180.0)"><title>Kajian konkurensi dan kebijakan dinilai di AFL-2, minggu 8</title></rect><line class="sep" x1="8" x2="990" y1="198" y2="198"/><text class="tl" x="10" y="220.0">CPL-3.2</text><text class="ts" x="74" y="220.0">Analisis kapasitas</text><line class="grid" x1="270" x2="990" y1="216.0" y2="216.0"/><circle class="dot c3" cx="652.5" cy="216.0" r="8"><title>Analisis kapasitas · minggu 9: Bab 9, LK6</title></circle><circle class="dot c3" cx="697.5" cy="216.0" r="10"><title>Analisis kapasitas · minggu 10: Simulasi, Bab 10, LK7</title></circle><circle class="dot c3" cx="742.5" cy="216.0" r="6"><title>Analisis kapasitas · minggu 11: Check-in</title></circle><rect class="asmt" x="779.5" y="208.0" width="16" height="16" rx="3" transform="rotate(45 787.5 216.0)"><title>Analisis kapasitas dinilai di AFL-3, minggu 12</title></rect><text class="tl" x="10" y="248.0">CPL-3.3</text><text class="ts" x="74" y="248.0">Kajian proteksi data</text><line class="grid" x1="270" x2="990" y1="244.0" y2="244.0"/><circle class="dot c3" cx="697.5" cy="244.0" r="6"><title>Kajian proteksi data · minggu 10: LK7</title></circle><circle class="dot c3" cx="742.5" cy="244.0" r="10"><title>Kajian proteksi data · minggu 11: Bab 11, LK8, Check-in</title></circle><rect class="asmt" x="779.5" y="236.0" width="16" height="16" rx="3" transform="rotate(45 787.5 244.0)"><title>Kajian proteksi data dinilai di AFL-3, minggu 12</title></rect><text class="tl" x="10" y="276.0">CPL-9.1</text><text class="ts" x="74" y="276.0">Literasi digital</text><line class="grid" x1="270" x2="990" y1="272.0" y2="272.0"/><circle class="dot c9" cx="652.5" cy="272.0" r="6"><title>Literasi digital · minggu 9: Cek AI</title></circle><circle class="dot c9" cx="697.5" cy="272.0" r="6"><title>Literasi digital · minggu 10: LK7</title></circle><circle class="dot c9" cx="742.5" cy="272.0" r="6"><title>Literasi digital · minggu 11: Check-in</title></circle><rect class="asmt" x="779.5" y="264.0" width="16" height="16" rx="3" transform="rotate(45 787.5 272.0)"><title>Literasi digital dinilai di AFL-3, minggu 12</title></rect><line class="sep" x1="8" x2="990" y1="290" y2="290"/><text class="tl" x="10" y="312.0">CPL-3.1</text><text class="ts" x="74" y="312.0">Penerapan mekanisme SO</text><line class="grid" x1="270" x2="990" y1="308.0" y2="308.0"/><circle class="dot c3" cx="832.5" cy="308.0" r="10"><title>Penerapan mekanisme SO · minggu 13: Baseline, Bab 13, Insiden 1</title></circle><circle class="dot c3" cx="877.5" cy="308.0" r="8"><title>Penerapan mekanisme SO · minggu 14: Bab 14, Insiden CPU/memori</title></circle><circle class="dot c3" cx="922.5" cy="308.0" r="10"><title>Penerapan mekanisme SO · minggu 15: Bab 15, Insiden disk/akses, Check-in</title></circle><rect class="asmt" x="959.5" y="300.0" width="16" height="16" rx="3" transform="rotate(45 967.5 308.0)"><title>Penerapan mekanisme SO dinilai di ALP, minggu 16</title></rect><text class="tl" x="10" y="340.0">CPL-2.1</text><text class="ts" x="74" y="340.0">Inisiatif pada insiden baru</text><line class="grid" x1="270" x2="990" y1="336.0" y2="336.0"/><circle class="dot c2" cx="877.5" cy="336.0" r="6"><title>Inisiatif pada insiden baru · minggu 14: Insiden CPU/memori</title></circle><circle class="dot c2" cx="922.5" cy="336.0" r="8"><title>Inisiatif pada insiden baru · minggu 15: Bab 15, Tukar skenario</title></circle><rect class="asmt" x="959.5" y="328.0" width="16" height="16" rx="3" transform="rotate(45 967.5 336.0)"><title>Inisiatif pada insiden baru dinilai di ALP, minggu 16</title></rect><text class="tl" x="10" y="368.0">CPL-9.1</text><text class="ts" x="74" y="368.0">Strategi belajar mandiri</text><line class="grid" x1="270" x2="990" y1="364.0" y2="364.0"/><circle class="dot c9" cx="832.5" cy="364.0" r="8"><title>Strategi belajar mandiri · minggu 13: Log belajar, Insiden 1</title></circle><circle class="dot c9" cx="877.5" cy="364.0" r="6"><title>Strategi belajar mandiri · minggu 14: Insiden CPU/memori</title></circle><circle class="dot c9" cx="922.5" cy="364.0" r="10"><title>Strategi belajar mandiri · minggu 15: Insiden disk/akses, Tukar skenario, Check-in</title></circle><rect class="asmt" x="959.5" y="356.0" width="16" height="16" rx="3" transform="rotate(45 967.5 364.0)"><title>Strategi belajar mandiri dinilai di ALP, minggu 16</title></rect><circle class="dot leg" cx="276" cy="394" r="6"/><text class="ts" x="288" y="398">dilatih (besar = jumlah aktivitas)</text><rect class="asmt" x="520" y="388" width="12" height="12" rx="2" transform="rotate(45 526 394)"/><text class="ts" x="540" y="398">dinilai</text></svg><figcaption>Kapan setiap kriteria dilatih (lingkaran, warna = CPL yang diukur) dan dinilai (belah ketupat). Setiap kriteria dilatih beberapa kali sebelum minggu asesmennya. Arahkan kursor ke titik untuk melihat aktivitasnya.</figcaption></figure>
+
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:1%;--ws2:nowrap;--c3:100.0%;--c4:1%;--ws4:nowrap;">
+<table>
+<thead>
+<tr>
+<th>Minggu</th>
+<th>Sub-CPMK</th>
+<th>Topik</th>
+<th>Melatih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#minggu-1">1</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span></td>
+<td>Kesepakatan belajar; peran dan struktur SO dalam sistem informasi</td>
+<td><span class="lbl ind c3" title="Penjelasan konsep SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c3" title="Bukti pengamatan Linux: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c2" title="Keterlibatan dalam eksplorasi: Inisiatif dan Intensitas keterlibatan">CPL-2.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-2">2</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span></td>
+<td>Layanan SO dan system call; jenis dan lisensi SO bagi organisasi</td>
+<td><span class="lbl ind c3" title="Penjelasan konsep SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c3" title="Bukti pengamatan Linux: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c2" title="Keterlibatan dalam eksplorasi: Inisiatif dan Intensitas keterlibatan">CPL-2.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-3">3</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span></td>
+<td>Virtualisasi dan cloud bagi organisasi</td>
+<td><span class="lbl ind c3" title="Penjelasan konsep SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c3" title="Bukti pengamatan Linux: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c2" title="Keterlibatan dalam eksplorasi: Inisiatif dan Intensitas keterlibatan">CPL-2.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-4">4</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span></td>
+<td>Asesmen AFL-1 dan konsolidasi konsep dasar SO</td>
+<td>Asesmen <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a></td>
+</tr>
+<tr>
+<td><a href="#minggu-5">5</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span></td>
+<td>Proses dan thread pada aplikasi bisnis</td>
+<td><span class="lbl ind c3" title="Analisis penjadwalan: Ketajaman analisis">CPL-3.2</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-6">6</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span></td>
+<td>Penjadwalan CPU, prioritas beban kerja dan race condition</td>
+<td><span class="lbl ind c3" title="Analisis penjadwalan: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c3" title="Kajian konkurensi dan kebijakan: Kekritisan kajian">CPL-3.3</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-7">7</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span></td>
+<td>Sinkronisasi dan deadlock pada sumber daya bersama</td>
+<td><span class="lbl ind c3" title="Analisis penjadwalan: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c3" title="Kajian konkurensi dan kebijakan: Kekritisan kajian">CPL-3.3</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-8">8</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span></td>
+<td>Asesmen AFL-2 dan konsolidasi manajemen proses</td>
+<td>Asesmen <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a></td>
+</tr>
+<tr>
+<td><a href="#minggu-9">9</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span></td>
+<td>Manajemen memori dan memori virtual</td>
+<td><span class="lbl ind c3" title="Analisis kapasitas: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c9" title="Literasi digital: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-10">10</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span></td>
+<td>Kapasitas memori dan penyimpanan; organisasi data dan backup</td>
+<td><span class="lbl ind c3" title="Analisis kapasitas: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c3" title="Kajian proteksi data: Kekritisan kajian">CPL-3.3</span> <span class="lbl ind c9" title="Literasi digital: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-11">11</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span></td>
+<td>Proteksi data bisnis: otentikasi, otorisasi, least privilege</td>
+<td><span class="lbl ind c3" title="Analisis kapasitas: Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c3" title="Kajian proteksi data: Kekritisan kajian">CPL-3.3</span> <span class="lbl ind c9" title="Literasi digital: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-12">12</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span></td>
+<td>Asesmen AFL-3 dan konsolidasi memori dan sistem berkas</td>
+<td>Asesmen <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a></td>
+</tr>
+<tr>
+<td><a href="#minggu-13">13</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span></td>
+<td>Pemantauan sumber daya dan metode penanganan insiden</td>
+<td><span class="lbl ind c3" title="Penerapan mekanisme SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c9" title="Strategi belajar mandiri: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-14">14</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span></td>
+<td>Pengendalian CPU dan memori layanan</td>
+<td><span class="lbl ind c3" title="Penerapan mekanisme SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c2" title="Inisiatif pada insiden baru: Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> <span class="lbl ind c9" title="Strategi belajar mandiri: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-15">15</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span></td>
+<td>Pengelolaan penyimpanan, backup dan akses pengguna</td>
+<td><span class="lbl ind c3" title="Penerapan mekanisme SO: Kualitas ide/gagasan">CPL-3.1</span> <span class="lbl ind c2" title="Inisiatif pada insiden baru: Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> <span class="lbl ind c9" title="Strategi belajar mandiri: Ketrampilan belajar sepanjang hayat">CPL-9.1</span></td>
+</tr>
+<tr>
+<td><a href="#minggu-16">16</a></td>
+<td><span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span></td>
+<td>Asesmen ALP: penanganan langsung insiden baru dan refleksi</td>
+<td>Asesmen <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Referensi: R1 Tomsho, R2 OSTEP, R3 Ubuntu Server docs, R4 Silberschatz, R5 Stallings, R6 Shotts (lihat <a href="../rps/#referensi">RPS</a>).</p>
+<h2 id="rincian-per-minggu">Rincian per minggu<a class="headerlink" href="#rincian-per-minggu" title="Permanent link">&para;</a></h2>
+<h3 id="minggu-1">Minggu 1<a class="headerlink" href="#minggu-1" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 1</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a> <strong>Kesepakatan belajar; peran dan struktur SO dalam sistem informasi</strong></p>
+<div class="tw" style="--c1:36.8%;--c2:44.3%;--c3:19.0%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Mempelajari subbab pertama Bab 1 di ebook (tautan diumumkan di e-Learn sebelum pertemuan pertama)<br>• Sisa Bab 1 dipelajari setelah kelas; kode selesai Bab 1 dimasukkan sebelum kelas minggu 2</td>
+<td>• Kesepakatan kelas (belajar bab di rumah, aktivitas di kelas, satu tugas per modul) dan pembagian kartu kasus<br>• Praktik di server kelas (LK1): uname, lscpu, free, ps; menafsirkan setiap keluaran<br>• Menggambar peta komponen sistem informasi kasus</td>
+<td>Tidak ada tugas baru: peta komponen yang dibuat di kelas menjadi bagian 1 AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-1/minggu-01/">Minggu 1 · Di mana sistem operasi dalam bisnis Anda?</a></li>
+<li><strong>Materi:</strong> Peran sistem operasi dalam sistem informasi organisasi sebagai pengelola sumber daya komputer; Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call</li>
+<li><strong>Sumber:</strong> Ebook Bab 1 (simulator lapisan sistem); kartu kasus; server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">LK1</a></strong> Mengamati SO yang sedang bekerja <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux: Setiap keluaran harus ditafsirkan: latihan langsung untuk akurasi bukti.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Aktivitas yang diselesaikan di kelas dan langkah opsional yang Anda selidiki sendiri adalah bukti inisiatif.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">Peta</a></strong> Peta komponen sistem informasi kasus <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Menjelaskan peran SO di tiap perangkat usaha adalah inti penjelasan konsep yang dinilai.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">Bab 1</a></strong> Satu transaksi, empat lapisan <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Misi meminta Anda menunjuk manajer SO yang bekerja untuk setiap aksi bisnis: bahan langsung penjelasan konsep.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Kode selesai menunjukkan Anda menuntaskan eksplorasi minggu ini.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-2">Minggu 2<a class="headerlink" href="#minggu-2" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 2</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a> <strong>Layanan SO dan system call; jenis dan lisensi SO bagi organisasi</strong></p>
+<div class="tw" style="--c1:33.8%;--c2:42.3%;--c3:23.9%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 2 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 2 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 2<br>• Praktik di server kelas (LK2): strace satu aksi aplikasi dan menafsirkan hasilnya<br>• Membandingkan lisensi dan dukungan SO untuk kasus</td>
+<td>Tidak ada tugas baru: hasil strace dan tabel lisensi dari sesi menjadi bagian 3–4 AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-1/minggu-02/">Minggu 2 · Bagaimana aplikasi meminta tolong ke SO</a></li>
+<li><strong>Materi:</strong> Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call; Jenis sistem operasi bagi organisasi: desktop, server, mobile; open-source dan proprietary; lisensi</li>
+<li><strong>Sumber:</strong> Ebook Bab 2 (simulator system call, kalkulator lisensi); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">Bab 2</a></strong> Mode pengguna, mode kernel dan system call <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Misi memaksa Anda membedakan operasi biasa dari system call dengan contoh usaha, persis yang harus Anda jelaskan di laporan.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">LK2</a></strong> Melacak system call satu aksi aplikasi <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Perbandingan SO dan lisensi untuk usaha kasus adalah gagasan yang dinilai di kriteria ini (jenjang A meminta alasan biaya, lisensi atau dukungan).</li>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux: Anda harus menunjuk baris <code>strace</code> yang membuktikan layanan SO yang Anda klaim.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Aktivitas diselesaikan sampai tuntas di sesi, bukan ditunda.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-3">Minggu 3<a class="headerlink" href="#minggu-3" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 3</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a> <strong>Virtualisasi dan cloud bagi organisasi</strong></p>
+<div class="tw" style="--c1:37.9%;--c2:43.9%;--c3:18.2%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 3 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 3 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf</td>
+<td>Menindaklanjuti umpan balik check-in pada draf AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-1/minggu-03/">Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud</a></li>
+<li><strong>Materi:</strong> Virtualisasi dan cloud: mesin virtual, kontainer, layanan IaaS</li>
+<li><strong>Sumber:</strong> Ebook Bab 3 (simulator mesin virtual dan biaya); VM/server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">Bab 3</a></strong> Membagi satu server menjadi beberapa VM <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Perbandingan biaya server sendiri dan cloud untuk usaha kasus adalah implikasi yang dinilai di kriteria ini.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Mengganti harga contoh dengan harga resmi adalah eksplorasi di luar langkah wajib.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">LK3</a></strong> Mesin fisik vs mesin virtual <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux: Membandingkan bukti dua kondisi adalah jenjang A kriteria ini.</li>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Implikasi VM dan cloud bagi usaha adalah bagian penjelasan konsep yang dinilai.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Aktivitas diselesaikan sampai tuntas di sesi, bukan ditunda.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-1/#aktivitas-yang-membangun-tugas-ini">Check-in</a></strong> Draf profil infrastruktur <span class="lbl kind">Check-in</span><ul>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi: Tindak lanjut umpan balik check-in adalah syarat jenjang B kriteria ini.</li>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO: Umpan balik menunjukkan konsep yang masih keliru sebelum dinilai.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-4">Minggu 4<a class="headerlink" href="#minggu-4" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 4</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a> <strong>Asesmen AFL-1 dan konsolidasi konsep dasar SO</strong> · <strong>Asesmen</strong></p>
+<div class="tw" style="--c1:44.9%;--c2:41.8%;--c3:13.3%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 4 (rangkuman modul dan misi ulasan) di ebook, ± 180 menit<br>• Menilai draf sendiri dengan penilai rubrik di Bab 4; kode selesai dimasukkan di e-Learn sebelum kelas</td>
+<td>• Presentasi AFL-1 bergilir per kelompok<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Kuis kilat kelas: satu aksi bisnis dari pengguna sampai perangkat keras</td>
+<td>Mengumpulkan laporan dan video AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-1/minggu-04/">Minggu 4 · Presentasi AFL-1 dan umpan balik rekan</a></li>
+<li><strong>Materi:</strong> Peran sistem operasi dalam sistem informasi organisasi sebagai pengelola sumber daya komputer; Struktur sistem operasi (kernel, mode kernel/pengguna), layanan dan system call; Jenis sistem operasi bagi organisasi: desktop, server, mobile; open-source dan proprietary; lisensi; Virtualisasi dan cloud: mesin virtual, kontainer, layanan IaaS</li>
+<li><strong>Sumber:</strong> Ebook Bab 4 (penilai rubrik AFL-1); rubrik AFL-1</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li>Asesmen <a href="../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a>: dinilai dengan rubrik; tidak ada materi baru.</li>
+</ul>
+<h3 id="minggu-5">Minggu 5<a class="headerlink" href="#minggu-5" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 5</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a> <strong>Proses dan thread pada aplikasi bisnis</strong></p>
+<div class="tw" style="--c1:33.1%;--c2:47.6%;--c3:19.3%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 5 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 5 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 5<br>• Praktik di server kelas (LK4): proses dan thread DBMS dan layanan web (ps -eLf, pstree, top -H), sinyal<br>• Memetakan proses yang melayani pelanggan vs proses latar belakang</td>
+<td>Tidak ada tugas baru: peta proses dari kelas menjadi bagian 1 AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-2/minggu-05/">Minggu 5 · Proses: pekerja di balik aplikasi bisnis</a></li>
+<li><strong>Materi:</strong> Proses dan thread pada aplikasi bisnis (ERP, DBMS, layanan web)</li>
+<li><strong>Sumber:</strong> Ebook Bab 5 (simulator status proses); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Bab 5</a></strong> Status proses dan kode STAT <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Membaca status proses adalah dasar memilah proses yang sibuk melayani pelanggan dari yang menunggu, langkah pertama analisis yang dinilai.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">LK4</a></strong> Proses dan thread aplikasi bisnis <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-6">Minggu 6<a class="headerlink" href="#minggu-6" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 6</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a> <strong>Penjadwalan CPU, prioritas beban kerja dan race condition</strong></p>
+<div class="tw" style="--c1:33.4%;--c2:42.5%;--c3:24.1%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 6 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 6 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 6<br>• Praktik (LK5): hitung, cocokkan dengan simulator, lalu eksperimen nice di Linux<br>• Uji race di server: dua kasir mengurangi stok yang sama</td>
+<td>Tidak ada tugas baru: tabel hitungan, simulator dan nice dari sesi menjadi bagian 2 AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-2/minggu-06/">Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition</a></li>
+<li><strong>Materi:</strong> Penjadwalan CPU dan kebijakan prioritas beban kerja: FCFS, SJF, Round Robin, Priority; nice dan CFS di Linux; Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian</li>
+<li><strong>Sumber:</strong> Ebook Bab 6 (simulator penjadwalan, simulator race condition); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Bab 6</a></strong> Simulator penjadwalan: kasir vs laporan <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Kesesuaian hitungan adalah bagian rubrik kriteria ini; misi yang dicek otomatis melatih ketelitian itu sebelum Anda menghitung job mix sendiri.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">LK5</a></strong> Hitung, simulator dan Linux <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Uji race</a></strong> Dua kasir, satu stok <span class="lbl kind">Uji</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-7">Minggu 7<a class="headerlink" href="#minggu-7" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a> <strong>Sinkronisasi dan deadlock pada sumber daya bersama</strong></p>
+<div class="tw" style="--c1:39.3%;--c2:41.8%;--c3:18.9%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 7 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 7 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 7<br>• Praktik: uji race dengan flock, bandingkan hasil dan waktu<br>• Check-in AFL-2: umpan balik tertulis</td>
+<td>Menindaklanjuti umpan balik check-in pada draf AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-2/minggu-07/">Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock</a></li>
+<li><strong>Materi:</strong> Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian; Deadlock pada sumber daya bersama: kondisi, pencegahan dan penanganan</li>
+<li><strong>Sumber:</strong> Ebook Bab 7 (simulator race dengan kunci, simulator deadlock); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Bab 7</a></strong> Lost update, kunci dan deadlock <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Anda membuktikan masalah lalu menguji pencegahannya: pola kajian yang dinilai di kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Uji kunci</a></strong> Race dengan penguncian <span class="lbl kind">Uji</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Graf</a></strong> Graf alokasi sumber daya <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-2/#aktivitas-yang-membangun-tugas-ini">Check-in</a></strong> Hitungan, eksperimen dan draf rekomendasi <span class="lbl kind">Check-in</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Umpan balik pada hitungan dan eksperimen sebelum dinilai.</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-8">Minggu 8<a class="headerlink" href="#minggu-8" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 8</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a> <strong>Asesmen AFL-2 dan konsolidasi manajemen proses</strong> · <strong>Asesmen</strong></p>
+<div class="tw" style="--c1:46.3%;--c2:40.1%;--c3:13.7%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 8 (rangkuman modul dan misi ulasan) di ebook, ± 180 menit<br>• Menilai draf sendiri dengan penilai rubrik di Bab 8; kode selesai dimasukkan di e-Learn sebelum kelas</td>
+<td>• Presentasi AFL-2<br>• Umpan balik rekan memakai penilai rubrik di ebook<br>• Diskusi kelas: kebijakan beban kerja siapa yang paling meyakinkan, dan mengapa</td>
+<td>Mengumpulkan laporan dan video AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-2/minggu-08/">Minggu 8 · Presentasi AFL-2 dan umpan balik rekan</a></li>
+<li><strong>Materi:</strong> Proses dan thread pada aplikasi bisnis (ERP, DBMS, layanan web); Penjadwalan CPU dan kebijakan prioritas beban kerja: FCFS, SJF, Round Robin, Priority; nice dan CFS di Linux; Konkurensi dan sinkronisasi pada data bisnis bersama: race condition, critical section, penguncian; Deadlock pada sumber daya bersama: kondisi, pencegahan dan penanganan</li>
+<li><strong>Sumber:</strong> Ebook Bab 8 (penilai rubrik AFL-2); rubrik AFL-2</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li>Asesmen <a href="../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a>: dinilai dengan rubrik; tidak ada materi baru.</li>
+</ul>
+<h3 id="minggu-9">Minggu 9<a class="headerlink" href="#minggu-9" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 9</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a> <strong>Manajemen memori dan memori virtual</strong></p>
+<div class="tw" style="--c1:32.1%;--c2:43.6%;--c3:24.3%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 9 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 9 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 9<br>• Praktik di server kelas (LK6): free, vmstat, /proc/meminfo saat aplikasi diberi beban<br>• Cek AI: menguji jawaban AI tentang kolom available dengan man free</td>
+<td>Tidak ada tugas baru: data memori dan log verifikasi AI dari kelas menjadi bagian 1 dan 5 AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-3/minggu-09/">Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat</a></li>
+<li><strong>Materi:</strong> Manajemen memori dan memori virtual: paging, swap, page fault</li>
+<li><strong>Sumber:</strong> Ebook Bab 9 (simulator paging, pembaca free/vmstat); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Bab 9</a></strong> Paging, page fault dan membaca free/vmstat <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Konsep paging dan swap dipakai untuk menafsirkan kolom <code>si</code>/<code>so</code> di LK6; tafsiran itu dinilai di kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">LK6</a></strong> Memori saat aplikasi diberi beban <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Data pemantauan dan tafsirannya adalah bahan langsung analisis memori yang dinilai.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Cek AI</a></strong> Menguji jawaban AI tentang memori <span class="lbl kind">Latihan literasi</span><ul>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital: Ini persis perilaku yang dinilai di kriteria ini: jawaban AI diuji dengan man page dan hasil perintah, lalu dicatat.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-10">Minggu 10<a class="headerlink" href="#minggu-10" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 10</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a> <strong>Kapasitas memori dan penyimpanan; organisasi data dan backup</strong></p>
+<div class="tw" style="--c1:35.2%;--c2:38.3%;--c3:26.5%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 10 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 10 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah</td>
+<td>Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-3/minggu-10/">Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?</a></li>
+<li><strong>Materi:</strong> Kapasitas memori untuk beban kerja bisnis: simulasi penggantian halaman FIFO/LRU dan pemantauan; Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan</li>
+<li><strong>Sumber:</strong> Ebook Bab 10 (simulator penggantian halaman, kalkulator kapasitas); server kelas</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Simulasi</a></strong> Penggantian halaman FIFO dan LRU <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Simulasi penggantian halaman disebut langsung dalam kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Bab 10</a></strong> Penggantian halaman dan kapasitas 12 bulan <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Simulasi penggantian halaman dan perkiraan kapasitas adalah isi kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">LK7</a></strong> Penyimpanan, backup dan pemulihan <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Perkiraan kebutuhan penyimpanan 1 tahun ditarik dari data Anda.</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data: Backup diuji dengan pemulihan nyata, bukan diasumsikan berhasil.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital: Setiap opsi perintah dirujuk ke sumber resmi.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-11">Minggu 11<a class="headerlink" href="#minggu-11" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 11</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a> <strong>Proteksi data bisnis: otentikasi, otorisasi, least privilege</strong></p>
+<div class="tw" style="--c1:38.3%;--c2:43.5%;--c3:18.2%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 11 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 11 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 11<br>• Praktik di VM (LK8): grup, pengguna, chmod/chgrp, uji positif dan negatif<br>• Check-in AFL-3: umpan balik tertulis</td>
+<td>Menindaklanjuti umpan balik check-in pada draf AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-3/minggu-11/">Minggu 11 · Siapa boleh membuka apa: hak akses per peran</a></li>
+<li><strong>Materi:</strong> Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan; Proteksi data: identifikasi, otentikasi, otorisasi; pengguna, grup, izin, least privilege</li>
+<li><strong>Sumber:</strong> Ebook Bab 11 (simulator hak akses); VM mahasiswa</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Bab 11</a></strong> Memperbaiki izin sampai semua uji lolos <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data: Uji positif dan negatif sebelum dan sesudah perbaikan adalah pola kajian yang dinilai di kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">LK8</a></strong> Hak akses per peran organisasi <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data: Akses berlebih ditemukan, diuji positif dan negatif, diperbaiki dan diuji ulang: jenjang B kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Check-in</a></strong> Analisis kapasitas dan temuan hak akses <span class="lbl kind">Check-in</span><ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas: Umpan balik pada kesimpulan kapasitas.</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data: Umpan balik pada temuan dan uji hak akses.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital: Umpan balik pada sumber dan log verifikasi AI.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-12">Minggu 12<a class="headerlink" href="#minggu-12" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 12</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a> <strong>Asesmen AFL-3 dan konsolidasi memori dan sistem berkas</strong> · <strong>Asesmen</strong></p>
+<div class="tw" style="--c1:51.4%;--c2:33.6%;--c3:15.0%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 12 (rangkuman modul dan misi ulasan) di ebook, ± 180 menit<br>• Menilai draf sendiri dengan penilai rubrik di Bab 12; kode selesai dimasukkan di e-Learn sebelum kelas</td>
+<td>• Uji silang hak akses antar-rekan<br>• Presentasi AFL-3<br>• Umpan balik rekan memakai penilai rubrik di ebook</td>
+<td>Mengumpulkan laporan dan video AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-3/minggu-12/">Minggu 12 · Uji silang hak akses dan presentasi AFL-3</a></li>
+<li><strong>Materi:</strong> Manajemen memori dan memori virtual: paging, swap, page fault; Kapasitas memori untuk beban kerja bisnis: simulasi penggantian halaman FIFO/LRU dan pemantauan; Sistem berkas: organisasi data bisnis, kapasitas penyimpanan, mount, backup dan pemulihan; Proteksi data: identifikasi, otentikasi, otorisasi; pengguna, grup, izin, least privilege</li>
+<li><strong>Sumber:</strong> Ebook Bab 12 (penilai rubrik AFL-3); rubrik AFL-3</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li>Asesmen <a href="../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a>: dinilai dengan rubrik; tidak ada materi baru.</li>
+<li><strong><a href="../tugas/afl-3/#aktivitas-yang-membangun-tugas-ini">Uji silang</a></strong> Rekan menguji hak akses Anda <span class="lbl kind">Bagian asesmen</span><ul>
+<li>Bagian dari asesmen, tidak dihitung sebagai latihan.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-13">Minggu 13<a class="headerlink" href="#minggu-13" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 13</span> <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a> <strong>Pemantauan sumber daya dan metode penanganan insiden</strong></p>
+<div class="tw" style="--c1:37.4%;--c2:38.8%;--c3:23.9%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 13 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 13 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 13<br>• Praktik di VM kasus: merekam baseline dan menangani insiden pertama<br>• Memulai log belajar ALP</td>
+<td>Tidak ada tugas baru: laporan insiden pertama dari kelas menjadi bagian 2 ALP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-4/minggu-13/">Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden</a></li>
+<li><strong>Materi:</strong> Pemantauan sumber daya dan indikator layanan: CPU, memori, disk, log; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak</li>
+<li><strong>Sumber:</strong> Ebook Bab 13 (dasbor server, simulator insiden); VM kasus; templat log belajar</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Baseline</a></strong> Menjalankan VM kasus dan merekam kondisi normal <span class="lbl kind">Aktivitas kelas</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Tanpa baseline tidak ada data sebelum–sesudah; bukti sebelum–sesudah dinilai di kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Bab 13</a></strong> Tujuh langkah di simulator insiden <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Simulator memaksa urutan ukur dulu, tindak, lalu verifikasi: urutan yang dinilai di kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Log belajar</a></strong> Memulai log belajar ALP <span class="lbl kind">Latihan literasi</span><ul>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Log belajar adalah bukti yang dinilai di kriteria ini; mulai sejak minggu 13 agar berkala, bukan dibuat di akhir.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Insiden 1</a></strong> Insiden pertama di VM <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Latihan lengkap: dari keluhan sampai bukti sebelum–sesudah dan dampak.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Entri log pertama untuk masalah nyata.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-14">Minggu 14<a class="headerlink" href="#minggu-14" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 14</span> <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a> <strong>Pengendalian CPU dan memori layanan</strong></p>
+<div class="tw" style="--c1:36.6%;--c2:38.3%;--c3:25.1%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 14 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 14 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 14<br>• Praktik di VM kasus: insiden CPU dan insiden memori, data sebelum–sesudah<br>• Mengisi log belajar</td>
+<td>Tidak ada tugas baru: laporan insiden CPU dan memori dari sesi menjadi bagian 2–3 ALP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-4/minggu-14/">Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori</a></li>
+<li><strong>Materi:</strong> Pengendalian CPU dan memori: prioritas, sinyal, batas sumber daya layanan (systemd)</li>
+<li><strong>Sumber:</strong> Ebook Bab 14 (simulator insiden CPU dan memori); VM kasus</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Bab 14</a></strong> Insiden CPU dan memori di simulator <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Memilih mekanisme SO yang tepat untuk akar masalah adalah inti kriteria ini.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Insiden CPU/memori</a></strong> Kasir lambat dan layanan mati <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Memilih antara prioritas dan batas sumber daya, dan membuktikan hasilnya, adalah inti kriteria ini.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru: Insiden memori datang hanya sebagai keluhan: Anda menyusun langkah diagnosis sendiri, seperti di penanganan langsung.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Cara baru yang Anda cari (mis. <code>systemd</code> resource control) dicatat dan diverifikasi di log.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-15">Minggu 15<a class="headerlink" href="#minggu-15" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 15</span> <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a> <strong>Pengelolaan penyimpanan, backup dan akses pengguna</strong></p>
+<div class="tw" style="--c1:40.0%;--c2:40.7%;--c3:19.3%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 15 di ebook: teori, simulator dan misi (± 180 menit)<br>• Kode selesai Bab 15 dimasukkan di e-Learn sebelum kelas dimulai</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 15<br>• Tukar skenario: menangani insiden buatan rekan di VM<br>• Check-in ALP: umpan balik tertulis</td>
+<td>Menindaklanjuti umpan balik check-in pada laporan ALP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-4/minggu-15/">Minggu 15 · Disk penuh dan akses salah</a></li>
+<li><strong>Materi:</strong> Pengelolaan penyimpanan, backup, serta akun dan akses pengguna; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak</li>
+<li><strong>Sumber:</strong> Ebook Bab 15 (simulator insiden disk dan akses); VM kasus</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Bab 15</a></strong> Insiden disk dan akses, lalu gladi acak <span class="lbl kind">Belajar mandiri</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Pencegahan yang diterapkan dan diverifikasi adalah jenjang A kriteria ini.</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru: Mode gladi tanpa petunjuk melatih adaptasi untuk penanganan langsung minggu 16.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Insiden disk/akses</a></strong> Disk penuh dan akses salah <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Pencegahan yang diterapkan dan diuji adalah jenjang A kriteria ini.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Entri log untuk masalah penyimpanan dan akses.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Tukar skenario</a></strong> Insiden buatan rekan <span class="lbl kind">Latihan</span><ul>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru: Gladi untuk penanganan langsung minggu 16: insiden tak dikenal, mandiri, langkah runtut.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Refleksi langkah yang tersendat.</li>
+</ul>
+</li>
+<li><strong><a href="../tugas/alp/#aktivitas-yang-membangun-tugas-ini">Check-in</a></strong> Laporan insiden dan log belajar <span class="lbl kind">Check-in</span><ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO: Umpan balik pada laporan insiden.</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri: Umpan balik pada keteraturan dan isi log belajar.</li>
+</ul>
+</li>
+</ul>
+<h3 id="minggu-16">Minggu 16<a class="headerlink" href="#minggu-16" title="Permanent link">&para;</a></h3>
+<p><span class="lbl wk">Mg 16</span> <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a> <strong>Asesmen ALP: penanganan langsung insiden baru dan refleksi</strong> · <strong>Asesmen</strong></p>
+<div class="tw" style="--c1:42.1%;--c2:39.3%;--c3:18.5%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (belajar mandiri)</th>
+<th>Di kelas</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Belajar mandiri Bab 16 (rangkuman modul dan misi ulasan) di ebook, ± 180 menit<br>• Menilai draf sendiri dengan penilai rubrik di Bab 16; kode selesai dimasukkan di e-Learn sebelum kelas</td>
+<td>• Penanganan langsung satu insiden baru pada VM kasus (dinilai, tanpa AI)<br>• Laporan singkat temuan dan dampaknya kepada “pemilik usaha”<br>• Refleksi kelas dan survei akhir</td>
+<td>Mengumpulkan laporan penanganan insiden, video dan log belajar</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Bab ebook (dipelajari sebelum kelas):</strong> <a href="../modul-4/minggu-16/">Minggu 16 · Penanganan langsung: insiden baru</a></li>
+<li><strong>Materi:</strong> Pemantauan sumber daya dan indikator layanan: CPU, memori, disk, log; Pengendalian CPU dan memori: prioritas, sinyal, batas sumber daya layanan (systemd); Pengelolaan penyimpanan, backup, serta akun dan akses pengguna; Metode penanganan insiden: keluhan bisnis → data → akar masalah → tindakan → verifikasi → laporan dampak</li>
+<li><strong>Sumber:</strong> Ebook Bab 16 (gladi insiden acak, penilai rubrik ALP); rubrik ALP; insiden baru per mahasiswa</li>
+</ul>
+<p><strong>Aktivitas dan indikator yang dilatih</strong></p>
+<ul>
+<li>Asesmen <a href="../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a>: dinilai dengan rubrik; tidak ada materi baru.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../rps/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: RPS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                RPS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../tugas/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Semua tugas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Semua tugas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../assets/js/ebook.js"></script>
+      
+        <script src="../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../assets/js/w-modul12.js"></script>
+      
+        <script src="../assets/js/w-modul3.js"></script>
+      
+        <script src="../assets/js/w-modul4.js"></script>
+      
+        <script src="../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

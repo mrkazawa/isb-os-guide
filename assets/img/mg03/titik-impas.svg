@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Grafik titik impas: biaya server sendiri tetap per bulan, biaya cloud naik sesuai sumber daya yang disewa</title>
+  <rect width="760" height="310" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ti-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <path d="M90 250 V 30" stroke="#475569" stroke-width="2" marker-end="url(#ti-s)"/>
+  <path d="M90 250 H 726" stroke="#475569" stroke-width="2" marker-end="url(#ti-s)"/>
+  <text x="44" y="140" font-size="14" fill="#475569" text-anchor="middle" transform="rotate(-90 44 140)">biaya per bulan</text>
+  <text x="408" y="300" font-size="14" fill="#475569" text-anchor="middle">sumber daya yang disewa (vCPU, RAM, disk)</text>
+
+  <path d="M90 150 H 700" stroke="#7c3aed" stroke-width="3.5"/>
+  <path d="M90 235 L 700 60" stroke="#2563eb" stroke-width="3.5"/>
+  <text x="700" y="48" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">cloud: naik sesuai pemakaian</text>
+  <text x="700" y="176" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="end">server sendiri: tetap</text>
+
+  <circle cx="386" cy="150" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="372" y="136" font-size="15" font-weight="700" fill="#92400e" text-anchor="end">titik impas</text>
+  <path d="M386 160 V 250" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <rect x="96" y="258" width="284" height="24" rx="8" fill="#dbeafe"/>
+  <text x="238" y="275" font-size="14" fill="#1e40af" text-anchor="middle">cloud lebih murah</text>
+  <rect x="392" y="258" width="308" height="24" rx="8" fill="#ede9fe"/>
+  <text x="546" y="275" font-size="14" fill="#5b21b6" text-anchor="middle">server sendiri lebih murah</text>
+</svg>

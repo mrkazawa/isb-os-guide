@@ -1,0 +1,2612 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-2/minggu-06/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-05/">
+      
+      
+        <link rel="next" href="../minggu-07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-6-siapa-duluan-penjadwalan-cpu-dan-race-condition">Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition<a class="headerlink" href="#minggu-6-siapa-duluan-penjadwalan-cpu-dan-race-condition" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 6</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a></p>
+<div class="hook">
+<p>Pukul 17.00, laporan harian Sinar Jaya mulai berjalan dan kasir langsung lambat. Pemilik bertanya: "Kenapa tidak kasir dulu saja?" Staf TI menjawab bahwa laporan juga harus selesai sebelum toko tutup. Keduanya benar, dan keduanya berebut CPU yang sama. Bab ini memberi Anda alat untuk menjawab dengan angka: aturan antre mana yang membuat kasir paling cepat dilayani, berapa harga yang dibayar laporan, dan bagaimana mengatur hal itu di Linux.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg06/sampul.svg" alt="Pukul 17.00: transaksi kasir dan laporan harian berebut satu CPU" loading="lazy"></p>
+<figcaption>Pukul 17.00: transaksi kasir dan laporan harian berebut satu CPU</figcaption>
+</figure>
+<div class="tw" style="--c1:31.8%;--c2:43.5%;--c3:24.7%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 6.1–6.7, jalankan simulatornya dan kerjakan 22 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 6<br>• Praktik (LK5): hitung, cocokkan dengan simulator, lalu eksperimen nice di Linux<br>• Uji race di server: dua kasir mengurangi stok yang sama</td>
+<td>Tidak ada tugas baru: tabel hitungan, simulator dan nice dari sesi menjadi bagian 2 AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Membedakan pekerjaan CPU-bound dan I/O-bound serta penjadwalan preemptif dan non-preemptif.</li>
+<li>Menghitung waktu turnaround, waktu tunggu, waktu respons dan throughput dari Gantt chart.</li>
+<li>Menghitung dan membandingkan FCFS, SJF, Round Robin dan Priority untuk satu job mix, termasuk pengaruh quantum.</li>
+<li>Menjelaskan starvation dan aging, serta cara Linux membagi CPU dengan nilai nice.</li>
+<li>Menjelaskan bagaimana race condition terjadi pada data stok bersama.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">6.1</span> Pekerjaan CPU-bound, I/O-bound, dan tugas penjadwal <span class="sub-progres"></span></summary>
+<p>Di bab 5 Anda melihat bahwa proses bergantian antara memakai CPU dan menunggu I/O. Rentang waktu memakai CPU disebut <strong>CPU burst</strong>, rentang waktu menunggu disk, jaringan atau printer disebut <strong>I/O burst</strong>. Pola keduanya berbeda untuk setiap jenis pekerjaan, dan perbedaan itu menentukan siapa yang sebaiknya didahulukan.</p>
+<p><strong>Pekerjaan CPU-bound</strong> memakai CPU lama dan jarang menunggu: laporan laba bulanan, kompresi backup (<code>gzip</code>), menghitung ulang harga pokok seluruh barang. <strong>Pekerjaan I/O-bound</strong> memakai CPU sebentar lalu menunggu lama: transaksi kasir, pendaftaran pasien, pesanan online kafe, menyalin backup dengan <code>rsync</code>. Kebanyakan pekerjaan yang dirasakan pelanggan bersifat I/O-bound.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/burst-pola.svg" alt="Transaksi kasir memakai CPU sebentar lalu menunggu lama; laporan bulanan memakai CPU lama dan jarang menunggu." loading="lazy"></p>
+<figcaption><b>Gambar 6.1</b> Transaksi kasir memakai CPU sebentar lalu menunggu lama; laporan bulanan memakai CPU lama dan jarang menunggu.</figcaption>
+</figure>
+<h3 id="kapan-penjadwal-mengambil-keputusan">Kapan penjadwal mengambil keputusan<a class="headerlink" href="#kapan-penjadwal-mengambil-keputusan" title="Permanent link">&para;</a></h3>
+<p><strong>Penjadwal CPU</strong> (<em>CPU scheduler</em>) memilih proses dari antrean Siap yang mendapat CPU, pada empat saat: proses yang berjalan meminta I/O, selesai, jatah waktunya habis (interupsi timer), atau ada proses baru yang siap.</p>
+<p>Jika penjadwal hanya mengambil keputusan saat proses meminta I/O atau selesai, penjadwalannya <strong>non-preemptif</strong> (<em>non-preemptive</em>): proses yang sudah berjalan tidak bisa direbut CPU-nya. Jika penjadwal boleh merebut CPU dari proses yang sedang berjalan (karena jatah waktunya habis atau ada proses yang lebih penting), penjadwalannya <strong>preemptif</strong> (<em>preemptive</em>).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/preemptif.svg" alt="Teller bank tidak menyela nasabah yang sedang dilayani; IGD langsung mendahulukan pasien kritis." loading="lazy"></p>
+<figcaption><b>Gambar 6.2</b> Teller bank tidak menyela nasabah yang sedang dilayani; IGD langsung mendahulukan pasien kritis.</figcaption>
+</figure>
+<p>Setelah penjadwal memilih (kebijakan), <strong>dispatcher</strong> melakukan pergantian konteks dan menyerahkan CPU (mekanisme); waktunya disebut <em>dispatch latency</em>.</p>
+<p>Linux, Windows dan macOS memakai penjadwalan preemptif; tanpa itu, laporan 10 menit menahan semua kasir selama 10 menit. Harganya: lebih banyak pergantian konteks, dan proses bisa disela di tengah pekerjaan, sumber <em>race condition</em> di akhir bab.</p>
+<h3 id="mengapa-io-bound-sebaiknya-didahulukan">Mengapa I/O-bound sebaiknya didahulukan<a class="headerlink" href="#mengapa-io-bound-sebaiknya-didahulukan" title="Permanent link">&para;</a></h3>
+<p>Pekerjaan I/O-bound hanya butuh CPU sebentar lalu melepasnya sendiri. Jika ia didahulukan, pelanggan cepat dilayani, printer dan disk mulai bekerja, dan CPU segera kembali ke laporan yang hampir tidak dirugikan. Jika laporan didahulukan, kasir menunggu lama untuk pekerjaan sebentar sementara printer dan disk menganggur.</p>
+<div class="misi" data-h="1569847620" data-id="mg06-1" data-pilihan="Laporan laba bulanan yang menjumlahkan 200.000 baris|Kompresi berkas backup dengan gzip|Pendaftaran pasien yang sebagian besar menunggu database dan printer kartu">
+<p>Di klinik pratama, pekerjaan mana yang <strong>I/O-bound</strong>?</p>
+<div class="petunjuk">
+<p>I/O-bound: CPU sebentar, menunggu lama.</p>
+</div>
+</div>
+<div class="misi" data-h="1663993662" data-id="mg06-2" data-pilihan="Non-preemptif: laporan dibiarkan selesai dulu|Preemptif: penjadwal boleh merebut CPU dari laporan|Keduanya sama saja">
+<p>Laporan sedang berjalan ketika transaksi kasir datang. Jenis penjadwalan mana yang memungkinkan kasir dilayani <strong>sebelum</strong> laporan selesai?</p>
+<div class="petunjuk">
+<p>Mana yang boleh merebut CPU dari proses yang sedang berjalan?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.2</span> Ukuran kinerja: apa yang dirasakan siapa <span class="sub-progres"></span></summary>
+<p>Semua ukuran di bawah ini dihitung dari empat angka per pekerjaan: waktu <strong>datang</strong> (<em>arrival</em>), <strong>durasi</strong> (<em>burst</em>, lama memakai CPU), waktu <strong>mulai pertama</strong> kali mendapat CPU, dan waktu <strong>selesai</strong>. Satuannya bebas (misalnya detik atau milidetik); di bab ini disebut "satuan waktu".</p>
+<table>
+<thead>
+<tr>
+<th>Ukuran</th>
+<th>Rumus</th>
+<th>Siapa yang merasakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waktu turnaround</strong> (<em>turnaround time</em>)</td>
+<td>selesai − datang</td>
+<td>Pemilik yang menunggu laporan jadi</td>
+</tr>
+<tr>
+<td><strong>Waktu tunggu</strong> (<em>waiting time</em>)</td>
+<td>turnaround − durasi</td>
+<td>Lama pekerjaan antre di Siap</td>
+</tr>
+<tr>
+<td><strong>Waktu respons</strong> (<em>response time</em>)</td>
+<td>mulai pertama − datang</td>
+<td>Pelanggan di depan kasir: "kapan saya mulai dilayani?"</td>
+</tr>
+<tr>
+<td><strong>Throughput</strong></td>
+<td>jumlah pekerjaan selesai ÷ lama waktu</td>
+<td>Manajer: berapa transaksi per jam</td>
+</tr>
+<tr>
+<td><strong>Utilisasi CPU</strong></td>
+<td>waktu CPU sibuk ÷ total waktu</td>
+<td>Staf TI: apakah server terpakai penuh</td>
+</tr>
+</tbody>
+</table>
+<p>Rumus tunggu ini berlaku karena di model bab ini pekerjaan hanya memakai CPU. Pada algoritme non-preemptif, respons sama dengan tunggu. Pada Round Robin keduanya berbeda: pekerjaan bisa cepat mulai (respons kecil) tetapi disela berkali-kali (tunggu besar).</p>
+<h3 id="contoh-hitungan-satu-pekerjaan">Contoh hitungan satu pekerjaan<a class="headerlink" href="#contoh-hitungan-satu-pekerjaan" title="Permanent link">&para;</a></h3>
+<p>Backup datang pada waktu 2, durasinya 4, mulai pertama kali pada waktu 10, dan selesai pada waktu 14.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/metrik.svg" alt="Satu pekerjaan Backup pada garis waktu: dari datang sampai mulai, lalu sampai selesai." loading="lazy"></p>
+<figcaption><b>Gambar 6.3</b> Satu pekerjaan Backup pada garis waktu: dari datang sampai mulai, lalu sampai selesai.</figcaption>
+</figure>
+<ul>
+<li>Turnaround = 14 − 2 = 12</li>
+<li>Tunggu = 12 − 4 = 8</li>
+<li>Respons = 10 − 2 = 8</li>
+</ul>
+<p>Utilisasi CPU dihitung untuk seluruh job mix: jika dalam 16 satuan waktu CPU menganggur 1 satuan, utilisasinya 15 ÷ 16 = 93,75%. Utilisasi yang selalu mendekati 100% pada jam sibuk berarti antrean Siap tidak pernah kosong dan respons pelanggan memburuk.</p>
+<h3 id="rata-rata-bisa-menyesatkan">Rata-rata bisa menyesatkan<a class="headerlink" href="#rata-rata-bisa-menyesatkan" title="Permanent link">&para;</a></h3>
+<p>Rata-rata semua pekerjaan bisa menyembunyikan hal terpenting bagi usaha: algoritme dengan rata-rata tunggu terkecil bisa membuat satu pekerjaan menunggu sangat lama. Karena itu simulator juga menampilkan <strong>rata-rata respons kasir</strong>, yaitu rata-rata hanya untuk pekerjaan yang namanya diawali "Kasir". Untuk kasus Anda sendiri, tentukan dulu pekerjaan mana yang dirasakan pelanggan (pendaftaran pasien, pesanan online, check-in tamu), lalu laporkan ukurannya secara terpisah.</p>
+<h3 id="ukuran-yang-saling-bertentangan">Ukuran yang saling bertentangan<a class="headerlink" href="#ukuran-yang-saling-bertentangan" title="Permanent link">&para;</a></h3>
+<p>Tidak ada aturan antre yang terbaik untuk semua ukuran. Mendahulukan pekerjaan pendek memperbaiki rata-rata tunggu tetapi merugikan pekerjaan panjang; bergiliran cepat memperbaiki respons tetapi menambah pergantian konteks. Tugas analis adalah memilih yang paling cocok dengan prioritas bisnis dan menyatakan harganya, sesuai kriteria analisis penjadwalan AFL-2.</p>
+<div class="misi" data-dec="0" data-h="1007465396" data-id="mg06-3">
+<p>Laporan stok sore di kafe datang pada waktu 3, durasinya 5, mulai pertama pada waktu 7, dan selesai pada waktu 12. Berapa <strong>turnaround</strong>-nya?</p>
+<div class="petunjuk">
+<p>Turnaround = selesai − datang.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="822911587" data-id="mg06-4">
+<p>Untuk pekerjaan yang sama (datang 3, durasi 5, selesai 12), berapa <strong>waktu tunggu</strong>-nya?</p>
+<div class="petunjuk">
+<p>Tunggu = turnaround − durasi.</p>
+</div>
+</div>
+<div class="misi" data-dec="2" data-h="3884823465" data-id="mg06-5">
+<p>Lima pekerjaan selesai semuanya dalam 15 satuan waktu. Berapa <strong>throughput</strong>-nya (pekerjaan per satuan waktu)? Tulis dengan 2 desimal.</p>
+<div class="petunjuk">
+<p>Throughput = jumlah pekerjaan ÷ lama waktu.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.3</span> FCFS dan SJF: menghitung dengan tangan <span class="sub-progres"></span></summary>
+<p>Seluruh bab ini memakai <strong>job mix</strong> (campuran pekerjaan) yang sama dengan simulator. Angka prioritas: makin kecil makin penting.</p>
+<table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Datang</th>
+<th>Durasi</th>
+<th>Prioritas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kasir-1 (K1)</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Laporan (L)</td>
+<td>0</td>
+<td>6</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Kasir-2 (K2)</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Backup (B)</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Kasir-3 (K3)</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Total durasi 15 dan CPU tidak pernah menganggur, sehingga semua algoritme selesai pada waktu 15. Bila dua pekerjaan datang bersamaan, yang lebih dulu di tabel didahulukan.</p>
+<h3 id="fcfs-first-come-first-served">FCFS (<em>First-Come, First-Served</em>)<a class="headerlink" href="#fcfs-first-come-first-served" title="Permanent link">&para;</a></h3>
+<p>Aturannya: siapa datang duluan, dilayani duluan, sampai selesai (non-preemptif). K1 dan L datang bersamaan pada 0; K1 lebih dulu di tabel.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/gantt-fcfs.svg" alt="Gantt chart FCFS untuk job mix contoh. Segitiga menandai waktu datang." loading="lazy"></p>
+<figcaption><b>Gambar 6.4</b> Gantt chart FCFS untuk job mix contoh. Segitiga menandai waktu datang.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Datang</th>
+<th>Durasi</th>
+<th>Mulai</th>
+<th>Selesai</th>
+<th>Turnaround</th>
+<th>Tunggu = Respons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>L</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>8</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>1</td>
+<td>2</td>
+<td>8</td>
+<td>10</td>
+<td>9</td>
+<td>7</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>4</td>
+<td>10</td>
+<td>14</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>5</td>
+<td>1</td>
+<td>14</td>
+<td>15</td>
+<td>10</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>Rata-rata</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>41 ÷ 5 = 8,2</strong></td>
+<td><strong>? (hitung di kuis)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Rata-rata respons ketiga kasir adalah 5,3. Pada gambar, K3 yang hanya butuh 1 satuan tertahan paling lama. Gejala ini disebut <strong>efek konvoi</strong> (<em>convoy effect</em>): pekerjaan pendek terjebak di belakang pekerjaan panjang, seperti mobil kecil di belakang truk di jalan satu lajur.</p>
+<h3 id="sjf-shortest-job-first">SJF (<em>Shortest Job First</em>)<a class="headerlink" href="#sjf-shortest-job-first" title="Permanent link">&para;</a></h3>
+<p>Aturannya: setiap kali CPU bebas, pilih pekerjaan siap yang <strong>durasinya paling pendek</strong> (versi non-preemptif). Langkahnya:</p>
+<ul>
+<li>Waktu 0: siap K1 (2) dan L (6) → K1.</li>
+<li>Waktu 2: siap L (6), K2 (2), B (4) → K2.</li>
+<li>Waktu 4: siap L (6), B (4) → B. K3 datang pada waktu 5, tetapi B tidak disela.</li>
+<li>Waktu 8: siap L (6), K3 (1) → K3. Waktu 9: tinggal L.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/gantt-sjf.svg" alt="Gantt chart SJF non-preemptif untuk job mix yang sama." loading="lazy"></p>
+<figcaption><b>Gambar 6.5</b> Gantt chart SJF non-preemptif untuk job mix yang sama.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Mulai</th>
+<th>Selesai</th>
+<th>Turnaround</th>
+<th>Tunggu = Respons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>L</td>
+<td>9</td>
+<td>15</td>
+<td>15</td>
+<td>9</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4</td>
+<td>8</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>8</td>
+<td>9</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Rata-rata</strong></td>
+<td></td>
+<td></td>
+<td><strong>30 ÷ 5 = 6,0</strong></td>
+<td><strong>? (hitung di kuis)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Rata-rata respons kasir = (0 + 1 + 3) ÷ 3 = 1,3. Bila semua pekerjaan tersedia bersamaan, SJF terbukti memberi rata-rata tunggu terkecil. Kelemahannya: SO harus tahu durasi di muka (dalam praktik hanya ditebak dari riwayat), dan pekerjaan panjang dirugikan; laporan menunggu 9 satuan dan bisa tidak pernah mendapat CPU bila pekerjaan pendek terus berdatangan.</p>
+<p>Versi preemptif SJF disebut <strong>SRTF</strong> (<em>Shortest Remaining Time First</em>): bila datang pekerjaan yang sisa waktunya lebih pendek dari yang sedang berjalan, yang berjalan disela. Simulator bab ini hanya memakai versi non-preemptif.</p>
+<div class="misi" data-dec="1" data-h="3185781304" data-id="mg06-6">
+<p>Dengan <strong>FCFS</strong>, berapa waktu tunggu rata-rata job mix ini?</p>
+<div class="petunjuk">
+<p>Jumlahkan kolom tunggu (0 + 2 + 7 + 8 + 9) lalu bagi 5.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1007465396" data-id="mg06-7">
+<p>Dengan <strong>FCFS</strong>, berapa waktu respons Kasir-3?</p>
+<div class="petunjuk">
+<p>Respons = mulai pertama − datang. K3 datang 5 dan mulai 14.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="3242306012" data-id="mg06-8">
+<p>Dengan <strong>SJF</strong>, berapa waktu tunggu rata-rata?</p>
+<div class="petunjuk">
+<p>Kolom tunggu SJF: 0, 9, 1, 2, 3.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.4</span> Round Robin dan quantum <span class="sub-progres"></span></summary>
+<p><strong>Round Robin (RR)</strong> memberi setiap pekerjaan jatah waktu tetap yang disebut <strong>quantum</strong> (<em>time quantum</em> atau <em>time slice</em>). Jika pekerjaan belum selesai saat quantum habis, ia disela (preemptif) dan masuk ke <strong>belakang</strong> antrean Siap. Pekerjaan yang baru datang juga masuk ke belakang antrean.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/rr-antrean.svg" alt="Keadaan pada waktu 2: L di depan antrean mendapat CPU satu quantum, lalu kembali ke belakang bila belum selesai." loading="lazy"></p>
+<figcaption><b>Gambar 6.6</b> Keadaan pada waktu 2: L di depan antrean mendapat CPU satu quantum, lalu kembali ke belakang bila belum selesai.</figcaption>
+</figure>
+<p>Dalam simulator, pekerjaan yang datang tepat ketika quantum pekerjaan lain habis masuk antrean lebih dulu daripada pekerjaan yang disela.</p>
+<h3 id="hitungan-rr-quantum-2">Hitungan RR quantum 2<a class="headerlink" href="#hitungan-rr-quantum-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Waktu 0: antrean K1, L. K1 berjalan 0–2 dan selesai. Selama itu K2 datang (1) dan B datang (2): antrean L, K2, B.</li>
+<li>Waktu 2: L berjalan 2–4, quantum habis, sisa 4, masuk belakang: antrean K2, B, L.</li>
+<li>Waktu 4: K2 berjalan 4–6 dan selesai. K3 datang (5): antrean B, L, K3.</li>
+<li>Waktu 6: B berjalan 6–8, sisa 2: antrean L, K3, B.</li>
+<li>Waktu 8: L berjalan 8–10, sisa 2: antrean K3, B, L.</li>
+<li>Waktu 10: K3 berjalan 10–11 selesai. B 11–13 selesai. L 13–15 selesai.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/gantt-rr2.svg" alt="Gantt chart Round Robin quantum 2 untuk job mix yang sama." loading="lazy"></p>
+<figcaption><b>Gambar 6.7</b> Gantt chart Round Robin quantum 2 untuk job mix yang sama.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Pekerjaan</th>
+<th>Mulai pertama</th>
+<th>Selesai</th>
+<th>Turnaround</th>
+<th>Tunggu</th>
+<th>Respons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>L</td>
+<td>2</td>
+<td>15</td>
+<td>15</td>
+<td>9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>6</td>
+<td>13</td>
+<td>11</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>10</td>
+<td>11</td>
+<td>6</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Rata-rata</strong></td>
+<td></td>
+<td></td>
+<td><strong>7,8</strong></td>
+<td><strong>4,8</strong></td>
+<td><strong>? (hitung di kuis)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Rata-rata tunggu RR (4,8) lebih buruk dari SJF, tetapi setiap pekerjaan cepat mendapat giliran pertama.</p>
+<h3 id="memilih-quantum">Memilih quantum<a class="headerlink" href="#memilih-quantum" title="Permanent link">&para;</a></h3>
+<p>Quantum adalah keputusan kebijakan. Hasil simulator untuk job mix yang sama (pergantian = berapa kali CPU berpindah pekerjaan pada Gantt chart):</p>
+<table>
+<thead>
+<tr>
+<th>Quantum</th>
+<th>Rata-rata turnaround</th>
+<th>Rata-rata tunggu</th>
+<th>Rata-rata respons</th>
+<th>Respons kasir</th>
+<th>Pergantian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7,8</td>
+<td>4,8</td>
+<td>1,2</td>
+<td>1,0</td>
+<td>13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7,8</td>
+<td>4,8</td>
+<td>?</td>
+<td>2,7</td>
+<td>?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8,2</td>
+<td>5,2</td>
+<td>3,2</td>
+<td>3,0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8,4</td>
+<td>5,4</td>
+<td>4,0</td>
+<td>4,0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Quantum kecil membuat respons cepat tetapi pergantian konteks banyak. Di model ini pergantian gratis; di komputer nyata quantum yang terlalu kecil membuang CPU untuk berganti-ganti, dan quantum yang sangat besar membuat RR mirip FCFS. SO nyata memakai jatah beberapa milidetik, jauh di atas biaya satu pergantian (mikrodetik).</p>
+<h3 id="mencocokkan-dengan-simulator-ostep">Mencocokkan dengan simulator OSTEP<a class="headerlink" href="#mencocokkan-dengan-simulator-ostep" title="Permanent link">&para;</a></h3>
+<p>Di LK5 Anda mencocokkan hitungan dengan <code>scheduler.py</code> dari OSTEP. Di sana FCFS disebut <code>FIFO</code> dan semua pekerjaan datang pada waktu 0. Contoh: <code>python3 scheduler.py -p RR -q 2 -l 3,8,2,6 -c</code> menjalankan empat pekerjaan berdurasi 3, 8, 2, 6. Pekerjaan pertama mulai pada 0, kedua pada 2, ketiga pada 4, keempat pada 6.</p>
+<p>Di simulator berikut, pilih algoritme lalu tekan <strong>Langsung</strong> (hasil seketika) atau <strong>Jalankan</strong> (langkah demi langkah), dan bandingkan dengan hitungan Anda.</p>
+<div class="w" data-widget="scheduler"></div>
+<div class="misi" data-dec="1" data-h="807279451" data-id="mg06-9">
+<p>Dengan <strong>Round Robin quantum 2</strong>, berapa waktu <strong>respons</strong> rata-rata? Cocokkan hitungan di atas dengan simulator.</p>
+<div class="petunjuk">
+<p>Kolom respons, bukan kolom tunggu.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="839689206" data-id="mg06-10">
+<p>Pada Gantt chart RR quantum 2 di atas, berapa kali CPU <strong>berpindah</strong> dari satu pekerjaan ke pekerjaan lain?</p>
+<div class="petunjuk">
+<p>Hitung blok berurutan: K1, L, K2, B, L, K3, B, L. Pergantian = jumlah blok − 1.</p>
+</div>
+</div>
+<div class="misi" data-dec="2" data-h="2651026965" data-id="mg06-11">
+<p>Untuk perintah OSTEP <code>-p RR -q 2 -l 5,1,4</code> (semua datang pada 0), berapa <strong>rata-rata waktu respons</strong>? Tulis dengan 2 desimal.</p>
+<div class="petunjuk">
+<p>Setiap pekerjaan mulai setelah pekerjaan sebelumnya memakai satu quantum (2) atau selesai lebih dulu. Pekerjaan kedua hanya butuh 1. Respons = mulai pertama − 0.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.5</span> Priority, starvation, dan aging <span class="sub-progres"></span></summary>
+<p><strong>Penjadwalan Priority</strong> memberi CPU kepada pekerjaan siap dengan prioritas tertinggi. Di simulator, angka lebih kecil berarti lebih penting dan versinya non-preemptif. Untuk job mix contoh: kasir prioritas 1, laporan 3, backup 4.</p>
+<ul>
+<li>Waktu 0: siap K1 (1) dan L (3) → K1. Waktu 2: siap L (3), K2 (1), B (4) → K2.</li>
+<li>Waktu 4: siap L (3), B (4) → L, berjalan sampai 10. K3 datang pada 5 tetapi harus menunggu karena L tidak disela.</li>
+<li>Waktu 10: siap B (4), K3 (1) → K3. Lalu B 11–15.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/gantt-priority.svg" alt="Gantt chart Priority: versi non-preemptif (simulator) dan versi preemptif sebagai pembanding." loading="lazy"></p>
+<figcaption><b>Gambar 6.8</b> Gantt chart Priority: versi non-preemptif (simulator) dan versi preemptif sebagai pembanding.</figcaption>
+</figure>
+<p>Hasilnya: rata-rata turnaround 6,8, tunggu 3,8, respons kasir (0 + 1 + 5) ÷ 3 = 2,0. Kasir-3 tertahan laporan yang sudah berjalan. Pada versi <strong>preemptif</strong> (baris kedua gambar), K3 menyela L pada waktu 5 dan respons kasir turun menjadi (0 + 1 + 0) ÷ 3 = 0,3. Itulah sebabnya SO modern memakai penjadwalan preemptif.</p>
+<h3 id="ringkasan-empat-algoritme-untuk-job-mix-contoh">Ringkasan empat algoritme untuk job mix contoh<a class="headerlink" href="#ringkasan-empat-algoritme-untuk-job-mix-contoh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Algoritme</th>
+<th>Rata-rata turnaround</th>
+<th>Rata-rata tunggu</th>
+<th>Rata-rata respons</th>
+<th>Respons kasir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCFS</td>
+<td>8,2</td>
+<td>(kuis)</td>
+<td>(kuis)</td>
+<td>5,3</td>
+</tr>
+<tr>
+<td>SJF</td>
+<td>6,0</td>
+<td>(kuis)</td>
+<td>(kuis)</td>
+<td>1,3</td>
+</tr>
+<tr>
+<td>RR (q = 2)</td>
+<td>7,8</td>
+<td>4,8</td>
+<td>(kuis)</td>
+<td>2,7</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>6,8</td>
+<td>3,8</td>
+<td>3,8</td>
+<td>2,0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="starvation-dan-aging">Starvation dan aging<a class="headerlink" href="#starvation-dan-aging" title="Permanent link">&para;</a></h3>
+<p>Algoritme yang selalu mendahulukan kelompok tertentu (SJF untuk yang pendek, Priority untuk yang penting) punya risiko <strong>starvation</strong> (kelaparan): pekerjaan yang tidak diutamakan bisa tidak pernah mendapat CPU selama pekerjaan utama terus berdatangan, misalnya menjelang Lebaran. Solusi klasiknya adalah <strong>aging</strong>: prioritas pekerjaan dinaikkan sedikit demi sedikit selama ia menunggu.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/starvation-aging.svg" alt="Tanpa aging, backup kalah terus oleh kasir; dengan aging, prioritasnya naik selama menunggu." loading="lazy"></p>
+<figcaption><b>Gambar 6.9</b> Tanpa aging, backup kalah terus oleh kasir; dengan aging, prioritasnya naik selama menunggu.</figcaption>
+</figure>
+<p>Contoh aturan: setiap 3 satuan waktu menunggu, angka prioritas berkurang 1. Backup yang datang pada waktu 2 dengan prioritas 4 menjadi 3 pada waktu 5, dan terus naik sampai setara kasir. Karena datang lebih awal daripada kasir yang masih antre, ia akhirnya mendapat CPU. Harganya sedikit penundaan untuk kasir.</p>
+<div class="misi" data-goal="sched-all4" data-id="mg06-12">
+<p>Jalankan <strong>keempat</strong> algoritme di simulator pada job mix yang sama.</p>
+</div>
+<div class="misi" data-h="3861477370" data-id="mg06-13" data-pilihan="FCFS|SJF|Round Robin (q=2)|Priority">
+<p>Dari keempatnya, algoritme mana yang memberi <strong>waktu respons kasir</strong> rata-rata terkecil untuk job mix contoh?</p>
+<div class="petunjuk">
+<p>Lihat baris "rata-rata respons Kasir" di setiap algoritme, atau tabel ringkasan di atas.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="485174231" data-id="mg06-14">
+<p>Dengan aturan aging "setiap 3 satuan waktu menunggu, angka prioritas berkurang 1", pada waktu berapa backup (datang 2, prioritas awal 4) mencapai prioritas 1?</p>
+<div class="petunjuk">
+<p>Butuh tiga kali penurunan: 4 → 3 → 2 → 1.</p>
+</div>
+</div>
+<div class="misi" data-goal="sched-kasir1" data-id="mg06-15">
+<p>Tantangan pemilik usaha: buat rata-rata respons kasir <strong>≤ 1</strong> di simulator, tanpa menghapus laporan atau backup. Anda boleh mengubah algoritme, quantum, prioritas, atau <strong>jam datang</strong> laporan dan backup.</p>
+<div class="petunjuk">
+<p>Lihat tabel quantum di subbab Round Robin. Cara lain: pekerjaan berat tidak harus berjalan di jam sibuk; geser jam datang laporan dan backup.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.6</span> Penjadwalan di Linux: pembagian adil dan nice <span class="sub-progres"></span></summary>
+<p>Linux tidak memakai FCFS, SJF, RR atau Priority murni. Penjadwalnya membagi CPU <strong>secara adil sesuai bobot</strong>: proses yang sejauh ini paling sedikit menerima CPU, dihitung menurut bobotnya, didahulukan. Transaksi kasir jarang menghabiskan bagiannya karena lebih banyak menunggu, sehingga begitu butuh CPU ia cepat dilayani tanpa perlu ditandai manual.</p>
+<p>Penjadwal ini bernama <strong>CFS</strong> (<em>Completely Fair Scheduler</em>); sejak kernel 6.6 intinya diganti <strong>EEVDF</strong>. Cara mengatur <code>nice</code> sama di keduanya, jadi tutorial lama yang menyebut CFS tetap bisa diikuti.</p>
+<h3 id="nilai-nice-dan-bobotnya">Nilai nice dan bobotnya<a class="headerlink" href="#nilai-nice-dan-bobotnya" title="Permanent link">&para;</a></h3>
+<p>Bobot ditentukan oleh <strong>nilai nice</strong>, dari −20 (paling diutamakan) sampai 19 (paling mengalah). Bawaannya 0. Namanya dari kata <em>nice</em>: proses dengan nilai tinggi "berbaik hati" memberi CPU ke proses lain. Setiap selisih satu tingkat mengubah bobot sekitar 1,25 kali, kira-kira 10% bagian CPU. Bobot nice 0 = 1024, nice 5 = 335, nice 10 = 110, nice 19 = 15. Bagian CPU sebuah proses = bobotnya ÷ jumlah bobot proses yang bersaing, misalnya nice 5 melawan nice 0: 335 ÷ (335 + 1024) = 24,7%.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/nice-skala.svg" alt="Skala nice dan bagian CPU laporan ketika bersaing dengan transaksi nice 0 di satu CPU." loading="lazy"></p>
+<figcaption><b>Gambar 6.10</b> Skala nice dan bagian CPU laporan ketika bersaing dengan transaksi nice 0 di satu CPU.</figcaption>
+</figure>
+<p>Nice tidak menghentikan proses: laporan nice 19 tetap memakai CPU 100% bila CPU menganggur, dan hanya mengalah ketika ada yang butuh. Laporan tetap selesai tanpa menghalangi kasir.</p>
+<h3 id="perintah">Perintah<a class="headerlink" href="#perintah" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>nice<span class="w"> </span>-n<span class="w"> </span><span class="m">19</span><span class="w"> </span>./laporan.sh<span class="w"> </span><span class="p">&amp;</span><span class="w">            </span><span class="c1"># jalankan dengan nice 19</span>
+sudo<span class="w"> </span>renice<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>-p<span class="w"> </span><span class="m">2280</span><span class="w">            </span><span class="c1"># ubah nice proses yang sudah berjalan</span>
+ps<span class="w"> </span>-o<span class="w"> </span>pid,ni,stat,cmd<span class="w"> </span>-p<span class="w"> </span><span class="m">2280</span><span class="w">        </span><span class="c1"># lihat nilai nice (kolom NI)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>2280 (process ID) old priority 0, new priority 10
+</code></pre></div>
+<p>Pengguna biasa hanya boleh <strong>menaikkan</strong> nilai nice prosesnya sendiri (membuatnya lebih mengalah). Menurunkan nilai nice, termasuk mengembalikan ke 0, butuh <code>sudo</code>. Di <code>top</code>, kolom <code>NI</code> menunjukkan nilai nice dan kolom <code>PR</code> prioritas internal (untuk proses biasa PR = 20 + NI):</p>
+<div class="highlight"><pre><span></span><code>    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   2280 dewi      39  19   24680  10240   4096 R  98.7   0.3   3:12.40 python3
+   1312 pos       20   0  412300  88120  15360 S  12.0   2.2   0:45.10 pos
+</code></pre></div>
+<h3 id="eksperimen-mengapa-nice-kadang-tidak-berpengaruh">Eksperimen: mengapa nice kadang "tidak berpengaruh"<a class="headerlink" href="#eksperimen-mengapa-nice-kadang-tidak-berpengaruh" title="Permanent link">&para;</a></h3>
+<p>Di LK5 Anda menjalankan <code>laporan.sh</code> bersamaan dengan <code>transaksi.sh</code> (keduanya skrip latihan yang terus memakai CPU) dan mengukur dengan <code>time</code>. Contoh hasil tiga percobaan di server kelas 4 CPU (detik, kolom <code>real</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>Rata-rata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. transaksi sendirian</td>
+<td>2,01</td>
+<td>2,00</td>
+<td>2,02</td>
+<td>2,01</td>
+</tr>
+<tr>
+<td>B. + laporan nice 0, dipaksa satu CPU (<code>taskset -c 0</code>)</td>
+<td>4,05</td>
+<td>4,10</td>
+<td>4,12</td>
+<td>4,09</td>
+</tr>
+<tr>
+<td>C. + laporan nice 19, dipaksa satu CPU</td>
+<td>2,05</td>
+<td>2,04</td>
+<td>2,06</td>
+<td>2,05</td>
+</tr>
+<tr>
+<td>D. + laporan nice 0, bebas memakai 4 CPU</td>
+<td>2,02</td>
+<td>2,03</td>
+<td>2,01</td>
+<td>2,02</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/eksperimen-nice.svg" alt="Rata-rata keempat kondisi: hanya kondisi B yang jauh lebih lambat dari transaksi sendirian." loading="lazy"></p>
+<figcaption><b>Gambar 6.11</b> Rata-rata keempat kondisi: hanya kondisi B yang jauh lebih lambat dari transaksi sendirian.</figcaption>
+</figure>
+<p>Pada kondisi D, nice tidak terlihat berpengaruh karena laporan dan transaksi masing-masing mendapat CPU sendiri. Nice baru berarti ketika CPU penuh; karena itu B dan C memaksa keduanya ke CPU 0 dengan <code>taskset -c 0</code>. Teori memperkirakan B sekitar 2 × 2,01 = 4,02 (berbagi 50%) dan C sekitar 2,01 ÷ 0,986 = 2,04. Hasil ukur sedikit lebih besar karena ada pergantian konteks dan proses lain di server. Menjelaskan selisih seperti ini adalah ciri analisis jenjang A di rubrik.</p>
+<p>Keluaran <code>time</code> juga perlu dibaca dengan benar. Pada kondisi B:</p>
+<div class="highlight"><pre><span></span><code>real    0m4.093s
+user    0m2.004s
+sys 0m0.010s
+</code></pre></div>
+<p><code>real</code> adalah waktu jam dinding yang dirasakan pengguna; <code>user</code> + <code>sys</code> adalah waktu CPU yang dipakai. Selisih sekitar 2 detik adalah waktu antre di status Siap.</p>
+<h3 id="batas-nice">Batas nice<a class="headerlink" href="#batas-nice" title="Permanent link">&para;</a></h3>
+<p>Nice hanya mengatur CPU; backup yang lambat karena disk sibuk tidak terbantu. Pilihan lain: memindahkan jamnya (cron atau timer systemd), membatasi CPU layanan dengan <code>CPUQuota</code> (Modul 4), atau <code>ionice</code> untuk prioritas disk bila penjadwal I/O mendukungnya.</p>
+<div class="misi" data-h="3683314587" data-id="mg06-16" data-pilihan="Laporan diberi prioritas tertinggi|Laporan dihentikan|Laporan mengalah ke proses lain">
+<p>Di server, <code>nice -n 19 ./laporan.sh</code> artinya ...</p>
+<div class="petunjuk">
+<p>Nilai nice tinggi berarti "berbaik hati" kepada proses lain.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="755806895" data-id="mg06-17">
+<p>Transaksi (nice 0, bobot 1024) bersaing dengan laporan nice 10 (bobot 110) di <strong>satu</strong> CPU. Berapa persen bagian CPU yang diterima transaksi? Tulis dengan 1 desimal.</p>
+<div class="petunjuk">
+<p>1024 ÷ (1024 + 110) × 100.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1781782869" data-id="mg06-18">
+<p>Pada tabel eksperimen, berapa persen transaksi lebih lambat pada kondisi B dibanding kondisi A? Pakai rata-rata, bulatkan ke bilangan bulat.</p>
+<div class="petunjuk">
+<p>(4,09 − 2,01) ÷ 2,01 × 100.</p>
+</div>
+</div>
+<div class="misi" data-h="1841370818" data-id="mg06-19" data-pilihan="Tidak bisa tanpa sudo; pengguna biasa hanya boleh menaikkan nilai nice|Bisa, karena itu prosesnya sendiri|Bisa, asal prosesnya sedang berjalan">
+<p>Dewi (bukan admin) menjalankan <code>nice -n 10 ./laporan.sh</code>, lalu ingin mengembalikannya ke 0 dengan <code>renice -n 0</code>. Apakah bisa?</p>
+<div class="petunjuk">
+<p>Menurunkan nilai nice berarti meminta CPU lebih banyak.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">6.7</span> Pengantar race condition: dua kasir, satu stok <span class="sub-progres"></span></summary>
+<p>Penjadwalan preemptif dan CPU ganda membuat pekerjaan bisa disela atau berjalan bersamaan kapan saja. Masalah muncul ketika dua pekerjaan memakai <strong>data bersama</strong> (<em>shared data</em>), misalnya jumlah stok semen di berkas atau tabel yang sama.</p>
+<p>Mengurangi stok terlihat seperti satu langkah, tetapi sebenarnya tiga: <strong>baca</strong> stok ke variabel lokal, <strong>kurangi</strong> variabel lokal, <strong>tulis</strong> hasilnya kembali. Penjadwal bisa menyela di antara langkah mana pun. Contoh dengan stok awal 10, ani dan budi masing-masing menjual satu sak semen:</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Kasir A (ani)</th>
+<th>Kasir B (budi)</th>
+<th>Stok di berkas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>baca → lokal 10</td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td>baca → lokal 10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>kurangi → lokal 9</td>
+<td></td>
+<td>10</td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td>kurangi → lokal 9</td>
+<td>10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>tulis 9</td>
+<td></td>
+<td>9</td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td>tulis 9</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Dua sak terjual, tetapi stok hanya turun satu. Penjualan ani "tertimpa" oleh budi. Kejadian ini disebut <strong>lost update</strong>, salah satu bentuk <strong>race condition</strong>: hasil akhir bergantung pada urutan kebetulan siapa yang lebih dulu.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg06/race-urutan.svg" alt="Langkah yang sama dengan urutan berbeda: berurutan menghasilkan stok benar, bersilangan menghilangkan satu penjualan." loading="lazy"></p>
+<figcaption><b>Gambar 6.12</b> Langkah yang sama dengan urutan berbeda: berurutan menghasilkan stok benar, bersilangan menghilangkan satu penjualan.</figcaption>
+</figure>
+<p>Itulah yang membuatnya berbahaya: di uji coba yang sepi urutannya hampir selalu berurutan dan semuanya tampak benar; kesalahan baru muncul di jam sibuk.</p>
+<h3 id="akibat-bisnis">Akibat bisnis<a class="headerlink" href="#akibat-bisnis" title="Permanent link">&para;</a></h3>
+<p>Stok di sistem lebih besar daripada stok fisik: toko online menjual barang yang habis (<em>overselling</em>), dan stock opname menemukan selisih yang dicurigai sebagai pencurian. Pola yang sama: dua resepsionis hotel menjual kamar terakhir ke dua tamu, atau dua sales distributor memakai sisa plafon kredit yang sama.</p>
+<h3 id="uji-race-di-kelas">Uji race di kelas<a class="headerlink" href="#uji-race-di-kelas" title="Permanent link">&para;</a></h3>
+<p>Di kelas Anda menjalankan <code>kasir.sh N</code> yang menjual N barang, masing-masing mengurangi stok 1 (skrip dosen bisa sedikit berbeda):</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">stok</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span>stok.txt<span class="k">)</span><span class="w">        </span><span class="c1"># baca</span>
+<span class="w">  </span><span class="nv">stok</span><span class="o">=</span><span class="k">$((</span><span class="nv">stok</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span><span class="w">          </span><span class="c1"># kurangi</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$stok</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>stok.txt<span class="w">     </span><span class="c1"># tulis</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>Dua kasir dijalankan bersamaan: <code>./kasir.sh 1000 &amp; ./kasir.sh 1000 &amp; wait</code>. Seharusnya stok akhir = stok awal − 2000, tetapi hasilnya hampir selalu lebih besar dan berbeda setiap kali; kadang aneh, karena satu kasir membaca berkas tepat saat kasir lain menulis ulang isinya. Selisih stok akhir dengan seharusnya adalah jumlah penjualan yang hilang.</p>
+<h3 id="mengapa-lebih-hati-hati-tidak-cukup">Mengapa "lebih hati-hati" tidak cukup<a class="headerlink" href="#mengapa-lebih-hati-hati-tidak-cukup" title="Permanent link">&para;</a></h3>
+<p>Programnya benar jika dijalankan sendirian; yang salah adalah anggapan bahwa baca-kurangi-tulis terjadi tanpa disela. Menambah CPU justru memperburuknya (dua kasir bisa benar-benar paralel), dan pengecekan "kalau stok berubah, ulangi" pun bisa disela. Solusinya harus datang dari SO atau database: menjamin bahwa baca-kurangi-tulis hanya dikerjakan satu pihak pada satu waktu. Bagian itu disebut <em>critical section</em> dan alatnya adalah <strong>kunci</strong> (<em>lock</em>), topik bab 7. Untuk laporan AFL-2, simpan hasil uji race tanpa kunci; angka itu menjadi data "sebelum" yang dibandingkan dengan hasil "sesudah" memakai kunci.</p>
+<p>Coba di simulator: atur urutan kedua kasir dengan <strong>Langkah berikut</strong>, lalu tekan <strong>Jalankan acak 1000 kali</strong> untuk melihat seberapa sering penjualan hilang bila urutannya diserahkan pada kebetulan.</p>
+<div class="w" data-widget="race"></div>
+<div class="misi" data-dec="0" data-h="485174231" data-id="mg06-20">
+<p>Stok awal 12. Dua kasir masing-masing menjual satu barang dan terjadi lost update seperti tabel di atas. Berapa stok yang tercatat di akhir?</p>
+<div class="petunjuk">
+<p>Kedua kasir membaca 12 sebelum ada yang menulis.</p>
+</div>
+</div>
+<div class="misi" data-goal="race-lost" data-id="mg06-21">
+<p>Buat <strong>satu penjualan hilang</strong> (<em>lost update</em>) di simulator: stok akhir tidak sama dengan seharusnya.</p>
+<div class="petunjuk">
+<p>Biarkan kedua kasir membaca stok sebelum salah satunya menulis.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2720906668" data-id="mg06-22">
+<p>Uji race di server: stok awal 5000, dua kasir masing-masing menjual 1000 barang, stok akhir tercatat 3412. Berapa penjualan yang hilang?</p>
+<div class="petunjuk">
+<p>Seharusnya stok akhir 5000 − 2000.</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Pekerjaan pelanggan (kasir, pendaftaran, pesanan) umumnya I/O-bound; laporan dan kompresi backup CPU-bound. Mendahulukan yang I/O-bound membuat pelanggan cepat dilayani dengan sedikit kerugian bagi pekerjaan berat.</li>
+<li>Penjadwalan preemptif boleh merebut CPU dari proses yang berjalan; Linux, Windows dan macOS preemptif.</li>
+<li>Turnaround = selesai − datang; tunggu = turnaround − durasi; respons = mulai pertama − datang. Laporkan ukuran pekerjaan pelanggan secara terpisah dari rata-rata semua.</li>
+<li>Untuk job mix contoh: FCFS menimbulkan efek konvoi, SJF memberi rata-rata tunggu terkecil (tetapi laporan menunggu 9), RR q=2 membuat setiap pekerjaan cepat mendapat giliran pertama, dan Priority memberi respons kasir 2,0.</li>
+<li>Quantum kecil mempercepat respons tetapi menambah pergantian konteks; quantum besar membuat RR mirip FCFS.</li>
+<li>SJF dan Priority berisiko starvation; aging menaikkan prioritas pekerjaan yang lama menunggu.</li>
+<li>Linux (Ubuntu 24.04, kernel 6.8) memakai EEVDF, penerus CFS: pembagian CPU adil berbobot. Bobot diatur nilai nice −20 sampai 19; pengguna biasa hanya boleh menaikkan nice.</li>
+<li>Nice hanya terasa saat CPU penuh dan hanya mengatur CPU, bukan disk. Pilihan lain: pindah jam (cron/timer), CPUQuota.</li>
+<li>Race condition terjadi bila dua pekerjaan membaca-mengubah-menulis data bersama dan urutannya kebetulan bersilangan; akibatnya lost update dan selisih stok.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU-bound / I/O-bound</td>
+<td>Lebih banyak memakai CPU / lebih banyak menunggu I/O</td>
+</tr>
+<tr>
+<td>Preemptif (<em>preemptive</em>)</td>
+<td>Penjadwal boleh merebut CPU dari proses yang sedang berjalan</td>
+</tr>
+<tr>
+<td>Turnaround, tunggu, respons</td>
+<td>Selesai − datang; turnaround − durasi; mulai pertama − datang</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Jumlah pekerjaan selesai per satuan waktu</td>
+</tr>
+<tr>
+<td>FCFS</td>
+<td>Datang duluan dilayani duluan</td>
+</tr>
+<tr>
+<td>SJF / SRTF</td>
+<td>Terpendek dulu / sisa waktu terpendek dulu (preemptif)</td>
+</tr>
+<tr>
+<td>Round Robin, quantum</td>
+<td>Bergiliran dengan jatah waktu tetap (quantum)</td>
+</tr>
+<tr>
+<td>Efek konvoi</td>
+<td>Pekerjaan pendek tertahan di belakang pekerjaan panjang</td>
+</tr>
+<tr>
+<td>Starvation / aging</td>
+<td>Pekerjaan tidak pernah dilayani / prioritas naik selama menunggu</td>
+</tr>
+<tr>
+<td>CFS / EEVDF</td>
+<td>Penjadwal Linux: pembagian CPU adil berbobot; EEVDF sejak kernel 6.6</td>
+</tr>
+<tr>
+<td>Nice</td>
+<td>Nilai −20 sampai 19 yang menentukan bobot CPU proses di Linux</td>
+</tr>
+<tr>
+<td>Race condition, lost update</td>
+<td>Hasil bergantung pada urutan kebetulan; perubahan satu pihak tertimpa</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> R2 OSTEP (gratis), bab 7 <em>Scheduling: Introduction</em>, cukup bagian awal sampai SJF: metrik dan dua algoritme pertama.</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 8 <em>Scheduling: The Multi-Level Feedback Queue</em> (bagian awal sampai aturan dasar).</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 9 <em>Scheduling: Proportional Share</em>, bagian tentang CFS di Linux (EEVDF belum dibahas di sana).</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 26 <em>Concurrency: An Introduction</em>, bagian tentang data bersama dan race condition.</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em> (gratis), bab 10 "Processes" (untuk <code>ps</code>, <code>top</code>, job control).</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 5 "CPU Scheduling" (banyak contoh Gantt chart).</li>
+<li><strong>Opsional.</strong> R5 Stallings, bab 9 "Uniprocessor Scheduling".</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="6"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Di balik penjadwal nyata (MLFQ, CFS dan EEVDF)</summary>
+<h3 id="bagaimana-so-nyata-menebak">Bagaimana SO nyata menebak<a class="headerlink" href="#bagaimana-so-nyata-menebak" title="Permanent link">&para;</a></h3>
+<p>SO tidak tahu durasi pekerjaan maupun mana yang "kasir". <strong>MLFQ</strong> (<em>Multi-Level Feedback Queue</em>, OSTEP bab 8) mengamati perilaku: pekerjaan yang terus menghabiskan jatahnya diturunkan prioritasnya, yang sering melepas CPU untuk I/O tetap tinggi. Hasilnya mendekati SJF tanpa tahu durasi. Linux memakai pendekatan lain.</p>
+<h3 id="cfs-dan-eevdf-di-linux">CFS dan EEVDF di Linux<a class="headerlink" href="#cfs-dan-eevdf-di-linux" title="Permanent link">&para;</a></h3>
+<p>Sejak 2007 (versi 2.6.23) penjadwal proses biasa di Linux adalah CFS; mulai kernel 6.6 (2023) intinya diganti EEVDF (<em>Earliest Eligible Virtual Deadline First</em>). Ubuntu Server 24.04 (kernel 6.8) memakai EEVDF.</p>
+<p>Keduanya tidak menebak durasi, tetapi membagi CPU <strong>secara adil sesuai bobot</strong>. Setiap proses mencatat CPU yang sudah ia terima, disesuaikan bobotnya (<em>virtual runtime</em>); yang paling sedikit menerima didahulukan. EEVDF menambahkan "tenggat virtual": proses yang butuh jatah pendek, seperti transaksi kasir, mendapat tenggat lebih awal. Pekerjaan I/O-bound jarang menghabiskan bagiannya, sehingga saat bangun dari menunggu ia cepat mendapat CPU: prinsip "I/O-bound didahulukan" tanpa perlu ditandai manual.</p>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK5: Hitung, simulator dan Linux</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.</p>
+<ol>
+<li>Susun job mix kasus Anda (4–5 pekerjaan), misalnya transaksi kasir, laporan harian, backup, sinkron stok: lama eksekusi, waktu datang, prioritas.</li>
+<li>Hitung waktu tunggu dan waktu respons rata-rata untuk FCFS, SJF, RR (quantum 2 dan 4) dan Priority dengan Gantt chart.</li>
+<li>Cocokkan FCFS, SJF dan RR dengan simulator OSTEP: <code>python3 scheduler.py -p RR -q 2 -l 3,8,2,6 -c</code> (semua job datang di waktu 0; sesuaikan hitungan Anda).</li>
+<li>Eksperimen Linux: jalankan <code>laporan.sh</code> (beban CPU) bersamaan dengan <code>transaksi.sh</code>, ukur dengan <code>time</code>. Ulangi dengan <code>nice -n 19 ./laporan.sh</code>. Catat 3 kali percobaan.</li>
+<li>Jelaskan setiap perbedaan antara hitungan, simulator dan Linux.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel hitungan, keluaran simulator, tabel waktu eksperimen dengan dan tanpa <code>nice</code>.</p>
+</details>
+<details class="sub kelas">
+<summary>Uji race: Dua kasir, satu stok</summary>
+<p><span class="lbl kind">Uji</span> Membuktikan race condition pada data bersama.</p>
+<ol>
+<li>Jalankan <code>./kasir.sh 1000 &amp; ./kasir.sh 1000 &amp; wait</code> (skrip dosen: setiap kasir mengurangi stok 1 sebanyak 1000 kali).</li>
+<li>Bandingkan stok akhir dengan seharusnya (stok awal − 2000). Ulangi 5 kali.</li>
+<li>Jelaskan baris mana yang menjadi critical section dan mengapa hasilnya berbeda.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel 5 percobaan + penjelasan penyebab.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-05/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 5 · Proses: pekerja di balik aplikasi bisnis">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-07/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

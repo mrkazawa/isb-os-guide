@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua keluhan dalam satu hari di Sinar Jaya: pukul 13.00 aplikasi kasir mati sendiri, pukul 17.00 kasir lambat saat laporan harian berjalan dan pemilik menunggu laporannya</title>
+  <rect width="760" height="300" rx="18" fill="#f5f7fa"/>
+  <!-- left: 13.00 -->
+  <g transform="translate(60 58)">
+    <circle r="22" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+    <path d="M0 0 V-16" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 0 L6 -10.4" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <circle r="3" fill="#1f2937"/>
+  </g>
+  <text x="60" y="102" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">13.00</text>
+  <g transform="translate(52 152)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="94" rx="22" fill="#64748b"/>
+  </g>
+  <rect x="96" y="196" width="160" height="74" rx="10" fill="#cbd5e1"/>
+  <rect x="96" y="196" width="160" height="14" rx="6" fill="#64748b"/>
+  <rect x="132" y="134" width="88" height="58" rx="8" fill="#1f2937"/>
+  <rect x="139" y="141" width="74" height="44" rx="4" fill="#ffe4e6"/>
+  <rect x="152" y="148" width="48" height="30" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <path d="M168 155 l16 16 M184 155 l-16 16" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+  <rect x="170" y="192" width="12" height="6" fill="#1f2937"/>
+  <g transform="translate(300 152)">
+    <circle r="20" fill="#f2c7a5"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="94" rx="22" fill="#2563eb"/>
+    <text y="76" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  </g>
+  <rect x="166" y="30" width="196" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M288 71 L300 71 L300 104z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="289" y="68" width="10" height="5" fill="#ffffff"/>
+  <text x="264" y="57" font-size="15" fill="#1f2937" text-anchor="middle">Kasir mati sendiri!</text>
+  <!-- divider -->
+  <path d="M380 24 V276" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- right: 17.00 -->
+  <g transform="translate(420 58)">
+    <circle r="22" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+    <path d="M0 0 L6 10.4" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 0 V-16" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <circle r="3" fill="#1f2937"/>
+  </g>
+  <text x="420" y="102" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">17.00</text>
+  <rect x="436" y="196" width="160" height="74" rx="10" fill="#cbd5e1"/>
+  <rect x="436" y="196" width="160" height="14" rx="6" fill="#64748b"/>
+  <rect x="460" y="134" width="88" height="58" rx="8" fill="#1f2937"/>
+  <rect x="467" y="141" width="74" height="44" rx="4" fill="#dbeafe"/>
+  <path d="M494 148 h20 l-10 15 l10 15 h-20 l10 -15z" fill="#d97706"/>
+  <rect x="498" y="192" width="12" height="6" fill="#1f2937"/>
+  <!-- report printing -->
+  <rect x="556" y="170" width="34" height="26" rx="5" fill="#475569"/>
+  <path d="M563 170 v-26 h20 v26" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M567 152 h12 M567 160 h12" stroke="#d97706" stroke-width="2"/>
+  <g transform="translate(632 152)">
+    <circle r="20" fill="#f2c7a5"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="94" rx="22" fill="#2563eb"/>
+    <text y="76" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  </g>
+  <g transform="translate(704 152)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="94" rx="22" fill="#d97706"/>
+    <text y="76" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  </g>
+  <rect x="540" y="30" width="196" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M690 71 L702 71 L704 104z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="691" y="68" width="10" height="5" fill="#ffffff"/>
+  <text x="638" y="57" font-size="15" fill="#1f2937" text-anchor="middle">Laporan jam 18.00?</text>
+</svg>

@@ -1,0 +1,2383 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-2/minggu-07/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-06/">
+      
+      
+        <link rel="next" href="../minggu-08/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-7-kunci-dan-saling-tunggu-sinkronisasi-dan-deadlock">Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock<a class="headerlink" href="#minggu-7-kunci-dan-saling-tunggu-sinkronisasi-dan-deadlock" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a></p>
+<div class="hook">
+<p>Minggu lalu Anda membuat stok Sinar Jaya hilang: dua kasir menjual dua sak semen, tetapi stok hanya turun satu. Solusinya terdengar mudah: pasang kunci. Tetapi kunci punya harga, karena kasir harus antre, dan bisa menimbulkan masalah baru: dua transaksi saling menunggu selamanya sampai kasir harus mengulang transaksi pelanggan. Bab ini membahas cara mengunci yang benar, mengukur harganya, lalu membuat dan mencegah <em>deadlock</em>.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg07/sampul.svg" alt="Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu" loading="lazy"></p>
+<figcaption>Jam sibuk di Sinar Jaya: Ani memegang kunci Stok dan butuh Pesanan, Dewi memegang Pesanan dan butuh Stok, pelanggan menunggu</figcaption>
+</figure>
+<div class="tw" style="--c1:37.5%;--c2:43.0%;--c3:19.4%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 7.1–7.6, jalankan simulatornya dan kerjakan 19 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 7<br>• Praktik: uji race dengan flock, bandingkan hasil dan waktu<br>• Check-in AFL-2: umpan balik tertulis</td>
+<td>Menindaklanjuti umpan balik check-in pada draf AFL-2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menjelaskan critical section dan tiga syarat solusi yang baik, lalu menunjukkannya pada transaksi stok.</li>
+<li>Menggunakan penguncian berkas dengan <code>flock</code> dan menjelaskan penguncian baris pada transaksi database.</li>
+<li>Menghitung harga penguncian (waktu tunggu, batas throughput) dan menimbangnya dengan kebenaran data.</li>
+<li>Menganalisis deadlock dengan empat syarat Coffman dan graf alokasi sumber daya.</li>
+<li>Membandingkan pencegahan dengan deteksi dan pemulihan deadlock, dan menyatakan batas setiap kebijakan.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">7.1</span> Critical section dan mutual exclusion <span class="sub-progres"></span></summary>
+<p>Ingat tiga langkah kasir di bab 6: baca stok, kurangi, tulis. Masalahnya adalah kasir lain bisa menyusup di antara langkah-langkah itu. Bagian program yang memakai data bersama dan tidak boleh dikerjakan lebih dari satu pihak pada saat yang sama disebut <strong>critical section</strong> (bagian kritis). Jaminan bahwa hanya satu pihak yang berada di critical section pada satu waktu disebut <strong>mutual exclusion</strong> (saling meniadakan).</p>
+<p>Tidak semua bagian transaksi termasuk critical section. Menghitung total belanja memakai data milik transaksi itu sendiri; mencetak struk memakai printer kasir masing-masing. Yang kritis hanya bagian yang menyentuh data bersama: stok, nomor faktur berikutnya, saldo kas, atau status kamar. Batasnya harus tepat, karena makin besar bagian yang dikunci, makin lama pihak lain menunggu.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/critical-section.svg" alt="Contoh dari klinik: hanya langkah yang menyentuh nomor antrean bersama yang masuk critical section, diapit ambil kunci dan lepas kunci." loading="lazy"></p>
+<figcaption><b>Gambar 7.1</b> Contoh dari klinik: hanya langkah yang menyentuh <strong>nomor antrean</strong> bersama yang masuk critical section, diapit ambil kunci dan lepas kunci.</figcaption>
+</figure>
+<p>Temukan critical section di kasus Anda:</p>
+<table>
+<thead>
+<tr>
+<th>Usaha</th>
+<th>Data bersama</th>
+<th>Critical section</th>
+<th>Akibat bila tanpa kunci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toko bangunan</td>
+<td>Stok barang</td>
+<td>Baca-kurangi-tulis stok</td>
+<td>Stok sistem lebih besar dari stok fisik</td>
+</tr>
+<tr>
+<td>Klinik pratama</td>
+<td>Nomor antrean</td>
+<td>Ambil nomor terakhir, tambah 1, simpan</td>
+<td>Dua pasien mendapat nomor yang sama</td>
+</tr>
+<tr>
+<td>Kafe</td>
+<td>Stok bahan (susu, kopi)</td>
+<td>Potong bahan saat pesanan dibuat</td>
+<td>Pesanan online diterima padahal bahan habis</td>
+</tr>
+<tr>
+<td>Bimbel</td>
+<td>Kuota kelas</td>
+<td>Periksa sisa kursi, daftarkan siswa</td>
+<td>Kelas berisi 22 siswa padahal kuota 20</td>
+</tr>
+<tr>
+<td>Distributor</td>
+<td>Plafon kredit pelanggan</td>
+<td>Periksa sisa plafon, catat pesanan</td>
+<td>Dua sales melampaui plafon yang sama</td>
+</tr>
+<tr>
+<td>Hotel</td>
+<td>Status kamar</td>
+<td>Periksa kamar kosong, tandai terisi</td>
+<td>Satu kamar dijual ke dua tamu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tiga-syarat-solusi-yang-baik">Tiga syarat solusi yang baik<a class="headerlink" href="#tiga-syarat-solusi-yang-baik" title="Permanent link">&para;</a></h3>
+<p>Solusi critical section harus memenuhi tiga syarat:</p>
+<table>
+<thead>
+<tr>
+<th>Syarat</th>
+<th>Arti</th>
+<th>Pelanggaran yang terasa di toko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mutual exclusion</strong></td>
+<td>Paling banyak satu pihak di critical section</td>
+<td>Stok hilang karena dua kasir menulis bersamaan</td>
+</tr>
+<tr>
+<td><strong>Progress</strong> (kemajuan)</td>
+<td>Jika critical section kosong dan ada yang ingin masuk, salah satu harus bisa masuk</td>
+<td>Semua kasir macet padahal tidak ada yang sedang memakai stok</td>
+</tr>
+<tr>
+<td><strong>Bounded waiting</strong> (tunggu terbatas)</td>
+<td>Setiap pihak pasti mendapat giliran setelah sejumlah giliran pihak lain</td>
+<td>Kasir-3 terus kalah cepat dan pelanggannya menunggu tanpa batas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operasi-atomik">Operasi atomik<a class="headerlink" href="#operasi-atomik" title="Permanent link">&para;</a></h3>
+<p>Tujuan penguncian adalah membuat baca-kurangi-tulis bersifat <strong>atomik</strong> (<em>atomic</em>): bagi pihak lain, ketiga langkah itu terjadi sekaligus atau tidak sama sekali, tanpa keadaan setengah jadi yang bisa diintip. Perangkat keras menyediakan instruksi atomik kecil, dan SO serta database membangun kunci di atasnya. Yang perlu Anda tahu adalah alat mana yang tersedia dan kapan memakainya.</p>
+<h3 id="coba-kasir-dengan-kunci">Coba: kasir dengan kunci<a class="headerlink" href="#coba-kasir-dengan-kunci" title="Permanent link">&para;</a></h3>
+<p>Di simulator, nyalakan <strong>Pakai kunci (flock)</strong>: setiap kasir kini punya lima langkah, ambil kunci, baca, kurangi, tulis, lepas kunci. Jalankan "ambil kunci" Kasir A, lalu coba langkah Kasir B. Tekan juga <strong>Jalankan acak 1000 kali</strong> dengan dan tanpa kunci, lalu bandingkan penjualan yang hilang.</p>
+<div class="w" data-widget="race"></div>
+<p>Dengan kunci, urutan kebetulan tidak lagi menentukan hasil. Penjadwal tetap bisa menyela kasir A di tengah critical section, tetapi kasir B hanya bisa menunggu kunci, bukan membaca stok setengah jadi.</p>
+<div class="misi" data-goal="race-lock-ok" data-id="mg07-1">
+<p>Dengan kunci menyala, selesaikan kedua kasir dan dapatkan <strong>stok akhir yang benar</strong>.</p>
+</div>
+<div class="misi" data-h="1587276599" data-id="mg07-2" data-pilihan="Mencetak struk|Membaca stok, menguranginya, lalu menulis stok|Menghitung total belanja">
+<p>Bagian mana yang menjadi <em>critical section</em> pada kasir?</p>
+<div class="petunjuk">
+<p>Critical section adalah bagian yang menyentuh data bersama.</p>
+</div>
+</div>
+<div class="misi" data-h="4090201605" data-id="mg07-3" data-pilihan="Mutual exclusion|Progress|Bounded waiting">
+<p>Pada jam sibuk, Kasir-1 dan Kasir-2 terus bergantian mendapat kunci stok, sedangkan Kasir-3 selalu kalah dan pelanggannya menunggu lama sekali. Syarat mana yang dilanggar?</p>
+<div class="petunjuk">
+<p>Data stok tetap benar dan kunci tidak pernah menganggur. Yang bermasalah adalah jaminan giliran.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">7.2</span> Kunci dan flock di Linux <span class="sub-progres"></span></summary>
+<p><strong>Kunci</strong> (<em>lock</em>) adalah penanda kepemilikan sementara atas data bersama: <strong>ambil</strong> (<em>acquire</em>) sebelum masuk critical section, <strong>lepas</strong> (<em>release</em>) setelah selesai. Kunci untuk mutual exclusion disebut <strong>mutex</strong>. Jika kunci sedang dipegang pihak lain, ada dua cara menunggu:</p>
+<ul>
+<li><strong>Tidur</strong> (<em>blocking</em>): proses masuk status Menunggu (<code>S</code> di <code>ps</code>) dan dibangunkan ketika kunci dilepas; CPU bebas dipakai proses lain. Ini cara aplikasi biasa.</li>
+<li><strong>Berputar</strong> (<em>spinning</em>): proses terus memeriksa "sudah lepas belum?" sambil memakai CPU. Hanya masuk akal bila critical section sangat singkat, misalnya di dalam kernel.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/kunci-kasir.svg" alt="Dengan kunci, budi tidur sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat." loading="lazy"></p>
+<figcaption><b>Gambar 7.2</b> Dengan kunci, budi <strong>tidur</strong> sampai ani melepas kunci, lalu baru membaca stok. Kedua penjualan tercatat.</figcaption>
+</figure>
+<h3 id="flock-kunci-berkas-dari-skrip"><code>flock</code>: kunci berkas dari skrip<a class="headerlink" href="#flock-kunci-berkas-dari-skrip" title="Permanent link">&para;</a></h3>
+<p>Untuk skrip shell, Linux menyediakan perintah <code>flock</code>. Pola anjuran manualnya: buka berkas kunci pada nomor <em>file descriptor</em> tertentu, lalu kunci:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="o">(</span>
+<span class="w">    </span>flock<span class="w"> </span>-x<span class="w"> </span><span class="m">9</span><span class="w">                    </span><span class="c1"># ambil kunci eksklusif, tunggu bila dipegang</span>
+<span class="w">    </span><span class="nv">stok</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span>stok.txt<span class="k">)</span>
+<span class="w">    </span><span class="nv">stok</span><span class="o">=</span><span class="k">$((</span><span class="nv">stok</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="k">))</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$stok</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>stok.txt
+<span class="w">  </span><span class="o">)</span><span class="w"> </span><span class="m">9</span>&gt;stok.lock<span class="w">                   </span><span class="c1"># kunci dilepas saat blok ini selesai</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>Inilah <code>kasir-flock.sh</code> di aktivitas Uji kunci. Berkas <code>stok.lock</code> hanya "gagang pintu"; isinya tidak penting.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/flock-pilihan.svg" alt="Empat pilihan flock. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan." loading="lazy"></p>
+<figcaption><b>Gambar 7.3</b> Empat pilihan <code>flock</code>. Kotak biru adalah critical section; titik di luar kotak adalah proses yang datang belakangan.</figcaption>
+</figure>
+<p>Pakai <code>-x</code> (bawaan) untuk mengubah stok dan <code>-s</code> untuk laporan yang hanya membaca. <code>-n</code> langsung gagal bila kunci dipegang, cocok untuk pekerjaan yang lebih baik dilewati daripada antre, misalnya backup terjadwal yang bertabrakan. <code>-w 5</code> menunggu paling lama 5 detik lalu gagal.</p>
+<p>Contoh <code>-n</code> agar dua laporan cron tidak berjalan bersamaan:</p>
+<div class="highlight"><pre><span></span><code>flock<span class="w"> </span>-n<span class="w"> </span>/var/lock/laporan.lock<span class="w"> </span>/opt/sinarjaya/laporan.sh<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Laporan masih berjalan, dilewati"</span>
+</code></pre></div>
+<p>Bila <code>flock -w</code> menyerah, ia keluar dengan kode status bukan nol dan perintah di belakangnya tidak dijalankan. Skrip harus memeriksa kode itu, mencatat kegagalan dan mencoba lagi, bukan diam-diam melewatkan penjualan.</p>
+<h3 id="siapa-yang-memegang-kunci">Siapa yang memegang kunci?<a class="headerlink" href="#siapa-yang-memegang-kunci" title="Permanent link">&para;</a></h3>
+<p>Ketika kasir macet menunggu, cari pemegang kuncinya. <code>lslocks</code> menampilkan kunci berkas yang aktif beserta PID pemegangnya:</p>
+<div class="highlight"><pre><span></span><code>COMMAND           PID  TYPE SIZE MODE  M START END PATH
+bash             5120 FLOCK   0B WRITE 0     0   0 /home/ani/stok.lock
+</code></pre></div>
+<p>Lalu <code>ps -o pid,stat,cmd -p 5120</code> (bab 5) menunjukkan apakah pemegangnya masih bekerja, tertidur, atau dibekukan (<code>T</code>).</p>
+<h3 id="dua-sifat-penting">Dua sifat penting<a class="headerlink" href="#dua-sifat-penting" title="Permanent link">&para;</a></h3>
+<p>Pertama, kunci <code>flock</code> <strong>dilepas otomatis</strong> ketika proses pemegangnya berakhir, juga bila dibunuh atau rusak. Cara lama "buat berkas penanda, hapus setelah selesai" tidak begitu: jika program mati sebelum menghapus penanda, semua kasir terkunci.</p>
+<p>Kedua, kunci <code>flock</code> bersifat <strong>advisory</strong> (sukarela): ia hanya menghalangi program yang juga memakai <code>flock</code> pada berkas kunci yang sama. Skrip lain yang langsung menulis <code>stok.txt</code> tetap bisa menyusup. Penguncian adalah <strong>kebijakan bersama</strong>; dalam rekomendasi AFL-2, sebutkan program mana saja yang wajib mengikutinya.</p>
+<p>Ingat bab 5: proses pemegang kunci yang dibekukan dengan <code>kill -STOP</code> tetap memegang kuncinya, dan semua kasir menunggu.</p>
+<div class="misi" data-h="3150191014" data-id="mg07-4" data-pilihan="Data stok jadi salah|Laporan tidak bisa dibuat|Kasir harus antre sehingga sedikit lebih lambat">
+<p>Apa <em>harga</em> dari memakai kunci?</p>
+<div class="petunjuk">
+<p>Lihat tombol "menunggu kunci" di simulator saat satu kasir memegang kunci.</p>
+</div>
+</div>
+<div class="misi" data-h="2864554037" data-id="mg07-5" data-pilihan="Backup kedua langsung gagal dan tidak berjalan|Backup kedua menunggu sampai backup pertama selesai, lalu berjalan|Kedua backup berjalan bersamaan">
+<p>Backup dijadwalkan dengan <code>flock -n /var/lock/backup.lock backup.sh</code>. Backup pertama belum selesai ketika jadwal berikutnya tiba. Apa yang terjadi pada backup kedua?</p>
+<div class="petunjuk">
+<p>Pilihan <code>-n</code> berarti tidak menunggu.</p>
+</div>
+</div>
+<div class="misi" data-h="188019533" data-id="mg07-6" data-pilihan="Aman, karena kasir-flock.sh sudah memakai kunci|Tidak aman, karena flock hanya menghalangi program yang juga memakai flock pada berkas kunci yang sama|Aman, karena kernel menolak semua penulisan ke stok.txt selama kunci dipegang">
+<p>Kasir memakai <code>kasir-flock.sh</code>, tetapi staf gudang memakai skrip lama <code>terima_barang.sh</code> yang menulis <code>stok.txt</code> tanpa <code>flock</code>. Apakah stok aman?</p>
+<div class="petunjuk">
+<p>Kunci flock bersifat advisory (sukarela).</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">7.3</span> Kunci di database: transaksi dan penguncian baris <span class="sub-progres"></span></summary>
+<p>Aplikasi bisnis biasanya menyimpan stok di database, dan masalahnya tetap sama. Jika aplikasi membaca stok dengan <code>SELECT</code>, menghitung sisanya di program, lalu menulis hasilnya dengan <code>UPDATE</code>, dua kasir bisa membaca angka yang sama dan lost update terjadi lagi. Database menyediakan alat yang lebih baik: <strong>transaksi</strong> dan <strong>kunci baris</strong>.</p>
+<h3 id="transaksi-dan-acid">Transaksi dan ACID<a class="headerlink" href="#transaksi-dan-acid" title="Permanent link">&para;</a></h3>
+<p><strong>Transaksi</strong> (<em>transaction</em>) adalah sekumpulan perintah database yang semuanya berhasil (<code>COMMIT</code>) atau semuanya dibatalkan (<code>ROLLBACK</code>). Jaminannya diringkas sebagai <strong>ACID</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Sifat</th>
+<th>Arti</th>
+<th>Contoh penjualan semen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Atomicity</em></td>
+<td>Semua atau tidak sama sekali</td>
+<td>Stok berkurang <strong>dan</strong> penjualan tercatat, atau tidak keduanya</td>
+</tr>
+<tr>
+<td><em>Consistency</em></td>
+<td>Aturan data tetap terpenuhi</td>
+<td>Stok tidak boleh negatif</td>
+</tr>
+<tr>
+<td><em>Isolation</em></td>
+<td>Transaksi yang berjalan bersamaan tidak saling mengacaukan</td>
+<td>Kasir A dan B tidak saling menimpa</td>
+</tr>
+<tr>
+<td><em>Durability</em></td>
+<td>Yang sudah di-commit tidak hilang</td>
+<td>Listrik padam setelah commit, data tetap ada</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dua-cara-aman-mengurangi-stok">Dua cara aman mengurangi stok<a class="headerlink" href="#dua-cara-aman-mengurangi-stok" title="Permanent link">&para;</a></h3>
+<p>Cara pertama: biarkan database menghitung dalam satu perintah. Baris itu dikunci selama perintah berjalan, sehingga baca-kurangi-tulis menjadi atomik.</p>
+<div class="highlight"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">barang</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>Jika hasilnya "0 rows affected", stok habis dan penjualan ditolak. Tidak ada lost update atau overselling.</p>
+<p>Cara kedua, bila aplikasi perlu memeriksa beberapa hal dulu: kunci baris secara eksplisit di dalam transaksi.</p>
+<div class="highlight"><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">barang</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">;</span><span class="w">   </span><span class="c1">-- baris 17 dikunci</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">barang</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stok</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">penjualan</span><span class="w"> </span><span class="p">(</span><span class="n">barang_id</span><span class="p">,</span><span class="w"> </span><span class="n">jumlah</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="k">COMMIT</span><span class="p">;</span><span class="w">                                              </span><span class="c1">-- kunci dilepas</span>
+</code></pre></div>
+<h3 id="ukuran-kunci-granularitas">Ukuran kunci (granularitas)<a class="headerlink" href="#ukuran-kunci-granularitas" title="Permanent link">&para;</a></h3>
+<p>Mesin penyimpanan InnoDB, bawaan MariaDB dan MySQL, mengunci <strong>per baris</strong>. Mesin lama seperti MyISAM, atau perintah <code>LOCK TABLES</code>, mengunci <strong>seluruh tabel</strong>. Makin kecil ukuran kunci, makin banyak transaksi yang bisa berjalan bersamaan, dengan pengelolaan kunci yang lebih rumit.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/granularitas.svg" alt="Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre." loading="lazy"></p>
+<figcaption><b>Gambar 7.4</b> Kunci per baris membiarkan kasir yang menjual barang berbeda berjalan bersamaan; kunci tabel membuat semua kasir antre.</figcaption>
+</figure>
+<p>Penantian kunci baris tidak selamanya. InnoDB membatalkannya setelah <code>innodb_lock_wait_timeout</code> detik (bawaannya 50) dengan pesan:</p>
+<div class="highlight"><pre><span></span><code>ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
+</code></pre></div>
+<p>Bagi kasir, 50 detik sangat lama. Pesan ini biasanya tanda ada transaksi yang memegang kunci terlalu lama, misalnya laporan yang lupa di-commit.</p>
+<h3 id="pesimis-atau-optimis">Pesimis atau optimis<a class="headerlink" href="#pesimis-atau-optimis" title="Permanent link">&para;</a></h3>
+<p>Cara di atas disebut <strong>penguncian pesimis</strong> (<em>pessimistic locking</em>): kunci diambil dulu karena tabrakan dianggap mungkin. Untuk data yang diubah lewat formulir, banyak aplikasi web dan ERP memakai <strong>penguncian optimis</strong> (<em>optimistic locking</em>): setiap baris punya kolom versi, dan penyimpanan hanya berhasil bila versinya belum diubah orang lain.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/pesimis-optimis.svg" alt="Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak." loading="lazy"></p>
+<figcaption><b>Gambar 7.5</b> Pesimis membuat pihak lain menunggu selama kunci dipegang; optimis tidak mengunci, tetapi penyimpanan bisa ditolak.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Cocok untuk</th>
+<th>Harga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pesimis (kunci dulu)</td>
+<td>Data yang sering diperebutkan dan transaksi singkat: stok kasir</td>
+<td>Pihak lain menunggu</td>
+</tr>
+<tr>
+<td>Optimis (periksa versi saat simpan)</td>
+<td>Data yang jarang diperebutkan dan diedit lama oleh manusia: data pelanggan, harga khusus</td>
+<td>Sesekali pengguna harus mengulang isian</td>
+</tr>
+</tbody>
+</table>
+<p>Optimis cocok untuk formulir: Anda tidak ingin kunci dipegang selama staf mengetik lalu pergi makan siang.</p>
+<div class="misi" data-h="1655548575" data-id="mg07-7" data-pilihan="Baca stok dengan SELECT, hitung sisa di aplikasi, lalu UPDATE stok = angka hasil hitungan|Satu perintah UPDATE yang menyuruh database sendiri mengurangi stok 1 bila stok masih ada|Kunci seluruh tabel barang dengan LOCK TABLES setiap transaksi">
+<p>Cara mana yang mencegah lost update <strong>dan</strong> paling sedikit membuat kasir lain menunggu?</p>
+<div class="petunjuk">
+<p>Satu cara masih rawan race, satu cara membuat semua kasir antre walaupun barangnya berbeda.</p>
+</div>
+</div>
+<div class="misi" data-h="3757079229" data-id="mg07-8" data-pilihan="Tidak, keduanya berjalan bersamaan karena barisnya berbeda|Ya, kasir 2 menunggu sampai kasir 1 commit|Tidak, karena InnoDB tidak memakai kunci">
+<p>Dengan InnoDB, kasir 1 menjual semen (baris 17) dan kasir 2 menjual cat (baris 42) pada saat yang sama. Apakah kasir 2 harus menunggu?</p>
+<div class="petunjuk">
+<p>InnoDB mengunci per baris.</p>
+</div>
+</div>
+<div class="misi" data-h="26962556" data-id="mg07-9" data-pilihan="Consistency|Durability|Atomicity">
+<p>Saat penjualan dicatat, server mati setelah stok dikurangi tetapi sebelum baris penjualan ditulis. Setelah menyala, database membatalkan pengurangan stok itu. Sifat ACID mana yang bekerja?</p>
+<div class="petunjuk">
+<p>Semua atau tidak sama sekali.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">7.4</span> Harga penguncian <span class="sub-progres"></span></summary>
+<p>Kunci membuat data benar, tetapi punya tiga harga yang perlu dinyatakan dalam setiap rekomendasi.</p>
+<h3 id="harga-1-pekerjaan-menjadi-berurutan">Harga 1: pekerjaan menjadi berurutan<a class="headerlink" href="#harga-1-pekerjaan-menjadi-berurutan" title="Permanent link">&para;</a></h3>
+<p>Bagian yang dikunci menjadi berurutan (<em>serialized</em>): menambah CPU atau kasir tidak mempercepatnya. Jika setiap transaksi memegang kunci stok yang sama selama 20 milidetik, paling banyak 1000 ÷ 20 = 50 transaksi per detik bisa melewati kunci itu. Bagi 3 kasir Sinar Jaya angka itu jauh di atas kebutuhan; bagi toko online saat promo, itu bisa menjadi batas penjualan.</p>
+<h3 id="harga-2-kunci-yang-dipegang-terlalu-lama">Harga 2: kunci yang dipegang terlalu lama<a class="headerlink" href="#harga-2-kunci-yang-dipegang-terlalu-lama" title="Permanent link">&para;</a></h3>
+<p>Batas tadi turun drastis bila critical section ikut memuat pekerjaan lambat. Misalnya program kasir mengambil kunci stok, lalu mencetak struk (200 md) sebelum melepas kunci. Kunci dipegang 220 md per transaksi, sehingga batasnya menjadi 1000 ÷ 220 ≈ 4,5 transaksi per detik, dan semua kasir menunggu printer kasir lain. Lebih buruk lagi bila kunci dipegang sambil menunggu pelanggan memilih metode pembayaran. Aturannya: <strong>ambil kunci sesingkat mungkin, lepas sebelum I/O lambat atau interaksi manusia</strong>.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/pegang-kunci.svg" alt="Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama." loading="lazy"></p>
+<figcaption><b>Gambar 7.6</b> Pekerjaan yang sama, urutan berbeda: mencetak struk di dalam critical section membuat kunci dipegang 11 kali lebih lama.</figcaption>
+</figure>
+<h3 id="harga-3-biaya-mengambil-kunci-itu-sendiri">Harga 3: biaya mengambil kunci itu sendiri<a class="headerlink" href="#harga-3-biaya-mengambil-kunci-itu-sendiri" title="Permanent link">&para;</a></h3>
+<p>Mengambil dan melepas kunci juga butuh waktu. <code>kasir-flock.sh</code> menjalankan <code>flock</code> sebagai proses baru di setiap penjualan. Contoh hasil Uji kunci di server kelas (stok awal 5000, dua kasir × 1000 penjualan, seharusnya stok akhir 3000):</p>
+<table>
+<thead>
+<tr>
+<th>Percobaan</th>
+<th>Tanpa kunci: stok akhir</th>
+<th>Tanpa kunci: waktu (s)</th>
+<th>Dengan kunci: stok akhir</th>
+<th>Dengan kunci: waktu (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3412</td>
+<td>4,2</td>
+<td>3000</td>
+<td>6,9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3388</td>
+<td>4,1</td>
+<td>3000</td>
+<td>7,0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3501</td>
+<td>4,3</td>
+<td>3000</td>
+<td>6,8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3297</td>
+<td>4,2</td>
+<td>3000</td>
+<td>7,1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3446</td>
+<td>4,2</td>
+<td>3000</td>
+<td>6,9</td>
+</tr>
+<tr>
+<td><strong>Rata-rata</strong></td>
+<td></td>
+<td><strong>4,20</strong></td>
+<td><strong>3000</strong></td>
+<td><strong>6,94</strong></td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/uji-kunci.svg" alt="Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu." loading="lazy"></p>
+<figcaption><b>Gambar 7.7</b> Rata-rata lima percobaan Uji kunci: kunci menghapus penjualan yang hilang dengan tambahan waktu.</figcaption>
+</figure>
+<p>Cara menulis trade-off-nya: "Tanpa kunci rata-rata 408,8 dari 2000 penjualan hilang (20,4%). Dengan kunci tidak ada yang hilang, dan waktu naik dari 4,20 menjadi 6,94 detik untuk 2000 penjualan, atau sekitar 1,4 milidetik tambahan per penjualan. Bagi kasir yang melayani satu pelanggan per menit, tambahan itu tidak terasa." Kalimat ini memuat bukti, harga, dan dampak pada layanan.</p>
+<h3 id="satu-kunci-besar-atau-banyak-kunci-kecil">Satu kunci besar atau banyak kunci kecil<a class="headerlink" href="#satu-kunci-besar-atau-banyak-kunci-kecil" title="Permanent link">&para;</a></h3>
+<p>Satu kunci untuk seluruh stok (<code>stok.lock</code>) sederhana dan mudah diperiksa, tetapi kasir yang menjual barang berbeda pun saling menunggu. Satu kunci per barang (kunci baris InnoDB) membuat kasir hanya menunggu bila barangnya sama, tetapi membuka masalah berikutnya: begitu satu transaksi memegang lebih dari satu kunci, deadlock menjadi mungkin.</p>
+<div class="misi" data-dec="0" data-h="2313390249" data-id="mg07-10">
+<p>Di toko online, setiap transaksi memegang kunci stok selama 25 milidetik, dan semua transaksi butuh kunci yang sama. Paling banyak berapa transaksi per <strong>detik</strong> yang bisa diproses?</p>
+<div class="petunjuk">
+<p>1 detik = 1000 milidetik.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="3259083631" data-id="mg07-11">
+<p>Program toko online itu diubah sehingga konfirmasi pembayaran (295 md) ditunggu <strong>sebelum</strong> kunci dilepas, jadi kunci dipegang 320 md. Berapa batas transaksi per detik sekarang? Tulis 1 desimal.</p>
+<div class="petunjuk">
+<p>1000 dibagi lama kunci dipegang (dalam milidetik).</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="1295939348" data-id="mg07-12">
+<p>Dari tabel Uji kunci, berapa persen waktu bertambah dengan kunci? Pakai rata-rata 4,20 dan 6,94, tulis 1 desimal.</p>
+<div class="petunjuk">
+<p>(6,94 − 4,20) ÷ 4,20 × 100.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">7.5</span> Deadlock: empat syarat dan graf alokasi <span class="sub-progres"></span></summary>
+<p>Sekarang aplikasi Sinar Jaya memakai dua kunci: <strong>Stok</strong> dan <strong>Pesanan</strong> (pesanan pelanggan proyek). T1 (penjualan dari pesanan) mengunci Stok, lalu butuh Pesanan untuk menandai pesanan terkirim. T2 (pembatalan pesanan) mengunci Pesanan, lalu butuh Stok untuk mengembalikan barang. Bila berjalan bersamaan, T1 memegang Stok dan menunggu Pesanan, T2 memegang Pesanan dan menunggu Stok. Tidak ada yang bisa maju atau melepas. Keadaan ini disebut <strong>deadlock</strong> (kebuntuan).</p>
+<p>Deadlock berbeda dengan lambat: antrean panjang akhirnya habis, deadlock tidak pernah selesai sendiri. Salah satu transaksi harus dibatalkan.</p>
+<h3 id="empat-syarat-coffman">Empat syarat Coffman<a class="headerlink" href="#empat-syarat-coffman" title="Permanent link">&para;</a></h3>
+<p>Deadlock hanya bisa terjadi bila <strong>keempat</strong> syarat berikut terpenuhi sekaligus (Coffman dkk., 1971):</p>
+<ul>
+<li><strong>Saling eksklusif</strong> (<em>mutual exclusion</em>): sumber daya hanya bisa dipegang satu pihak.</li>
+<li><strong>Memegang sambil menunggu</strong> (<em>hold and wait</em>): pihak yang memegang sumber daya meminta yang lain tanpa melepas yang dipegang.</li>
+<li><strong>Tidak bisa direbut</strong> (<em>no preemption</em>): sumber daya hanya dilepas oleh pemegangnya.</li>
+<li><strong>Menunggu melingkar</strong> (<em>circular wait</em>): setiap pihak menunggu pihak berikutnya dalam lingkaran.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/coffman.svg" alt="Keempat syarat Coffman pada T1 dan T2. Cukup patahkan satu untuk mencegah deadlock; itulah dasar strategi pencegahan." loading="lazy"></p>
+<figcaption><b>Gambar 7.8</b> Keempat syarat Coffman pada T1 dan T2. Cukup patahkan <strong>satu</strong> untuk mencegah deadlock; itulah dasar strategi pencegahan.</figcaption>
+</figure>
+<p>Pola "A memegang X menunggu Y, B memegang Y menunggu X" muncul di banyak usaha:</p>
+<table>
+<thead>
+<tr>
+<th>Usaha</th>
+<th>Transaksi A</th>
+<th>Transaksi B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kafe</td>
+<td>Pesanan online: kunci stok bahan, lalu kunci pesanan</td>
+<td>Kasir membatalkan pesanan: kunci pesanan, lalu kunci stok bahan</td>
+</tr>
+<tr>
+<td>Hotel</td>
+<td>Check-in: kunci kamar, lalu kunci tagihan</td>
+<td>Pindah kamar: kunci tagihan, lalu kunci kamar</td>
+</tr>
+<tr>
+<td>Distributor</td>
+<td>Pesanan sales: kunci plafon pelanggan, lalu kunci stok</td>
+<td>Retur barang: kunci stok, lalu kunci plafon pelanggan</td>
+</tr>
+<tr>
+<td>Klinik</td>
+<td>Resep: kunci stok obat, lalu kunci rekam medis</td>
+<td>Koreksi rekam medis: kunci rekam medis, lalu kunci stok obat</td>
+</tr>
+</tbody>
+</table>
+<p>Deadlock jarang terjadi saat sepi, sehingga sering lolos dari uji coba dan baru muncul di jam sibuk.</p>
+<h3 id="graf-alokasi-sumber-daya">Graf alokasi sumber daya<a class="headerlink" href="#graf-alokasi-sumber-daya" title="Permanent link">&para;</a></h3>
+<p>Deadlock paling mudah dilihat dengan <strong>graf alokasi sumber daya</strong> (<em>resource-allocation graph</em>): transaksi berupa lingkaran, sumber daya berupa kotak. Panah dari sumber daya ke transaksi berarti "dipegang oleh"; panah dari transaksi ke sumber daya berarti "sedang meminta".</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/deadlock-graf.svg" alt="Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1." loading="lazy"></p>
+<figcaption><b>Gambar 7.9</b> Graf T1 dan T2. Ikuti panahnya: T1, Pesanan, T2, Stok, kembali ke T1.</figcaption>
+</figure>
+<p>Graf ini punya <strong>siklus</strong>. Jika setiap sumber daya hanya satu unit (seperti kunci), siklus berarti deadlock. Jika ada beberapa unit, misalnya 3 printer struk setara, siklus belum tentu deadlock, karena unit lain mungkin dilepas pihak di luar siklus.</p>
+<p>Versi ringkasnya adalah <strong>graf tunggu</strong> (<em>wait-for graph</em>): kotak sumber daya dihapus, tinggal panah "T1 menunggu T2" dan "T2 menunggu T1". Database memakainya untuk mendeteksi deadlock otomatis.</p>
+<p>Buat deadlock sendiri di simulator dan perhatikan panah putus-putus (menunggu) membentuk lingkaran. Tambahkan T3 dan Pembayaran untuk lingkaran tiga transaksi.</p>
+<div class="w" data-widget="deadlock"></div>
+<p>Di aktivitas kelas "Graf", Anda menggambar graf ini untuk kasus Anda sendiri dan menunjukkan keempat syarat padanya.</p>
+<div class="misi" data-goal="dl-cycle" data-id="mg07-13">
+<p>Buat <strong>deadlock</strong> di simulator: T1 mengunci Stok, T2 mengunci Pesanan, lalu masing-masing meminta yang dipegang lawannya.</p>
+</div>
+<div class="misi" data-h="385953239" data-id="mg07-14" data-pilihan="Deadlock: T1, T2 dan T3 saling menunggu melingkar|Tidak deadlock: T2 akan selesai dan melepas Tagihan|Deadlock hanya antara T1 dan T2">
+<p>Sistem hotel: Kamar dipegang T1, Tagihan dipegang T2, Deposit dipegang T3. T1 meminta Tagihan, T2 meminta Deposit, T3 meminta Kamar. Setiap sumber daya hanya satu. Apa kesimpulannya?</p>
+<div class="petunjuk">
+<p>Gambar graf tunggu: T1 menunggu pemegang Tagihan, dan seterusnya. Apakah kembali ke T1?</p>
+</div>
+</div>
+<div class="misi" data-h="31431056" data-id="mg07-15" data-pilihan="Saling eksklusif|Memegang sambil menunggu|Tidak bisa direbut|Menunggu melingkar">
+<p>Aturan baru di distributor: "transaksi harus meminta <strong>semua</strong> kunci yang dibutuhkannya sekaligus di awal; jika salah satu tidak tersedia, jangan pegang apa pun dan coba lagi nanti". Syarat deadlock mana yang dipatahkan?</p>
+<div class="petunjuk">
+<p>Dengan aturan ini, tidak ada transaksi yang memegang sesuatu sambil menunggu yang lain.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">7.6</span> Menangani deadlock: cegah, hindari, atau deteksi dan pulihkan <span class="sub-progres"></span></summary>
+<p>Ada empat sikap terhadap deadlock: <strong>pencegahan</strong> (<em>prevention</em>), <strong>penghindaran</strong> (<em>avoidance</em>; jarang dipakai di aplikasi bisnis), <strong>deteksi dan pemulihan</strong> (<em>detection and recovery</em>), atau <strong>abaikan</strong>. Pilihannya bergantung pada seberapa sering deadlock terjadi, seberapa mahal akibatnya, dan seberapa besar kendali Anda atas aplikasi.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/strategi.svg" alt="Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga." loading="lazy"></p>
+<figcaption><b>Gambar 7.10</b> Empat sikap terhadap deadlock, dari mencegah sejak desain sampai menanganinya setelah terjadi. Setiap sikap punya harga.</figcaption>
+</figure>
+<h3 id="pencegahan-mematahkan-satu-syarat">Pencegahan: mematahkan satu syarat<a class="headerlink" href="#pencegahan-mematahkan-satu-syarat" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Saling eksklusif</strong> tidak bisa dipatahkan untuk data yang diubah; untuk data yang hanya dibaca, pakai kunci bersama (<code>flock -s</code>).</li>
+<li><strong>Memegang sambil menunggu</strong>: minta semua kunci sekaligus di awal. Harganya, kunci dipegang lebih lama daripada perlu.</li>
+<li><strong>Tidak bisa direbut</strong>: pakai batas waktu (<code>flock -w</code>, <code>innodb_lock_wait_timeout</code>). Yang menunggu terlalu lama menyerah, melepas semua kuncinya, lalu mencoba lagi.</li>
+<li><strong>Menunggu melingkar</strong>: tetapkan <strong>urutan penguncian</strong> yang sama untuk semua transaksi, misalnya selalu Stok → Pesanan → Pembayaran. Jika semua mengunci Stok dulu, transaksi yang memegang Pesanan pasti sudah memegang Stok, sehingga lingkaran tidak mungkin terbentuk. Ini cara yang paling praktis dan paling murah.</li>
+</ul>
+<figure class="gbr">
+<p><img src="../../assets/img/mg07/urutan-kunci.svg" alt="Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul." loading="lazy"></p>
+<figcaption><b>Gambar 7.11</b> Dengan urutan yang sama, T2 menunggu Stok tanpa memegang apa pun, sehingga T1 bisa selesai dan T2 menyusul.</figcaption>
+</figure>
+<p>Nyalakan <strong>Aturan: kunci selalu berurutan</strong> di simulator di atas, lalu coba lagi membuat deadlock. Simulator menolak permintaan yang melanggar urutan.</p>
+<h3 id="deteksi-dan-pemulihan-di-database">Deteksi dan pemulihan di database<a class="headerlink" href="#deteksi-dan-pemulihan-di-database" title="Permanent link">&para;</a></h3>
+<p>InnoDB memeriksa graf tunggu setiap kali transaksi harus menunggu kunci. Jika ada siklus, ia membatalkan (<em>rollback</em>) satu <strong>korban</strong>, biasanya yang paling sedikit mengubah data, dan melepas kuncinya. Aplikasi korban menerima pesan:</p>
+<div class="highlight"><pre><span></span><code>ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
+</code></pre></div>
+<p>Transaksi lain jalan terus. Aplikasi harus <strong>mengulang</strong> transaksi korban, sebaiknya otomatis setelah jeda singkat yang acak, agar dua transaksi tidak terus bertabrakan; jika tidak, kasir melihat galat dan harus mengulang secara manual. Tombol "Batalkan (rollback)" di simulator meniru pemulihan ini.</p>
+<h3 id="batas-kebijakan">Batas kebijakan<a class="headerlink" href="#batas-kebijakan" title="Permanent link">&para;</a></h3>
+<p>Urutan penguncian tidak berlaku bila aplikasinya tidak bisa diubah (pihak ketiga), atau bila sumber daya yang dikunci baru diketahui saat transaksi berjalan. Untuk kasus terakhir, urutkan menurut kunci data: semen, cat dan paku dalam satu pesanan dikunci menurut nomor barang dari kecil ke besar. Untuk aplikasi pihak ketiga, andalkan deteksi database dan pastikan transaksi korban diulang.</p>
+<p>Contoh kebijakan Sinar Jaya yang bisa Anda tiru di laporan:</p>
+<table>
+<thead>
+<tr>
+<th>Kebijakan</th>
+<th>Syarat yang dipatahkan</th>
+<th>Bukti</th>
+<th>Tidak berlaku bila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semua transaksi mengunci Stok → Pesanan → Pembayaran</td>
+<td>Menunggu melingkar</td>
+<td>Uji di simulator: dengan aturan, T1 dan T2 selesai tanpa deadlock</td>
+<td>Aplikasi kasir dari vendor tidak bisa diubah</td>
+</tr>
+<tr>
+<td>Batas tunggu kunci 5 detik, lalu ulangi</td>
+<td>Tidak bisa direbut</td>
+<td>Kasir tidak pernah menunggu lebih dari 5 detik</td>
+<td>Batas terlalu pendek untuk transaksi besar, sehingga terus diulang</td>
+</tr>
+<tr>
+<td>Aplikasi mengulang otomatis bila ERROR 1213</td>
+<td>(pemulihan)</td>
+<td>Deadlock yang tersisa tidak terlihat oleh kasir</td>
+<td>Transaksi yang sudah mencetak struk sebelum gagal</td>
+</tr>
+</tbody>
+</table>
+<div class="misi" data-h="2684740229" data-id="mg07-16" data-pilihan="Saling eksklusif|Memegang sambil menunggu|Tidak bisa direbut|Menunggu melingkar">
+<p>Aturan "semua transaksi mengunci dengan urutan yang sama" mematahkan syarat deadlock yang mana?</p>
+<div class="petunjuk">
+<p>Jika semua mengunci Stok dulu baru Pesanan, bisakah terbentuk lingkaran?</p>
+</div>
+</div>
+<div class="misi" data-goal="dl-order-ok" data-id="mg07-17">
+<p>Nyalakan aturan urutan penguncian di simulator. Selesaikan T1 dan T2 sampai keduanya memegang semua yang diminta dan selesai.</p>
+</div>
+<div class="misi" data-h="2946838659" data-id="mg07-18" data-pilihan="Matikan deteksi deadlock di database|Ulangi transaksi itu secara otomatis setelah jeda singkat|Restart server database">
+<p>Aplikasi kafe kadang menerima <code>ERROR 1213 ... Deadlock found</code> saat pesanan online dan kasir mengubah stok bahan bersamaan. Apa tindakan yang benar di aplikasi?</p>
+<div class="petunjuk">
+<p>Database sudah membatalkan satu korban dan transaksi lain jalan terus.</p>
+</div>
+</div>
+<div class="misi" data-h="1103944585" data-id="mg07-19" data-pilihan="Urutkan barang menurut nomor barang dan kunci dari yang terkecil|Kunci barang sesuai urutan dimasukkan ke keranjang|Jangan pakai kunci agar tidak ada deadlock">
+<p>Pesanan proyek distributor berisi banyak barang, dan setiap barang harus dikunci. Dua sales memasukkan barang yang sama dengan urutan berbeda. Aturan penguncian mana yang mencegah deadlock?</p>
+<div class="petunjuk">
+<p>Urutan harus sama untuk semua transaksi, apa pun urutan input pengguna.</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Critical section adalah bagian yang menyentuh data bersama; hanya boleh dimasuki satu pihak pada satu waktu (mutual exclusion), tanpa macet (progress) dan tanpa menunggu tanpa batas (bounded waiting).</li>
+<li>Kunci membuat baca-kurangi-tulis atomik. <code>flock -x</code> mengunci eksklusif, <code>-s</code> bersama, <code>-n</code> tanpa menunggu, <code>-w</code> dengan batas waktu. Kunci flock lepas otomatis saat proses berakhir, tetapi bersifat advisory.</li>
+<li>Di database, pakai <code>UPDATE ... SET stok = stok - 1 WHERE ... AND stok &gt;= 1</code> atau <code>SELECT ... FOR UPDATE</code> dalam transaksi. InnoDB mengunci per baris.</li>
+<li>Harga kunci: bagian yang dikunci menjadi berurutan, batas throughput = 1000 ÷ lama memegang kunci (md), dan biaya mengambil kunci. Lepas kunci sebelum I/O lambat atau interaksi manusia.</li>
+<li>Laporkan uji kunci sebagai trade-off: penjualan hilang tanpa kunci vs tambahan waktu dengan kunci, lalu dampaknya pada kasir.</li>
+<li>Deadlock butuh empat syarat sekaligus: saling eksklusif, memegang sambil menunggu, tidak bisa direbut, menunggu melingkar. Siklus pada graf alokasi dengan sumber daya satu unit berarti deadlock.</li>
+<li>Urutan penguncian yang sama mematahkan menunggu melingkar dan merupakan pencegahan paling praktis. Batas waktu mematahkan "tidak bisa direbut".</li>
+<li>InnoDB mendeteksi deadlock dan membatalkan satu korban (ERROR 1213); aplikasi harus mengulang transaksi itu.</li>
+<li>Setiap kebijakan punya batas: aplikasi pihak ketiga, sumber daya yang baru diketahui saat berjalan, dan batas tunggu yang terlalu pendek.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical section</td>
+<td>Bagian program yang memakai data bersama dan tidak boleh dikerjakan bersamaan</td>
+</tr>
+<tr>
+<td>Mutual exclusion</td>
+<td>Jaminan hanya satu pihak di critical section pada satu waktu</td>
+</tr>
+<tr>
+<td>Atomik (<em>atomic</em>)</td>
+<td>Terjadi sekaligus atau tidak sama sekali, tanpa keadaan setengah jadi</td>
+</tr>
+<tr>
+<td>Kunci, mutex (<em>lock</em>)</td>
+<td>Penanda kepemilikan sementara: ambil sebelum masuk, lepas setelah keluar</td>
+</tr>
+<tr>
+<td><code>flock</code></td>
+<td>Perintah Linux untuk mengunci berkas dari skrip; bersifat advisory</td>
+</tr>
+<tr>
+<td>Transaksi, ACID</td>
+<td>Kumpulan perintah database yang berhasil atau batal bersama</td>
+</tr>
+<tr>
+<td>Kunci baris (<em>row lock</em>)</td>
+<td>Kunci database pada satu baris, bukan seluruh tabel</td>
+</tr>
+<tr>
+<td>Deadlock</td>
+<td>Sekelompok pihak saling menunggu sumber daya yang dipegang pihak lain dalam kelompok itu</td>
+</tr>
+<tr>
+<td>Syarat Coffman</td>
+<td>Saling eksklusif, memegang sambil menunggu, tidak bisa direbut, menunggu melingkar</td>
+</tr>
+<tr>
+<td>Graf alokasi sumber daya</td>
+<td>Graf transaksi dan sumber daya; siklus menandakan deadlock (sumber daya satu unit)</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Membatalkan transaksi dan mengembalikan data ke keadaan sebelumnya</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> R2 OSTEP (gratis), bab 32 <em>Common Concurrency Problems</em>, cukup bagian deadlock: empat syarat dan pencegahannya.</li>
+<li><strong>Opsional.</strong> R2 OSTEP (gratis), bab 28 <em>Locks</em>, bagian awal tentang gagasan dasar dan tujuan kunci (bagian implementasi perangkat keras boleh dilewati).</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 31 <em>Semaphores</em>.</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 6 "Synchronization Tools" dan bab 8 "Deadlocks" (termasuk algoritme Banker).</li>
+<li><strong>Opsional.</strong> R5 Stallings, bab 5 "Concurrency: Mutual Exclusion and Synchronization" dan bab 6 "Concurrency: Deadlock and Starvation".</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="7"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Semaphore, algoritme Banker dan livelock</summary>
+<h3 id="semaphore-kunci-yang-menghitung">Semaphore: kunci yang menghitung<a class="headerlink" href="#semaphore-kunci-yang-menghitung" title="Permanent link">&para;</a></h3>
+<p>Kadang sumber daya boleh dipakai beberapa pihak sekaligus tetapi dibatasi, misalnya paling banyak 20 koneksi database. Alatnya adalah <strong>semaphore</strong>, kunci berupa penghitung. Setiap yang masuk mengurangi penghitung; bila nol, berikutnya menunggu. Mutex adalah semaphore dengan nilai awal 1.</p>
+<h3 id="penghindaran-algoritme-banker">Penghindaran: algoritme Banker<a class="headerlink" href="#penghindaran-algoritme-banker" title="Permanent link">&para;</a></h3>
+<p>Penghindaran memberi sumber daya hanya bila sistem tetap dalam <strong>keadaan aman</strong> (<em>safe state</em>): masih ada urutan yang memungkinkan semua pihak selesai. Algoritme terkenalnya, <strong>algoritme Banker</strong>, meniru bank yang tidak memberi kredit bila sisa dananya tidak cukup untuk kebutuhan maksimum nasabah. Syaratnya berat: setiap transaksi harus menyatakan kebutuhan maksimumnya di awal, sehingga jarang dipakai di aplikasi bisnis.</p>
+<h3 id="masalah-serupa-livelock-dan-starvation">Masalah serupa: livelock dan starvation<a class="headerlink" href="#masalah-serupa-livelock-dan-starvation" title="Permanent link">&para;</a></h3>
+<p>Batas waktu dan pengulangan bisa menimbulkan <strong>livelock</strong>: dua transaksi terus menyerah dan mencoba lagi bersamaan, seperti dua orang yang saling memberi jalan di lorong sempit. Jeda acak sebelum mengulang mengatasinya. Korban yang selalu sama mengalami <strong>starvation</strong>: terus dibatalkan.</p>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>Uji kunci: Race dengan penguncian</summary>
+<p><span class="lbl kind">Uji</span> Menguji solusi dan mengukur harganya.</p>
+<ol>
+<li>Jalankan versi dengan kunci: <code>./kasir-flock.sh 1000 &amp; ./kasir-flock.sh 1000 &amp; wait</code> (memakai <code>flock</code>).</li>
+<li>Bandingkan stok akhir dan lama eksekusi (<code>time</code>) dengan versi tanpa kunci.</li>
+<li>Tulis trade-off: data benar vs lebih lambat. Apa artinya bagi kasir di jam sibuk?</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel sebelum–sesudah (stok akhir dan waktu).</p>
+</details>
+<details class="sub kelas">
+<summary>Graf: Graf alokasi sumber daya</summary>
+<p><span class="lbl kind">Latihan</span> Mengenali deadlock pada transaksi kasus.</p>
+<ol>
+<li>Gambar graf: transaksi A mengunci <em>stok</em> lalu menunggu <em>pesanan</em>; transaksi B mengunci <em>pesanan</em> lalu menunggu <em>stok</em>.</li>
+<li>Tunjukkan empat kondisi deadlock pada graf.</li>
+<li>Usulkan satu pencegahan (mis. urutan penguncian yang sama), gambar ulang grafnya, dan tulis kapan pencegahan itu tidak berlaku.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Dua graf + penjelasan.</p>
+</details>
+<details class="sub kelas">
+<summary>Check-in: Hitungan, eksperimen dan draf rekomendasi</summary>
+<p><span class="lbl kind">Check-in</span> Mendapat umpan balik sebelum dinilai.</p>
+<ol>
+<li>Unggah hitungan, hasil eksperimen dan draf rekomendasi.</li>
+<li>Dosen memberi umpan balik tertulis memakai rubrik AFL-2.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Draf + catatan tindak lanjut.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-2/"><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-06/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-08/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 8 · Presentasi AFL-2 dan umpan balik rekan">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

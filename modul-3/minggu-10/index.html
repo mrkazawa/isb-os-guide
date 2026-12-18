@@ -1,0 +1,2268 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-3/minggu-10/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-09/">
+      
+      
+        <link rel="next" href="../minggu-11/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan? - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pendalaman-opsional" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pendalaman (opsional)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-10-berapa-ram-dan-disk-yang-dibutuhkan-tahun-depan">Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?<a class="headerlink" href="#minggu-10-berapa-ram-dan-disk-yang-dibutuhkan-tahun-depan" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 10</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a></p>
+<div class="hook">
+<p>Sinar Jaya akan membuka cabang kedua. Pemilik bertanya tiga hal: "Perlu tambah RAM berapa?", "Disk 500 GB cukup sampai tahun depan?", dan "Kalau server rusak, data kita kembali atau tidak?" Menjawab "kira-kira cukup" tidak boleh, karena salah hitung berarti kasir berhenti melayani atau data setahun hilang. Bab ini memberi Anda cara menghitungnya dari data: dari cara SO memilih page yang dikeluarkan dari RAM, sampai cara menguji bahwa backup benar-benar bisa dipulihkan.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg10/sampul.svg" alt="Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis" loading="lazy"></p>
+<figcaption>Cabang kedua segera buka, dan pemilik membawa tiga pertanyaan kapasitas kepada analis</figcaption>
+</figure>
+<div class="tw" style="--c1:33.5%;--c2:39.3%;--c3:27.2%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 10.1–10.6, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 10<br>• Praktik (LK7): df, du, backup dengan tar dan uji pemulihan<br>• Mencatat sumber resmi setiap opsi perintah</td>
+<td>Tidak ada tugas baru: perkiraan kapasitas dan bukti pemulihan dari sesi menjadi bagian 1–3 AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menghitung page fault dengan algoritma penggantian halaman FIFO, LRU dan OPT, serta menjelaskan working set dan thrashing.</li>
+<li>Menjelaskan organisasi sistem berkas Linux: berkas, direktori, metadata dan inode, pohon direktori, dan mount point.</li>
+<li>Membaca keluaran <code>lsblk</code>, <code>df</code> dan <code>du</code> untuk mengukur pemakaian dan pertumbuhan penyimpanan.</li>
+<li>Menghitung kebutuhan RAM dan disk 12 bulan dari data pertumbuhan, backup dan ruang cadangan.</li>
+<li>Membedakan backup full, inkremental dan diferensial, menerapkan aturan 3-2-1, dan menilai strategi backup dengan RPO dan RTO.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">10.1</span> Penggantian halaman: FIFO, LRU, dan OPT <span class="sub-progres"></span></summary>
+<p>Di bab 9 Anda melihat bahwa ketika RAM penuh dan terjadi page fault, SO harus mengeluarkan satu page dari RAM untuk memberi tempat. Page mana yang dikeluarkan ditentukan oleh <strong>algoritma penggantian halaman</strong> (<em>page replacement algorithm</em>). Pilihan yang buruk berarti page yang sebentar lagi dibutuhkan malah dikeluarkan, sehingga terjadi page fault lagi, dan setiap page fault berat berarti menunggu disk.</p>
+<p>Untuk mempelajarinya, akses memori sebuah proses ditulis sebagai deretan nomor page yang disebut <strong>reference string</strong>. Misalnya <code>1 2 3 1 4 1 2</code> berarti proses mengakses page 1, lalu 2, lalu 3, lalu 1 lagi, dan seterusnya. Setiap akses ke page yang sudah ada di RAM disebut <strong>hit</strong>; akses ke page yang belum ada adalah <strong>page fault</strong>.</p>
+<h3 id="tiga-algoritma">Tiga algoritma<a class="headerlink" href="#tiga-algoritma" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/tiga-algoritma.svg" alt="Tiga algoritma penggantian halaman: FIFO (first in, first out), LRU (least recently used), dan OPT (optimal)." loading="lazy"></p>
+<figcaption><b>Gambar 10.1</b> Tiga algoritma penggantian halaman: <strong>FIFO</strong> (<em>first in, first out</em>), <strong>LRU</strong> (<em>least recently used</em>), dan <strong>OPT</strong> (optimal).</figcaption>
+</figure>
+<p>OPT tidak mungkin dipakai SO sungguhan, karena SO tidak tahu akses berikutnya. Gunanya sebagai <strong>patokan</strong>: jika untuk suatu string LRU menghasilkan 12 page fault dan OPT 8, Anda tahu tidak ada algoritma yang bisa lebih baik dari 8 untuk string itu. Linux sendiri memakai pendekatan LRU yang disederhanakan: page dibagi ke daftar <em>active</em> dan <em>inactive</em>, dan page di daftar <em>inactive</em> yang menjadi calon dikeluarkan. Kedua daftar itu terlihat sebagai baris <code>Active</code> dan <code>Inactive</code> di <code>/proc/meminfo</code>.</p>
+<h3 id="contoh-terhitung-fifo-dengan-3-frame">Contoh terhitung: FIFO dengan 3 frame<a class="headerlink" href="#contoh-terhitung-fifo-dengan-3-frame" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/fifo-trace.svg" alt="FIFO dengan 3 frame untuk reference string 1 2 3 1 4 1 2." loading="lazy"></p>
+<figcaption><b>Gambar 10.2</b> FIFO dengan 3 frame untuk reference string <code>1 2 3 1 4 1 2</code>.</figcaption>
+</figure>
+<p>Tiga fault pertama tidak bisa dihindari karena RAM masih kosong. Pada akses ke-5 (page 4), FIFO mengeluarkan page 1 karena paling dulu masuk, padahal page 1 baru saja dipakai dan langsung dibutuhkan lagi. LRU akan mengeluarkan page yang paling lama tidak dipakai, sehingga hasilnya berbeda. Hitunglah sendiri di misi pertama.</p>
+<h3 id="mengapa-ini-penting-bagi-usaha">Mengapa ini penting bagi usaha<a class="headerlink" href="#mengapa-ini-penting-bagi-usaha" title="Permanent link">&para;</a></h3>
+<p>Pola akses aplikasi bisnis biasanya punya <strong>lokalitas</strong>: data yang baru dipakai akan dipakai lagi (stok barang terlaris, pasien yang sedang dilayani). Selama RAM cukup untuk data yang sedang aktif, LRU bekerja baik. Masalah muncul ketika data aktif lebih besar daripada RAM, topik subbab berikutnya.</p>
+<p>Simulator di bawah memakai reference string contoh kelas. Pilih algoritma dan jumlah frame, lalu putar langkah demi langkah. Jumlah fault hanya menghitung langkah yang sudah tampil, jadi putar sampai habis atau tekan <strong>Tampilkan semua</strong> sebelum membaca hasilnya.</p>
+<div class="w" data-widget="pagerep"></div>
+<div class="misi" data-dec="0" data-h="806133968" data-id="mg10-1">
+<p>Hitung dengan tangan: reference string <code>1 2 3 1 4 1 2</code>, 3 frame, algoritma <strong>LRU</strong>. Berapa page fault?</p>
+<div class="petunjuk">
+<p>Sama dengan FIFO sampai akses ke-4. Pada akses page 4, page mana yang paling lama tidak dipakai: 1 (dipakai di akses ke-4), 2, atau 3? Lanjutkan dengan cara yang sama untuk akses page 2 terakhir.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="468396612" data-id="mg10-2">
+<p>Di simulator, pakai string contoh kelas dan 3 frame. Berapa page fault dengan <strong>FIFO</strong>?</p>
+<div class="petunjuk">
+<p>Pastikan semua langkah sudah tampil (Tampilkan semua) sebelum membaca jumlahnya.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1007465396" data-id="mg10-3">
+<p>String dan jumlah frame yang sama, algoritma <strong>LRU</strong>. Berapa page fault?</p>
+<div class="petunjuk">
+<p>Ganti algoritma ke LRU, lalu tampilkan semua langkah.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="839689206" data-id="mg10-4">
+<p>String dan jumlah frame yang sama, algoritma <strong>OPT</strong>. Berapa page fault? Inilah batas terbaik yang mungkin.</p>
+<div class="petunjuk">
+<p>Ganti algoritma ke OPT, lalu tampilkan semua langkah.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">10.2</span> Working set, thrashing, dan kebutuhan RAM <span class="sub-progres"></span></summary>
+<p>Lebih banyak RAM biasanya berarti lebih sedikit page fault, tetapi tidak tanpa batas.</p>
+<h3 id="working-set">Working set<a class="headerlink" href="#working-set" title="Permanent link">&para;</a></h3>
+<p><strong>Working set</strong> adalah kumpulan page yang dipakai proses dalam rentang waktu terakhir tertentu. Selama semua page di working set ada di RAM, proses berjalan hampir tanpa page fault. Working set berubah mengikuti pekerjaan: kecil di jam biasa, membengkak saat laporan akhir bulan membaca seluruh transaksi sebulan.</p>
+<h3 id="thrashing">Thrashing<a class="headerlink" href="#thrashing" title="Permanent link">&para;</a></h3>
+<p>Jika jumlah working set semua proses yang aktif lebih besar daripada RAM, setiap proses terus kehilangan page yang masih ia butuhkan: dikeluarkan, sebentar kemudian diminta lagi. Keadaan ini disebut <strong>thrashing</strong>. Server menghabiskan hampir seluruh waktunya memindahkan page antara RAM dan swap.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/working-set.svg" alt="Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM." loading="lazy"></p>
+<figcaption><b>Gambar 10.3</b> Atas: working set dalam jendela 5 akses terakhir. Bawah: thrashing terjadi ketika jumlah working set melebihi RAM.</figcaption>
+</figure>
+<p>Di <code>vmstat</code>, thrashing terlihat sebagai <code>si</code> dan <code>so</code> yang besar di setiap baris, <code>wa</code> tinggi, <code>us</code> rendah, dan kolom <code>b</code> lebih dari 0. Ini persis skenario beban berat di bab 9. Bagi usaha, thrashing terasa sebagai server yang "hang" walaupun tidak mati. Menambah CPU tidak menolong; yang menolong adalah menambah RAM atau mengurangi pekerjaan yang berjalan bersamaan.</p>
+<h3 id="kapan-menambah-ram-tidak-lagi-menolong">Kapan menambah RAM tidak lagi menolong<a class="headerlink" href="#kapan-menambah-ram-tidak-lagi-menolong" title="Permanent link">&para;</a></h3>
+<p>Jika jumlah page fault digambar untuk 1, 2, 3, ... frame, biasanya kurvanya turun tajam lalu mendatar. Titik datar itu tercapai ketika working set sudah muat. Menambah RAM setelahnya tidak lagi menurunkan page fault, jadi uangnya terbuang.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/kurva-datar.svg" alt="Bentuk umum kurva page fault: turun tajam sampai working set muat di RAM, lalu mendatar." loading="lazy"></p>
+<figcaption><b>Gambar 10.4</b> Bentuk umum kurva page fault: turun tajam sampai working set muat di RAM, lalu mendatar.</figcaption>
+</figure>
+<h3 id="memperkirakan-kebutuhan-ram">Memperkirakan kebutuhan RAM<a class="headerlink" href="#memperkirakan-kebutuhan-ram" title="Permanent link">&para;</a></h3>
+<p>Untuk server sungguhan Anda tidak menghitung reference string, tetapi mengukur. Langkahnya:</p>
+<ol>
+<li>Ukur pemakaian memori pada <strong>jam tersibuk</strong>: <code>used</code> di <code>free -m</code> (di Ubuntu 24.04 = total − available), dan pastikan swap tidak bergerak saat itu.</li>
+<li>Perkirakan pertumbuhan beban: cabang baru, kasir tambahan, data lebih besar.</li>
+<li>Sisakan ruang cadangan agar cache tetap punya tempat dan lonjakan tidak langsung memicu swap.</li>
+</ol>
+<p>Rumusnya: <strong>kebutuhan RAM = puncak terukur × (1 + pertumbuhan) ÷ (1 − cadangan)</strong>.</p>
+<p>Contoh Sinar Jaya: puncak terukur 2,4 GB, cabang kedua diperkirakan menambah beban 50%, cadangan 25%. Kebutuhan = 2,4 × 1,5 ÷ 0,75 = 4,8 GB. Modul RAM dijual dalam ukuran tertentu (misalnya 4, 8, 16 GB), jadi rekomendasinya 8 GB. Server sekarang 4 GB tidak cukup untuk tahun depan.</p>
+<p>Coba sekarang di simulator: bandingkan FIFO dan LRU pada string yang sama, lalu lihat di grafik mulai jumlah frame berapa kurvanya mendatar.</p>
+<div class="misi" data-goal="pr-compare" data-id="mg10-5">
+<p>Jalankan FIFO dan LRU pada string dan jumlah frame yang sama, lalu lihat grafik fault terhadap jumlah frame.</p>
+</div>
+<div class="misi" data-dec="0" data-h="906799682" data-id="mg10-6">
+<p>Pada string contoh kelas <code>7 0 1 2 0 3 0 4 2 3 0 3 2</code>, berapa ukuran working set (jumlah page berbeda) dalam jendela <strong>5 akses terakhir</strong>?</p>
+<div class="petunjuk">
+<p>Ambil 5 angka paling kanan, lalu hitung berapa nomor page yang berbeda.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="4235161167" data-id="mg10-7">
+<p>Sebuah klinik mengukur puncak pemakaian RAM 3,2 GB. Beban diperkirakan naik 50% dan ingin disisakan cadangan 20%. Berapa GB kebutuhan RAM?</p>
+<div class="petunjuk">
+<p>Puncak × (1 + kenaikan) ÷ (1 − cadangan).</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">10.3</span> Sistem berkas: berkas, direktori, dan metadata <span class="sub-progres"></span></summary>
+<p>Disk hanyalah deretan blok bernomor. Agar orang bisa bekerja dengan "berkas penjualan Desember", SO memakai <strong>sistem berkas</strong> (<em>file system</em>): aturan dan struktur data untuk menyimpan, menamai, mencari, dan melindungi berkas di atas blok-blok itu.</p>
+<h3 id="berkas-dan-metadata">Berkas dan metadata<a class="headerlink" href="#berkas-dan-metadata" title="Permanent link">&para;</a></h3>
+<p>Sebuah <strong>berkas</strong> (<em>file</em>) terdiri dari dua bagian: <strong>isi</strong> (data, misalnya baris-baris CSV) dan <strong>metadata</strong> (data tentang data): ukuran, pemilik, grup, izin, waktu diubah, dan letak blok isinya di disk. Di sistem berkas Linux seperti ext4, metadata satu berkas disimpan dalam struktur bernama <strong>inode</strong> (<em>index node</em>). Setiap inode punya nomor unik dalam sistem berkasnya.</p>
+<p>Yang menarik: nama berkas <strong>tidak</strong> disimpan di inode. <strong>Direktori</strong> (<em>directory</em>) adalah berkas khusus yang isinya daftar pasangan "nama → nomor inode".</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/inode.svg" alt="Direktori, inode, dan blok isi untuk penjualan.csv. Angka metadata diambil dari keluaran stat di bawah." loading="lazy"></p>
+<figcaption><b>Gambar 10.5</b> Direktori, inode, dan blok isi untuk <code>penjualan.csv</code>. Angka metadata diambil dari keluaran <code>stat</code> di bawah.</figcaption>
+</figure>
+<p>Karena itu memindahkan berkas berukuran puluhan GB di disk yang sama selesai seketika. Berkas log yang dihapus saat masih dipakai program juga tidak langsung mengosongkan disk, kasus yang akan Anda temui di Modul 4.</p>
+<h3 id="di-linux-melihat-metadata">Di Linux: melihat metadata<a class="headerlink" href="#di-linux-melihat-metadata" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'inode %i | %s byte | %U:%G | izin %a | diubah %y | %n'</span><span class="w"> </span>/srv/kasus/data/penjualan.csv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>inode 393246 | 18432 byte | dewi:kasir | izin 664 | diubah 2026-12-16 20:14:58.902114220 +0700 | /srv/kasus/data/penjualan.csv
+</code></pre></div>
+<p>Opsi <code>-c</code> memilih isi yang ditampilkan: <code>%i</code> nomor inode, <code>%s</code> ukuran, <code>%U:%G</code> pemilik dan grup, <code>%a</code> izin dalam angka oktal (topik bab 11), <code>%y</code> waktu terakhir diubah. Semua ini metadata; tidak ada satu byte pun isi berkas yang dibaca.</p>
+<p>Jumlah inode di ext4 ditetapkan saat sistem berkas dibuat. Jika usaha menyimpan jutaan berkas kecil (misalnya hasil pindai dokumen pasien atau foto struk), inode bisa habis lebih dulu daripada ruang disk. Gejalanya membingungkan: pesan <em>No space left on device</em> padahal <code>df -h</code> masih menunjukkan ruang kosong.</p>
+<div class="highlight"><pre><span></span><code>$ df -h /data
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        98G   41G   52G  45% /data
+$ df -i /data
+Filesystem      Inodes   IUsed IFree IUse% Mounted on
+/dev/sdb1      6553600 6553600     0  100% /data
+</code></pre></div>
+<h3 id="jenis-sistem-berkas">Jenis sistem berkas<a class="headerlink" href="#jenis-sistem-berkas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sistem berkas</th>
+<th>Dipakai di</th>
+<th>Catatan untuk analis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ext4</td>
+<td>Bawaan Ubuntu</td>
+<td>Matang dan stabil; bisa diperkecil saat tidak dipakai; inode tetap</td>
+</tr>
+<tr>
+<td>XFS</td>
+<td>Bawaan keluarga Red Hat, banyak di server data</td>
+<td>Kuat untuk berkas besar dan akses paralel; tidak bisa diperkecil</td>
+</tr>
+<tr>
+<td>exFAT / NTFS</td>
+<td>Flashdisk dan disk eksternal yang dipakai juga di Windows</td>
+<td>exFAT tidak menyimpan pemilik dan izin Linux</td>
+</tr>
+</tbody>
+</table>
+<p>ext4 dan XFS sama-sama memakai <strong>journaling</strong>: sebelum mengubah struktur sistem berkas, perubahan yang direncanakan ditulis dulu ke area <em>journal</em>. Jika listrik padam di tengah penulisan, saat menyala kembali sistem berkas cukup membaca journal untuk kembali konsisten, tanpa memeriksa seluruh disk berjam-jam. Journaling melindungi <strong>struktur</strong> sistem berkas dari kerusakan, bukan melindungi <strong>data Anda</strong> dari terhapus, ransomware, atau disk rusak. Itu tugas backup.</p>
+<div class="misi" data-h="2145677428" data-id="mg10-8" data-pilihan="Disk rusak sehingga ukurannya salah terbaca|Inode habis karena terlalu banyak berkas kecil|Swap terlalu kecil">
+<p>Klinik menyimpan hasil pindai berkas pasien sebagai jutaan berkas kecil. Aplikasi gagal menyimpan dengan pesan <em>No space left on device</em>, padahal <code>df -h</code> menunjukkan 45% terpakai. Keluaran <code>df -i</code> di atas menunjukkan apa?</p>
+<div class="petunjuk">
+<p>Bandingkan kolom IUse% di <code>df -i</code> dengan Use% di <code>df -h</code>.</p>
+</div>
+</div>
+<div class="misi" data-h="2472102545" data-id="mg10-9" data-pilihan="Tidak perlu, karena journal ext4 menjamin data tidak hilang|Tetap perlu, karena journaling hanya menjaga struktur sistem berkas tetap konsisten|Tidak perlu jika memakai XFS">
+<p>Teknisi berpendapat Sinar Jaya tidak perlu backup karena server memakai ext4 yang ber-<em>journal</em>. Penilaian Anda?</p>
+<div class="petunjuk">
+<p>Apa yang dilindungi journal ketika listrik padam, dan apa yang tidak dilindunginya (berkas terhapus, disk rusak)?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">10.4</span> Pohon direktori, disk, dan mount point <span class="sub-progres"></span></summary>
+<p>Windows memberi huruf untuk setiap disk (C:, D:). Linux memakai <strong>satu pohon direktori</strong> yang berakar di <code>/</code>. Disk dan partisi tambahan "ditempelkan" ke salah satu direktori di pohon itu; direktori tersebut disebut <strong>mount point</strong>. Bagi aplikasi, <code>/srv/kasus/data</code> hanyalah sebuah jalur; ia tidak perlu tahu bahwa jalur itu ada di disk kedua.</p>
+<h3 id="direktori-penting">Direktori penting<a class="headerlink" href="#direktori-penting" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/pohon-mount.svg" alt="Pohon direktori server Sinar Jaya. /boot dan /srv adalah mount point untuk partisi dan disk lain." loading="lazy"></p>
+<figcaption><b>Gambar 10.6</b> Pohon direktori server Sinar Jaya. <code>/boot</code> dan <code>/srv</code> adalah mount point untuk partisi dan disk lain.</figcaption>
+</figure>
+<p>Contoh isinya di Sinar Jaya: <code>/etc/mysql/</code> dan <code>/etc/passwd</code> (konfigurasi), <code>/var/log/</code> dan <code>/var/lib/mysql/</code> (log dan isi database MariaDB), <code>/home/dewi</code>, <code>/opt/sinarjaya/pos</code>, dan <code>/srv/kasus/data</code> (CSV penjualan, stok). <code>/tmp</code> boleh hilang, dan <code>/boot</code> jangan diisi data usaha. Susunan ini mengikuti standar FHS (<em>Filesystem Hierarchy Standard</em>) yang dipakai hampir semua distribusi Linux. Mengetahuinya penting untuk tiga keputusan: apa yang harus di-backup (data di <code>/srv</code> dan <code>/var/lib/mysql</code>, konfigurasi di <code>/etc</code>), apa yang tidak perlu (<code>/tmp</code>, <code>/proc</code>), dan disk mana yang harus diawasi.</p>
+<h3 id="organisasi-data-usaha">Organisasi data usaha<a class="headerlink" href="#organisasi-data-usaha" title="Permanent link">&para;</a></h3>
+<p>Susunan folder data usaha juga menentukan seberapa mudah hak akses diatur (bab 11) dan apa yang di-backup. Contoh untuk Sinar Jaya:</p>
+<div class="highlight"><pre><span></span><code>/srv/kasus/
+├── data/          data aktif: penjualan.csv, stok.csv, keuangan.csv, gaji.csv
+├── arsip/2025/    data tahun lalu, hanya dibaca, cukup di-backup sekali
+├── laporan/       hasil laporan harian, bisa dibuat ulang dari data
+└── backup/        sebaiknya TIDAK di disk ini (lihat di bawah)
+</code></pre></div>
+<p>Tiga prinsip untuk kasus apa pun: pisahkan data menurut <strong>siapa yang boleh mengaksesnya</strong> (satu folder, satu grup); pisahkan data <strong>aktif</strong> dari <strong>arsip</strong> yang tidak perlu di-backup setiap malam; bedakan data <strong>asli</strong> yang wajib di-backup dari data <strong>turunan</strong> (laporan, ekspor) yang bisa dibuat ulang. Klinik memisahkan rekam medis dari data antrean; hotel memisahkan data tamu (KTP) dari okupansi kamar.</p>
+<h3 id="di-linux-lsblk-df-du">Di Linux: lsblk, df, du<a class="headerlink" href="#di-linux-lsblk-df-du" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>NAME     SIZE TYPE FSTYPE MOUNTPOINTS
+sda       40G disk
+├─sda1     1M part
+├─sda2     2G part ext4   /boot
+└─sda3    38G part ext4   /
+sdb      200G disk
+└─sdb1   200G part xfs    /srv
+</code></pre></div>
+<p><code>lsblk</code> menunjukkan <strong>struktur</strong>: dua disk, partisinya, jenis sistem berkasnya, dan di mana masing-masing ditempelkan. Disk kedua (<code>sdb</code>) berisi XFS dan dipasang di <code>/srv</code>. Pemasangan permanen diatur di berkas <code>/etc/fstab</code>.</p>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>/srv<span class="w"> </span>/etc/fstab
+findmnt<span class="w"> </span>/srv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>UUID=3c1e9a52-7d0b-4f6e-9a51-2b8f0c4d7e11  /srv  xfs  defaults  0  0
+TARGET SOURCE    FSTYPE OPTIONS
+/srv   /dev/sdb1 xfs    rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota
+</code></pre></div>
+<p>Baris <code>fstab</code> berarti: sistem berkas dengan UUID itu dipasang di <code>/srv</code> sebagai XFS setiap kali server menyala. UUID dipakai, bukan nama <code>/dev/sdb1</code>, karena urutan nama disk bisa berubah ketika disk ditambah. <code>findmnt</code> memastikan pemasangan itu benar-benar aktif sekarang.</p>
+<p>Mengapa data usaha ditaruh di disk terpisah? Jika data memenuhi disk, SO di <code>/</code> tetap punya ruang bekerja (server yang disk akarnya penuh bisa gagal menjalankan layanan apa pun, termasuk login). Disk data juga bisa diperbesar atau dipindah tanpa memasang ulang SO, dan kapasitasnya bisa dipantau terpisah dengan <code>df</code>. Untuk kasus Anda, catat di laporan disk mana berisi apa.</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h<span class="w"> </span>-x<span class="w"> </span>tmpfs
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        38G   21G   15G  59% /
+/dev/sda2       2.0G  182M  1.7G  10% /boot
+/dev/sdb1       200G   60G  140G  30% /srv
+</code></pre></div>
+<p><code>df</code> menunjukkan <strong>pemakaian</strong> per sistem berkas. Perhatikan baris <code>/</code>: 21 + 15 = 36, bukan 38. ext4 menyisakan sekitar 5% ruang yang hanya boleh dipakai root, agar sistem masih bisa bekerja ketika pengguna biasa sudah memenuhi disk. Opsi <code>-x tmpfs</code> menyembunyikan sistem berkas sementara di RAM yang tidak relevan untuk kapasitas.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>du<span class="w"> </span>-sh<span class="w"> </span>/srv/kasus/*
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>48G /srv/kasus/backup
+11G /srv/kasus/data
+1.2G    /srv/kasus/laporan
+</code></pre></div>
+<p><code>du</code> menghitung ukuran <strong>per direktori</strong>, sehingga Anda tahu siapa yang memakan ruang. Di sini ditemukan masalah: backup (48G) disimpan di disk yang sama dengan data (keduanya di <code>/srv</code>, disk <code>sdb</code>). Untuk memperkirakan pertumbuhan, ukur dengan <code>du</code> yang sama secara berkala, misalnya setiap awal bulan, lalu catat di tabel.</p>
+<div class="misi" data-dec="0" data-h="2498929796" data-id="mg10-10">
+<p>Bulan lalu <code>du -sh /srv/kasus/data</code> menunjukkan 9,5G, hari ini 11G. Jika pertumbuhannya tetap, berapa GB data itu 12 bulan dari sekarang?</p>
+<div class="petunjuk">
+<p>Pertumbuhan per bulan = 11 − 9,5. Data 12 bulan lagi = 11 + 12 × pertumbuhan per bulan.</p>
+</div>
+</div>
+<div class="misi" data-h="404819552" data-id="mg10-11" data-pilihan="Aman, karena backup sudah ada|Berisiko: jika disk rusak, data dan backup hilang bersama|Lebih cepat dipulihkan, jadi paling disarankan">
+<p>Dari keluaran <code>du</code> di atas, backup disimpan di disk yang sama dengan data. Penilaian Anda?</p>
+<div class="petunjuk">
+<p>Lihat <code>lsblk</code>: <code>/srv/kasus/backup</code> dan <code>/srv/kasus/data</code> ada di disk mana?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">10.5</span> Memperkirakan kapasitas penyimpanan <span class="sub-progres"></span></summary>
+<p>Kebutuhan disk satu tahun dihitung dari tiga komponen yang tumbuh dengan cara berbeda.</p>
+<h3 id="tiga-komponen">Tiga komponen<a class="headerlink" href="#tiga-komponen" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Data usaha bulan ke-12</strong> = data sekarang + 12 × pertumbuhan per bulan per cabang × jumlah cabang. Pertumbuhan diambil dari pengukuran <code>du</code> berkala, bukan tebakan.</li>
+<li><strong>Backup yang disimpan</strong> = jumlah salinan yang disimpan × ukuran data × rasio kompresi. Menyimpan 7 backup harian berarti 7 salinan. Rasio kompresi tergantung jenis data: CSV dan dump database biasanya mengecil banyak dengan <code>gzip</code>, sedangkan foto dan PDF hampir tidak mengecil. Ukur rasio sebenarnya dengan membandingkan ukuran arsip <code>.tar.gz</code> dengan <code>du</code> datanya.</li>
+<li><strong>Ruang kosong cadangan</strong>. Disk yang hampir penuh melambat, ext4 menyisakan 5% untuk root, dan pertumbuhan jarang persis sesuai rencana. Cadangan dinyatakan sebagai persen disk yang harus tetap kosong.</li>
+</ol>
+<p>Rumusnya: <strong>kebutuhan disk = (data bulan ke-12 + backup) ÷ (1 − cadangan)</strong>.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/komponen-disk.svg" alt="Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup bersama-sama jauh melewati disk /srv yang sekarang (200 GB)." loading="lazy"></p>
+<figcaption><b>Gambar 10.7</b> Komponen kebutuhan disk Sinar Jaya dengan dua cabang, digambar sesuai skala. Data dan backup bersama-sama jauh melewati disk <code>/srv</code> yang sekarang (200 GB).</figcaption>
+</figure>
+<h3 id="contoh-terhitung-sinar-jaya-dengan-dua-cabang">Contoh terhitung: Sinar Jaya dengan dua cabang<a class="headerlink" href="#contoh-terhitung-sinar-jaya-dengan-dua-cabang" title="Permanent link">&para;</a></h3>
+<p>Data sekarang 11 GB (hasil <code>du</code> di subbab sebelumnya), 2 cabang, 7 backup harian disimpan, kompresi 50%, cadangan 20%. Pertumbuhan diperkirakan 3 GB per bulan per cabang, lebih besar daripada yang terukur sekarang, karena foto bukti terima barang mulai ikut disimpan.</p>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Hitungan</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data bulan ke-12</td>
+<td>11 + 12 × 3 × 2</td>
+<td>83 GB</td>
+</tr>
+<tr>
+<td>Backup</td>
+<td>7 × 83 × 50%</td>
+<td>290,5 GB</td>
+</tr>
+<tr>
+<td>Kebutuhan</td>
+<td>(83 + 290,5) ÷ (1 − 0,20)</td>
+<td>hitung di kuis</td>
+</tr>
+<tr>
+<td>Disk standar</td>
+<td>ukuran terkecil yang ≥ kebutuhan, dari 250/500/1000/2000/4000</td>
+<td>hitung di kuis</td>
+</tr>
+</tbody>
+</table>
+<p>Backup memakan ruang lebih banyak daripada datanya sendiri; ini normal. Disk <code>/srv</code> 200 GB tidak cukup untuk menampung keduanya. Tetapi bila backup dipindah ke disk lain, server hanya perlu menampung data: 83 ÷ 0,80 ≈ 104 GB, dan disk 200 GB yang sekarang masih cukup. Jadi sebelum menyarankan disk server yang lebih besar, periksa dulu apakah backup memang harus ada di sana (alasan pemisahannya di subbab berikutnya).</p>
+<h3 id="dampak-bagi-usaha-jika-salah-hitung">Dampak bagi usaha jika salah hitung<a class="headerlink" href="#dampak-bagi-usaha-jika-salah-hitung" title="Permanent link">&para;</a></h3>
+<p>Jika disk data penuh, database tidak bisa menulis transaksi baru: kasir tidak bisa menyimpan penjualan, klinik tidak bisa mendaftarkan pasien. Jika disk backup penuh, backup malam gagal diam-diam. Karena itu analisis kapasitas yang baik menyebut juga <strong>kapan</strong> disk sekarang akan penuh.</p>
+<p>Hitungannya sederhana: <strong>sisa ruang ÷ pertumbuhan per bulan</strong>. Di Sinar Jaya, data dua cabang bertambah 6 GB per bulan dan tujuh backup-nya bertambah 7 × 6 × 50% = 21 GB per bulan, jadi <code>/srv</code> terisi 27 GB setiap bulan. Dengan angka itu pembelian disk bisa dijadwalkan, bukan dilakukan mendadak saat kasir sudah berhenti.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/kapan-penuh.svg" alt="Ruang kosong /srv Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 27 GB per bulan (data ditambah backup)." loading="lazy"></p>
+<figcaption><b>Gambar 10.8</b> Ruang kosong <code>/srv</code> Sinar Jaya setelah cabang kedua buka: 140 GB, berkurang 27 GB per bulan (data ditambah backup).</figcaption>
+</figure>
+<p>Isi simulator dengan angka bawaan dulu dan cocokkan dengan tabel di atas, lalu ganti dengan perkiraan usaha kasus Anda.</p>
+<div class="w" data-widget="capacity"></div>
+<div class="misi" data-dec="1" data-h="2833329858" data-id="mg10-12">
+<p>Dengan angka bawaan, berapa GB disk yang dibutuhkan pada bulan ke-12 (termasuk ruang cadangan)?</p>
+<div class="petunjuk">
+<p>Lihat kotak "Kebutuhan disk bulan 12" atau bagian Hitungan di simulator.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="731423408" data-id="mg10-13">
+<p>Bila data dan backup tetap di satu disk, disk standar terkecil yang cukup berapa GB?</p>
+<div class="petunjuk">
+<p>Pilih ukuran terkecil dari 250/500/1000/2000/4000 yang tidak lebih kecil dari kebutuhan.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="1009095303" data-id="mg10-14">
+<p>Hitung untuk sebuah lembaga bimbingan belajar: data sekarang 20 GB, tumbuh 2 GB per bulan, 1 cabang, 14 backup harian disimpan, kompresi 40%, cadangan 25%. Berapa GB kebutuhan disk bulan ke-12? (Anda boleh memeriksanya di simulator.)</p>
+<div class="petunjuk">
+<p>Data = 20 + 12 × 2 × 1 = 44. Backup = 14 × 44 × 0,40. Kebutuhan = (data + backup) ÷ 0,75.</p>
+</div>
+</div>
+<div class="misi" data-goal="cap-checked" data-id="mg10-15">
+<p>Ganti paling sedikit dua angka di simulator dengan perkiraan usaha kasus Anda (misalnya jumlah cabang dan pertumbuhan per bulan).</p>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">10.6</span> Backup dan pemulihan: RPO, RTO, dan aturan 3-2-1 <span class="sub-progres"></span></summary>
+<p><strong>Backup</strong> adalah salinan data yang disimpan terpisah agar data bisa dikembalikan setelah terhapus, rusak, atau hilang. <strong>Pemulihan</strong> (<em>restore</em>) adalah proses mengembalikannya. Yang bernilai bagi usaha bukan backup-nya, melainkan pemulihannya: backup yang belum pernah dicoba dipulihkan belum terbukti berguna.</p>
+<h3 id="jenis-backup">Jenis backup<a class="headerlink" href="#jenis-backup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Yang disalin</th>
+<th>Ruang yang dipakai</th>
+<th>Pemulihan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full</strong></td>
+<td>Seluruh data</td>
+<td>Terbesar</td>
+<td>Paling mudah: cukup satu set</td>
+</tr>
+<tr>
+<td><strong>Inkremental</strong></td>
+<td>Perubahan sejak backup <strong>terakhir</strong> (apa pun jenisnya)</td>
+<td>Terkecil</td>
+<td>Full terakhir + <strong>semua</strong> inkremental sesudahnya, berurutan</td>
+</tr>
+<tr>
+<td><strong>Diferensial</strong></td>
+<td>Perubahan sejak <strong>full</strong> terakhir</td>
+<td>Sedang, makin besar setiap hari</td>
+<td>Full terakhir + diferensial terakhir saja</td>
+</tr>
+</tbody>
+</table>
+<p>Pola yang umum di usaha kecil: full setiap Minggu malam, lalu inkremental atau diferensial setiap malam hari kerja.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/jenis-backup.svg" alt="Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00." loading="lazy"></p>
+<figcaption><b>Gambar 10.9</b> Tiga strategi backup dari simulator di bawah, dengan kejadian bawaannya: disk server rusak Kamis pukul 15.00.</figcaption>
+</figure>
+<p>Rantai inkremental juga rapuh: jika satu set di tengah rusak, set sesudahnya tidak bisa dipakai.</p>
+<h3 id="rpo-dan-rto-bahasa-pemilik-usaha">RPO dan RTO: bahasa pemilik usaha<a class="headerlink" href="#rpo-dan-rto-bahasa-pemilik-usaha" title="Permanent link">&para;</a></h3>
+<p>Dua pertanyaan menentukan strategi backup, dan keduanya pertanyaan bisnis, bukan teknis:</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/rpo-rto.svg" alt="RPO (recovery point objective) dan RTO (recovery time objective) pada satu garis waktu." loading="lazy"></p>
+<figcaption><b>Gambar 10.10</b> <strong>RPO</strong> (<em>recovery point objective</em>) dan <strong>RTO</strong> (<em>recovery time objective</em>) pada satu garis waktu.</figcaption>
+</figure>
+<p>Toko yang masih punya nota kertas mungkin bisa menerima RPO 24 jam; kafe dengan pesanan online yang sudah dibayar pelanggan tidak. Hotel yang check-in-nya macet di sore hari mungkin hanya bisa menerima RTO 2 jam. RTO dipengaruhi jenis backup, kecepatan media, dan apakah prosedurnya sudah dilatih.</p>
+<h3 id="aturan-3-2-1">Aturan 3-2-1<a class="headerlink" href="#aturan-3-2-1" title="Permanent link">&para;</a></h3>
+<p>Aturan praktis yang banyak dipakai: simpan <strong>3</strong> salinan data (data asli + 2 backup), di <strong>2</strong> jenis media berbeda, dengan <strong>1</strong> salinan di luar lokasi. Backup di disk yang sama dengan data tidak melindungi dari disk rusak.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/aturan-321.svg" alt="Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung." loading="lazy"></p>
+<figcaption><b>Gambar 10.11</b> Aturan 3-2-1 untuk Sinar Jaya. Ransomware bisa ikut mengenkripsi disk eksternal yang sedang tersambung.</figcaption>
+</figure>
+<h3 id="di-linux-backup-dan-uji-pulih-dengan-tar">Di Linux: backup dan uji pulih dengan tar<a class="headerlink" href="#di-linux-backup-dan-uji-pulih-dengan-tar" title="Permanent link">&para;</a></h3>
+<p>Dokumentasi Ubuntu Server memakai <code>tar</code> untuk backup sederhana dengan skrip. Langkah di aktivitas kelas:</p>
+<div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-czf<span class="w"> </span>backup-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tar.gz<span class="w"> </span>-C<span class="w"> </span>/srv/kasus<span class="w"> </span>data
+tar<span class="w"> </span>-tzf<span class="w"> </span>backup-2026-12-16.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/pulih<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tar<span class="w"> </span>-xzf<span class="w"> </span>backup-2026-12-16.tar.gz<span class="w"> </span>-C<span class="w"> </span>~/pulih
+diff<span class="w"> </span>-r<span class="w"> </span>/srv/kasus/data<span class="w"> </span>~/pulih/data<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Pemulihan identik"</span>
+</code></pre></div>
+<p>Opsi <code>-c</code> membuat arsip, <code>-x</code> mengekstrak, <code>-t</code> menampilkan isi, <code>-z</code> memakai kompresi gzip, <code>-f</code> menyebut nama berkas arsip, dan <code>-C</code> pindah ke direktori itu dulu. <code>diff -r</code> membandingkan dua pohon direktori; jika tidak ada perbedaan, ia tidak menampilkan apa-apa dan pesan "Pemulihan identik" muncul. <code>diff</code> hanya membandingkan isi. Backup inkremental dengan <code>tar</code> memakai opsi <code>--listed-incremental</code> (lihat <code>man tar</code>).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/uji-pulih.svg" alt="Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai." loading="lazy"></p>
+<figcaption><b>Gambar 10.12</b> Urutan backup dan uji pulih di aktivitas kelas. Pemulihan ke folder lain agar uji tidak merusak data yang sedang dipakai.</figcaption>
+</figure>
+<h3 id="apa-yang-di-backup">Apa yang di-backup<a class="headerlink" href="#apa-yang-di-backup" title="Permanent link">&para;</a></h3>
+<p>Backup harus mencakup semua yang dibutuhkan untuk menjalankan usaha lagi, bukan hanya folder yang terlihat. Untuk Sinar Jaya: data di <code>/srv/kasus</code>, isi database, dan konfigurasi di <code>/etc</code>. Database perlu perlakuan khusus. Menyalin folder <code>/var/lib/mysql</code> saat MariaDB sedang berjalan bisa menghasilkan salinan yang setengah jadi, karena database terus menulis. Cara yang aman adalah membuat <em>dump</em> (ekspor isi database ke berkas) dengan alat bawaan seperti <code>mariadb-dump</code>, lalu mem-backup berkas dump itu. Jadwalkan juga <strong>uji pulih berkala</strong> dan catat hasilnya seperti langkah terakhir gambar di atas.</p>
+<h3 id="coba-strategi-backup">Coba: strategi backup<a class="headerlink" href="#coba-strategi-backup" title="Permanent link">&para;</a></h3>
+<p>Simulator berikut memodelkan satu minggu backup Sinar Jaya. Pilih strategi, lokasi salinan, jenis kejadian, dan waktunya. Bacalah data yang hilang (RPO nyata), set backup yang harus dipulihkan, dan perkiraan waktu pulih (RTO nyata).</p>
+<div class="w" data-widget="backup"></div>
+<div class="misi" data-goal="bk-compare" data-id="mg10-16">
+<p>Dengan kejadian bawaan (disk server rusak, Kamis 15.00), tampilkan ketiga strategi satu per satu dan bandingkan waktu pulih serta ruang backup per minggu.</p>
+</div>
+<div class="misi" data-dec="0" data-h="4079919314" data-id="mg10-17">
+<p>Pada kejadian bawaan, strategi <strong>Full Minggu + diferensial harian</strong> membutuhkan berapa <strong>menit</strong> untuk pulih?</p>
+<div class="petunjuk">
+<p>Lihat bagian Hitungan: data yang dibaca ÷ kecepatan, ditambah 15 menit per set.</p>
+</div>
+</div>
+<div class="misi" data-goal="bk-lost" data-id="mg10-18">
+<p>Temukan kombinasi lokasi salinan dan kejadian yang membuat backup <strong>ikut hilang</strong> bersama data.</p>
+</div>
+<div class="misi" data-goal="bk-321" data-id="mg10-19">
+<p>Pilih kejadian <strong>bencana di toko</strong> dan atur lokasi salinan sampai data tetap bisa dipulihkan.</p>
+</div>
+<div class="misi" data-h="3798369006" data-id="mg10-20" data-pilihan="Backup gagal karena diff tidak mencetak apa-apa|Isi hasil pemulihan sama persis dengan data asli|diff belum selesai berjalan">
+<p>Saat uji pulih, <code>diff -r /srv/kasus/data ~/pulih/data</code> tidak menampilkan apa pun dan pesan "Pemulihan identik" muncul. Apa artinya?</p>
+<div class="petunjuk">
+<p>Apa yang dicetak <code>diff</code> jika kedua direktori tidak punya perbedaan, dan kapan perintah setelah <code>&amp;&amp;</code> dijalankan?</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Saat RAM penuh, algoritma penggantian halaman memilih page yang dikeluarkan. FIFO mengeluarkan yang paling lama masuk, LRU yang paling lama tidak dipakai, OPT (patokan teoretis) yang paling lama tidak akan dipakai lagi.</li>
+<li>Working set adalah page yang sedang aktif dipakai. Jika jumlah working set melebihi RAM, terjadi thrashing: <code>si</code>/<code>so</code> dan <code>wa</code> tinggi, layanan seperti macet.</li>
+<li>Kurva fault terhadap jumlah frame turun lalu datar: setelah working set muat, tambahan RAM tidak lagi menolong.</li>
+<li>Kebutuhan RAM = puncak terukur × (1 + pertumbuhan) ÷ (1 − cadangan), lalu dibulatkan ke ukuran modul yang tersedia.</li>
+<li>Sistem berkas menyimpan isi dan metadata. Metadata ada di inode; direktori adalah daftar nama → inode. Inode bisa habis sebelum ruang disk habis.</li>
+<li>Linux punya satu pohon direktori; disk ditempelkan di mount point. <code>lsblk</code> menunjukkan struktur, <code>df</code> pemakaian per sistem berkas, <code>du</code> pemakaian per direktori.</li>
+<li>Kebutuhan disk = (data bulan ke-12 + backup yang disimpan) ÷ (1 − cadangan). Pertumbuhan diambil dari pengukuran berkala.</li>
+<li>Full, inkremental dan diferensial berbeda dalam ruang dan lamanya pemulihan. RPO (data yang boleh hilang) dan RTO (waktu henti yang boleh) adalah keputusan pemilik usaha.</li>
+<li>Aturan 3-2-1: tiga salinan, dua media, satu di luar lokasi. Backup baru terbukti setelah diuji pulih ke folder lain dan dibandingkan dengan <code>diff -r</code>.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference string</td>
+<td>Deretan nomor page yang diakses proses, dipakai untuk simulasi</td>
+</tr>
+<tr>
+<td>FIFO / LRU / OPT</td>
+<td>Keluarkan yang paling lama masuk / paling lama tidak dipakai / paling lama tidak akan dipakai</td>
+</tr>
+<tr>
+<td>Working set</td>
+<td>Kumpulan page yang dipakai proses dalam rentang waktu terakhir</td>
+</tr>
+<tr>
+<td>Thrashing</td>
+<td>Keadaan ketika SO sibuk memindahkan page dan hampir tidak ada pekerjaan berguna</td>
+</tr>
+<tr>
+<td>Sistem berkas (<em>file system</em>)</td>
+<td>Aturan dan struktur untuk menyimpan, menamai dan melindungi berkas di disk</td>
+</tr>
+<tr>
+<td>Metadata / inode</td>
+<td>Data tentang berkas / struktur yang menyimpan metadata satu berkas</td>
+</tr>
+<tr>
+<td>Journaling</td>
+<td>Mencatat perubahan struktur ke journal dulu agar sistem berkas cepat konsisten setelah crash</td>
+</tr>
+<tr>
+<td>Mount point</td>
+<td>Direktori tempat sebuah sistem berkas ditempelkan ke pohon direktori</td>
+</tr>
+<tr>
+<td>FHS</td>
+<td>Standar susunan direktori Linux (<code>/etc</code>, <code>/var</code>, <code>/home</code>, <code>/srv</code>, ...)</td>
+</tr>
+<tr>
+<td>Backup full / inkremental / diferensial</td>
+<td>Salin semua / perubahan sejak backup terakhir / perubahan sejak full terakhir</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td>Batas data yang boleh hilang, diukur dalam waktu</td>
+</tr>
+<tr>
+<td>RTO</td>
+<td>Batas lamanya layanan boleh berhenti sampai pulih</td>
+</tr>
+<tr>
+<td>Aturan 3-2-1</td>
+<td>Tiga salinan, dua jenis media, satu di luar lokasi</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> R3 Ubuntu Server documentation, halaman "How to back up using shell scripts": backup dan pemulihan dengan <code>tar</code>. https://documentation.ubuntu.com/server/how-to/backups/back-up-using-shell-scripts/</li>
+<li><strong>Opsional.</strong> R2 OSTEP (gratis), bab 22 "Beyond Physical Memory: Policies": FIFO, LRU, optimal, anomali Belady, dan thrashing.</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 39 "Interlude: Files and Directories": berkas, direktori, inode, dan mount, tanpa perlu membaca kode C.</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em> (PDF gratis), bab 15 "Storage Media" (<code>mount</code>, <code>df</code>, sistem berkas) dan bab 18 "Archiving and Backup" (<code>tar</code>, <code>gzip</code>, <code>rsync</code>).</li>
+<li><strong>Opsional.</strong> R6 Shotts, bab 3 "Exploring the System": tur pohon direktori Linux.</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 40 "File System Implementation" dan bab 42 "Crash Consistency: FSCK and Journaling".</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 10 "Virtual Memory" (penggantian halaman, working set, thrashing), bab 13 "File-System Interface" dan bab 14 "File-System Implementation".</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian sistem berkas, manajemen disk, dan backup dari sudut pandang praktik TI.</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="10"></div>
+
+<h2 id="pendalaman-opsional">Pendalaman (opsional)<a class="headerlink" href="#pendalaman-opsional" title="Permanent link">&para;</a></h2>
+<p>Untuk Anda yang ingin tahu lebih jauh. Bagian ini tidak dibutuhkan untuk kode selesai, aktivitas kelas maupun tugas; soal di dalamnya hanya latihan tambahan.</p>
+<details class="sub opsi">
+<summary>Anomali Belady, ketika tambahan RAM memperburuk keadaan <span class="sub-progres"></span></summary>
+<p>Menambah frame biasanya menurunkan page fault atau tidak mengubahnya. Untuk FIFO, menambah frame kadang malah <strong>menambah</strong> page fault: <strong>anomali Belady</strong>.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg10/kurva-fault.svg" alt="Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan)." loading="lazy"></p>
+<figcaption><b>Gambar 10.13</b> Bentuk umum kurva fault (kiri) dan anomali Belady pada FIFO (kanan).</figcaption>
+</figure>
+<p>Contoh klasiknya string <code>1 2 3 4 1 2 5 1 2 3 4 5</code>: FIFO dengan 3 frame menghasilkan 9 fault, tetapi dengan 4 frame justru lebih banyak (hitung sendiri di simulator). LRU dan OPT tidak pernah mengalami anomali ini. Pelajarannya bagi analis: hasil simulasi satu konfigurasi tidak boleh langsung digeneralisasi, dan algoritma yang terlihat masuk akal belum tentu berperilaku wajar.</p>
+<div class="misi opsi" data-goal="pr-belady" data-id="mg10-p1">
+<p>Di simulator penggantian halaman, tekan contoh <strong>Anomali Belady</strong> dan temukan di grafik saat frame bertambah tetapi fault FIFO malah naik.</p>
+</div>
+<div class="misi opsi" data-dec="0" data-h="468396612" data-id="mg10-p2">
+<p>Pada string anomali Belady, FIFO dengan <strong>4 frame</strong> menghasilkan berapa page fault?</p>
+<div class="petunjuk">
+<p>Bandingkan dengan 3 frame (9 fault). Itulah anomalinya.</p>
+</div>
+</div>
+</details>
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>Simulasi: Penggantian halaman FIFO dan LRU</summary>
+<p><span class="lbl kind">Latihan</span> Memperkirakan dampak jumlah frame (RAM) pada page fault.</p>
+<ol>
+<li>Susun reference string dari pola akses aplikasi kasus (atau pakai yang diberikan dosen).</li>
+<li>Hitung page fault FIFO dan LRU dengan 3, 4 dan 5 frame secara manual.</li>
+<li>Cocokkan dengan simulator OSTEP: <code>python3 paging-policy.py -p LRU -a 1,2,3,4,1,2,5 -C 3 -c</code>.</li>
+<li>Tulis: berapa frame yang cukup, dan apa artinya bagi kebutuhan RAM kasus.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel page fault + keluaran simulator + kesimpulan.</p>
+</details>
+<details class="sub kelas">
+<summary>LK7: Penyimpanan, backup dan pemulihan</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Mengukur kapasitas dan menguji backup.</p>
+<ol>
+<li>Ukur: <code>df -h</code> dan <code>du -sh /srv/kasus/*</code> (folder data kasus Anda).</li>
+<li>Perkirakan pertumbuhan: ukuran data per bulan × 12 + ruang cadangan.</li>
+<li>Backup: <code>tar -czf backup-$(date +%F).tar.gz -C /srv/kasus data</code>.</li>
+<li>Pulihkan ke folder lain dan bandingkan: <code>mkdir -p ~/pulih &amp;&amp; tar -xzf backup-*.tar.gz -C ~/pulih &amp;&amp; diff -r /srv/kasus/data ~/pulih/data</code>.</li>
+<li>Catat sumber resmi untuk setiap opsi perintah yang Anda pakai (<code>man tar</code>, <code>man df</code>).</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel kapasitas, perkiraan 1 tahun, bukti backup dan pemulihan berhasil, daftar sumber.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis kapasitas</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian proteksi data</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Literasi digital</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-09/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-11/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 11 · Siapa boleh membuka apa: hak akses per peran">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

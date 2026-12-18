@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Lapisan mesin virtual dan kontainer: setiap VM membawa SO guest dan kernel sendiri, semua kontainer berbagi satu kernel host</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+
+  <!-- VM side -->
+  <text x="190" y="36" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Mesin virtual</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="50" width="152" height="144" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="40" y="60" width="132" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="106" y="82" fill="#92400e">aplikasi</text>
+    <rect x="40" y="100" width="132" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="106" y="122" fill="#475569">pustaka</text>
+    <rect x="40" y="140" width="132" height="44" rx="7" fill="#2563eb"/><text x="106" y="167" font-weight="700" fill="#ffffff">SO + kernel</text>
+    <rect x="198" y="50" width="152" height="144" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="208" y="60" width="132" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="274" y="82" fill="#92400e">aplikasi</text>
+    <rect x="208" y="100" width="132" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="274" y="122" fill="#475569">pustaka</text>
+    <rect x="208" y="140" width="132" height="44" rx="7" fill="#2563eb"/><text x="274" y="167" font-weight="700" fill="#ffffff">SO + kernel</text>
+  </g>
+  <rect x="30" y="204" width="320" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="190" y="229" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Hypervisor</text>
+  <rect x="30" y="254" width="320" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="190" y="279" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">Perangkat keras</text>
+  <text x="190" y="322" font-size="14" fill="#1e40af" text-anchor="middle">tiap VM membawa kernel sendiri</text>
+
+  <path d="M380 24 V 320" stroke="#e8edf4" stroke-width="2"/>
+
+  <!-- container side -->
+  <text x="570" y="36" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Kontainer</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="410" y="50" width="152" height="94" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="420" y="60" width="132" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="486" y="82" fill="#92400e">aplikasi</text>
+    <rect x="420" y="100" width="132" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="486" y="122" fill="#475569">pustaka</text>
+    <rect x="578" y="50" width="152" height="94" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="588" y="60" width="132" height="34" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="654" y="82" fill="#92400e">aplikasi</text>
+    <rect x="588" y="100" width="132" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="654" y="122" fill="#475569">pustaka</text>
+  </g>
+  <rect x="410" y="154" width="320" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="570" y="179" font-size="15" fill="#1f2937" text-anchor="middle">mesin kontainer (Docker)</text>
+  <rect x="410" y="204" width="320" height="40" rx="10" fill="#2563eb"/>
+  <text x="570" y="229" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">SO host: satu kernel</text>
+  <rect x="410" y="254" width="320" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="570" y="279" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">Perangkat keras</text>
+  <text x="570" y="322" font-size="14" fill="#1e40af" text-anchor="middle">semua kontainer memakai kernel host</text>
+</svg>

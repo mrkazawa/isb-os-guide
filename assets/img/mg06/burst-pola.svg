@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pola burst: transaksi kasir memakai CPU sebentar lalu menunggu I/O lama (I/O-bound); laporan memakai CPU lama (CPU-bound)</title>
+  <rect width="760" height="236" rx="18" fill="#ffffff"/>
+  <!-- row 1 -->
+  <text x="20" y="54" font-size="15" font-weight="700" fill="#1f2937">Transaksi kasir</text>
+  <text x="20" y="76" font-size="14" fill="#475569">I/O-bound</text>
+  <g stroke="#ffffff" stroke-width="2">
+    <rect x="220" y="38" width="22" height="42" rx="5" fill="#2563eb"/>
+    <rect x="242" y="38" width="100" height="42" rx="5" fill="#fef3c7"/>
+    <rect x="342" y="38" width="22" height="42" rx="5" fill="#2563eb"/>
+    <rect x="364" y="38" width="100" height="42" rx="5" fill="#fef3c7"/>
+    <rect x="464" y="38" width="22" height="42" rx="5" fill="#2563eb"/>
+    <rect x="486" y="38" width="100" height="42" rx="5" fill="#fef3c7"/>
+    <rect x="586" y="38" width="22" height="42" rx="5" fill="#2563eb"/>
+    <rect x="608" y="38" width="122" height="42" rx="5" fill="#fef3c7"/>
+  </g>
+  <g font-size="14" fill="#92400e" text-anchor="middle">
+    <text x="292" y="64">database</text><text x="414" y="64">printer</text><text x="536" y="64">database</text><text x="669" y="64">printer</text>
+  </g>
+  <!-- row 2 -->
+  <text x="20" y="134" font-size="15" font-weight="700" fill="#1f2937">Laporan bulanan</text>
+  <text x="20" y="156" font-size="14" fill="#475569">CPU-bound</text>
+  <g stroke="#ffffff" stroke-width="2">
+    <rect x="220" y="118" width="160" height="42" rx="5" fill="#2563eb"/>
+    <rect x="380" y="118" width="20" height="42" rx="5" fill="#fef3c7"/>
+    <rect x="400" y="118" width="170" height="42" rx="5" fill="#2563eb"/>
+    <rect x="570" y="118" width="20" height="42" rx="5" fill="#fef3c7"/>
+    <rect x="590" y="118" width="140" height="42" rx="5" fill="#2563eb"/>
+  </g>
+  <g font-size="14" fill="#ffffff" text-anchor="middle">
+    <text x="300" y="144">hitung</text><text x="485" y="144">hitung</text><text x="660" y="144">hitung</text>
+  </g>
+  <!-- legend -->
+  <g font-size="14" fill="#475569">
+    <rect x="220" y="190" width="20" height="16" rx="3" fill="#2563eb"/><text x="248" y="203">CPU burst</text>
+    <rect x="370" y="190" width="20" height="16" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/><text x="398" y="203">I/O burst (menunggu)</text>
+    <text x="730" y="203" text-anchor="end">waktu</text>
+  </g>
+</svg>

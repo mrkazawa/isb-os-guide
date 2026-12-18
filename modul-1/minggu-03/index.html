@@ -1,0 +1,2401 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-1/minggu-03/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-02/">
+      
+      
+        <link rel="next" href="../minggu-04/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-3-satu-server-banyak-mesin-virtualisasi-dan-cloud">Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud<a class="headerlink" href="#minggu-3-satu-server-banyak-mesin-virtualisasi-dan-cloud" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 3</span> <span class="lbl sub" title="Mahasiswa mampu menjelaskan konsep dasar sistem operasi sebagai infrastruktur TI dalam sistem informasi organisasi (peran, struktur, layanan, jenis dan lisensi, virtualisasi dan cloud) untuk kasus bisnisnya berdasarkan pengamatan di Linux, dengan tepat dan didukung bukti.">CPMK-1.1</span> <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a></p>
+<div class="hook">
+<p>Pemilik Sinar Jaya mau membuka toko online. Pilihannya: beli server kedua, menumpang di server yang ada, atau sewa cloud. Vendor A bilang "pakai VM saja", vendor B bilang "cloud lebih murah". Siapa yang benar? Minggu ini Anda mempelajari cara kerja mesin virtual dan cloud, lalu menghitungnya sendiri.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg03/sampul.svg" alt="Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda." loading="lazy"></p>
+<figcaption>Dewi menimbang server baru, server lama atau cloud, sementara dua vendor memberi saran yang berbeda.</figcaption>
+</figure>
+<div class="tw" style="--c1:36.2%;--c2:45.1%;--c3:18.7%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 3.1–3.7, jalankan simulatornya dan kerjakan 21 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 3<br>• Praktik (LK3): membandingkan lscpu, free, df di mesin fisik dan VM<br>• Check-in AFL-1: umpan balik tertulis atas draf</td>
+<td>Menindaklanjuti umpan balik check-in pada draf AFL-1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menjelaskan alasan bisnis virtualisasi dan membedakan hypervisor tipe 1 dan tipe 2.</li>
+<li>Menghitung pembagian vCPU, RAM dan disk pada satu server fisik, termasuk rasio overcommit, dan menjelaskan risikonya.</li>
+<li>Membedakan mesin virtual dan kontainer, serta memilih yang sesuai untuk situasi usaha.</li>
+<li>Membedakan IaaS, PaaS dan SaaS beserta pembagian tanggung jawab keamanannya.</li>
+<li>Membandingkan biaya server sendiri dan cloud (CapEx dan OpEx) dan membuktikan dari dalam Linux apakah sebuah server adalah mesin virtual.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">3.1</span> Mengapa virtualisasi <span class="sub-progres"></span></summary>
+<p>Dulu setiap aplikasi penting mendapat server fisik sendiri, supaya masalah di satu aplikasi tidak mengganggu yang lain. Akibatnya, sebagian besar server menganggur hampir sepanjang hari, sementara pemilik tetap membayar listrik, ruang dan perawatannya.</p>
+<p><strong>Virtualisasi</strong> (<em>virtualization</em>) memecahkan masalah itu. Satu server fisik dibagi menjadi beberapa <strong>mesin virtual</strong> (<em>virtual machine</em>, VM): komputer tiruan yang masing-masing punya CPU virtual, memori, disk dan SO sendiri. Bagi SO di dalamnya, VM terlihat seperti komputer sungguhan. Server <code>kasir-srv</code> di bab 1 ternyata VM.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/konsolidasi.svg" alt="Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik." loading="lazy"></p>
+<figcaption><b>Gambar 3.1</b> Konsolidasi: tiga server yang sering menganggur menjadi tiga VM di satu server fisik.</figcaption>
+</figure>
+<h3 id="istilah-dasar">Istilah dasar<a class="headerlink" href="#istilah-dasar" title="Permanent link">&para;</a></h3>
+<p><strong>Host</strong> adalah komputer fisiknya, <strong>guest</strong> adalah SO di dalam VM, dan <strong>hypervisor</strong> adalah perangkat lunak yang membuat VM dan membagi sumber daya host. <strong>vCPU</strong> adalah CPU virtual yang dijadwalkan hypervisor ke inti fisik. <strong>Snapshot</strong> adalah salinan keadaan VM pada satu titik waktu yang bisa dikembalikan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/istilah-vm.svg" alt="Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot." loading="lazy"></p>
+<figcaption><b>Gambar 3.2</b> Istilah dasar virtualisasi di Sinar Jaya: host, hypervisor, guest, vCPU dan snapshot.</figcaption>
+</figure>
+<h3 id="lima-alasan-bisnis">Lima alasan bisnis<a class="headerlink" href="#lima-alasan-bisnis" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Konsolidasi.</strong> Beberapa beban kerja berbagi satu server, sehingga lebih sedikit perangkat keras, listrik dan ruang.</li>
+<li><strong>Isolasi.</strong> Setiap VM punya SO sendiri. Aplikasi toko online yang dibobol tidak otomatis membuka akses ke VM kasir.</li>
+<li><strong>Snapshot dan pemulihan.</strong> Sebelum memperbarui aplikasi, ambil snapshot. Bila pembaruan gagal, kembalikan VM ke keadaan sebelumnya dalam hitungan menit.</li>
+<li><strong>Lingkungan uji.</strong> Buat salinan VM untuk mencoba versi baru tanpa mengganggu kasir yang sedang bekerja.</li>
+<li><strong>Pindah dengan mudah.</strong> VM adalah sekumpulan berkas. Saat server lama diganti, VM bisa dipindah ke server baru, bahkan ke cloud.</li>
+</ol>
+<p>Virtualisasi juga punya harga. Hypervisor sendiri memakai sedikit CPU dan memori, dan bila host rusak, semua VM ikut mati, sehingga konsolidasi harus diimbangi backup. Lisensi pun perlu dihitung ulang, karena sebagian vendor menghitung lisensi per VM dan sebagian per inti fisik host.</p>
+<p>Virtualisasi melanjutkan ide bab 1: SO membagi komputer kepada banyak <strong>proses</strong>, hypervisor membagi komputer kepada banyak <strong>SO</strong>. Pengelola sumber daya yang sama, satu lapisan lebih rendah.</p>
+<h3 id="contoh-pada-kartu-kasus">Contoh pada kartu kasus<a class="headerlink" href="#contoh-pada-kartu-kasus" title="Permanent link">&para;</a></h3>
+<p>Hotel kecil bisa menjalankan aplikasi reservasi, server berkas resepsionis dan perekam CCTV sebagai tiga VM di satu server. Lembaga bimbingan belajar bisa memisahkan VM LMS yang sibuk saat ujian dari VM keuangan yang berisi data pembayaran. Pikirkan beban kerja apa saja di kasus Anda yang layak dipisah dan mana yang bisa digabung.</p>
+<div class="misi" data-dec="0" data-h="2363723106" data-id="mg03-1">
+<p>Tiga server fisik di distributor makanan masing-masing rata-rata memakai 15% CPU. Bila ketiganya dijadikan VM di satu server yang kemampuannya sama dengan masing-masing server lama, kira-kira berapa persen CPU server itu terpakai rata-rata? (Abaikan beban hypervisor.)</p>
+<div class="petunjuk">
+<p>Pemakaian ketiga beban kerja dijumlahkan pada satu server.</p>
+</div>
+</div>
+<div class="misi" data-h="715361165" data-id="mg03-2" data-pilihan="Snapshot|Konsolidasi|Pindah ke server baru">
+<p>Vendor akan memasang pembaruan aplikasi reservasi hotel malam ini. Manajer takut pembaruan gagal dan hotel tidak bisa check-in besok pagi. Fitur virtualisasi mana yang paling membantu?</p>
+<div class="petunjuk">
+<p>Cari fitur yang memungkinkan VM dikembalikan ke keadaan sebelum pembaruan.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.2</span> Hypervisor tipe 1 dan tipe 2 <span class="sub-progres"></span></summary>
+<p><strong>Hypervisor</strong> (disebut juga <em>virtual machine monitor</em>) membuat VM, membagi CPU, memori, disk dan jaringan fisik ke setiap VM, dan menjaga agar satu VM tidak bisa mengintip atau merusak VM lain. Ada dua cara menempatkannya.</p>
+<h3 id="dua-tipe">Dua tipe<a class="headerlink" href="#dua-tipe" title="Permanent link">&para;</a></h3>
+<p><strong>Hypervisor tipe 1</strong> (<em>bare-metal</em>) dipasang langsung di atas perangkat keras, menggantikan SO biasa. Tidak ada lapisan perantara, sehingga kinerjanya tinggi dan cocok untuk server. KVM adalah bagian dari kernel Linux yang mengubah Linux menjadi hypervisor; Proxmox VE adalah produk yang dibangun di atasnya.</p>
+<p><strong>Hypervisor tipe 2</strong> (<em>hosted</em>) berjalan sebagai aplikasi di atas SO biasa, misalnya VirtualBox di laptop Windows yang menjalankan Ubuntu. Setiap permintaan VM harus melewati SO host, sehingga lebih lambat, tetapi mudah dipasang. Bila SO host bermasalah, semua VM-nya ikut terganggu.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/tipe-hypervisor.svg" alt="Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host." loading="lazy"></p>
+<figcaption><b>Gambar 3.3</b> Tipe 1 dipasang langsung di perangkat keras; tipe 2 berjalan sebagai aplikasi di atas SO host.</figcaption>
+</figure>
+<h3 id="bantuan-dari-prosesor">Bantuan dari prosesor<a class="headerlink" href="#bantuan-dari-prosesor" title="Permanent link">&para;</a></h3>
+<p>Prosesor modern punya fitur khusus untuk virtualisasi: <strong>Intel VT-x</strong> dan <strong>AMD-V</strong>. Fitur ini membuat guest bisa menjalankan sebagian besar instruksinya langsung di CPU, sementara instruksi yang sensitif dialihkan ke hypervisor. Tanpa fitur ini, VM berjalan sangat lambat. Di banyak laptop fitur ini harus diaktifkan dulu di pengaturan firmware (UEFI). <code>lscpu</code> di mesin fisik menampilkannya pada baris <code>Virtualization</code>.</p>
+<h3 id="pertimbangan-biaya-dan-lisensi">Pertimbangan biaya dan lisensi<a class="headerlink" href="#pertimbangan-biaya-dan-lisensi" title="Permanent link">&para;</a></h3>
+<p>Hypervisor juga punya lisensi. KVM dan Proxmox VE open source (Proxmox menjual langganan dukungan), Hyper-V termasuk dalam Windows Server, dan VMware dijual komersial. Setelah VMware diakuisisi Broadcom pada akhir 2023, lisensinya beralih ke langganan dan banyak organisasi harus menghitung ulang biayanya. Pelajarannya: biaya lisensi bisa berubah karena keputusan vendor, jadi pertimbangkan kemudahan berpindah produk.</p>
+<p>Ingat pula aturan Windows Server dari bab 2: edisi Standard hanya mencakup dua VM Windows per server yang core-nya berlisensi. Usaha yang berencana menjalankan banyak VM Windows harus menghitung edisi Datacenter.</p>
+<h3 id="pilihan-realistis-untuk-usaha-kecil">Pilihan realistis untuk usaha kecil<a class="headerlink" href="#pilihan-realistis-untuk-usaha-kecil" title="Permanent link">&para;</a></h3>
+<p>Untuk usaha di kartu kasus, ada tiga pola yang paling sering: satu server dengan hypervisor tipe 1 open source (misalnya Proxmox VE) yang menjalankan dua sampai lima VM; Windows Server dengan peran Hyper-V bila aplikasi utamanya Windows; atau menyewa VM di cloud tanpa memiliki hypervisor sama sekali. Hypervisor tipe 2 hampir tidak pernah dipakai untuk melayani pelanggan.</p>
+<div class="misi" data-h="585645452" data-id="mg03-3" data-pilihan="Hypervisor|SO di dalam VM|Aplikasi POS">
+<p>Siapa yang membagi CPU dan RAM fisik ke setiap VM?</p>
+<div class="petunjuk">
+<p>SO di dalam VM hanya melihat sumber daya virtual yang sudah diberikan kepadanya.</p>
+</div>
+</div>
+<div class="misi" data-h="4214115671" data-id="mg03-4" data-pilihan="Tipe 1, karena berjalan di laptop|Tipe 2, karena berjalan sebagai aplikasi di atas Windows|Bukan hypervisor">
+<p>Anda memasang VirtualBox di laptop Windows untuk mencoba Ubuntu Server sebelum LK3. Jenis hypervisor apa yang Anda pakai?</p>
+<div class="petunjuk">
+<p>Perhatikan apa yang berada di bawah VirtualBox: perangkat keras langsung, atau SO host?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.3</span> Membagi satu server: vCPU, RAM, disk dan overcommit <span class="sub-progres"></span></summary>
+<p>Hypervisor bisa membuat VM sebanyak yang Anda mau, tetapi sumber daya fisik tetap terbatas. Cara setiap sumber daya dibagi berbeda, dan perbedaan ini menentukan apa yang aman dan apa yang berbahaya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/overcommit.svg" alt="vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan." loading="lazy"></p>
+<figcaption><b>Gambar 3.4</b> vCPU bergiliran di inti fisik, RAM harus muat di RAM fisik, dan disk tipis bisa penuh bersamaan.</figcaption>
+</figure>
+<h3 id="cpu-bisa-dibagi-lebih-dari-yang-ada">CPU: bisa dibagi lebih dari yang ada<a class="headerlink" href="#cpu-bisa-dibagi-lebih-dari-yang-ada" title="Permanent link">&para;</a></h3>
+<p>Hypervisor menjadwalkan vCPU ke inti fisik bergantian, seperti SO menjadwalkan proses ke CPU. Karena sebagian besar VM tidak sibuk terus, hypervisor boleh membagikan lebih banyak vCPU daripada inti fisik yang ada. Ini disebut <strong>overcommit</strong>.</p>
+<p><strong>Rasio overcommit</strong> = total vCPU semua VM ÷ inti fisik. Host 8 inti dengan VM berjumlah 12 vCPU punya rasio 12 ÷ 8 = 1,5 : 1. Selama VM tidak sibuk bersamaan, semuanya lancar. Saat semuanya sibuk, misalnya di akhir bulan, setiap VM harus menunggu giliran dan semuanya melambat.</p>
+<p>Dari dalam VM, waktu menunggu itu terlihat di kolom <code>st</code> (<em>steal</em>) pada <code>top</code>: persentase waktu vCPU siap bekerja tetapi inti fisiknya sedang dipakai VM lain. Di bab 1, <code>st</code> server kasir bernilai 0,0, artinya tidak ada perebutan.</p>
+<h3 id="ram-jauh-lebih-berbahaya">RAM: jauh lebih berbahaya<a class="headerlink" href="#ram-jauh-lebih-berbahaya" title="Permanent link">&para;</a></h3>
+<p>Memori berbeda. Data di RAM tidak bisa "menunggu giliran" seperti pekerjaan di CPU; data itu harus ada di suatu tempat. Bila total RAM yang dipakai VM melebihi RAM fisik, hypervisor terpaksa memindahkan sebagian ke disk (<em>swap</em>) yang ribuan kali lebih lambat, atau menghentikan VM. Aturan praktis untuk usaha kecil: <strong>jangan overcommit RAM</strong>. Jumlah RAM semua VM, ditambah sedikit untuk hypervisor, harus muat di RAM fisik.</p>
+<h3 id="disk-muat-secara-total">Disk: muat secara total<a class="headerlink" href="#disk-muat-secara-total" title="Permanent link">&para;</a></h3>
+<p>Disk VM berupa berkas di disk host. Hypervisor bisa membuat disk "tipis" (<em>thin provisioning</em>) yang baru memakai ruang saat diisi, sehingga di atas kertas bisa dibagikan lebih dari kapasitas fisik. Bahayanya, bila semua VM benar-benar terisi, disk host penuh dan semua VM berhenti menulis sekaligus. Untuk usaha kecil, pastikan total disk VM muat di disk fisik.</p>
+<h3 id="contoh-berapa-sisa-ruang-di-server-sinar-jaya">Contoh: berapa sisa ruang di server Sinar Jaya?<a class="headerlink" href="#contoh-berapa-sisa-ruang-di-server-sinar-jaya" title="Permanent link">&para;</a></h3>
+<p>Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 3 vCPU, 6 GB RAM dan 70 GB disk. Toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/sisa-host.svg" alt="Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa." loading="lazy"></p>
+<figcaption><b>Gambar 3.5</b> Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa.</figcaption>
+</figure>
+<p>Semuanya muat dan rasio vCPU tetap di bawah 1 : 1. Tentukan ukuran VM dari kebutuhan nyata aplikasinya, misalnya kolom <code>available</code> di <code>free -h</code> pada VM lama, bukan dari angka bulat yang terasa aman. VM yang terlalu besar menghabiskan jatah VM lain; di cloud, ia juga menambah tagihan.</p>
+<h3 id="coba-satu-server-banyak-mesin">Coba: satu server, banyak mesin<a class="headerlink" href="#coba-satu-server-banyak-mesin" title="Permanent link">&para;</a></h3>
+<p>Simulator ini memakai host 8 inti, 32 GB RAM dan 500 GB disk, dengan dua VM awal milik Sinar Jaya. Atur vCPU, RAM dan disk setiap VM, perhatikan batang pemakaian dan peringatannya. Simulator ini tidak punya tombol reset; muat ulang halaman (F5) untuk kembali ke keadaan awal.</p>
+<div class="w" data-widget="vmhost"></div>
+<div class="misi" data-goal="vm-overram" data-id="mg03-5">
+<p>Tambah atau besarkan VM sampai <strong>RAM yang dibagikan melebihi RAM fisik</strong>. Baca peringatannya.</p>
+</div>
+<div class="misi" data-goal="vm-fit4" data-id="mg03-6">
+<p>Sekarang susun <strong>empat VM</strong> yang semuanya muat: RAM ≤ 32 GB, disk ≤ 500 GB, vCPU ≤ 16.</p>
+</div>
+<div class="misi" data-dec="1" data-h="723391356" data-id="mg03-7">
+<p>Host 16 inti fisik menjalankan VM dengan total 40 vCPU. Berapa rasio overcommit CPU-nya (tulis angka di depan ": 1")?</p>
+<div class="petunjuk">
+<p>Total vCPU dibagi jumlah inti fisik.</p>
+</div>
+</div>
+<div class="misi" data-h="1450610400" data-id="mg03-8" data-pilihan="Karena RAM lebih mahal daripada CPU|Karena data di memori tidak bisa menunggu giliran; kelebihannya harus dipindah ke disk yang jauh lebih lambat|Karena hypervisor tidak bisa melihat RAM">
+<p>Mengapa overcommit RAM jauh lebih berbahaya daripada overcommit vCPU?</p>
+<div class="petunjuk">
+<p>Bandingkan apa yang terjadi pada pekerjaan CPU yang berlebih dengan data memori yang berlebih.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.4</span> Mesin virtual dan kontainer <span class="sub-progres"></span></summary>
+<p>Mesin virtual bukan satu-satunya cara memisahkan aplikasi. Cara yang makin sering dipakai adalah <strong>kontainer</strong> (<em>container</em>): paket berisi aplikasi beserta pustaka dan pengaturannya, yang berjalan sebagai proses terisolasi di atas kernel host.</p>
+<h3 id="perbedaan-utamanya-berbagi-kernel">Perbedaan utamanya: berbagi kernel<a class="headerlink" href="#perbedaan-utamanya-berbagi-kernel" title="Permanent link">&para;</a></h3>
+<p>Setiap VM membawa SO lengkap, termasuk kernelnya sendiri. Kontainer tidak: semua kontainer di satu host <strong>memakai kernel host yang sama</strong>. Kernel Linux memisahkan mereka dengan dua fitur. <strong>Namespace</strong> membatasi apa yang dilihat kontainer: proses, jaringan dan berkasnya sendiri saja. <strong>Cgroup</strong> (<em>control group</em>) membatasi berapa banyak CPU dan memori yang boleh dipakainya. Jadi kontainer adalah layanan SO, bukan hypervisor.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/vm-vs-kontainer.svg" alt="Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host." loading="lazy"></p>
+<figcaption><b>Gambar 3.6</b> Setiap VM membawa SO dan kernel sendiri; semua kontainer memakai satu kernel host.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mesin virtual</th>
+<th>Kontainer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Isi</td>
+<td>SO lengkap + aplikasi</td>
+<td>aplikasi + pustaka saja</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>punya sendiri</td>
+<td>berbagi kernel host</td>
+</tr>
+<tr>
+<td>Ukuran</td>
+<td>gigabyte</td>
+<td>megabyte sampai ratusan megabyte</td>
+</tr>
+<tr>
+<td>Waktu menyala</td>
+<td>puluhan detik sampai menit (booting)</td>
+<td>biasanya hitungan detik</td>
+</tr>
+<tr>
+<td>SO yang bisa dijalankan</td>
+<td>apa saja, mis. Windows di host Linux</td>
+<td>harus cocok dengan kernel host (kontainer Linux di kernel Linux)</td>
+</tr>
+<tr>
+<td>Isolasi</td>
+<td>kuat: dipisah hypervisor</td>
+<td>cukup kuat, tetapi satu kernel dipakai bersama</td>
+</tr>
+<tr>
+<td>Contoh alat</td>
+<td>Proxmox VE, Hyper-V, VirtualBox</td>
+<td>Docker, Podman, LXD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kapan-memakai-yang-mana">Kapan memakai yang mana<a class="headerlink" href="#kapan-memakai-yang-mana" title="Permanent link">&para;</a></h3>
+<p>Pilih <strong>VM</strong> bila aplikasi membutuhkan SO yang berbeda dari host (misalnya aplikasi akuntansi khusus Windows di server Linux), bila isolasi harus sekuat mungkin, atau bila aplikasinya lama dan dipasang dengan cara tradisional.</p>
+<p>Pilih <strong>kontainer</strong> bila aplikasinya untuk Linux dan perlu dijalankan dalam banyak salinan, sering diperbarui, atau harus sama persis di laptop pengembang dan di server, misalnya aplikasi pesanan kafe yang ditambah salinannya saat jam makan siang.</p>
+<h3 id="di-linux-kontainer-hanyalah-proses">Di Linux: kontainer hanyalah proses<a class="headerlink" href="#di-linux-kontainer-hanyalah-proses" title="Permanent link">&para;</a></h3>
+<p>Bukti paling jelas bahwa kontainer berbagi kernel dapat dilihat dari host. Misalkan server kafe menjalankan aplikasi pesanan dalam kontainer Docker:</p>
+<div class="highlight"><pre><span></span><code>$ docker ps
+CONTAINER ID   IMAGE              COMMAND           CREATED      STATUS      PORTS                    NAMES
+3f2a9c1d7b44   kafe/pesanan:1.4   "python app.py"   2 days ago   Up 2 days   0.0.0.0:8080-&gt;8080/tcp   pesanan-1
+
+$ ps -ef | grep app.py
+root        4120    4098  0 Feb07 ?        00:01:12 python app.py
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/kontainer-proses.svg" alt="Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1." loading="lazy"></p>
+<figcaption><b>Gambar 3.7</b> Satu proses, dua sudut pandang: dari host ia PID 4120, dari dalam kontainer ia mengira dirinya PID 1.</figcaption>
+</figure>
+<p>Akibatnya bagi keamanan: celah di kernel host berpengaruh pada semua kontainer sekaligus, sedangkan VM punya kernel masing-masing. Karena itu pembaruan kernel host kontainer sama pentingnya dengan pembaruan aplikasi di dalamnya.</p>
+<p>Keduanya sering dipakai bersama: kontainer berjalan <strong>di dalam</strong> VM. Inilah cara kerja kebanyakan layanan cloud, dan juga Docker Desktop di laptop Windows, yang diam-diam menjalankan VM Linux kecil karena kontainer Linux membutuhkan kernel Linux.</p>
+<div class="misi" data-h="3256413089" data-id="mg03-9" data-pilihan="Kontainer Docker di server Linux|Mesin virtual Windows di hypervisor|Langsung di kernel Linux">
+<p>Distributor membeli aplikasi piutang yang hanya berjalan di Windows. Server mereka adalah host Proxmox VE (Linux/KVM). Cara yang tepat menjalankannya?</p>
+<div class="petunjuk">
+<p>Kontainer berbagi kernel host. Aplikasi Windows membutuhkan kernel apa?</p>
+</div>
+</div>
+<div class="misi" data-h="3082121139" data-id="mg03-10" data-pilihan="Lima VM, masing-masing dengan Ubuntu lengkap|Lima kontainer dari image yang sama|Lima server fisik">
+<p>Bimbingan belajar ingin menjalankan lima salinan aplikasi web LMS (aplikasi Linux) saat ujian, dan mematikannya lagi setelah ujian selesai. Mana yang paling hemat sumber daya dan paling cepat dinyalakan?</p>
+<div class="petunjuk">
+<p>Bandingkan ukuran dan waktu menyala pada tabel.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.5</span> Cloud: IaaS, PaaS, SaaS dan tanggung jawab bersama <span class="sub-progres"></span></summary>
+<p><strong>Komputasi awan</strong> (<em>cloud computing</em>) adalah penyediaan sumber daya komputasi lewat jaringan, sesuai permintaan, dan dibayar sesuai pemakaian. Di baliknya ada pusat data berisi ribuan server fisik yang dibagi dengan virtualisasi dan kontainer.</p>
+<h3 id="lima-ciri-cloud">Lima ciri cloud<a class="headerlink" href="#lima-ciri-cloud" title="Permanent link">&para;</a></h3>
+<p>Definisi yang paling sering dipakai berasal dari NIST (lembaga standar Amerika Serikat). Sebuah layanan disebut cloud bila punya lima ciri:</p>
+<table>
+<thead>
+<tr>
+<th>Ciri</th>
+<th>Arti</th>
+<th>Contoh bagi usaha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layanan mandiri sesuai permintaan</td>
+<td>pelanggan membuat sendiri sumber daya tanpa menghubungi petugas</td>
+<td>kafe membuat VM baru lewat situs penyedia dalam lima menit</td>
+</tr>
+<tr>
+<td>Akses jaringan luas</td>
+<td>dipakai lewat internet dari berbagai perangkat</td>
+<td>pemilik membuka laporan dari ponsel</td>
+</tr>
+<tr>
+<td>Penggabungan sumber daya</td>
+<td>sumber daya fisik dibagi ke banyak pelanggan</td>
+<td>VM Anda berbagi server fisik dengan pelanggan lain</td>
+</tr>
+<tr>
+<td>Elastisitas cepat</td>
+<td>kapasitas bisa ditambah dan dikurangi dengan cepat</td>
+<td>menambah vCPU saat promo akhir tahun</td>
+</tr>
+<tr>
+<td>Layanan terukur</td>
+<td>pemakaian diukur dan ditagih</td>
+<td>tagihan dihitung per jam atau per bulan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tiga-model-layanan">Tiga model layanan<a class="headerlink" href="#tiga-model-layanan" title="Permanent link">&para;</a></h3>
+<p>Perbedaan model layanan adalah <strong>seberapa banyak lapisan yang diurus penyedia</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Yang Anda sewa</th>
+<th>Contoh bisnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong> (<em>Infrastructure as a Service</em>)</td>
+<td>VM, disk, jaringan</td>
+<td>menyewa VM Ubuntu untuk aplikasi pesanan kafe</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong> (<em>Platform as a Service</em>)</td>
+<td>platform siap pakai: basis data terkelola, tempat menjalankan aplikasi</td>
+<td>basis data MariaDB terkelola untuk aplikasi stok</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong> (<em>Software as a Service</em>)</td>
+<td>aplikasi jadi lewat browser</td>
+<td>email dan dokumen kantor online, aplikasi akuntansi online, LMS online</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/model-layanan.svg" alt="Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha." loading="lazy"></p>
+<figcaption><b>Gambar 3.8</b> Makin ke kanan, makin banyak lapisan yang diurus penyedia; data dan hak akses selalu urusan usaha.</figcaption>
+</figure>
+<p>Semakin ke kanan, semakin sedikit urusan teknis Anda, tetapi juga semakin sedikit kendali. Dengan SaaS, Anda tidak bisa memilih SO atau versi basis datanya, dan bila penyedia menaikkan harga atau menghentikan layanan, memindahkan data bisa sulit.</p>
+<h3 id="model-penempatan">Model penempatan<a class="headerlink" href="#model-penempatan" title="Permanent link">&para;</a></h3>
+<p>Cloud juga dibedakan menurut pemiliknya: <strong>cloud publik</strong> (milik penyedia, dipakai banyak pelanggan), <strong>cloud privat</strong> (dipakai satu organisasi saja), dan <strong>cloud hibrida</strong> (gabungan, misalnya server kasir di toko dan toko online di cloud publik).</p>
+<h3 id="tanggung-jawab-bersama">Tanggung jawab bersama<a class="headerlink" href="#tanggung-jawab-bersama" title="Permanent link">&para;</a></h3>
+<p>Kesalahan paling berbahaya tentang cloud: "sudah di cloud, berarti keamanannya urusan penyedia". Kenyataannya berlaku <strong>model tanggung jawab bersama</strong> (<em>shared responsibility model</em>): penyedia mengamankan lapisan yang ia kelola, pelanggan mengamankan sisanya.</p>
+<table>
+<thead>
+<tr>
+<th>Lapisan</th>
+<th>Server sendiri</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data dan hak akses pengguna</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>usaha</td>
+</tr>
+<tr>
+<td>Aplikasi</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>penyedia</td>
+</tr>
+<tr>
+<td>Basis data dan runtime</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>penyedia</td>
+<td>penyedia</td>
+</tr>
+<tr>
+<td>SO dan pembaruannya</td>
+<td>usaha</td>
+<td>usaha</td>
+<td>penyedia</td>
+<td>penyedia</td>
+</tr>
+<tr>
+<td>Virtualisasi, server fisik, gedung, listrik</td>
+<td>usaha</td>
+<td>penyedia</td>
+<td>penyedia</td>
+<td>penyedia</td>
+</tr>
+</tbody>
+</table>
+<p>Baris pertama selalu milik usaha. Kata sandi kasir yang lemah atau berkas pelanggan yang dibagikan ke publik tetap kesalahan usaha, di model mana pun. Bagi klinik dan hotel yang menyimpan data pribadi, UU Pelindungan Data Pribadi tetap menempatkan tanggung jawab pada usaha sebagai pengendali data, termasuk saat data disimpan di penyedia cloud.</p>
+<div class="misi" data-h="3138829121" data-id="mg03-11" data-pilihan="IaaS|PaaS|SaaS">
+<p>Lembaga bimbingan belajar memakai LMS online yang langsung dibuka siswa lewat browser; mereka tidak memasang server apa pun. Model layanan apa ini?</p>
+<div class="petunjuk">
+<p>Yang disewa adalah aplikasi jadi.</p>
+</div>
+</div>
+<div class="misi" data-h="751715604" data-id="mg03-12" data-pilihan="Penyedia cloud|Kafe, sebagai penyewa VM|Tidak ada, karena cloud otomatis aman">
+<p>Kafe menyewa VM Ubuntu (IaaS) untuk aplikasi pesanan. Siapa yang wajib memasang pembaruan keamanan SO di VM itu?</p>
+<div class="petunjuk">
+<p>Lihat baris "SO dan pembaruannya" pada kolom IaaS.</p>
+</div>
+</div>
+<div class="misi" data-h="1800914854" data-id="mg03-13" data-pilihan="IaaS|PaaS|SaaS">
+<p>Distributor menyewa basis data terkelola: penyedia mengurus SO, versi dan backup basis data, sedangkan distributor hanya membuat tabel dan menghubungkan aplikasi ERP miliknya. Model layanan apa ini?</p>
+<div class="petunjuk">
+<p>Distributor masih membawa aplikasinya sendiri, tetapi tidak mengurus SO maupun basis datanya.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.6</span> Server sendiri atau cloud: CapEx, OpEx dan titik impas <span class="sub-progres"></span></summary>
+<p>Pertanyaan pemilik Sinar Jaya akhirnya adalah soal uang. Dua istilah akuntansi membantu menjelaskannya.</p>
+<p><strong>Belanja modal</strong> (<em>capital expenditure</em>, CapEx) adalah uang yang dikeluarkan di depan untuk aset yang dipakai bertahun-tahun, misalnya membeli server. Nilainya disusutkan selama umur pakainya. <strong>Belanja operasional</strong> (<em>operational expenditure</em>, OpEx) adalah biaya rutin yang dibayar selama dipakai, misalnya sewa cloud per bulan, listrik, dan jasa teknisi.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Server sendiri</th>
+<th>Cloud (IaaS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jenis biaya utama</td>
+<td>CapEx (beli di depan) + OpEx kecil (listrik, perawatan)</td>
+<td>OpEx (sewa per bulan)</td>
+</tr>
+<tr>
+<td>Uang di depan</td>
+<td>besar</td>
+<td>hampir nol</td>
+</tr>
+<tr>
+<td>Menambah kapasitas</td>
+<td>beli komponen atau server baru, perlu waktu</td>
+<td>ubah ukuran VM dalam menit</td>
+</tr>
+<tr>
+<td>Bila usaha berhenti</td>
+<td>server tetap milik Anda, bisa dijual</td>
+<td>hentikan sewa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menghitung-dengan-simulator">Menghitung dengan simulator<a class="headerlink" href="#menghitung-dengan-simulator" title="Permanent link">&para;</a></h3>
+<p>Panel biaya di simulator <code>vmhost</code> membandingkan <strong>membeli server baru</strong> dengan menyewa cloud. Perbandingan ini cocok untuk usaha yang belum punya server, karena seluruh harga beli ikut dihitung. Angka contohnya sebagai berikut. Ganti dengan harga resmi penyedia pilihan Anda saat mengerjakan AFL-1.</p>
+<ul>
+<li><strong>Cloud:</strong> Rp 150.000 per vCPU, Rp 75.000 per GB RAM, Rp 1.500 per GB disk, per bulan.</li>
+<li><strong>Server sendiri:</strong> harga beli Rp 60.000.000 untuk umur 48 bulan, ditambah listrik dan perawatan Rp 1.000.000 per bulan.</li>
+</ul>
+<p>Dengan dua VM awal (total 3 vCPU, 6 GB RAM, 70 GB disk), biaya cloud per bulan adalah 3 × 150.000 + 6 × 75.000 + 70 × 1.500. Biaya server sendiri per bulan adalah 60.000.000 ÷ 48 + 1.000.000. Hitung keduanya, lalu cocokkan dengan panel simulator.</p>
+<h3 id="titik-impas">Titik impas<a class="headerlink" href="#titik-impas" title="Permanent link">&para;</a></h3>
+<p>Biaya server sendiri <strong>tetap</strong>, berapa pun VM yang diisikan. Biaya cloud <strong>naik</strong> setiap kali Anda menambah vCPU, RAM atau disk. Titik ketika keduanya sama disebut <strong>titik impas</strong> (<em>break-even point</em>).</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/titik-impas.svg" alt="Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah." loading="lazy"></p>
+<figcaption><b>Gambar 3.9</b> Sebelum titik impas cloud lebih murah; sesudahnya, untuk beban besar dan terus-menerus, server sendiri lebih murah.</figcaption>
+</figure>
+<h3 id="kalau-servernya-sudah-ada-hitung-biaya-tambahannya-saja">Kalau servernya sudah ada: hitung biaya tambahannya saja<a class="headerlink" href="#kalau-servernya-sudah-ada-hitung-biaya-tambahannya-saja" title="Permanent link">&para;</a></h3>
+<p>Sinar Jaya sudah punya host. Harga belinya tetap keluar, apa pun pilihan untuk toko online; biaya seperti ini disebut <strong>biaya hangus</strong> (<em>sunk cost</em>) dan tidak dipakai untuk memutuskan. Yang dibandingkan adalah <strong>biaya tambahan</strong> setiap pilihan:</p>
+<table>
+<thead>
+<tr>
+<th>Pilihan untuk VM toko online (2 vCPU, 8 GB RAM, 100 GB disk)</th>
+<th>Biaya tambahan per bulan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beli server kedua</td>
+<td>harga beli ÷ umur + listrik dan perawatan server baru</td>
+</tr>
+<tr>
+<td>Menumpang di host yang ada</td>
+<td>mendekati nol, karena host masih punya sisa CPU, RAM dan disk; listrik hanya naik sedikit</td>
+</tr>
+<tr>
+<td>Sewa cloud</td>
+<td>2 × 150.000 + 8 × 75.000 + 100 × 1.500 (hitung di kuis)</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi kedua vendor di awal bab sama-sama benar, tetapi untuk keadaan yang berbeda. Cloud lebih murah daripada <strong>membeli server baru</strong> untuk beban kecil. Untuk Sinar Jaya yang host-nya masih longgar, menumpang paling murah. Hitung ulang bila sisa host sudah habis atau host mendekati akhir umurnya.</p>
+<p>Murah belum tentu tepat: toko online yang menumpang di kantor ikut mati saat listrik atau internet kantor putus, dan semua VM berhenti bila host rusak.</p>
+<h3 id="faktor-selain-harga">Faktor selain harga<a class="headerlink" href="#faktor-selain-harga" title="Permanent link">&para;</a></h3>
+<p>Biaya bukan satu-satunya pertimbangan. Tulis juga faktor ini di AFL-1:</p>
+<ul>
+<li><strong>Ketergantungan internet.</strong> Kasir yang memakai server di cloud berhenti total saat internet toko putus. Server di toko tetap melayani kasir walaupun internet mati.</li>
+<li><strong>Keterampilan dan waktu.</strong> Server sendiri membutuhkan orang yang mengganti disk rusak, memasang UPS, dan menjaga ruangan.</li>
+<li><strong>Biaya tersembunyi cloud.</strong> Transfer data keluar, alamat IP publik, backup dan snapshot sering ditagih terpisah.</li>
+<li><strong>Lokasi data.</strong> Beberapa penyedia besar sudah punya pusat data di Jakarta. UU Pelindungan Data Pribadi juga mengatur transfer data pribadi ke luar wilayah Indonesia, jadi periksa lokasi penyimpanan untuk data pasien atau tamu.</li>
+</ul>
+<div class="misi" data-dec="0" data-h="2481781065" data-id="mg03-14">
+<p>Dengan dua VM awal dan harga contoh, berapa biaya <strong>cloud</strong> per bulan (Rupiah)?</p>
+<div class="petunjuk">
+<p>Muat ulang halaman (F5) jika VM sudah Anda ubah. Lihat panel biaya, baris cloud per bulan, atau hitung 3 vCPU, 6 GB RAM dan 70 GB disk dengan harga contoh.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2219215344" data-id="mg03-15">
+<p>Berapa biaya <strong>server sendiri</strong> per bulan?</p>
+<div class="petunjuk">
+<p>Harga beli dibagi umur (bulan), ditambah listrik dan perawatan.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="3685844533" data-id="mg03-16">
+<p>Sebuah usaha <strong>belum punya server</strong> dan butuh kapasitas sebesar dua VM awal. Berapa Rupiah <strong>per tahun</strong> yang dihemat bila memilih cloud dibanding membeli server sendiri?</p>
+<div class="petunjuk">
+<p>Hitung selisih per bulan, lalu kalikan 12.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="3561198821" data-id="mg03-17">
+<p>Tahun depan toko online berkembang sehingga VM Sinar Jaya bertotal 8 vCPU, 24 GB RAM dan 300 GB disk. Berapa biaya cloud per bulan dengan harga contoh? (Setelah menghitung, bandingkan dengan biaya server sendiri.)</p>
+<div class="petunjuk">
+<p>8 × 150.000 + 24 × 75.000 + 300 × 1.500.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1368776787" data-id="mg03-18">
+<p>Host Sinar Jaya masih longgar. Berapa Rupiah <strong>per bulan</strong> biaya tambahan yang dihindari bila VM toko online menumpang di host itu, bukan disewa di cloud? (Anggap tambahan listrik nol.)</p>
+<div class="petunjuk">
+<p>Biaya tambahan menumpang mendekati nol, jadi yang dihindari adalah seluruh sewa cloud untuk VM 2 vCPU, 8 GB RAM dan 100 GB disk.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">3.7</span> Mengenali mesin virtual dari dalam Linux <span class="sub-progres"></span></summary>
+<p>Di LK3 Anda membuktikan perbedaan mesin fisik dan VM dengan perintah. Kemampuan ini penting: vendor sering menyebut "server khusus" padahal yang Anda terima adalah VM, dan SO di dalamnya hanya melihat sumber daya yang dibagikan hypervisor.</p>
+<h3 id="systemd-detect-virt"><code>systemd-detect-virt</code><a class="headerlink" href="#systemd-detect-virt" title="Permanent link">&para;</a></h3>
+<p>Perintah ini menebak jenis virtualisasi dari tanda-tanda yang ditinggalkan hypervisor:</p>
+<table>
+<thead>
+<tr>
+<th>Keluaran</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>none</code></td>
+<td>tidak terdeteksi virtualisasi: mesin fisik</td>
+</tr>
+<tr>
+<td><code>kvm</code> atau <code>qemu</code></td>
+<td>VM di atas KVM/QEMU, misalnya Proxmox VE atau banyak penyedia cloud</td>
+</tr>
+<tr>
+<td><code>microsoft</code></td>
+<td>VM di Hyper-V atau Azure</td>
+</tr>
+<tr>
+<td><code>vmware</code></td>
+<td>VM di VMware</td>
+</tr>
+<tr>
+<td><code>oracle</code></td>
+<td>VM di VirtualBox</td>
+</tr>
+<tr>
+<td><code>amazon</code></td>
+<td>VM di AWS</td>
+</tr>
+<tr>
+<td><code>wsl</code></td>
+<td>Linux di dalam WSL pada Windows</td>
+</tr>
+<tr>
+<td><code>docker</code>, <code>lxc</code>, <code>podman</code></td>
+<td>kontainer</td>
+</tr>
+</tbody>
+</table>
+<p>Catatan untuk laptop Windows: Linux yang Anda jalankan lewat WSL2 sebenarnya berada di VM ringan buatan Hyper-V, sehingga hasilnya <code>wsl</code>, bukan <code>none</code>. Untuk memeriksa laptop Windows sendiri, buka Task Manager, tab Performance, bagian CPU: mesin fisik menampilkan baris <em>Virtualization: Enabled</em> (fitur VT-x/AMD-V aktif), sedangkan VM menampilkan <em>Virtual machine: Yes</em>.</p>
+<h3 id="membandingkan-dua-kondisi">Membandingkan dua kondisi<a class="headerlink" href="#membandingkan-dua-kondisi" title="Permanent link">&para;</a></h3>
+<p>Contoh berikut membandingkan PC lab berisi Ubuntu yang dipasang langsung (fisik) dengan VM <code>kasir-srv</code>:</p>
+<div class="highlight"><pre><span></span><code>PC lab (fisik)                              kasir-srv (VM)
+$ systemd-detect-virt                       $ systemd-detect-virt
+none                                        kvm
+
+$ lscpu                                     $ lscpu
+CPU(s):               12                    CPU(s):               4
+Model name:   AMD Ryzen 5 5500U ...         Model name:   Intel Xeon Processor (Icelake)
+Thread(s) per core:   2                     Thread(s) per core:   1
+Core(s) per socket:   6                     Core(s) per socket:   4
+Virtualization:       AMD-V                 Hypervisor vendor:    KVM
+                                            Virtualization type:  full
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>$ free -h        (PC lab)
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       4.1Gi       5.9Gi       512Mi       5.0Gi        10Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+$ df -h /        (kasir-srv)
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G   20G   16G  56% /
+</code></pre></div>
+<p>Tafsirannya: PC lab menampilkan baris <code>Virtualization: AMD-V</code>, artinya prosesornya <strong>mampu menjadi host</strong> VM. <code>kasir-srv</code> menampilkan <code>Hypervisor vendor: KVM</code>, artinya ia <strong>adalah</strong> VM. Nama model <code>Intel Xeon Processor (Icelake)</code> tanpa nomor seri juga khas CPU virtual.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg03/jatah-vm.svg" alt="Dari dalam kasir-srv hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya." loading="lazy"></p>
+<figcaption><b>Gambar 3.10</b> Dari dalam <code>kasir-srv</code> hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya.</figcaption>
+</figure>
+<p>Pada <code>df -h</code>, ukuran 38G dikurangi Used dan Avail tidak persis nol karena sebagian kecil ruang dicadangkan sistem berkas untuk admin.</p>
+<h3 id="hostnamectl-ringkasan-dalam-satu-perintah"><code>hostnamectl</code>: ringkasan dalam satu perintah<a class="headerlink" href="#hostnamectl-ringkasan-dalam-satu-perintah" title="Permanent link">&para;</a></h3>
+<p>Perintah <code>hostnamectl</code> merangkum nama host, jenis virtualisasi, distribusi dan kernel. Potongan keluarannya di <code>kasir-srv</code>:</p>
+<div class="highlight"><pre><span></span><code>$ hostnamectl
+ Static hostname: kasir-srv
+  Virtualization: kvm
+Operating System: Ubuntu 24.04.3 LTS
+          Kernel: Linux 6.8.0-87-generic
+    Architecture: x86-64
+</code></pre></div>
+<p>Pakai sebagai pemeriksaan silang, tetapi tetap sertakan <code>systemd-detect-virt</code> dan <code>lscpu</code> di laporan karena LK3 memintanya.</p>
+<h3 id="dari-tabel-ke-kalimat-laporan">Dari tabel ke kalimat laporan<a class="headerlink" href="#dari-tabel-ke-kalimat-laporan" title="Permanent link">&para;</a></h3>
+<p>Kriteria bukti pengamatan Linux jenjang A meminta perbandingan dua kondisi. Tabel LK3 Anda sebaiknya diakhiri tafsiran seperti ini: "Server kasir adalah VM KVM dengan 4 vCPU dan 3,8 GiB RAM yang dibagikan hypervisor. Kapasitasnya bisa dinaikkan tanpa membeli perangkat keras selama host masih punya sisa, tetapi semua VM di host itu ikut berhenti bila host rusak, sehingga backup VM wajib."</p>
+<div class="misi" data-h="4139844653" data-id="mg03-19" data-pilihan="Server berjalan di VM jenis KVM|Server sedang mati|Mesin fisik, bukan VM">
+<p>Di PC lab, <code>systemd-detect-virt</code> menampilkan <code>none</code>. Artinya?</p>
+<div class="petunjuk">
+<p>Perintah ini menyebut jenis virtualisasi. Jika tidak ada, ia menjawab none.</p>
+</div>
+</div>
+<div class="misi" data-h="3805218091" data-id="mg03-20" data-pilihan="Mesin ini adalah VM di KVM|Prosesor mesin ini mampu menjalankan VM sebagai host|Mesin ini adalah kontainer">
+<p><code>lscpu</code> di sebuah mesin menampilkan <code>Virtualization: AMD-V</code> dan tidak ada baris <code>Hypervisor vendor</code>. Apa kesimpulan yang benar?</p>
+<div class="petunjuk">
+<p>Bedakan baris yang menunjukkan kemampuan prosesor dengan baris yang menunjukkan bahwa mesin ini berada di atas hypervisor.</p>
+</div>
+</div>
+<div class="misi" data-h="4108455671" data-id="mg03-21">
+<p>Anda memasang Ubuntu sebagai VM di VirtualBox pada laptop Anda, lalu menjalankan <code>systemd-detect-virt</code> di dalamnya. Apa keluaran yang Anda harapkan?</p>
+<div class="petunjuk">
+<p>VirtualBox dibuat oleh perusahaan yang namanya muncul di tabel keluaran <code>systemd-detect-virt</code>.</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Virtualisasi membagi satu server fisik menjadi beberapa VM yang masing-masing punya SO sendiri: konsolidasi, isolasi, snapshot, lingkungan uji, dan perpindahan mudah. Harganya: semua VM bergantung pada satu host.</li>
+<li>Hypervisor tipe 1 dipasang langsung di perangkat keras (ESXi, Hyper-V, KVM/Proxmox VE); tipe 2 berjalan di atas SO host (VirtualBox, VMware Workstation).</li>
+<li>vCPU boleh overcommit dengan rasio wajar; RAM sebaiknya tidak; disk harus dipantau. Rasio overcommit = total vCPU ÷ inti fisik.</li>
+<li>Kontainer berbagi kernel host dan dipisah oleh namespace dan cgroup: ringan dan cepat, tetapi hanya untuk aplikasi yang cocok dengan kernel host. VM membawa kernel sendiri.</li>
+<li>Cloud: layanan mandiri, akses jaringan, sumber daya digabung, elastis, terukur. IaaS menyewakan VM, PaaS platform, SaaS aplikasi jadi.</li>
+<li>Tanggung jawab bersama: data dan hak akses pengguna selalu tanggung jawab usaha; di IaaS, SO juga tanggung jawab usaha.</li>
+<li>Server sendiri = CapEx dengan biaya bulanan tetap; cloud = OpEx yang naik sesuai sumber daya. Cloud cenderung murah untuk beban kecil, server sendiri untuk beban besar yang stabil. Bila server sudah ada dan masih longgar, bandingkan biaya tambahannya saja. Pertimbangkan juga internet, keterampilan, biaya tersembunyi dan lokasi data.</li>
+<li><code>systemd-detect-virt</code> dan baris <code>Hypervisor vendor</code> di <code>lscpu</code> membuktikan sebuah server adalah VM; bandingkan dengan mesin fisik untuk bukti yang kuat.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtualisasi</td>
+<td>membagi satu komputer fisik menjadi beberapa komputer tiruan</td>
+</tr>
+<tr>
+<td>Mesin virtual (VM)</td>
+<td>komputer tiruan dengan CPU, memori, disk dan SO sendiri</td>
+</tr>
+<tr>
+<td>Host / guest</td>
+<td>komputer fisik / SO yang berjalan di dalam VM</td>
+</tr>
+<tr>
+<td>Hypervisor</td>
+<td>perangkat lunak yang membuat VM dan membagi sumber daya fisik</td>
+</tr>
+<tr>
+<td>Tipe 1 / tipe 2</td>
+<td>hypervisor langsung di perangkat keras / di atas SO host</td>
+</tr>
+<tr>
+<td>vCPU</td>
+<td>CPU virtual yang dijadwalkan hypervisor ke inti fisik</td>
+</tr>
+<tr>
+<td>Overcommit</td>
+<td>membagikan sumber daya virtual melebihi kapasitas fisik</td>
+</tr>
+<tr>
+<td>Steal time (<code>st</code>)</td>
+<td>waktu vCPU menunggu karena inti fisik dipakai VM lain</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>salinan keadaan VM yang bisa dikembalikan</td>
+</tr>
+<tr>
+<td>Kontainer</td>
+<td>aplikasi terisolasi yang berbagi kernel host</td>
+</tr>
+<tr>
+<td>Namespace / cgroup</td>
+<td>fitur kernel untuk membatasi apa yang dilihat / berapa yang dipakai kontainer</td>
+</tr>
+<tr>
+<td>IaaS / PaaS / SaaS</td>
+<td>menyewa infrastruktur / platform / aplikasi jadi</td>
+</tr>
+<tr>
+<td>Tanggung jawab bersama</td>
+<td>pembagian kewajiban keamanan antara penyedia cloud dan pelanggan</td>
+</tr>
+<tr>
+<td>CapEx / OpEx</td>
+<td>belanja modal di depan / biaya operasional rutin</td>
+</tr>
+<tr>
+<td>Titik impas</td>
+<td>titik ketika biaya dua pilihan sama besar</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> NIST SP 800-145, "The NIST Definition of Cloud Computing" (bagian definisinya sekitar dua halaman): ciri cloud, SaaS/PaaS/IaaS dan model penerapannya. https://csrc.nist.gov/pubs/sp/800/145/final</li>
+<li><strong>Opsional.</strong> R2 OSTEP, lampiran "Virtual Machine Monitors" (gratis di situs OSTEP): cara hypervisor menjalankan SO guest.</li>
+<li><strong>Opsional.</strong> R3 Ubuntu Server documentation, bagian <em>Explanation › Virtualisation and containers</em>: "Introduction to virtualization" dan "Container tools overview".</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 18 "Virtual Machines": jenis hypervisor, kontainer dan dukungan perangkat keras.</li>
+<li><strong>Opsional.</strong> R1 Tomsho, <em>Guide to Operating Systems</em>: bagian tentang virtualisasi dan cloud computing.</li>
+<li><strong>Sumber resmi untuk tugas.</strong> Halaman harga resmi penyedia cloud yang Anda pilih (cantumkan tanggal akses).</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="3"></div>
+
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>LK3: Mesin fisik vs mesin virtual</summary>
+<p><span class="lbl kind">Aktivitas kelas</span> Membuktikan perbedaan sumber daya yang dilihat SO di mesin fisik dan di VM.</p>
+<ol>
+<li>Jalankan di laptop Anda (fisik) dan di VM/server kelas: <code>systemd-detect-virt</code>, <code>lscpu</code>, <code>free -h</code>, <code>df -h</code>.</li>
+<li>Buat tabel: jumlah CPU, memori, disk, jenis virtualisasi pada keduanya.</li>
+<li>Jelaskan siapa yang membagi sumber daya di VM (hypervisor) dan apa artinya bagi usaha: biaya, skala, pemeliharaan.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Tabel perbandingan + tafsiran.</p>
+</details>
+<details class="sub kelas">
+<summary>Check-in: Draf profil infrastruktur</summary>
+<p><span class="lbl kind">Check-in</span> Mendapat umpan balik sebelum dinilai.</p>
+<ol>
+<li>Unggah draf (boleh belum lengkap) sebelum sesi.</li>
+<li>Dosen memberi umpan balik tertulis memakai rubrik AFL-1.</li>
+<li>Tulis daftar tindak lanjut: umpan balik apa, apa yang Anda ubah.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Draf + catatan tindak lanjut umpan balik.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/afl-1/"><span class="lbl task" title="Profil Infrastruktur Sistem Informasi Kasus">AFL-1</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penjelasan konsep SO</li>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Bukti pengamatan Linux</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Keterlibatan dalam eksplorasi</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-02/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 2 · Bagaimana aplikasi meminta tolong ke SO">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-04/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 4 · Presentasi AFL-1 dan umpan balik rekan">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

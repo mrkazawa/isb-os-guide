@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pemakaian host Sinar Jaya: dua VM lama, VM toko online baru, dan sisa CPU, RAM dan disk</title>
+  <rect width="760" height="260" rx="18" fill="#ffffff"/>
+
+  <rect x="200" y="18" width="20" height="16" rx="4" fill="#f59e0b"/>
+  <text x="228" y="31" font-size="14" fill="#1f2937">2 VM lama</text>
+  <rect x="350" y="18" width="20" height="16" rx="4" fill="#2563eb"/>
+  <text x="378" y="31" font-size="14" fill="#1f2937">VM toko online baru</text>
+  <rect x="560" y="18" width="20" height="16" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="588" y="31" font-size="14" fill="#1f2937">sisa</text>
+
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="24" y="84">CPU: 8 inti</text>
+    <text x="24" y="144">RAM: 32 GB</text>
+    <text x="24" y="204">Disk: 500 GB</text>
+  </g>
+
+  <!-- CPU -->
+  <rect x="200" y="60" width="520" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="200" y="60" width="195" height="36" rx="8" fill="#f59e0b"/>
+  <rect x="395" y="60" width="130" height="36" fill="#2563eb"/>
+  <text x="297" y="84" font-size="14" fill="#ffffff" text-anchor="middle">3 vCPU</text>
+  <text x="460" y="84" font-size="14" fill="#ffffff" text-anchor="middle">2 vCPU</text>
+  <text x="622" y="84" font-size="14" fill="#475569" text-anchor="middle">sisa 3 inti</text>
+
+  <!-- RAM -->
+  <rect x="200" y="120" width="520" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="200" y="120" width="98" height="36" rx="8" fill="#f59e0b"/>
+  <rect x="298" y="120" width="130" height="36" fill="#2563eb"/>
+  <text x="249" y="144" font-size="14" fill="#ffffff" text-anchor="middle">6 GB</text>
+  <text x="363" y="144" font-size="14" fill="#ffffff" text-anchor="middle">8 GB</text>
+  <text x="574" y="144" font-size="14" fill="#475569" text-anchor="middle">sisa 18 GB</text>
+
+  <!-- Disk -->
+  <rect x="200" y="180" width="520" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="200" y="180" width="73" height="36" rx="8" fill="#f59e0b"/>
+  <rect x="273" y="180" width="104" height="36" fill="#2563eb"/>
+  <text x="236" y="204" font-size="14" fill="#ffffff" text-anchor="middle">70 GB</text>
+  <text x="325" y="204" font-size="14" fill="#ffffff" text-anchor="middle">100 GB</text>
+  <text x="548" y="204" font-size="14" fill="#475569" text-anchor="middle">sisa 330 GB</text>
+
+  <text x="460" y="246" font-size="14" fill="#1e40af" text-anchor="middle">semuanya muat tanpa overcommit</text>
+</svg>

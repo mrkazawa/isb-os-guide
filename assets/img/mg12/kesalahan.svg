@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat kesalahan laporan yang paling sering beserta perbaikannya: free kecil, satu pengukuran, backup tanpa uji pulih, dan chmod 777</title>
+  <rect width="760" height="360" rx="18" fill="#ffffff"/>
+  <defs><marker id="ks-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs>
+  <g font-size="15" font-weight="700">
+    <text x="30" y="34" fill="#9f1239">Tertulis di laporan</text><text x="420" y="34" fill="#1e40af">Seharusnya</text>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="20" y="48" width="330" height="64" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="20" y="124" width="330" height="64" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="20" y="200" width="330" height="64" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="20" y="276" width="330" height="64" rx="10" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="410" y="48" width="330" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="410" y="124" width="330" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="410" y="200" width="330" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="410" y="276" width="330" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  </g>
+  <path d="M356 80 H404" stroke="#64748b" stroke-width="2" marker-end="url(#ks-a)"/>
+  <path d="M356 156 H404" stroke="#64748b" stroke-width="2" marker-end="url(#ks-a)"/>
+  <path d="M356 232 H404" stroke="#64748b" stroke-width="2" marker-end="url(#ks-a)"/>
+  <path d="M356 308 H404" stroke="#64748b" stroke-width="2" marker-end="url(#ks-a)"/>
+  <g font-size="14" fill="#9f1239">
+    <text x="36" y="76">"RAM hampir habis,</text><text x="36" y="96">free tinggal 300 MB"</text>
+    <text x="36" y="152">Satu pengukuran saat</text><text x="36" y="172">server tenang</text>
+    <text x="36" y="228">"Backup sudah ada"</text><text x="36" y="248">tanpa uji pulih</text>
+    <text x="36" y="304">chmod 777 agar aplikasi</text><text x="36" y="324">tidak error</text>
+  </g>
+  <g font-size="14" fill="#1e40af">
+    <text x="426" y="76">Nilai dari available dan</text><text x="426" y="96">gerakan si/so</text>
+    <text x="426" y="152">Ukur sebelum dan saat beban,</text><text x="426" y="172">sebut jamnya</text>
+    <text x="426" y="228">Pulihkan ke folder lain,</text><text x="426" y="248">diff -r, catat waktunya</text>
+    <text x="426" y="304">Pemilik atau grup layanan,</text><text x="426" y="324">izin seminimal mungkin</text>
+  </g>
+</svg>

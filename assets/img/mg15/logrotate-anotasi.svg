@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Aturan logrotate untuk log aplikasi kasir dengan keterangan setiap baris</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="260" height="308" rx="12" fill="#1f2937"/>
+  <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="30" y="66" fill="#38bdf8">/var/log/app/*.log {</text>
+    <text x="30" y="96" xml:space="preserve">    daily</text>
+    <text x="30" y="126" xml:space="preserve">    maxsize 500M</text>
+    <text x="30" y="156" xml:space="preserve">    rotate 7</text>
+    <text x="30" y="186" xml:space="preserve">    compress</text>
+    <text x="30" y="216" xml:space="preserve">    missingok</text>
+    <text x="30" y="246" xml:space="preserve">    notifempty</text>
+    <text x="30" y="276" xml:space="preserve">    copytruncate</text>
+    <text x="30" y="306">}</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5">
+    <path d="M206 61 H300"/><path d="M114 91 H300"/><path d="M173 121 H300"/><path d="M139 151 H300"/>
+    <path d="M139 181 H300"/><path d="M148 211 H300"/><path d="M156 241 H300"/><path d="M173 271 H300"/>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="310" y="66">berkas yang diatur: semua .log di folder itu</text>
+    <text x="310" y="96">rotasi setiap hari (atau weekly, monthly)</text>
+    <text x="310" y="126">juga dirotasi bila lewat 500 MB saat diperiksa</text>
+    <text x="310" y="156" font-weight="700" fill="#92400e">simpan 7 berkas lama; yang ke-8 dihapus</text>
+    <text x="310" y="186">mampatkan berkas lama dengan gzip</text>
+    <text x="310" y="216">berkas tidak ada bukan kesalahan</text>
+    <text x="310" y="246">berkas kosong tidak dirotasi</text>
+    <text x="310" y="276">salin isi, lalu kosongkan berkas asli</text>
+  </g>
+</svg>

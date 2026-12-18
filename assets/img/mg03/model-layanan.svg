@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Lapisan yang diurus usaha dan yang diurus penyedia pada server sendiri, IaaS, PaaS dan SaaS</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <rect id="ml-u" width="170" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <rect id="ml-p" width="170" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  </defs>
+  <g font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <text x="110" y="40">Server sendiri</text>
+    <text x="290" y="40">IaaS</text>
+    <text x="470" y="40">PaaS</text>
+    <text x="650" y="40">SaaS</text>
+  </g>
+
+  <!-- server sendiri -->
+  <use href="#ml-u" x="25" y="56"/><use href="#ml-u" x="25" y="102"/><use href="#ml-u" x="25" y="148"/><use href="#ml-u" x="25" y="194"/><use href="#ml-u" x="25" y="240"/>
+  <!-- IaaS -->
+  <use href="#ml-u" x="205" y="56"/><use href="#ml-u" x="205" y="102"/><use href="#ml-u" x="205" y="148"/><use href="#ml-u" x="205" y="194"/><use href="#ml-p" x="205" y="240"/>
+  <!-- PaaS -->
+  <use href="#ml-u" x="385" y="56"/><use href="#ml-u" x="385" y="102"/><use href="#ml-p" x="385" y="148"/><use href="#ml-p" x="385" y="194"/><use href="#ml-p" x="385" y="240"/>
+  <!-- SaaS -->
+  <use href="#ml-u" x="565" y="56"/><use href="#ml-p" x="565" y="102"/><use href="#ml-p" x="565" y="148"/><use href="#ml-p" x="565" y="194"/><use href="#ml-p" x="565" y="240"/>
+
+  <g font-size="14" text-anchor="middle">
+    <g fill="#92400e">
+      <text x="110" y="81">data, hak akses</text><text x="110" y="127">aplikasi</text><text x="110" y="173">basis data</text><text x="110" y="219">SO</text><text x="110" y="265">server fisik</text>
+      <text x="290" y="81">data, hak akses</text><text x="290" y="127">aplikasi</text><text x="290" y="173">basis data</text><text x="290" y="219">SO</text>
+      <text x="470" y="81">data, hak akses</text><text x="470" y="127">aplikasi</text>
+      <text x="650" y="81">data, hak akses</text>
+    </g>
+    <g fill="#1e40af">
+      <text x="290" y="265">server fisik</text>
+      <text x="470" y="173">basis data</text><text x="470" y="219">SO</text><text x="470" y="265">server fisik</text>
+      <text x="650" y="127">aplikasi</text><text x="650" y="173">basis data</text><text x="650" y="219">SO</text><text x="650" y="265">server fisik</text>
+    </g>
+  </g>
+
+  <rect x="220" y="298" width="20" height="16" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="248" y="311" font-size="14" fill="#1f2937">diurus usaha</text>
+  <rect x="420" y="298" width="20" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="448" y="311" font-size="14" fill="#1f2937">diurus penyedia</text>
+</svg>

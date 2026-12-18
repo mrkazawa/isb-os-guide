@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Kurva page fault turun tajam ketika RAM ditambah, lalu mendatar setelah working set muat</title>
+  <rect width="760" height="310" rx="18" fill="#ffffff"/>
+  <rect x="72" y="44" width="300" height="212" fill="#dbeafe"/><rect x="372" y="44" width="348" height="212" fill="#f1f5f9"/>
+  <text x="250" y="76" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">tambah RAM menolong</text>
+  <text x="546" y="76" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">tambah RAM tidak terasa</text>
+  <path d="M72 40 V256 H724" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <text x="72" y="30" font-size="14" fill="#1f2937">page fault</text><text x="724" y="282" font-size="14" fill="#1f2937" text-anchor="end">jumlah frame (RAM)</text>
+  <path d="M88 60 C 150 190, 230 228, 372 234 L 712 237" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <circle cx="372" cy="234" r="7" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  <text x="386" y="196" font-size="15" font-weight="700" fill="#1f2937">di sini working set sudah muat</text>
+  <path d="M384 202 L376 222" stroke="#1f2937" stroke-width="2"/>
+</svg>

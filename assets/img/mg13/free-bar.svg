@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Keluaran free -m digambar sebagai batang: used 1650, free 420, buff/cache 1866 dari total 3936 MiB, dengan available 2180</title>
+  <rect width="760" height="232" rx="18" fill="#ffffff"/>
+  <text x="40" y="38" font-size="16" font-weight="700" fill="#1f2937">RAM total 3936 MiB</text>
+  <rect x="40" y="54" width="285" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="325" y="54" width="72.6" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="397.6" y="54" width="322.4" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="182" y="88" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">used 1650</text>
+  <text x="361" y="80" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">free</text>
+  <text x="361" y="100" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">420</text>
+  <text x="559" y="88" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">buff/cache 1866</text>
+  <text x="182" y="136" font-size="14" fill="#92400e" text-anchor="middle">dipakai aplikasi</text>
+  <path d="M325 120 v10 H701.6 v-10" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="513" y="154" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">available 2180</text>
+  <text x="513" y="176" font-size="14" fill="#1e40af" text-anchor="middle">free + cache yang bisa dibuang</text>
+  <rect x="40" y="194" width="200" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="254" y="211" font-size="15" fill="#475569">Swap 2047 MiB, terpakai 0</text>
+</svg>

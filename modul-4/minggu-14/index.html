@@ -1,0 +1,2380 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-4/minggu-14/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-13/">
+      
+      
+        <link rel="next" href="../minggu-15/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-14-kasir-lambat-dan-layanan-mati-cpu-dan-memori">Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori<a class="headerlink" href="#minggu-14-kasir-lambat-dan-layanan-mati-cpu-dan-memori" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 14</span> <span class="lbl sub" title="Mahasiswa mampu menerapkan prinsip kerja sistem operasi dalam pengelolaan sumber daya komputer (CPU, memori, penyimpanan, akses) untuk menangani insiden layanan server kasus bisnisnya secara mandiri, dengan bukti data sebelum–sesudah dan laporan dampak bagi organisasi.">CPMK-1.4</span> <a href="../../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a></p>
+<div class="hook">
+<p>Dua keluhan dalam satu hari. Pukul 17.00: "Kasir lambat sekali setiap laporan harian jalan." Pukul 13.00: "Aplikasi kasir mati sendiri, harus dibuka ulang." Yang pertama soal CPU, yang kedua soal memori. Obatnya berbeda, dan salah obat bisa membuat usaha tutup sementara atau kehilangan laporan yang ditunggu pemilik. Minggu ini Anda belajar mekanisme SO yang mengatur siapa didahulukan dan siapa dibatasi.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg14/sampul.svg" alt="Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00" loading="lazy"></p>
+<figcaption>Satu hari, dua keluhan: kasir mati sendiri pukul 13.00 dan kasir lambat saat laporan berjalan pukul 17.00</figcaption>
+</figure>
+<div class="tw" style="--c1:34.9%;--c2:39.3%;--c3:25.8%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 14.1–14.7, jalankan simulatornya dan kerjakan 20 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Kuis pembuka 10 menit dan tanya jawab atas Bab 14<br>• Praktik di VM kasus: insiden CPU dan insiden memori, data sebelum–sesudah<br>• Mengisi log belajar</td>
+<td>Tidak ada tugas baru: laporan insiden CPU dan memori dari sesi menjadi bagian 2–3 ALP</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menghitung pembagian CPU antarproses berdasarkan nilai <em>nice</em> dan memakai <code>nice</code>/<code>renice</code> dengan benar.</li>
+<li>Memilih sinyal yang tepat untuk menghentikan proses dan menjelaskan mengapa <code>kill</code> bukan perbaikan.</li>
+<li>Membaca berkas unit systemd dan menjelaskan pengaruh <code>Restart=</code>, <code>enable</code> dan <em>drop-in</em>.</li>
+<li>Membedakan <code>CPUWeight</code>, <code>CPUQuota</code>, <code>MemoryHigh</code>, <code>MemoryMax</code> dan <code>OOMScoreAdjust</code>, lalu memilih yang tepat untuk sebuah insiden.</li>
+<li>Menganalisis insiden CPU dan memori dengan tujuh langkah, termasuk alternatif tindakan dan risikonya.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">14.1</span> Siapa didahulukan: prioritas proses <span class="sub-progres"></span></summary>
+<p>Di modul 2 Anda melihat penjadwal membagi CPU di antara proses yang siap jalan. Penjadwal Linux tidak membagi rata begitu saja: setiap proses punya <strong>bobot</strong> (<em>weight</em>) yang menentukan seberapa besar jatahnya ketika proses-proses berebut CPU yang sama. Bobot itu diatur lewat nilai <strong>nice</strong>.</p>
+<p>Nilai nice berkisar dari −20 (paling diutamakan) sampai 19 (paling mengalah), dengan bawaan 0. Namanya dari kata <em>nice</em> (baik hati): proses dengan nice tinggi "berbaik hati" memberi giliran kepada proses lain. Setiap naik satu angka, bobotnya turun sekitar 1,25 kali.</p>
+<table>
+<thead>
+<tr>
+<th>Nice</th>
+<th>Bobot di kernel</th>
+<th>Kesan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−10</td>
+<td>9.548</td>
+<td>Sangat diutamakan</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1.024</td>
+<td>Bawaan semua proses</td>
+</tr>
+<tr>
+<td>5</td>
+<td>335</td>
+<td>Mengalah</td>
+</tr>
+<tr>
+<td>10</td>
+<td>110</td>
+<td>Banyak mengalah</td>
+</tr>
+<tr>
+<td>15</td>
+<td>36</td>
+<td>Hampir selalu mengalah</td>
+</tr>
+<tr>
+<td>19</td>
+<td>15</td>
+<td>Paling rendah</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menghitung-jatah">Menghitung jatah<a class="headerlink" href="#menghitung-jatah" title="Permanent link">&para;</a></h3>
+<p>Bila dua proses berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/jatah-cpu.svg" alt="Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya." loading="lazy"></p>
+<figcaption><b>Gambar 14.1</b> Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya.</figcaption>
+</figure>
+<p>Ingat juga: nice mengatur CPU saja. Proses yang lambat karena disk atau memori tidak tertolong oleh nice.</p>
+<h3 id="di-linux">Di Linux<a class="headerlink" href="#di-linux" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>nice<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>/opt/laporan/bin/laporan-harian
+sudo<span class="w"> </span>renice<span class="w"> </span>+15<span class="w"> </span>-p<span class="w"> </span><span class="m">2280</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>2280 (process ID) old priority 0, new priority 15
+</code></pre></div>
+<p><code>nice</code> menjalankan program baru dengan nice tertentu. <code>renice</code> mengubah nice proses yang <strong>sudah berjalan</strong>, berdasarkan PID. Pengguna biasa hanya boleh menaikkan nice prosesnya sendiri (mengalah). Menurunkan nice (meminta diutamakan) hanya boleh dilakukan root, supaya pengguna tidak bisa merebut CPU dari layanan penting. Contoh: pengguna biasa mencoba mengutamakan proses ekspor miliknya sendiri (PID 3150):</p>
+<div class="highlight"><pre><span></span><code>$ renice -n -5 -p 3150
+renice: failed to set priority for 3150 (process ID): Permission denied
+</code></pre></div>
+<p>Di <code>top</code>, nilai nice tampil di kolom <code>NI</code>, dan kolom <code>PR</code> berisi 20 + NI. Proses yang di-renice ke 15 tampil dengan <code>PR</code> 35 dan pemakaian CPU-nya pindah dari kolom <code>us</code> ke kolom <code>ni</code> di baris <code>%Cpu(s)</code>.</p>
+<p>Kelemahan <code>renice</code>: bila laporan berjalan lagi besok sebagai proses baru, nicenya kembali 0. Untuk membuatnya tetap, tulis <code>Nice=15</code> di berkas unit layanan atau pakai batas sumber daya systemd (subbab berikutnya).</p>
+<p>Di klinik, rekap klaim BPJS yang berjalan bersamaan dengan pendaftaran pagi bisa dijalankan dengan <code>nice -n 10</code>: pendaftaran tetap lancar, rekap memakai sisa CPU.</p>
+<div class="misi" data-dec="1" data-h="3707825435" data-id="mg14-1">
+<p>Dua proses berebut satu inti: aplikasi kasir dengan nice 0 (bobot 1.024) dan ekspor laporan dengan nice 10 (bobot 110). Berapa persen jatah CPU yang didapat ekspor laporan? Tulis dengan satu desimal.</p>
+<div class="petunjuk">
+<p>Jatah = bobot sendiri / jumlah kedua bobot × 100.</p>
+</div>
+</div>
+<div class="misi" data-h="1390632999" data-id="mg14-2" data-pilihan="Nice proses berubah menjadi −5 dan kasir lebih cepat|Ditolak, karena hanya root yang boleh menurunkan nice dan proses itu pun bukan milik Ani|Proses langsung dihentikan oleh kernel">
+<p>Ani (pengguna biasa, tanpa sudo) menjalankan <code>renice -n -5 -p 1312</code> agar kasirnya lebih cepat. Apa yang terjadi?</p>
+<div class="petunjuk">
+<p>Menurunkan nice berarti meminta diutamakan. Siapa yang boleh melakukannya?</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2515707415" data-id="mg14-3">
+<p>Setelah <code>sudo renice +8 -p 2280</code>, berapa nilai kolom <code>PR</code> untuk proses 2280 di <code>top</code>?</p>
+<div class="petunjuk">
+<p>Di top, PR = 20 + NI.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.2</span> Sinyal: menghentikan dengan benar <span class="sub-progres"></span></summary>
+<p>Di modul 2 Anda mengenal <strong>sinyal</strong> (<em>signal</em>): pesan singkat dari kernel atau pengguna kepada sebuah proses. Dalam penanganan insiden, sinyal adalah cara paling cepat menghentikan proses, sehingga paling sering disalahgunakan.</p>
+<table>
+<thead>
+<tr>
+<th>Sinyal</th>
+<th>Nomor</th>
+<th>Arti</th>
+<th>Bisa ditangkap proses?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SIGHUP</code></td>
+<td>1</td>
+<td>Banyak layanan memakainya untuk membaca ulang konfigurasi</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td><code>SIGINT</code></td>
+<td>2</td>
+<td>Interupsi, sama dengan menekan Ctrl+C</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td><code>SIGKILL</code></td>
+<td>9</td>
+<td>Matikan seketika, tanpa kesempatan membereskan</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td><code>SIGTERM</code></td>
+<td>15</td>
+<td>Permintaan berhenti dengan sopan (bawaan <code>kill</code>)</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td><code>SIGCONT</code></td>
+<td>18</td>
+<td>Lanjutkan proses yang dijeda</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td><code>SIGSTOP</code></td>
+<td>19</td>
+<td>Jeda proses</td>
+<td>Tidak</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/sinyal.svg" alt="SIGTERM memberi proses kesempatan membereskan pekerjaannya; SIGKILL memotongnya di tengah jalan." loading="lazy"></p>
+<figcaption><b>Gambar 14.2</b> <code>SIGTERM</code> memberi proses kesempatan membereskan pekerjaannya; <code>SIGKILL</code> memotongnya di tengah jalan.</figcaption>
+</figure>
+<h3 id="di-linux_1">Di Linux<a class="headerlink" href="#di-linux_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">kill</span><span class="w"> </span><span class="m">2280</span>
+<span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="m">2280</span>
+pkill<span class="w"> </span>-f<span class="w"> </span>laporan-harian
+sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>laporan
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">kill</span><span class="w"> </span>--signal<span class="o">=</span>SIGHUP<span class="w"> </span>nginx
+</code></pre></div>
+<p>Untuk layanan yang dikelola systemd, pakai <code>systemctl stop</code>, bukan <code>kill</code>. systemd tahu semua proses milik layanan itu (termasuk proses anak), mengirim <code>SIGTERM</code>, menunggu, lalu <code>SIGKILL</code> bila perlu. <code>kill</code> hanya mengenai satu PID, dan systemd bisa menganggap layanan itu "gagal" lalu menyalakannya lagi.</p>
+<h3 id="mengapa-kill-bukan-perbaikan">Mengapa kill bukan perbaikan<a class="headerlink" href="#mengapa-kill-bukan-perbaikan" title="Permanent link">&para;</a></h3>
+<p>Mematikan laporan yang memakan CPU memang membuat kasir cepat dalam hitungan detik. Tetapi dalam bahasa bisnis: laporan yang ditunggu pemilik pukul 18.00 tidak jadi, dan besok pukul 17.00 masalahnya terulang. Itu <strong>memadamkan gejala</strong>, bukan menyelesaikan insiden.</p>
+<p>Ada tiga alasan <code>kill</code> jarang menjadi jawaban yang benar:</p>
+<ol>
+<li><strong>Pekerjaan bisnisnya hilang.</strong> Laporan, sinkronisasi stok atau backup yang dimatikan tidak menghasilkan apa-apa.</li>
+<li><strong>Penyebabnya tetap ada.</strong> Jadwal, kebocoran memori atau konfigurasi yang salah tidak berubah.</li>
+<li><strong>Bisa kembali sendiri.</strong> Layanan dengan <code>Restart=always</code> dinyalakan lagi oleh systemd dalam hitungan detik, dan Anda kembali ke titik awal.</li>
+</ol>
+<p><code>kill</code> tetap sah dalam keadaan darurat, misalnya proses yang jelas rusak dan menghabiskan sumber daya, asalkan dilaporkan sebagai pertolongan pertama dan diikuti perbaikan penyebabnya.</p>
+<h3 id="sinyal-yang-jarang-dipikirkan">Sinyal yang jarang dipikirkan<a class="headerlink" href="#sinyal-yang-jarang-dipikirkan" title="Permanent link">&para;</a></h3>
+<p>Tidak semua sinyal berarti "mati". Ekspor data besar yang mengganggu input pesanan pagi bisa dijeda dengan <code>kill -STOP &lt;PID&gt;</code>, lalu dilanjutkan dengan <code>kill -CONT &lt;PID&gt;</code> setelah jam sibuk, tanpa kehilangan pekerjaannya. Catat tindakan ini, karena proses yang lupa dilanjutkan akan diam selamanya; cara ini juga tidak cocok untuk proses yang memegang koneksi database lama.</p>
+<p>Proses berstatus <code>D</code> (menunggu disk) tidak menanggapi sinyal apa pun, termasuk <code>SIGKILL</code>, sampai operasi disknya selesai. Bila <code>kill -9</code> "tidak mempan", periksa statusnya di <code>ps</code>: masalahnya ada di disk, bukan di proses itu.</p>
+<div class="misi" data-h="3270296925" data-id="mg14-4" data-pilihan="SIGKILL (9), agar pasti berhenti|SIGTERM (15), agar proses sempat menyelesaikan dan menutup datanya|SIGSTOP (19), agar proses berhenti selamanya">
+<p>Proses impor pesanan di server distributor harus dihentikan. Sinyal apa yang dikirim <strong>pertama kali</strong>?</p>
+<div class="petunjuk">
+<p>Sinyal mana yang bisa ditangkap proses untuk membereskan pekerjaannya?</p>
+</div>
+</div>
+<div class="misi" data-h="4059817307" data-id="mg14-5" data-pilihan="Kasir cepat lagi dan tidak ada masalah lain|Kasir cepat lagi, tetapi laporan pemilik tidak jadi|Server mati">
+<p>Apa akibat bisnisnya jika Anda menyelesaikan insiden CPU dengan <code>kill</code> pada proses laporan?</p>
+<div class="petunjuk">
+<p>Proses laporan sedang membuat sesuatu yang ditunggu pemilik.</p>
+</div>
+</div>
+<div class="misi" data-h="2366625492" data-id="mg14-6" data-pilihan="Proses hilang selamanya sampai server di-restart|systemd menyalakan layanan itu lagi dalam beberapa detik|Kernel memindahkan layanan ke swap">
+<p>Layanan sinkronisasi stok memakai <code>Restart=always</code>. Staf menjalankan <code>sudo kill 2417</code> pada proses utamanya. Apa yang paling mungkin terjadi?</p>
+<div class="petunjuk">
+<p>Restart=always berarti systemd menyalakan ulang layanan setiap kali prosesnya berhenti, kecuali dihentikan dengan systemctl stop.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.3</span> Layanan systemd: unit dan konfigurasi <span class="sub-progres"></span></summary>
+<p>Di Ubuntu Server, aplikasi bisnis yang harus selalu hidup dijalankan sebagai <strong>layanan</strong> (<em>service</em>) oleh systemd, proses pertama (PID 1). Setiap layanan dijelaskan dalam <strong>berkas unit</strong> (<em>unit file</em>) berformat teks, tempat batas sumber daya dan perilaku saat gagal ditetapkan.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/systemd/system/pos.service
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/unit-anotasi.svg" alt="Isi pos.service dan arti setiap barisnya." loading="lazy"></p>
+<figcaption><b>Gambar 14.3</b> Isi <code>pos.service</code> dan arti setiap barisnya.</figcaption>
+</figure>
+<p>Pilihan <code>Restart=</code> yang umum: <code>no</code> (bawaan), <code>on-failure</code>, dan <code>always</code>. Dengan <code>on-failure</code>, layanan dinyalakan ulang bila prosesnya gagal atau dimatikan sinyal tak wajar (misalnya <code>SIGKILL</code> dari OOM killer), tetapi <strong>tidak</strong> bila dihentikan rapi lewat <code>systemctl stop</code> atau berhenti normal. Itulah sebabnya di insiden memori nanti kasir "hidup lagi" 20 detik setelah dimatikan OOM killer, sementara transaksi yang sedang berjalan tetap hilang.</p>
+<h3 id="perintah-pengelolaan">Perintah pengelolaan<a class="headerlink" href="#perintah-pengelolaan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>systemctl start/stop/restart pos</code></td>
+<td>Menyalakan, menghentikan, menyalakan ulang sekarang</td>
+</tr>
+<tr>
+<td><code>systemctl enable/disable pos</code></td>
+<td>Mengatur apakah ikut menyala saat boot (tidak menyalakan sekarang)</td>
+</tr>
+<tr>
+<td><code>systemctl enable --now pos</code></td>
+<td>Enable dan langsung start</td>
+</tr>
+<tr>
+<td><code>systemctl cat pos</code></td>
+<td>Menampilkan berkas unit beserta semua <em>drop-in</em>-nya</td>
+</tr>
+<tr>
+<td><code>systemctl edit pos</code></td>
+<td>Membuat <em>drop-in</em> untuk mengubah sebagian pengaturan</td>
+</tr>
+<tr>
+<td><code>systemctl daemon-reload</code></td>
+<td>Membaca ulang berkas unit setelah diedit langsung</td>
+</tr>
+<tr>
+<td><code>systemctl show pos -p Restart</code></td>
+<td>Menampilkan nilai satu pengaturan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="drop-in-mengubah-tanpa-merusak">Drop-in: mengubah tanpa merusak<a class="headerlink" href="#drop-in-mengubah-tanpa-merusak" title="Permanent link">&para;</a></h3>
+<p>Berkas unit dari paket (di <code>/usr/lib/systemd/system/</code>) bisa tertimpa saat pembaruan. Karena itu perubahan ditulis di <strong>drop-in</strong>: berkas kecil di folder <code>NAMA.service.d/</code> yang menimpa sebagian pengaturan. <code>sudo systemctl edit pos</code> membuat <code>/etc/systemd/system/pos.service.d/override.conf</code> dan membuka editor. Isinya cukup bagian yang diubah, misalnya:</p>
+<div class="highlight"><pre><span></span><code>[Service]
+Nice=-5
+</code></pre></div>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/drop-in.svg" alt="Drop-in menimpa sebagian berkas unit. systemctl cat menampilkan keduanya, dengan baris # sebagai penunjuk lokasi." loading="lazy"></p>
+<figcaption><b>Gambar 14.4</b> Drop-in menimpa sebagian berkas unit. <code>systemctl cat</code> menampilkan keduanya, dengan baris <code>#</code> sebagai penunjuk lokasi.</figcaption>
+</figure>
+<p>Berkas di <code>/etc/systemd/system/</code> selalu menang atas <code>/usr/lib/systemd/system/</code>.</p>
+<h3 id="setiap-layanan-punya-kelompok-sendiri">Setiap layanan punya kelompok sendiri<a class="headerlink" href="#setiap-layanan-punya-kelompok-sendiri" title="Permanent link">&para;</a></h3>
+<p>systemd menempatkan semua proses satu layanan dalam satu <strong>cgroup</strong> (<em>control group</em>), misalnya <code>/system.slice/pos.service</code> (lihat baris <code>CGroup:</code> di <code>systemctl status</code>). Kernel bisa mengukur dan membatasi CPU, memori dan I/O per cgroup; inilah dasar <code>CPUQuota</code> dan <code>MemoryMax</code> di subbab berikutnya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/cgroup.svg" alt="Setiap layanan punya cgroup sendiri. systemd-cgtop menampilkan pemakaian per kelompok, mirip top." loading="lazy"></p>
+<figcaption><b>Gambar 14.5</b> Setiap layanan punya cgroup sendiri. <code>systemd-cgtop</code> menampilkan pemakaian per kelompok, mirip <code>top</code>.</figcaption>
+</figure>
+<div class="misi" data-h="2528953393,670234099,3002076746,4145890924,2743215709" data-id="mg14-7">
+<p>Perintah systemd apa yang menampilkan berkas unit layanan <code>pos</code> <strong>beserta semua drop-in-nya</strong> sekaligus? Tulis perintahnya.</p>
+<div class="petunjuk">
+<p>Namanya sama dengan perintah untuk menampilkan isi berkas biasa, didahului systemctl.</p>
+</div>
+</div>
+<div class="misi" data-h="1012931771" data-id="mg14-8" data-pilihan="sudo systemctl start sinkron-stok|sudo systemctl enable sinkron-stok|sudo systemctl daemon-reload">
+<p>Layanan sinkron-stok berjalan sekarang, tetapi setiap kali server di-restart, layanan itu tidak ikut menyala. Perintah mana yang memperbaikinya?</p>
+<div class="petunjuk">
+<p>Yang dibutuhkan adalah ikut menyala saat boot, bukan menyala sekarang.</p>
+</div>
+</div>
+<div class="misi" data-h="1785066121" data-id="mg14-9" data-pilihan="Ya, karena Restart=on-failure selalu menyalakan ulang|Tidak, karena penghentian lewat systemctl stop dianggap disengaja|Ya, tetapi setelah server di-restart">
+<p><code>pos.service</code> memakai <code>Restart=on-failure</code>. Admin menjalankan <code>sudo systemctl stop pos</code>. Apakah systemd menyalakannya ulang 20 detik kemudian?</p>
+<div class="petunjuk">
+<p>on-failure hanya bereaksi pada kegagalan: kode keluar tidak nol, sinyal tak wajar, atau batas waktu.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.4</span> Membatasi CPU layanan: CPUWeight dan CPUQuota <span class="sub-progres"></span></summary>
+<p><code>renice</code> hilang saat proses selesai. Untuk layanan, systemd menyediakan dua pengaturan CPU yang berlaku untuk seluruh cgroup layanan dan tersimpan permanen.</p>
+<p><strong>CPUWeight</strong> adalah bobot relatif layanan, dari 1 sampai 10.000, dengan bawaan 100. Cara kerjanya mirip nice tetapi untuk kelompok: layanan dengan <code>CPUWeight=20</code> mendapat seperlima jatah layanan berbobot 100 <strong>saat berebut</strong>. Bila CPU sedang longgar, layanan berbobot kecil tetap boleh memakai semuanya.</p>
+<p><strong>CPUQuota</strong> adalah batas atas mutlak, dalam persen satu inti. <code>CPUQuota=30%</code> berarti layanan paling banyak memakai 0,3 inti, <code>CPUQuota=200%</code> berarti 2 inti, <strong>walaupun CPU sedang menganggur</strong>. Batas ini pasti, tetapi ada harganya: pekerjaan berat menjadi jauh lebih lama.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/weight-vs-quota.svg" alt="Perilaku CPUWeight=20 dan CPUQuota=30% pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar." loading="lazy"></p>
+<figcaption><b>Gambar 14.6</b> Perilaku <code>CPUWeight=20</code> dan <code>CPUQuota=30%</code> pada layanan laporan, saat berebut dengan kasir dan saat CPU longgar.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Mekanisme</th>
+<th>Cakupan</th>
+<th>Berlaku kapan</th>
+<th>Tetap setelah restart?</th>
+<th>Kelemahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>renice</code></td>
+<td>Satu proses</td>
+<td>Saat berebut</td>
+<td>Tidak</td>
+<td>Hilang saat proses baru dibuat</td>
+</tr>
+<tr>
+<td><code>Nice=</code> di unit</td>
+<td>Proses layanan</td>
+<td>Saat berebut</td>
+<td>Ya</td>
+<td>Hanya prioritas, bukan batas</td>
+</tr>
+<tr>
+<td><code>CPUWeight=</code></td>
+<td>Seluruh layanan</td>
+<td>Saat berebut</td>
+<td>Ya</td>
+<td>Tidak membatasi bila CPU longgar</td>
+</tr>
+<tr>
+<td><code>CPUQuota=</code></td>
+<td>Seluruh layanan</td>
+<td>Selalu</td>
+<td>Ya</td>
+<td>Pekerjaan menjadi lebih lambat walaupun CPU kosong</td>
+</tr>
+</tbody>
+</table>
+<h3 id="di-linux_2">Di Linux<a class="headerlink" href="#di-linux_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-property<span class="w"> </span>laporan.service<span class="w"> </span><span class="nv">CPUQuota</span><span class="o">=</span><span class="m">30</span>%
+systemctl<span class="w"> </span>show<span class="w"> </span>-p<span class="w"> </span>CPUQuotaPerSecUSec<span class="w"> </span>laporan.service
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>CPUQuotaPerSecUSec=300ms
+</code></pre></div>
+<p><code>set-property</code> langsung berlaku pada layanan yang sedang berjalan <strong>dan</strong> disimpan sebagai drop-in di <code>/etc/systemd/system.control/laporan.service.d/</code>, jadi tetap berlaku besok. Tambahkan <code>--runtime</code> bila hanya ingin mencoba sampai server restart. <code>CPUQuotaPerSecUSec=300ms</code> berarti layanan boleh memakai 300 ms waktu CPU per detik, sama dengan 30% satu inti.</p>
+<h3 id="harga-sebuah-kuota">Harga sebuah kuota<a class="headerlink" href="#harga-sebuah-kuota" title="Permanent link">&para;</a></h3>
+<p>Misalkan laporan harian Sinar Jaya biasanya memakai sekitar 3,4 inti (340%) selama 40 menit, jadi butuh 3,4 × 40 = 136 menit-inti. Dengan <code>CPUQuota=100%</code>, laporan selesai dalam 136 menit; dengan <code>CPUQuota=30%</code>, sekitar 453 menit.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/harga-kuota.svg" alt="Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik." loading="lazy"></p>
+<figcaption><b>Gambar 14.7</b> Harga sebuah kuota: kasir aman, tetapi laporan selesai jauh setelah ditunggu pemilik.</figcaption>
+</figure>
+<p>Laporan ditunggu pukul 18.00, jadi waktunya hanya 60 menit dan kuotanya paling kecil 136 ÷ 60 ≈ 2,3 inti (230%). Untuk kasus ini <code>CPUWeight</code> lebih cocok: kasir didahulukan saat berebut, dan laporan tetap memakai CPU yang menganggur. Tulis pertimbangan seperti ini di laporan Anda, lengkap dengan jam selesainya.</p>
+<h3 id="contoh-insiden-cpu-dengan-tujuh-langkah">Contoh insiden CPU dengan tujuh langkah<a class="headerlink" href="#contoh-insiden-cpu-dengan-tujuh-langkah" title="Permanent link">&para;</a></h3>
+<p><strong>Keluhan</strong> pukul 17.04 dari Ani: kasir lambat sekali setiap laporan harian jalan. <strong>Data</strong>: <code>top</code> menunjukkan <code>laporan-harian</code> (PID 2280) sekitar 340% CPU dengan nice 0, respons kasir sekitar 2.300 ms (baseline 120 ms); RAM dan disk normal. <strong>Akar masalah</strong>: layanan laporan merebut hampir semua CPU dengan prioritas sama dengan kasir. <strong>Prinsip SO</strong>: penjadwal membagi CPU menurut bobot; pekerjaan yang tidak mendesak harus mengalah. <strong>Tindakan</strong>: <code>sudo systemctl set-property laporan.service CPUWeight=20</code>. <code>CPUQuota=30%</code> juga memulihkan kasir, tetapi tidak dipilih karena laporan baru selesai lewat tengah malam, padahal pemilik menunggunya pukul 18.00. <strong>Verifikasi</strong>: respons kasir turun ke sekitar 230 ms (batas normal 300 ms), dan laporan selesai sebelum 18.00. <strong>Dampak dan pencegahan</strong>: bobot tersimpan permanen sehingga besok pukul 17.00 laporan kembali mengalah, tanpa memperlambatnya saat CPU longgar.</p>
+<h3 id="coba-kasir-lambat-saat-laporan-jalan">Coba: kasir lambat saat laporan jalan<a class="headerlink" href="#coba-kasir-lambat-saat-laporan-jalan" title="Permanent link">&para;</a></h3>
+<p>Tangani insiden ini di simulator. Bandingkan <code>renice</code>, <code>CPUQuota=30%</code> dan <code>CPUWeight=20</code>. Ketiganya memulihkan kasir; perhatikan mana yang bertahan sampai besok dan mana yang membuat laporan terlambat.</p>
+<div class="w" data-scenario="cpu" data-widget="incident"></div>
+<div class="misi" data-goal="inc-cpu-verified" data-id="mg14-10">
+<p>Tangani insiden CPU sampai waktu respons kasir normal <strong>dan</strong> terverifikasi, tanpa menghentikan laporan.</p>
+<div class="petunjuk">
+<p>Cari proses dengan %CPU tertinggi. Turunkan prioritasnya atau batasi CPU-nya.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="1787944530" data-id="mg14-11">
+<p>Server kafe punya 4 vCPU. Layanan rekap stok diberi <code>CPUQuota=150%</code>. Paling banyak berapa persen dari <strong>seluruh kapasitas CPU server</strong> yang boleh dipakai layanan itu?</p>
+<div class="petunjuk">
+<p>150% berarti 1,5 inti. Server punya 4 inti.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="233362851" data-id="mg14-12">
+<p>Laporan Sinar Jaya butuh 136 menit-inti (3,4 inti selama 40 menit). Jika layanannya diberi <code>CPUQuota=200%</code>, kira-kira berapa <strong>menit</strong> laporan itu selesai?</p>
+<div class="petunjuk">
+<p>100% berarti satu inti. Menit-inti dibagi jumlah inti yang boleh dipakai.</p>
+</div>
+</div>
+<div class="misi" data-h="2397498920" data-id="mg14-13" data-pilihan="CPUQuota, karena batasnya tetap berlaku sepanjang hari|CPUWeight, karena hanya mengalah saat berebut dan bebas memakai CPU kosong di malam hari|Tidak perlu keduanya, cukup kill setiap jam sibuk">
+<p>Hotel kecil menjalankan laporan okupansi yang berat. Siang hari laporan itu tidak boleh mengganggu check-in, tetapi malam hari server hampir kosong dan laporan harus cepat selesai. Pengaturan mana yang lebih cocok?</p>
+<div class="petunjuk">
+<p>Bandingkan kolom Berlaku kapan pada tabel di atas.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.5</span> Memori habis: swap dan OOM killer <span class="sub-progres"></span></summary>
+<p>Masalah memori jarang datang sebagai "server lambat" saja; keluhan khasnya justru "aplikasi mati sendiri". Ikuti apa yang dilakukan kernel ketika memori makin penuh.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/tahap-memori.svg" alt="Lima tahap ketika memori makin penuh, beserta tandanya di Linux." loading="lazy"></p>
+<figcaption><b>Gambar 14.8</b> Lima tahap ketika memori makin penuh, beserta tandanya di Linux.</figcaption>
+</figure>
+<p>Pada tahap 4, <code>kswapd0</code> tampak sibuk di <code>top</code> dan waktu respons melonjak. Pesan tahap 5 dicari dengan <code>journalctl -k</code>.</p>
+<p><strong>OOM killer</strong> (<em>out-of-memory killer</em>) adalah bagian kernel yang dipanggil ketika memori tidak bisa disediakan lagi. Ia tidak mencari proses yang "bersalah". Ia memberi setiap proses <strong>skor</strong> (<code>oom_score</code>, 0–1000) yang terutama bergantung pada besar memori yang dipakai proses itu, lalu mematikan proses dengan skor tertinggi memakai <code>SIGKILL</code>. Akibatnya, korban bisa saja aplikasi kasir yang besar dan sehat, sementara penyebabnya tetap hidup.</p>
+<p>Skor bisa digeser dengan <strong>oom_score_adj</strong> (−1000 sampai 1000). Nilai negatif melindungi proses; −1000 berarti tidak pernah dipilih. Di systemd pengaturannya <code>OOMScoreAdjust=</code>. Masalahnya, perlindungan ini bisa salah tempat. Bila vendor memberi layanan sinkronisasi stok <code>OOMScoreAdjust=-900</code> agar "tidak pernah mati", dan justru layanan itu yang bocor memori, maka kernel terpaksa mengorbankan proses lain.</p>
+<h3 id="kebocoran-memori">Kebocoran memori<a class="headerlink" href="#kebocoran-memori" title="Permanent link">&para;</a></h3>
+<p><strong>Kebocoran memori</strong> (<em>memory leak</em>) terjadi ketika program terus meminta memori dan tidak pernah melepaskannya, misalnya cache yang tidak pernah dikosongkan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/kebocoran.svg" alt="Pola memori proses yang sehat dibandingkan proses yang bocor." loading="lazy"></p>
+<figcaption><b>Gambar 14.9</b> Pola memori proses yang sehat dibandingkan proses yang bocor.</figcaption>
+</figure>
+<p>Untuk membuktikan kebocoran, satu kali <code>ps</code> tidak cukup. Ukur beberapa kali dengan jeda, misalnya setiap menit, dan catat kolom <code>RSS</code> atau <code>%MEM</code> proses yang dicurigai. Log aplikasi kadang ikut membantu, misalnya jumlah entri cache yang terus bertambah.</p>
+<h3 id="mengenali-tahap-4-dari-keluaran">Mengenali tahap 4 dari keluaran<a class="headerlink" href="#mengenali-tahap-4-dari-keluaran" title="Permanent link">&para;</a></h3>
+<p>Ingat keluaran "beban berat" di modul 3. <code>free -m</code> menunjukkan available hanya 118 MiB dan swap terpakai 1.290 MiB; <code>vmstat</code> menunjukkan <code>si</code> 1.840 dan <code>so</code> 2.610 dengan <code>wa</code> 35. Gabungan angka ini berarti server sudah di tahap thrashing. Pada titik itu pengguna mengeluh lambat, dan bila kebocoran berlanjut beberapa menit lagi, keluhannya berubah menjadi "aplikasi mati sendiri". Menangkap tahap 4 dari pemantauan memberi kesempatan bertindak sebelum OOM killer memilih korban.</p>
+<h3 id="di-linux_3">Di Linux<a class="headerlink" href="#di-linux_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>journalctl<span class="w"> </span>-k<span class="w"> </span>--grep<span class="o">=</span>oom
+ps<span class="w"> </span>-eo<span class="w"> </span>pid,ni,%cpu,%mem,cmd<span class="w"> </span>--sort<span class="o">=</span>-%mem<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+cat<span class="w"> </span>/proc/2417/oom_score_adj
+systemctl<span class="w"> </span>show<span class="w"> </span>-p<span class="w"> </span>OOMScoreAdjust<span class="w"> </span>sinkron-stok
+</code></pre></div>
+<p>Cuplikan log kernel dari server kasir Sinar Jaya:</p>
+<div class="highlight"><pre><span></span><code>Dec 17 13:15:11 kasir-srv kernel: sinkron-stok invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-900
+Dec 17 13:15:11 kasir-srv kernel: Out of memory: Killed process 1312 (pos) total-vm:4821340kB, anon-rss:819200kB, file-rss:0kB, shmem-rss:0kB, UID:998 pgtables:3120kB oom_score_adj:0
+</code></pre></div>
+<p>Cara membacanya: baris pertama menyebut proses yang <strong>meminta memori</strong> saat memori habis (<code>sinkron-stok</code>, dengan <code>oom_score_adj=-900</code>). Baris kedua menyebut <strong>korban</strong>: PID 1312 (<code>pos</code>, aplikasi kasir) dengan <code>oom_score_adj:0</code>. Di sisi systemd, <code>journalctl -u pos</code> mencatat <code>Failed with result 'oom-kill'</code> lalu menyalakan ulang kasir 20 detik kemudian karena <code>Restart=on-failure</code>.</p>
+<p>Bandingkan dengan keluhan Ani: "aplikasi kasir mati sendiri, dua transaksi hilang". Kasir tidak salah apa-apa; ia korban.</p>
+<div class="misi" data-h="3991640863" data-id="mg14-14" data-pilihan="Korban: sinkron-stok; pemicu: pos|Korban: pos (aplikasi kasir); pemicu permintaan memori: sinkron-stok|Korban dan pemicu sama-sama pos">
+<p>Baca dua baris log kernel di atas. Siapa korban OOM killer, dan proses mana yang sedang meminta memori saat itu terjadi?</p>
+<div class="petunjuk">
+<p>Baris invoked oom-killer menyebut peminta memori; baris Killed process menyebut korban.</p>
+</div>
+</div>
+<div class="misi" data-h="3260490467" data-id="mg14-15" data-pilihan="Karena kasir memakai CPU paling besar|Karena oom_score_adj −900 menurunkan skor sinkron-stok jauh di bawah kasir, sehingga kasir yang memakai 800 MiB menjadi skor tertinggi|Karena OOM killer selalu memilih proses dengan PID terkecil">
+<p>Sinkron-stok memakai memori jauh lebih besar daripada kasir, tetapi yang dimatikan justru kasir. Mengapa?</p>
+<div class="petunjuk">
+<p>OOM killer memilih skor tertinggi. Apa efek oom_score_adj negatif pada skor?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.6</span> Membatasi memori layanan: MemoryHigh dan MemoryMax <span class="sub-progres"></span></summary>
+<p>Solusi yang tepat untuk layanan yang bocor bukan melindungi korban satu per satu, melainkan <strong>mengurung</strong> layanan yang bocor agar kerusakannya tidak menyebar. systemd menyediakan batas memori per cgroup layanan.</p>
+<table>
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Perilaku saat batas tercapai</th>
+<th>Cocok untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemoryHigh=</code></td>
+<td>Kernel menekan layanan: memorinya direklamasi paksa dan layanan diperlambat, tetapi tidak dimatikan</td>
+<td>Batas lunak, peringatan dini</td>
+</tr>
+<tr>
+<td><code>MemoryMax=</code></td>
+<td>Batas keras: bila terlewati, OOM killer bekerja <strong>hanya di dalam layanan itu</strong></td>
+<td>Mengurung layanan yang bocor</td>
+</tr>
+<tr>
+<td><code>MemorySwapMax=</code></td>
+<td>Membatasi swap yang boleh dipakai layanan</td>
+<td>Mencegah satu layanan menghabiskan swap</td>
+</tr>
+<tr>
+<td><code>OOMScoreAdjust=</code></td>
+<td>Mengubah peluang dipilih OOM killer global</td>
+<td>Melindungi layanan penting (misalnya kasir)</td>
+</tr>
+</tbody>
+</table>
+<p>Nilai ditulis dengan satuan <code>K</code>, <code>M</code>, <code>G</code> (misalnya <code>512M</code>) atau persen dari RAM.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/kurungan.svg" alt="Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan MemoryMax, kebocoran terkurung di layanannya sendiri." loading="lazy"></p>
+<figcaption><b>Gambar 14.10</b> Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan <code>MemoryMax</code>, kebocoran terkurung di layanannya sendiri.</figcaption>
+</figure>
+<p>Saat sinkron-stok melewati batas, log kernel berbunyi <code>Memory cgroup out of memory: Killed process ... (sinkron-stok)</code>, lalu systemd menyalakannya ulang sesuai <code>Restart=</code>. Kebocorannya tetap harus diperbaiki vendor, tetapi kerusakannya terkurung.</p>
+<h3 id="memilih-angka-batas">Memilih angka batas<a class="headerlink" href="#memilih-angka-batas" title="Permanent link">&para;</a></h3>
+<p>Batas yang terlalu kecil mematikan layanan yang sehat; batas terlalu besar tidak melindungi apa-apa. Pakai baseline: ambil pemakaian puncak layanan dalam kondisi normal, lalu beri ruang, misalnya 1,5 kali. Bila sinkron-stok normalnya memuncak di 340 MiB, batasnya 340 × 1,5 = 510 MiB, dibulatkan menjadi <code>512M</code>. Pastikan jumlah semua batas masih masuk akal dibanding RAM server (3.936 MiB di Sinar Jaya).</p>
+<p>Jangan memasang <code>MemoryMax</code> kecil pada aplikasi kasir yang sehat. Kasir yang normalnya memakai 800 MiB dan diberi batas 500M akan dimatikan kernel di dalam batasnya sendiri: Anda menciptakan insiden baru.</p>
+<h3 id="memoryhigh-dan-memorymax-bersama-sama">MemoryHigh dan MemoryMax bersama-sama<a class="headerlink" href="#memoryhigh-dan-memorymax-bersama-sama" title="Permanent link">&para;</a></h3>
+<p>Kedua batas sering dipasang berpasangan, misalnya <code>MemoryHigh=400M</code> dan <code>MemoryMax=512M</code>.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/high-max.svg" alt="Lewat MemoryHigh, layanan ditekan dan melambat; baru di MemoryMax ia dimatikan di dalam cgroup-nya." loading="lazy"></p>
+<figcaption><b>Gambar 14.11</b> Lewat <code>MemoryHigh</code>, layanan ditekan dan melambat; baru di <code>MemoryMax</code> ia dimatikan di dalam cgroup-nya.</figcaption>
+</figure>
+<p>Bagi layanan latar seperti sinkronisasi stok, melambat sebentar jauh lebih baik daripada mati.</p>
+<p>Di klinik, sebaliknya, layanan antrean pasien layak diberi <code>OOMScoreAdjust</code> negatif agar terlindungi, karena antrean pagi adalah layanan paling penting bagi pasien.</p>
+<h3 id="di-linux_4">Di Linux<a class="headerlink" href="#di-linux_4" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-property<span class="w"> </span>sinkron-stok.service<span class="w"> </span><span class="nv">MemoryMax</span><span class="o">=</span>512M
+systemctl<span class="w"> </span>status<span class="w"> </span>sinkron-stok
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>● sinkron-stok.service - Sinkronisasi stok gudang-kasir
+     Loaded: loaded (/etc/systemd/system/sinkron-stok.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system.control/sinkron-stok.service.d
+             └─50-MemoryMax.conf
+     Active: active (running) since Thu 2026-12-17 13:24:40 WIB; 2min ago
+   Main PID: 3107 (sinkron-stok)
+     Memory: 498.2M (max: 512.0M available: 13.7M peak: 511.9M)
+</code></pre></div>
+<p>Baris <code>Drop-In</code> membuktikan batas tersimpan permanen, dan baris <code>Memory</code> menunjukkan batasnya bekerja.</p>
+<h3 id="restart-hanya-menunda">Restart hanya menunda<a class="headerlink" href="#restart-hanya-menunda" title="Permanent link">&para;</a></h3>
+<p>Pertolongan pertama yang wajar untuk layanan bocor adalah <code>sudo systemctl restart sinkron-stok</code>, tetapi kebocorannya mulai lagi dari nol. Di simulator, RAM kembali kritis sekitar satu menit setelah restart; di server nyata bisa beberapa jam. Bila hanya restart yang dilaporkan, insiden itu belum dicegah.</p>
+<h3 id="coba-kasir-mati-sendiri">Coba: kasir mati sendiri<a class="headerlink" href="#coba-kasir-mati-sendiri" title="Permanent link">&para;</a></h3>
+<p>Kali ini Anda hanya mendapat keluhannya. Tentukan sendiri apa yang diukur.</p>
+<div class="w" data-scenario="mem" data-widget="incident"></div>
+<div class="misi" data-goal="inc-mem-verified" data-id="mg14-16">
+<p>Tangani insiden memori sampai kasir aman <strong>dan</strong> terverifikasi.</p>
+<div class="petunjuk">
+<p>Siapa yang membunuh kasir? Lihat log kernel. Siapa yang memakan memori? Lihat proses dengan %MEM terbesar.</p>
+</div>
+</div>
+<div class="misi" data-h="3099016574" data-id="mg14-17" data-pilihan="Restart sinkron-stok saja|Pasang MemoryMax pada sinkron-stok|Tambah swap sebanyak-banyaknya">
+<p>Tindakan mana yang <strong>mencegah</strong> insiden memori terulang, bukan hanya memadamkannya?</p>
+<div class="petunjuk">
+<p>Setelah restart, tunggu satu menit dan lihat grafik RAM.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="245295322" data-id="mg14-18">
+<p>Baseline menunjukkan layanan antrean pesanan kafe memuncak di 420 MiB dalam kondisi normal. Dengan aturan "puncak × 1,5", berapa <strong>MiB</strong> batas <code>MemoryMax</code> yang Anda usulkan sebelum dibulatkan?</p>
+<div class="petunjuk">
+<p>Kalikan puncak normal dengan 1,5.</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">14.7</span> Memilih tindakan: memadamkan, menahan, mencegah <span class="sub-progres"></span></summary>
+<p>Setiap insiden biasanya punya beberapa tindakan yang "berhasil". Rubrik ALP memberi jenjang A pada kriteria inisiatif bila Anda <strong>mempertimbangkan alternatif dan menjelaskan risikonya bagi layanan</strong>. Karena itu biasakan menyusun pilihan sebelum bertindak.</p>
+<table>
+<thead>
+<tr>
+<th>Jenis tindakan</th>
+<th>Contoh CPU</th>
+<th>Contoh memori</th>
+<th>Kapan dipakai</th>
+<th>Risiko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memadamkan</td>
+<td><code>kill</code> laporan</td>
+<td><code>restart</code> sinkron-stok</td>
+<td>Darurat, pelanggan sedang menunggu</td>
+<td>Pekerjaan hilang, insiden kembali</td>
+</tr>
+<tr>
+<td>Menahan</td>
+<td><code>renice +15</code></td>
+<td><code>OOMScoreAdjust</code> negatif untuk kasir</td>
+<td>Memberi waktu sambil mencari penyebab</td>
+<td>Tidak permanen atau hanya memindah korban</td>
+</tr>
+<tr>
+<td>Mencegah</td>
+<td><code>CPUQuota</code>/<code>CPUWeight</code> di layanan</td>
+<td><code>MemoryMax</code> di layanan bocor</td>
+<td>Setelah akar masalah jelas</td>
+<td>Batas salah ukur bisa memperlambat atau mematikan layanan</td>
+</tr>
+<tr>
+<td>Memperbaiki penyebab</td>
+<td>Jadwal laporan dipindah, query diperbaiki</td>
+<td>Vendor memperbaiki kebocoran</td>
+<td>Jangka menengah</td>
+<td>Butuh pihak lain dan waktu</td>
+</tr>
+</tbody>
+</table>
+<figure class="gbr">
+<p><img src="../../assets/img/mg14/urutan-tindakan.svg" alt="Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya." loading="lazy"></p>
+<figcaption><b>Gambar 14.12</b> Empat jenis tindakan, dari yang tercepat sampai yang paling tuntas. Laporan yang baik menyebut beberapa di antaranya dan alasan memilihnya.</figcaption>
+</figure>
+<h3 id="menimbang-risiko-bagi-layanan">Menimbang risiko bagi layanan<a class="headerlink" href="#menimbang-risiko-bagi-layanan" title="Permanent link">&para;</a></h3>
+<p>Setiap tindakan punya akibat sampingan yang perlu diperiksa saat verifikasi, bukan hanya gejala utamanya.</p>
+<ul>
+<li>Setelah <code>CPUQuota</code>, periksa juga apakah laporan masih selesai tepat waktu (<code>journalctl -u laporan</code>).</li>
+<li>Setelah <code>MemoryMax</code>, periksa apakah layanan yang dibatasi masih bekerja (log sinkronisasi masih mencatat "selesai") dan seberapa sering ia di-restart.</li>
+<li>Setelah <code>restart</code>, catat jamnya dan periksa lagi beberapa menit kemudian apakah gejala kembali.</li>
+<li>Setelah perubahan apa pun, pastikan layanan lain (database, web) tetap <code>active (running)</code>.</li>
+</ul>
+<h3 id="menimbang-biaya">Menimbang biaya<a class="headerlink" href="#menimbang-biaya" title="Permanent link">&para;</a></h3>
+<p>Batas seperti <code>CPUWeight</code> dan <code>MemoryMax</code> tidak menambah biaya pembelian, jadi hampir selalu layak dipasang. Pencegahan yang harus dibeli, misalnya tambahan RAM, server cadangan atau kontrak vendor, perlu dibandingkan dengan kerugian setahun yang dicegahnya (bab 13). Tulis perbandingan itu di saran kepada pemilik: "RAM tambahan Rp 900.000 mencegah kasir mati yang merugikan sekitar Rp 1.085.000 per jam" lebih mudah diputuskan daripada "RAM perlu ditambah".</p>
+<h3 id="contoh-penalaran-untuk-kasus-lain">Contoh penalaran untuk kasus lain<a class="headerlink" href="#contoh-penalaran-untuk-kasus-lain" title="Permanent link">&para;</a></h3>
+<p>Di lembaga bimbingan belajar, unggah tugas massal pukul 21.00 membuat LMS lambat karena layanan pembuat pratinjau PDF memakan CPU. Alternatifnya: mematikan pembuat pratinjau (siswa tidak bisa melihat pratinjau, keluhan pindah ke pengajar), <code>renice</code> (berlaku malam ini saja), atau <code>CPUWeight=20</code> pada layanan pratinjau (LMS didahulukan, pratinjau tetap jalan saat CPU longgar). Pilihan ketiga dipilih, dengan risiko pratinjau tertunda beberapa menit di jam sibuk, dan risiko itu dijelaskan kepada admin.</p>
+<h3 id="catat-setiap-perubahan-agar-bisa-dibatalkan">Catat setiap perubahan agar bisa dibatalkan<a class="headerlink" href="#catat-setiap-perubahan-agar-bisa-dibatalkan" title="Permanent link">&para;</a></h3>
+<p>Setiap pengaturan yang Anda ubah adalah perubahan pada server produksi. Catat perintah persisnya, jamnya, alasannya, dan cara membatalkannya. Untuk <code>set-property</code>, pembatalan cukup dengan memberi nilai kosong, misalnya <code>sudo systemctl set-property laporan.service CPUQuota=</code>, yang mengembalikan layanan ke tanpa kuota. Untuk drop-in yang ditulis dengan <code>systemctl edit</code>, hapus berkas <code>override.conf</code>-nya lalu jalankan <code>sudo systemctl daemon-reload</code>.</p>
+<p>Dengan catatan ini Anda bisa mundur cepat bila tindakan memperburuk keadaan, dan bagian Tindakan di laporan ALP menjadi lengkap. Mengubah tiga pengaturan sekaligus tanpa catatan membuat Anda tidak tahu mana yang menolong.</p>
+<p>Kebiasaan ini juga yang dinilai saat penanganan langsung minggu 16: dosen ingin mendengar "saya bisa melakukan X atau Y; saya memilih Y karena..., risikonya..., dan saya sudah memeriksa bahwa...".</p>
+<div class="misi" data-h="3516332484" data-id="mg14-19" data-pilihan="Matikan proses rekap setiap pagi dengan kill|Beri layanan rekap CPUWeight kecil agar mengalah saat pendaftaran ramai, dan periksa rekap tetap selesai hari itu|Pasang MemoryMax kecil pada layanan pendaftaran">
+<p>Di klinik, rekap klaim bulanan yang berat membuat pendaftaran pasien pagi lambat. Rekap harus selesai hari itu juga. Tindakan mana yang paling tepat?</p>
+<div class="petunjuk">
+<p>Cari tindakan yang mendahulukan pendaftaran tanpa membuang pekerjaan rekap, lalu ingat verifikasi efek sampingnya.</p>
+</div>
+</div>
+<div class="misi" data-h="583450629" data-id="mg14-20" data-pilihan="Kasir menjadi lebih cepat karena memorinya rapi|Kernel mematikan kasir di dalam batasnya sendiri, sehingga Anda menciptakan insiden baru|Tidak ada pengaruh karena MemoryMax hanya untuk database">
+<p>Aplikasi kasir normalnya memakai sekitar 800 MiB. Seorang mahasiswa memasang <code>MemoryMax=500M</code> pada <code>pos.service</code> agar "aman". Apa yang terjadi?</p>
+<div class="petunjuk">
+<p>MemoryMax adalah batas keras untuk layanan itu sendiri.</p>
+</div>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>Nice (−20 sampai 19) menentukan bobot proses saat berebut CPU; jatah = bobot sendiri dibagi jumlah bobot. Hanya root yang boleh menurunkan nice.</li>
+<li><code>renice</code> hanya berlaku untuk proses yang sedang berjalan; untuk permanen pakai <code>Nice=</code>, <code>CPUWeight=</code> atau <code>CPUQuota=</code> di layanan.</li>
+<li>Hentikan proses dengan <code>SIGTERM</code> dulu; <code>SIGKILL</code> memotong tanpa beres-beres. Untuk layanan, pakai <code>systemctl stop</code>.</li>
+<li><code>kill</code> memadamkan gejala, membuang pekerjaan bisnis, dan bisa dibatalkan oleh <code>Restart=</code> systemd.</li>
+<li>Berkas unit systemd menetapkan akun, perintah, perilaku restart dan batas sumber daya; perubahan ditulis di drop-in.</li>
+<li><code>CPUWeight</code> membagi CPU saat berebut; <code>CPUQuota</code> membatasi mutlak dan membuat pekerjaan berat lebih lama.</li>
+<li>Saat RAM dan swap habis, OOM killer mematikan proses berskor tertinggi, yang bisa jadi korban, bukan penyebab. Buktinya ada di <code>journalctl -k</code>.</li>
+<li><code>MemoryMax</code> mengurung layanan yang bocor sehingga hanya layanan itu yang terkena; restart hanya menunda.</li>
+<li>Susun alternatif tindakan (memadamkan, menahan, mencegah, memperbaiki penyebab) dan jelaskan risikonya.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nice</td>
+<td>Nilai −20 sampai 19 yang menentukan bobot proses di penjadwal CPU</td>
+</tr>
+<tr>
+<td>Bobot (<em>weight</em>)</td>
+<td>Angka relatif yang menentukan jatah CPU saat proses atau layanan berebut</td>
+</tr>
+<tr>
+<td>Sinyal (<em>signal</em>)</td>
+<td>Pesan dari kernel atau pengguna ke proses, misalnya <code>SIGTERM</code> dan <code>SIGKILL</code></td>
+</tr>
+<tr>
+<td>Berkas unit (<em>unit file</em>)</td>
+<td>Berkas teks yang menjelaskan cara systemd menjalankan sebuah layanan</td>
+</tr>
+<tr>
+<td>Drop-in</td>
+<td>Berkas tambahan yang menimpa sebagian pengaturan unit tanpa mengubah berkas aslinya</td>
+</tr>
+<tr>
+<td>cgroup (<em>control group</em>)</td>
+<td>Kelompok proses yang pemakaian sumber dayanya diukur dan dibatasi kernel</td>
+</tr>
+<tr>
+<td><code>CPUWeight</code></td>
+<td>Bobot CPU relatif sebuah layanan (1–10.000, bawaan 100)</td>
+</tr>
+<tr>
+<td><code>CPUQuota</code></td>
+<td>Batas atas pemakaian CPU layanan dalam persen satu inti</td>
+</tr>
+<tr>
+<td>OOM killer</td>
+<td>Bagian kernel yang mematikan proses ketika memori habis</td>
+</tr>
+<tr>
+<td><code>oom_score_adj</code></td>
+<td>Penggeser skor OOM (−1000 sampai 1000); negatif berarti dilindungi</td>
+</tr>
+<tr>
+<td>Kebocoran memori (<em>memory leak</em>)</td>
+<td>Program terus menambah memori tanpa melepaskannya</td>
+</tr>
+<tr>
+<td><code>MemoryMax</code></td>
+<td>Batas keras memori layanan; bila terlewati, hanya layanan itu yang dimatikan</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Hanya satu bacaan singkat yang wajib; sisanya untuk yang ingin tahu lebih jauh.</p>
+<ul>
+<li><strong>Wajib, singkat.</strong> <code>man systemd.resource-control</code> di server, cukup bagian <code>CPUWeight=</code>, <code>CPUQuota=</code>, <code>MemoryHigh=</code> dan <code>MemoryMax=</code>.</li>
+<li><strong>Opsional.</strong> R2 Arpaci-Dusseau, OSTEP, bab 9 "Lottery Scheduling" (penjadwalan berbagi proporsional, dasar gagasan bobot dan jatah CPU). https://pages.cs.wisc.edu/~remzi/OSTEP/</li>
+<li><strong>Opsional.</strong> R6 Shotts, <em>The Linux Command Line</em>, bab 10 "Processes" (bagian sinyal, <code>kill</code> dan prioritas). https://linuxcommand.org/tlcl.php</li>
+<li><strong>Opsional.</strong> R2 OSTEP, bab 22 "Swapping: Policies" (apa yang terjadi ketika memori fisik tidak cukup).</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 5 "CPU Scheduling" dan bab 10 "Virtual Memory".</li>
+<li><strong>Opsional.</strong> R5 Stallings, bagian penjadwalan uniprosesor dan manajemen memori virtual.</li>
+<li>Referensi perintah: <code>man renice</code>, <code>man 7 signal</code>, <code>man systemd.service</code> di server Anda.</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="14"></div>
+
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>Insiden CPU/memori: Kasir lambat dan layanan mati</summary>
+<p><span class="lbl kind">Latihan</span> Menangani insiden CPU dan memori dengan mekanisme SO.</p>
+<ol>
+<li>Jalankan <code>insiden cpu</code> di VM. Ukur, temukan proses penyebab, terapkan prioritas atau batas sumber daya, ukur ulang.</li>
+<li>Jalankan <code>insiden memori</code>. Kali ini Anda hanya menerima keluhannya ("layanan mati sendiri"), tanpa petunjuk. Tentukan sendiri apa yang diukur dan urutan langkahnya.</li>
+<li>Tulis dampaknya bagi usaha dalam 2–3 kalimat untuk pemilik usaha.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Data sebelum–sesudah + laporan per insiden + entri log belajar.</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Bab dan aktivitas minggu ini melatih kriteria berikut. Hasilnya dipakai langsung di laporan <a href="../../tugas/alp/"><span class="lbl task alp" title="Penanganan Insiden Sumber Daya pada Server Kasus">ALP</span></a>; tidak ada tugas terpisah.</p>
+<ul>
+<li><span class="lbl ind c3" title="Kualitas ide/gagasan">CPL-3.1</span> Penerapan mekanisme SO</li>
+<li><span class="lbl ind c2" title="Inisiatif dan Intensitas keterlibatan">CPL-2.1</span> Inisiatif pada insiden baru</li>
+<li><span class="lbl ind c9" title="Ketrampilan belajar sepanjang hayat">CPL-9.1</span> Strategi belajar mandiri</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-13/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../minggu-15/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Minggu 15 · Disk penuh dan akses salah">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 15 · Disk penuh dan akses salah
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

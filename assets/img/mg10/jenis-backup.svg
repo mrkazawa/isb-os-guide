@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 335" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tiga strategi backup dalam satu minggu dan set yang harus dipulihkan jika server rusak Kamis pukul 15.00: full 1 set, inkremental 4 set, diferensial 2 set</title>
+  <rect width="760" height="335" rx="18" fill="#ffffff"/>
+  <!-- header -->
+  <text x="20" y="44" font-size="14" fill="#6b7280">backup pukul 23.00</text>
+  <g font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <text x="238" y="44">Min</text><text x="322" y="44">Sen</text><text x="406" y="44">Sel</text><text x="490" y="44">Rab</text>
+  </g>
+  <text x="574" y="36" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">Kam</text>
+  <text x="574" y="54" font-size="14" fill="#9f1239" text-anchor="middle">rusak 15.00</text>
+  <text x="684" y="44" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Dipulihkan</text>
+  <!-- row backgrounds -->
+  <rect x="20" y="70" width="720" height="70" rx="12" fill="#f1f5f9"/>
+  <rect x="20" y="148" width="720" height="70" rx="12" fill="#f1f5f9"/>
+  <rect x="20" y="226" width="720" height="70" rx="12" fill="#f1f5f9"/>
+  <!-- crash line -->
+  <path d="M574 64 V 300" stroke="#e11d48" stroke-width="3" stroke-dasharray="7 5"/>
+  <!-- row labels -->
+  <text x="34" y="100" font-size="15" font-weight="700" fill="#1f2937">Full</text>
+  <text x="34" y="120" font-size="14" fill="#475569">setiap malam</text>
+  <text x="34" y="178" font-size="15" font-weight="700" fill="#1f2937">Inkremental</text>
+  <text x="34" y="198" font-size="14" fill="#475569">full Minggu + harian</text>
+  <text x="34" y="256" font-size="15" font-weight="700" fill="#1f2937">Diferensial</text>
+  <text x="34" y="276" font-size="14" fill="#475569">full Minggu + harian</text>
+  <!-- full row -->
+  <g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="206" y="90" width="64" height="30" rx="6"/><rect x="290" y="90" width="64" height="30" rx="6"/><rect x="374" y="90" width="64" height="30" rx="6"/>
+  </g>
+  <rect x="458" y="90" width="64" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <!-- inc row -->
+  <rect x="206" y="168" width="64" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="313" y="168" width="18" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="397" y="168" width="18" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="481" y="168" width="18" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <!-- diff row -->
+  <rect x="206" y="246" width="64" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="313" y="246" width="18" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="388" y="246" width="36" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="463" y="246" width="54" height="30" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <!-- letters -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="238" y="110" fill="#6b7280">F</text><text x="322" y="110" fill="#6b7280">F</text><text x="406" y="110" fill="#6b7280">F</text><text x="490" y="110" fill="#1e40af">F</text>
+    <text x="238" y="188" fill="#1e40af">F</text><text x="322" y="188" fill="#1e40af">I</text><text x="406" y="188" fill="#1e40af">I</text><text x="490" y="188" fill="#1e40af">I</text>
+    <text x="238" y="266" fill="#1e40af">F</text><text x="322" y="266" fill="#6b7280">D</text><text x="406" y="266" fill="#6b7280">D</text><text x="490" y="266" fill="#1e40af">D</text>
+  </g>
+  <!-- results -->
+  <text x="684" y="100" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">1 set</text>
+  <text x="684" y="120" font-size="14" fill="#475569" text-anchor="middle">ruang terbesar</text>
+  <text x="684" y="178" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">4 set</text>
+  <text x="684" y="198" font-size="14" fill="#475569" text-anchor="middle">ruang terkecil</text>
+  <text x="684" y="256" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">2 set</text>
+  <text x="684" y="276" font-size="14" fill="#475569" text-anchor="middle">ruang sedang</text>
+  <!-- legend -->
+  <rect x="20" y="308" width="22" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="50" y="321" font-size="14" fill="#475569">harus dipulihkan, berurutan · F full, I inkremental, D diferensial · lebar = ukuran</text>
+</svg>

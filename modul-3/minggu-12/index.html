@@ -1,0 +1,2185 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/modul-3/minggu-12/">
+      
+      
+      
+      
+        <link rel="prev" href="../minggu-11/">
+      
+      
+        <link rel="next" href="../../tugas/afl-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Minggu 12 · Uji silang hak akses dan presentasi AFL-3 - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tugas/alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tugas/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#belajar-mandiri-sebelum-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Belajar mandiri sebelum kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#di-kelas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Di kelas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#untuk-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Untuk tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="minggu-12-uji-silang-hak-akses-dan-presentasi-afl-3">Minggu 12 · Uji silang hak akses dan presentasi AFL-3<a class="headerlink" href="#minggu-12-uji-silang-hak-akses-dan-presentasi-afl-3" title="Permanent link">&para;</a></h1>
+<p><span class="lbl wk">Mg 12</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen memori dan sistem berkas (memori virtual, kapasitas, organisasi dan proteksi data) pada sistem informasi kasus bisnisnya dengan alat pemantauan Linux dan sumber terverifikasi, hingga menghasilkan rekomendasi kapasitas dan hak akses yang teruji.">CPMK-1.3</span> <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a></p>
+<div class="hook">
+<p>Tidak ada materi baru minggu ini. Hari ini rekan Anda akan mencoba membuka data yang seharusnya tidak bisa ia buka di VM Anda. Jika ia berhasil, itu temuan yang harus Anda perbaiki dan laporkan, dan itu justru menambah nilai kajian Anda. Setelah itu Anda mempresentasikan AFL-3: berapa RAM dan disk yang dibutuhkan usaha Anda tahun depan, apakah datanya bisa dipulihkan, dan siapa boleh membuka apa. Bab ini membantu Anda merapikan semuanya.</p>
+</div>
+<figure class="ilustrasi">
+<p><img src="../../assets/img/mg12/sampul.svg" alt="Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya" loading="lazy"></p>
+<figcaption>Uji silang sebelum presentasi: rekan mencoba membuka data di VM Anda, dan Anda mencatat hasilnya</figcaption>
+</figure>
+<div class="tw" style="--c1:44.3%;--c2:38.4%;--c3:17.2%;">
+<table>
+<thead>
+<tr>
+<th>Sebelum kelas (± 180 menit)</th>
+<th>Di kelas (150 menit)</th>
+<th>Setelah kelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>• Pelajari subbab 12.1–12.6, jalankan simulatornya dan kerjakan 15 soal kuis.<br>• Masukkan kode selesai di e-Learn sebelum kelas.</td>
+<td>• Uji silang hak akses antar-rekan<br>• Presentasi AFL-3<br>• Umpan balik rekan memakai penilai rubrik di ebook</td>
+<td>Mengumpulkan laporan dan video AFL-3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tujuan">
+<p><strong>Setelah mempelajari bab ini, Anda dapat:</strong></p>
+<ul>
+<li>Menghubungkan konsep memori, sistem berkas, backup dan hak akses dengan pertanyaan bisnis di AFL-3.</li>
+<li>Menilai contoh analisis kapasitas yang kuat dan mengenali kesalahan yang sering muncul di laporan.</li>
+<li>Menjalankan uji silang hak akses dengan rekan secara tertib dan mencatat hasilnya sebagai bukti.</li>
+<li>Menilai draf laporan sendiri dengan rubrik AFL-3 sebelum dikumpulkan.</li>
+</ul>
+</div>
+<div class="progres"></div>
+
+<h2 id="belajar-mandiri-sebelum-kelas">Belajar mandiri sebelum kelas<a class="headerlink" href="#belajar-mandiri-sebelum-kelas" title="Permanent link">&para;</a></h2>
+<p>Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya terbuka setelah yang sebelumnya selesai, dan jawaban salah memunculkan petunjuk.</p>
+<details class="sub">
+<summary><span class="sub-no">12.1</span> Peta konsep Modul 3</summary>
+<p>AFL-3 menjawab empat pertanyaan pemilik usaha. Setiap pertanyaan dijawab dengan konsep tertentu, alat tertentu, dan bukti tertentu di laporan.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/peta-konsep.svg" alt="Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya." loading="lazy"></p>
+<figcaption><b>Gambar 12.1</b> Pertanyaan pemilik, bab yang menjawabnya, alat utamanya, dan bagian laporan tempat buktinya.</figcaption>
+</figure>
+<p>Konsep kuncinya: memori virtual, paging, swap dan OOM (bab 9); penggantian halaman, working set, thrashing, sistem berkas, kapasitas, backup, RPO/RTO dan 3-2-1 (bab 10); otentikasi, otorisasi, rwx dan least privilege (bab 11). Bagian 4 (rekomendasi) menyebut apa yang dibeli atau diubah, mengapa, sifat biayanya, dan risiko yang masih tersisa.</p>
+</details>
+<details class="sub">
+<summary><span class="sub-no">12.2</span> Contoh jawaban kuat: analisis kapasitas Sinar Jaya</summary>
+<p>Contoh berikut memperlihatkan bentuk bagian 1 dan 2 laporan yang mencapai jenjang A pada kriteria Analisis kapasitas. Angkanya dari Sinar Jaya; laporan Anda harus memakai angka kasus dan VM Anda sendiri.</p>
+<h3 id="1-analisis-memori">1. Analisis memori<a class="headerlink" href="#1-analisis-memori" title="Permanent link">&para;</a></h3>
+<p><strong>Pengukuran.</strong> Server 4 GB RAM (3936 MiB terbaca), swap 2 GB. Diukur pukul 10.00 (tenang) dan pukul 17.00 ketika laporan harian berjalan bersamaan dengan jam sibuk kasir.</p>
+<table>
+<thead>
+<tr>
+<th>Indikator</th>
+<th>Tenang</th>
+<th>Jam sibuk + laporan</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>available</td>
+<td>2462 MiB (62,6%)</td>
+<td>118 MiB (3,0%)</td>
+<td><code>free -m</code></td>
+</tr>
+<tr>
+<td>Swap terpakai</td>
+<td>0 MiB</td>
+<td>1290 MiB</td>
+<td><code>free -m</code></td>
+</tr>
+<tr>
+<td>si / so</td>
+<td>0 / 0</td>
+<td>1840 / 2610 KiB/s</td>
+<td><code>vmstat 1 5</code>, baris 2–5</td>
+</tr>
+<tr>
+<td>wa</td>
+<td>1%</td>
+<td>35%</td>
+<td><code>vmstat 1 5</code></td>
+</tr>
+<tr>
+<td>Proses terbesar</td>
+<td>mariadbd 598 MiB</td>
+<td>mariadbd, <code>laporan_harian.py</code></td>
+<td><code>ps -eo pid,rss,cmd --sort=-rss</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tafsiran.</strong> Pada jam sibuk, page aplikasi terus dipindah ke swap dan diambil lagi (<code>si</code>/<code>so</code> ribuan KiB/s di setiap baris), sehingga CPU menunggu disk 35% waktu. Ini thrashing ringan, bukan kekurangan CPU. Pelanggan merasakannya sebagai transaksi yang tertahan beberapa detik antara pukul 17.00 dan 18.00.</p>
+<p><strong>Simulasi.</strong> Pada reference string kelas, LRU menghasilkan 13, 11, 9, 6 fault untuk 1, 2, 3, 4 frame dan tetap 6 setelahnya.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/lru-kurva.svg" alt="Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame." loading="lazy"></p>
+<figcaption><b>Gambar 12.2</b> Hasil simulasi LRU di laporan contoh. Penurunan berhenti di 4 frame.</figcaption>
+</figure>
+<p>Prinsip yang sama berlaku untuk server: RAM cukup untuk working set jam sibuk, tidak perlu lebih.</p>
+<p><strong>Kebutuhan.</strong> Puncak terukur (total − available pada jam sibuk tanpa laporan) 2,4 GB. Cabang kedua menambah beban sekitar 50%, cadangan 25%: 2,4 × 1,5 ÷ 0,75 = 4,8 GB, dibulatkan ke modul 8 GB.</p>
+<table>
+<thead>
+<tr>
+<th>Pilihan</th>
+<th>Dampak</th>
+<th>Sifat biaya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Pindahkan laporan ke pukul 21.30</td>
+<td>Menghilangkan swap jam sibuk sekarang; tidak cukup untuk cabang kedua</td>
+<td>Tanpa biaya</td>
+</tr>
+<tr>
+<td>B. Tambah RAM menjadi 8 GB</td>
+<td>Cukup untuk perkiraan beban tahun depan</td>
+<td>Biaya modal sekali, server mati sekitar 30 menit</td>
+</tr>
+<tr>
+<td>C. Pindah ke VM cloud 8 GB</td>
+<td>Cukup, bisa dinaikkan lagi</td>
+<td>Biaya bulanan</td>
+</tr>
+</tbody>
+</table>
+<p>Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di situs penjual resmi pada tanggal laporan.</p>
+<h3 id="2-penyimpanan-organisasi-data-dan-backup">2. Penyimpanan, organisasi data dan backup<a class="headerlink" href="#2-penyimpanan-organisasi-data-dan-backup" title="Permanent link">&para;</a></h3>
+<p><strong>Pertumbuhan.</strong> <code>du -sh /srv/kasus/data</code> pada 16 November 9,5G dan 16 Desember 11G: tumbuh 1,5 GB per bulan untuk satu cabang. Dengan dua cabang diperkirakan 3 GB per bulan per cabang (termasuk foto bukti terima barang yang mulai disimpan). Kalkulator: data bulan ke-12 83 GB, 7 backup terkompresi 50% 290,5 GB, cadangan 20%, kebutuhan 466,9 GB. Disk <code>/srv</code> 200 GB sekarang tidak cukup untuk data dan backup sekaligus: terisi 27 GB per bulan (data 6, backup 21), sisa 140 GB habis dalam sekitar 5 bulan setelah cabang kedua buka. Untuk data saja kebutuhannya 83 ÷ 0,80 ≈ 104 GB.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/kapasitas-ringkas.svg" alt="Kebutuhan disk Sinar Jaya dibandingkan disk sekarang, dan pembagian disk yang direkomendasikan." loading="lazy"></p>
+<figcaption><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang, dan pembagian disk yang direkomendasikan.</figcaption>
+</figure>
+<p><strong>Temuan organisasi.</strong> Backup disimpan di <code>/srv/kasus/backup</code>, di disk yang sama dengan data (<code>lsblk</code>: keduanya di <code>sdb</code>). Jika <code>sdb</code> rusak, data dan semua backup hilang.</p>
+<p><strong>Bukti pemulihan.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Arsip</th>
+<th>Ukuran</th>
+<th>Dipulihkan ke</th>
+<th>Waktu</th>
+<th>Hasil <code>diff -r</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 Des</td>
+<td><code>backup-2026-12-16.tar.gz</code></td>
+<td>4,9 GB</td>
+<td><code>~/pulih</code></td>
+<td>6 menit</td>
+<td>tidak ada perbedaan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rekomendasi.</strong> Disk server 200 GB dipertahankan, khusus untuk data. Backup dipindah ke disk eksternal 500 GB (kebutuhan 290,5 ÷ 0,80 ≈ 363 GB) dan disalin ke cloud (3-2-1), seperti gambar di atas. Yang dibeli hanya satu disk eksternal, bukan disk server baru, dan backup tidak lagi hilang bersama datanya. Dengan backup harian pukul 23.00, data paling banyak hilang sekitar satu hari (RPO 24 jam), yang menurut pemilik bisa diterima karena nota kertas masih disimpan. Uji pulih dijadwalkan setiap awal bulan.</p>
+<h3 id="mengapa-contoh-ini-kuat">Mengapa contoh ini kuat<a class="headerlink" href="#mengapa-contoh-ini-kuat" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Ciri</th>
+<th>Jenjang yang ditunjukkannya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setiap angka punya sumber perintah dan waktu pengukuran</td>
+<td>B: kesimpulan ditarik dari data</td>
+</tr>
+<tr>
+<td>Tafsiran menyebut mekanisme (<code>si</code>/<code>so</code>, thrashing), bukan hanya "RAM penuh"</td>
+<td>B: keluaran alat ditafsirkan benar</td>
+</tr>
+<tr>
+<td>Akibat bagi pelanggan dan jam kejadiannya disebut</td>
+<td>A: dampak pada layanan bisnis</td>
+</tr>
+<tr>
+<td>Ada beberapa pilihan beserta sifat biayanya dan urutan pelaksanaannya</td>
+<td>A: pilihan biaya</td>
+</tr>
+<tr>
+<td>Backup dibuktikan dengan pemulihan nyata, bukan klaim</td>
+<td>Kriteria Kajian proteksi data</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub">
+<summary><span class="sub-no">12.3</span> Kesalahan yang sering muncul di laporan</summary>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/kesalahan.svg" alt="Empat kesalahan yang paling sering, beserta perbaikannya." loading="lazy"></p>
+<figcaption><b>Gambar 12.4</b> Empat kesalahan yang paling sering, beserta perbaikannya.</figcaption>
+</figure>
+<p>Kesalahan lain yang sering muncul:</p>
+<table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Mengapa salah</th>
+<th>Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memakai <code>used</code> + <code>free</code> + <code>buff/cache</code> = total sebagai rumus</td>
+<td>Tidak berlaku di procps 4.0.4 (Ubuntu 24.04)</td>
+<td>Kutip <code>man free</code> versi yang terpasang</td>
+</tr>
+<tr>
+<td>Membaca baris pertama <code>vmstat</code></td>
+<td>Baris pertama adalah rata-rata sejak server menyala</td>
+<td>Pakai baris kedua dan seterusnya</td>
+</tr>
+<tr>
+<td>Kebutuhan disk "500 GB karena kira-kira cukup"</td>
+<td>Tidak ada data pertumbuhan</td>
+<td>Ukur <code>du</code> berkala, hitung data + backup + cadangan</td>
+</tr>
+<tr>
+<td>Lupa menghitung ruang backup</td>
+<td>Backup sering lebih besar dari data</td>
+<td>Jumlah salinan × ukuran × kompresi</td>
+</tr>
+<tr>
+<td>Hanya uji negatif, atau hanya uji positif</td>
+<td>Satu sisi saja tidak membuktikan least privilege</td>
+<td>Setiap peran minimal satu uji positif dan satu negatif</td>
+</tr>
+<tr>
+<td>Tabel atau kalimat dari AI masuk laporan</td>
+<td>Dilarang di AFL-3 (AI level 2)</td>
+<td>Pakai AI untuk memahami, tulis dan verifikasi sendiri</td>
+</tr>
+<tr>
+<td>Sumber berupa "ChatGPT" atau blog tanpa versi</td>
+<td>Tidak terverifikasi</td>
+<td>Man page, dokumentasi resmi, hasil perintah</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub">
+<summary><span class="sub-no">12.4</span> Uji silang: cara main</summary>
+<p>Uji silang membuktikan bahwa rekomendasi least privilege Anda bekerja ketika diuji oleh orang lain yang tidak tahu izinnya. Hasilnya dinilai di kriteria Kajian proteksi data.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/uji-silang.svg" alt="Tiga tahap uji silang. Rincian setiap tahap ada di bawah." loading="lazy"></p>
+<figcaption><b>Gambar 12.5</b> Tiga tahap uji silang. Rincian setiap tahap ada di bawah.</figcaption>
+</figure>
+<h3 id="sebelum-kelas">Sebelum kelas<a class="headerlink" href="#sebelum-kelas" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Siapkan <strong>lembar skenario</strong> untuk rekan: daftar pengguna dan perannya, daftar berkas atau folder data, dan matriks peran × data Anda. <strong>Jangan</strong> tulis izin berkasnya.</li>
+<li>Pastikan rekan bisa menjalankan <code>sudo -u</code> di VM Anda, misalnya lewat akun penguji sementara yang Anda buat khusus untuk uji silang dan Anda kunci sesudahnya.</li>
+</ol>
+<h3 id="saat-uji-silang">Saat uji silang<a class="headerlink" href="#saat-uji-silang" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Rekan menyusun uji dari matriks Anda: untuk setiap sel "tidak", satu uji negatif; untuk sel "baca" atau "tulis", satu uji positif.</li>
+<li>Rekan hanya <strong>menguji</strong>, tidak mengubah: <code>sudo -u &lt;pengguna&gt; cat &lt;berkas&gt;</code>, <code>sudo -u &lt;pengguna&gt; ls &lt;folder&gt;</code>, <code>sudo -u &lt;pengguna&gt; test -w &lt;berkas&gt; &amp;&amp; echo BISA || echo DITOLAK</code>. Tidak ada <code>rm</code>, <code>chmod</code>, atau menulis ke data asli.</li>
+<li>Rekan mencatat perintah persis dan hasilnya.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Perintah uji</th>
+<th>Harapan (dari matriks)</th>
+<th>Hasil</th>
+<th>Temuan?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sudo -u budi cat /srv/kasus/data/penjualan.csv</code></td>
+<td>ditolak</td>
+<td>Permission denied</td>
+<td>tidak</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sudo -u ani ls /srv/kasus/arsip/2025</code></td>
+<td>ditolak</td>
+<td>daftar berkas tampil</td>
+<td><strong>ya</strong>: folder arsip <code>755</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sesudahnya">Sesudahnya<a class="headerlink" href="#sesudahnya" title="Permanent link">&para;</a></h3>
+<p>Perbaiki setiap temuan, minta rekan menjalankan uji yang sama lagi, lalu masukkan tabel sebelum dan sesudahnya ke bagian 3 laporan. Yang dinilai adalah bahwa celah dikenali, dipahami penyebabnya, diperbaiki, dan diuji ulang. Jika rekan tidak menemukan apa pun, tuliskan juga berapa uji yang ia jalankan.</p>
+</details>
+<details class="sub">
+<summary><span class="sub-no">12.5</span> Latihan gabungan <span class="sub-progres"></span></summary>
+<p>Misi berikut mencampur semua topik Modul 3. Kerjakan tanpa membuka bab sebelumnya dulu; buka hanya jika petunjuk tidak cukup.</p>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/latihan.svg" alt="Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup." loading="lazy"></p>
+<figcaption><b>Gambar 12.6</b> Dua belas misi latihan menurut topik, dan bab yang dibuka jika petunjuk tidak cukup.</figcaption>
+</figure>
+<div class="misi" data-dec="0" data-h="2313390249" data-id="mg12-1">
+<p>Laporan akhir bulan membutuhkan 10.240 page yang semuanya berada di swap. Satu page 4 KB. Berapa <strong>MB</strong> yang harus dibaca dari disk sebelum laporan bisa berjalan penuh?</p>
+<div class="petunjuk">
+<p>Kalikan jumlah page dengan ukuran page, lalu bagi 1024 untuk mengubah KB menjadi MB.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="1579223529" data-id="mg12-2">
+<p>Server klinik di Ubuntu 24.04 menampilkan <code>free -m</code> dengan total 7940 dan available 1588. Berapa nilai kolom <code>used</code>?</p>
+<div class="petunjuk">
+<p>Di procps-ng 4.0.4, used = total − available.</p>
+</div>
+</div>
+<div class="misi" data-h="276501218" data-id="mg12-3" data-pilihan="Thrashing berat, segera tambah RAM|Belum kekurangan: swap diam, tetapi ruang mulai sempit, jadi ukur lagi di jam sibuk|CPU kurang karena wa rendah">
+<p>Pada pukul 09.00 sebuah server menunjukkan available 15% dari total, <code>si</code> dan <code>so</code> 0 di semua baris <code>vmstat</code>, dan <code>wa</code> 2%. Tafsiran yang tepat?</p>
+<div class="petunjuk">
+<p>Tanda kekurangan RAM yang nyata adalah swap yang bergerak terus. Apakah itu terjadi? Dan apakah 09.00 jam tersibuk?</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="806133968" data-id="mg12-4">
+<p>Reference string <code>1 2 1 3 2 4 1</code>, 3 frame, algoritma <strong>LRU</strong>. Berapa page fault?</p>
+<div class="petunjuk">
+<p>Tiga fault pertama terjadi pada akses page 1, 2 dan 3. Pada akses page 4, page mana yang paling lama tidak dipakai? Lakukan hal yang sama pada akses page 1 terakhir.</p>
+</div>
+</div>
+<div class="misi" data-dec="1" data-h="2219468136" data-id="mg12-5">
+<p>Kafe dengan 2 outlet: data sekarang 10 GB, tumbuh 1,5 GB per bulan per outlet, 7 backup harian disimpan, kompresi 30%, cadangan 25%. Berapa GB kebutuhan disk bulan ke-12?</p>
+<div class="petunjuk">
+<p>Data = 10 + 12 × 1,5 × 2 = 46. Backup = 7 × 46 × 0,30. Kebutuhan = (data + backup) ÷ 0,75.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="822911587" data-id="mg12-6">
+<p><code>df -h</code> menunjukkan <code>/srv</code> masih punya 16G kosong, dan isinya bertambah 4 GB per bulan. Dalam berapa <strong>bulan</strong> disk itu penuh?</p>
+<div class="petunjuk">
+<p>Sisa ruang ÷ pertumbuhan per bulan.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="856466825" data-id="mg12-7">
+<p>Backup full dibuat Minggu malam, lalu inkremental setiap malam Senin sampai Jumat. Server rusak Sabtu pukul 10.00. Berapa <strong>set</strong> backup yang harus dipulihkan berurutan?</p>
+<div class="petunjuk">
+<p>Full terakhir ditambah semua inkremental sesudahnya: Senin, Selasa, Rabu, Kamis, Jumat.</p>
+</div>
+</div>
+<div class="misi" data-h="705066280" data-id="mg12-8" data-pilihan="Backup harian pukul 23.00 sudah cukup|Perlu backup atau salinan data yang jauh lebih sering dari sekali sehari|Cukup memakai journaling ext4">
+<p>Pemilik kafe dengan pesanan online yang sudah dibayar pelanggan menetapkan RPO <strong>1 jam</strong>. Penilaian Anda atas jadwal backup sekali sehari?</p>
+<div class="petunjuk">
+<p>RPO adalah batas data yang boleh hilang. Dengan backup sekali sehari, berapa jam data yang bisa hilang paling banyak?</p>
+</div>
+</div>
+<div class="misi" data-h="472504093" data-id="mg12-9">
+<p>Matriks Sinar Jaya menyatakan hanya citra (keuangan) dan dewi (pemilik) yang boleh membuka data keuangan. Di server ditemukan baris <code>/etc/group</code>: <code>keuangan:x:1003:citra,dewi,ani</code>. Pengguna mana yang aksesnya berlebih?</p>
+<div class="petunjuk">
+<p>Bandingkan daftar anggota grup dengan matriks.</p>
+</div>
+</div>
+<div class="misi" data-dec="0" data-h="2529152363" data-id="mg12-10">
+<p>Folder arsip berizin <code>754</code>. Agar pengguna di luar pemilik dan grup tidak bisa apa-apa, dijalankan <code>chmod o-rwx</code>. Izin akhirnya dalam oktal?</p>
+<div class="petunjuk">
+<p>Hanya digit terakhir (lainnya) yang berubah menjadi 0.</p>
+</div>
+</div>
+<div class="misi" data-h="3059268792" data-id="mg12-11" data-pilihan="Benar: chmod 777 menyelesaikan masalah dengan cepat|Salah untuk tujuan itu: membuka folder bagi semua pengguna; berikan hak tulis hanya ke pengguna atau grup layanan|Kurang tepat: cukup chmod 776">
+<p>Aplikasi kasir (berjalan sebagai pengguna <code>pos</code>) gagal menulis ke folder ekspor dengan pesan <em>Permission denied</em>. Sebuah forum menyarankan <code>chmod -R 777</code> pada folder itu. Status apa yang Anda tulis di log verifikasi?</p>
+<div class="petunjuk">
+<p>Ingat least privilege dan bahwa layanan berjalan sebagai penggunanya sendiri. Siapa saja yang mendapat hak tulis dengan 777?</p>
+</div>
+</div>
+<div class="misi" data-h="3452449042" data-id="mg12-12" data-pilihan="Tidak ada, karena gaji.csv sudah 660|Arsip backup bisa dibaca semua pengguna sehingga isi gaji.csv bocor lewat arsip|Hanya masalah ruang disk">
+<p>Setelah perbaikan, <code>gaji.csv</code> berizin <code>660</code>. Namun <code>ls -lh /srv/kasus/backup</code> menunjukkan <code>-rw-r--r-- 1 root root 4.9G Dec 16 23:14 backup-2026-12-16.tar.gz</code>. Risiko sisa apa yang harus Anda tulis?</p>
+<div class="petunjuk">
+<p>Apa isi arsip backup itu, dan siapa yang bisa membacanya menurut set lainnya?</p>
+</div>
+</div>
+</details>
+<details class="sub">
+<summary><span class="sub-no">12.6</span> Menyiapkan laporan, video, dan penilaian diri <span class="sub-progres"></span></summary>
+<h3 id="susunan-laporan-maksimal-6-halaman-tanpa-lampiran">Susunan laporan (maksimal 6 halaman tanpa lampiran)<a class="headerlink" href="#susunan-laporan-maksimal-6-halaman-tanpa-lampiran" title="Permanent link">&para;</a></h3>
+<figure class="gbr">
+<p><img src="../../assets/img/mg12/struktur-laporan.svg" alt="Lima bagian laporan AFL-3 dan jatah halamannya." loading="lazy"></p>
+<figcaption><b>Gambar 12.7</b> Lima bagian laporan AFL-3 dan jatah halamannya.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Analisis memori</td>
+<td>Tabel sebelum–sesudah beban dengan tafsiran <code>si</code>/<code>so</code> dan available, simulasi FIFO/LRU, kebutuhan RAM dan pilihan biaya</td>
+</tr>
+<tr>
+<td>2. Penyimpanan, organisasi data dan backup</td>
+<td><code>lsblk</code>/<code>df</code>/<code>du</code>, pertumbuhan, perkiraan 12 bulan, kapan disk penuh, struktur folder, jadwal backup, bukti pemulihan</td>
+</tr>
+<tr>
+<td>3. Hak akses dan uji</td>
+<td>Matriks peran × data, temuan, uji positif dan negatif sebelum–sesudah, hasil uji silang</td>
+</tr>
+<tr>
+<td>4. Rekomendasi</td>
+<td>Kapasitas dan hak akses, pilihan biaya, risiko sisa</td>
+</tr>
+<tr>
+<td>5. Sumber dan log verifikasi AI</td>
+<td>Daftar sumber terverifikasi, log jawaban AI</td>
+</tr>
+</tbody>
+</table>
+<p>Tempel keluaran perintah sebagai teks, bukan tangkapan layar yang sulit dibaca, dan potong hanya bagian yang Anda bahas. Setiap tabel diberi satu atau dua kalimat tafsiran; tabel tanpa tafsiran tidak menunjukkan analisis.</p>
+<h3 id="aturan-ai-untuk-afl-3">Aturan AI untuk AFL-3<a class="headerlink" href="#aturan-ai-untuk-afl-3" title="Permanent link">&para;</a></h3>
+<p>AFL-3 memakai AI level 2: AI boleh dipakai untuk memahami konsep, mencari sumber, dan menyusun kerangka laporan. Teks atau tabel buatan AI tidak boleh masuk laporan, dan AI juga tidak boleh dipakai untuk merapikan bahasa. Setiap jawaban AI yang Anda pakai harus tercatat di log verifikasi beserta cara mengujinya. Lampiran penggunaan AI tetap wajib; tulis "Tidak memakai AI" jika memang tidak memakai.</p>
+<h3 id="video-maksimal-5-menit">Video (maksimal 5 menit)<a class="headerlink" href="#video-maksimal-5-menit" title="Permanent link">&para;</a></h3>
+<p>Video bukan membaca laporan. Tunjukkan tiga hal secara langsung di VM: pengukuran memori saat beban (<code>vmstat</code> dengan <code>si</code>/<code>so</code> bergerak), pemulihan backup dengan <code>diff -r</code>, dan satu uji negatif yang ditolak sesudah perbaikan. Tutup dengan rekomendasi dalam bahasa pemilik usaha: apa yang dibeli, apa yang diubah, dan risiko apa yang masih ada.</p>
+<h3 id="daftar-periksa-sebelum-mengumpulkan">Daftar periksa sebelum mengumpulkan<a class="headerlink" href="#daftar-periksa-sebelum-mengumpulkan" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Kesimpulan kapasitas diambil dari data Anda, bukan perkiraan umum.</li>
+<li>Pemulihan backup benar-benar diuji.</li>
+<li>Semua peran diuji positif dan negatif.</li>
+<li>Setiap klaim teknis punya sumber terverifikasi.</li>
+<li>Umpan balik check-in dan uji silang sudah ditindaklanjuti.</li>
+<li>Lampiran AI ada.</li>
+</ul>
+<h3 id="nilai-draf-anda-sendiri">Nilai draf Anda sendiri<a class="headerlink" href="#nilai-draf-anda-sendiri" title="Permanent link">&para;</a></h3>
+<p>Pakai penilai rubrik berikut untuk draf Anda, atau untuk draf rekan saat sesi umpan balik. Untuk setiap kriteria, pilih jenjang dan tulis bukti yang mendukung pilihan itu, misalnya "tabel uji bagian 3 belum memuat uji positif untuk peran gudang".</p>
+<div class="w" data-src="../../assets/data/rubrik.json" data-task="afl-3" data-widget="rubric"></div>
+<div class="misi" data-h="1941284147" data-id="mg12-13" data-pilihan="Klaim “izin sudah aman”|Uji positif dan negatif, sebelum dan sesudah perbaikan, ditambah hasil uji silang|Tangkapan layar ls -l saja">
+<p>Bukti proteksi data yang paling kuat untuk AFL-3?</p>
+<div class="petunjuk">
+<p>Lihat deskriptor jenjang B kriteria Kajian proteksi data: apa yang harus diuji, dan kapan?</p>
+</div>
+</div>
+<div class="misi" data-h="1517490088" data-id="mg12-14" data-pilihan="Jawaban AI dipakai karena terdengar meyakinkan|Jawaban AI dicek dengan man page dan hasil perintah, lalu dicatat|AI tidak boleh dipakai sama sekali">
+<p>Literasi digital yang dinilai di AFL-3 adalah ...</p>
+<div class="petunjuk">
+<p>AFL-3 memakai AI level 2: AI boleh dipakai, dengan syarat tertentu. Syarat apa yang dinilai?</p>
+</div>
+</div>
+<div class="misi" data-goal="rubric-done" data-id="mg12-15">
+<p>Isi penilaian diri atau rekan: setiap kriteria punya jenjang dan komentar bukti (minimal 5 kata).</p>
+</div>
+</details>
+<details class="sub akhir">
+<summary>Rangkuman</summary>
+<ul>
+<li>AFL-3 menjawab empat pertanyaan pemilik: memori saat sibuk, kapasitas penyimpanan setahun, kemampuan pulih dari backup, dan siapa bisa membuka apa.</li>
+<li>Analisis kapasitas yang kuat memakai data sendiri dengan sumber perintah dan waktu ukur, menafsirkan mekanismenya, menyebut dampak bagi pelanggan, dan memberi pilihan beserta sifat biayanya.</li>
+<li>Kebutuhan disk menghitung data, backup, dan cadangan, serta menyebut kapan disk sekarang penuh.</li>
+<li>Backup dibuktikan dengan pemulihan ke folder lain dan <code>diff -r</code>; lokasinya dinilai dengan aturan 3-2-1 dan target RPO/RTO.</li>
+<li>Hak akses dibuktikan dengan matriks, uji positif dan negatif sebelum–sesudah, dan uji silang oleh rekan; risiko sisa tetap ditulis.</li>
+<li>Setiap klaim teknis bersumber terverifikasi, dan setiap jawaban AI yang dipakai tercatat beserta cara mengujinya.</li>
+</ul>
+</details>
+<details class="sub akhir">
+<summary>Istilah penting</summary>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uji silang</td>
+<td>Rekan menguji hak akses di VM Anda berdasarkan matriks, tanpa tahu izinnya</td>
+</tr>
+<tr>
+<td>Lembar skenario</td>
+<td>Daftar pengguna, peran, data dan matriks yang diberikan kepada penguji</td>
+</tr>
+<tr>
+<td>Risiko sisa</td>
+<td>Celah yang masih ada setelah perbaikan, misalnya backup yang terbuka atau akun bersama</td>
+</tr>
+<tr>
+<td>Puncak terukur</td>
+<td>Pemakaian memori tertinggi yang diukur pada jam tersibuk</td>
+</tr>
+<tr>
+<td>Log verifikasi</td>
+<td>Catatan jawaban AI atau sumber internet, pembandingnya, hasil uji, dan statusnya</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="sub akhir">
+<summary>Bacaan</summary>
+<p>Bab ini sudah cukup untuk kuis, aktivitas kelas dan tugas. Minggu asesmen tidak punya bacaan wajib.</p>
+<ul>
+<li>Ulangi bagian Bacaan bab 9, 10 dan 11; tidak ada bacaan baru.</li>
+<li><strong>Untuk menyusun sumber.</strong> R2 OSTEP bab 21 "Beyond Physical Memory: Mechanisms" dan bab 22 "Beyond Physical Memory: Policies"; R6 Shotts bab 9 "Permissions", bab 15 "Storage Media" dan bab 18 "Archiving and Backup".</li>
+<li><strong>Untuk menyusun sumber.</strong> R3 Ubuntu Server documentation: "How to back up using shell scripts" dan "User management". Man page di VM Anda: <code>man free</code>, <code>man vmstat</code>, <code>man df</code>, <code>man du</code>, <code>man tar</code>, <code>man chmod</code>, <code>man sudo</code>.</li>
+<li><strong>Opsional.</strong> R4 Silberschatz dkk., bab 10 "Virtual Memory", bab 13 "File-System Interface" dan bab 17 "Protection".</li>
+</ul>
+</details>
+<div class="kode-selesai" data-week="12"></div>
+
+<h2 id="di-kelas">Di kelas<a class="headerlink" href="#di-kelas" title="Permanent link">&para;</a></h2>
+<details class="sub kelas">
+<summary>Uji silang: Rekan menguji hak akses Anda</summary>
+<p><span class="lbl kind">Bagian asesmen</span> Membuktikan rekomendasi least privilege benar-benar bekerja.</p>
+<ol>
+<li>Tukar skenario dengan rekan: rekan mencoba membuka data yang seharusnya ditolak.</li>
+<li>Catat celah yang ditemukan rekan dan perbaikannya.</li>
+</ol>
+<p><strong>Hasilnya:</strong> Catatan uji silang (masuk laporan, dinilai di kriteria Kajian proteksi data).</p>
+</details>
+<h2 id="untuk-tugas">Untuk tugas<a class="headerlink" href="#untuk-tugas" title="Permanent link">&para;</a></h2>
+<p>Minggu ini <a href="../../tugas/afl-3/"><span class="lbl task" title="Analisis Kapasitas Memori, Penyimpanan dan Hak Akses Data">AFL-3</span></a> dinilai. Yang dikumpulkan:</p>
+<ul>
+<li>Laporan PDF maks. 6 halaman (tanpa lampiran)</li>
+<li>Tautan video maks. 5 menit</li>
+<li>Log verifikasi AI dan catatan tindak lanjut check-in</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../minggu-11/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 11 · Siapa boleh membuka apa: hak akses per peran">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../tugas/afl-3/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Tugas AFL-3">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Tugas AFL-3
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

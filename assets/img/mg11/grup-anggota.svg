@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Keanggotaan grup tambahan Sinar Jaya menurut /etc/group: dewi di sudo dan keuangan, ani di kasir, budi di gudang, citra di keuangan</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <text x="130" y="32" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Pengguna</text>
+  <text x="610" y="32" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">Grup (dari /etc/group)</text>
+  <!-- links -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M220 73 C 360 73, 360 73, 500 73" stroke="#e11d48"/>
+    <path d="M220 73 C 360 73, 360 283, 500 283" stroke="#d97706"/>
+    <path d="M220 143 C 360 143, 360 143, 500 143" stroke="#2563eb"/>
+    <path d="M220 213 C 360 213, 360 213, 500 213" stroke="#64748b"/>
+    <path d="M220 283 C 360 283, 360 283, 500 283" stroke="#64748b"/>
+  </g>
+  <!-- users -->
+  <rect x="40" y="48" width="180" height="50" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="66" cy="73" r="13" fill="#d97706"/>
+  <text x="90" y="70" font-size="16" font-weight="700" fill="#92400e">dewi</text><text x="90" y="88" font-size="14" fill="#92400e">pemilik</text>
+  <rect x="40" y="118" width="180" height="50" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="66" cy="143" r="13" fill="#2563eb"/>
+  <text x="90" y="140" font-size="16" font-weight="700" fill="#1e40af">ani</text><text x="90" y="158" font-size="14" fill="#1e40af">kasir</text>
+  <rect x="40" y="188" width="180" height="50" rx="12" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="66" cy="213" r="13" fill="#64748b"/>
+  <text x="90" y="210" font-size="16" font-weight="700" fill="#1f2937">budi</text><text x="90" y="228" font-size="14" fill="#475569">gudang</text>
+  <rect x="40" y="258" width="180" height="50" rx="12" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="66" cy="283" r="13" fill="#475569"/>
+  <text x="90" y="280" font-size="16" font-weight="700" fill="#1f2937">citra</text><text x="90" y="298" font-size="14" fill="#475569">keuangan</text>
+  <!-- groups -->
+  <rect x="500" y="48" width="220" height="50" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="516" y="70" font-size="16" font-weight="700" fill="#9f1239">sudo</text><text x="516" y="88" font-size="14" fill="#9f1239">setara root</text>
+  <rect x="500" y="118" width="220" height="50" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="516" y="149" font-size="16" font-weight="700" fill="#1f2937">kasir</text>
+  <rect x="500" y="188" width="220" height="50" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="516" y="219" font-size="16" font-weight="700" fill="#1f2937">gudang</text>
+  <rect x="500" y="258" width="220" height="50" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="516" y="289" font-size="16" font-weight="700" fill="#1f2937">keuangan</text>
+</svg>

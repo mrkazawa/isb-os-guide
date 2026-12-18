@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Diagram lima status proses: Baru, Siap, Berjalan, Menunggu, Selesai, dengan peristiwa perpindahannya</title>
+  <rect width="760" height="316" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="sp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- states -->
+  <rect x="20" y="56" width="120" height="62" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="80" y="82" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Baru</text>
+  <text x="80" y="104" font-size="14" fill="#475569" text-anchor="middle">dibuat</text>
+  <rect x="210" y="56" width="140" height="62" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="280" y="82" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Siap</text>
+  <text x="280" y="104" font-size="14" fill="#1e40af" text-anchor="middle">antre CPU</text>
+  <rect x="440" y="56" width="140" height="62" rx="12" fill="#2563eb" stroke="#2563eb" stroke-width="2"/>
+  <text x="510" y="82" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Berjalan</text>
+  <text x="510" y="104" font-size="14" fill="#ffffff" text-anchor="middle">memakai CPU</text>
+  <rect x="632" y="56" width="110" height="62" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="687" y="82" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Selesai</text>
+  <text x="687" y="104" font-size="14" fill="#475569" text-anchor="middle">dibereskan</text>
+  <rect x="295" y="236" width="200" height="62" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="395" y="262" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Menunggu</text>
+  <text x="395" y="284" font-size="14" fill="#92400e" text-anchor="middle">disk, jaringan, printer</text>
+  <!-- transitions -->
+  <g stroke="#475569" stroke-width="2.5" fill="none">
+    <path d="M142 87 H204" marker-end="url(#sp-a)"/>
+    <path d="M352 72 H434" marker-end="url(#sp-a)"/>
+    <path d="M438 102 H356" marker-end="url(#sp-a)"/>
+    <path d="M582 87 H626" marker-end="url(#sp-a)"/>
+    <path d="M530 120 C 530 210, 530 267, 502 267" marker-end="url(#sp-a)"/>
+    <path d="M293 267 C 262 267, 262 210, 262 126" marker-end="url(#sp-a)"/>
+  </g>
+  <g font-size="14" fill="#475569">
+    <text x="175" y="78" text-anchor="middle">diterima</text>
+    <text x="395" y="62" text-anchor="middle">dispatch</text>
+    <text x="395" y="140" text-anchor="middle">interupsi timer</text>
+    <text x="606" y="78" text-anchor="middle">exit</text>
+    <text x="544" y="200">minta I/O</text>
+    <text x="250" y="200" text-anchor="end">I/O selesai</text>
+  </g>
+</svg>

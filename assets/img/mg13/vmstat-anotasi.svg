@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Keluaran vmstat 5 3 dengan kolom r, b, si, so, bi, bo dan wa ditandai, beserta arti dan tanda bahayanya</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="728" height="166" rx="12" fill="#1f2937"/>
+  <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="28" y="66" xml:space="preserve" fill="#94a3b8">procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----</text>
+    <text x="28" y="90" xml:space="preserve" fill="#94a3b8"> r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st</text>
+    <text x="28" y="118" xml:space="preserve" fill="#64748b"> 1  0      0 430080  48120 1862400    0    0    15    42  260  490  6  2 91  1  0</text>
+    <text x="28" y="142" xml:space="preserve"> 3  2      0 215440  48120 2033880    0    0 48210  9120 2410 3980 41  7 23 29  0</text>
+    <text x="28" y="166" xml:space="preserve"> 4  2      0 213900  48120 2034020    0    0 47960  9300 2390 4010 42  7 22 29  0</text>
+  </g>
+  <g fill="none" stroke="#fbbf24" stroke-width="2">
+    <rect x="30" y="74" width="40" height="100" rx="4"/>
+    <rect x="327" y="74" width="72" height="100" rx="4"/>
+    <rect x="404" y="74" width="100" height="100" rx="4"/>
+    <rect x="656" y="74" width="33" height="100" rx="4"/>
+  </g>
+  <!-- legend table -->
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="40" y="214">Kolom</text><text x="150" y="214">Arti</text><text x="440" y="214" fill="#9f1239">Waspada bila</text>
+  </g>
+  <path d="M30 224 H730" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-size="14" fill="#1f2937">
+    <text x="40" y="248" font-weight="700">r, b</text><text x="150" y="248">antre CPU; tertahan I/O</text><text x="440" y="248" fill="#9f1239">r terus &gt; jumlah inti; b terus &gt; 0</text>
+    <text x="40" y="274" font-weight="700">si, so</text><text x="150" y="274">KiB/detik dari/ke swap</text><text x="440" y="274" fill="#9f1239">terus &gt; 0: memori kurang</text>
+    <text x="40" y="300" font-weight="700">bi, bo</text><text x="150" y="300">blok dibaca/ditulis disk</text><text x="440" y="300" fill="#9f1239">jauh di atas baseline</text>
+    <text x="40" y="326" font-weight="700">wa</text><text x="150" y="326">% CPU menunggu I/O</text><text x="440" y="326" fill="#9f1239">di atas 10–20%</text>
+  </g>
+</svg>
