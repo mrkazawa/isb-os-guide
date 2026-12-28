@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
-  <title>Hasil du satu tingkat di bawah / sebagai batang: /var 25G jauh paling besar, jadi penelusuran berlanjut di /var</title>
+  <title>Hasil du satu tingkat di bawah / sebagai batang: /var 24G jauh paling besar, jadi penelusuran berlanjut di /var</title>
   <rect width="760" height="310" rx="18" fill="#ffffff"/>
   <text x="40" y="34" font-size="15" font-weight="700" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">sudo du -xh --max-depth=1 / | sort -h</text>
   <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#1f2937">
@@ -21,7 +21,7 @@
   <rect x="150" y="238" width="2" height="24" fill="#94a3b8"/>
   <rect x="150" y="268" width="2" height="24" fill="#94a3b8"/>
   <g font-size="14" fill="#475569">
-    <text x="640" y="76" font-weight="700" fill="#92400e">25G</text>
+    <text x="640" y="76" font-weight="700" fill="#92400e">24G</text>
     <text x="279" y="106">6.2G</text>
     <text x="239" y="136">4.1G</text>
     <text x="183" y="166">1.2G</text>
@@ -33,5 +33,5 @@
   <rect x="400" y="160" width="330" height="62" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="416" y="186" font-size="15" font-weight="700" fill="#92400e">Ikuti folder terbesar,</text>
   <text x="416" y="208" font-size="15" fill="#92400e">lalu ulangi du di dalam /var</text>
-  <text x="730" y="290" font-size="14" fill="#6b7280" text-anchor="end">total / = 37G</text>
+  <text x="730" y="290" font-size="14" fill="#6b7280" text-anchor="end">total / = 36G</text>
 </svg>

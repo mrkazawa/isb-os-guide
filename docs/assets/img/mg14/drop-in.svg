@@ -19,7 +19,7 @@
   <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#92400e">
     <text x="408" y="66">pos.service.d/override.conf</text>
     <text x="408" y="96" fill="#1f2937">[Service]</text>
-    <text x="408" y="118" fill="#1f2937">Nice=-5</text>
+    <text x="408" y="118" fill="#1f2937">CPUWeight=500</text>
   </g>
   <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#di)">
     <path d="M195 160 V184"/><path d="M565 160 V184"/>
@@ -34,7 +34,7 @@
     <text x="36" y="298">…</text>
     <text x="36" y="320" fill="#fbbf24"># /etc/systemd/system/pos.service.d/override.conf</text>
     <text x="36" y="340">[Service]</text>
-    <text x="36" y="360">Nice=-5</text>
+    <text x="36" y="360">CPUWeight=500</text>
   </g>
   <g font-size="14" fill="#e2e8f0">
     <text x="470" y="258">baris # menunjukkan lokasi</text>

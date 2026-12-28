@@ -42,9 +42,9 @@ Seluruh modul ini menjawab satu pertanyaan: ketika layanan usaha terganggu, meka
 
 | Keluhan bisnis | Sumber daya | Ukur dengan | Mekanisme SO | Memadamkan | Mencegah | Bab |
 |---|---|---|---|---|---|---|
-| Kasir lambat saat laporan jalan | CPU | `top`, `ps --sort=-%cpu`, `uptime` | Penjadwal dan bobot (nice, cgroup CPU) | `renice` | `CPUWeight`, `CPUQuota`, jadwal di luar jam sibuk | 13, 14 |
+| Kasir lambat saat laporan jalan | CPU | `top`, `ps --sort=-%cpu`, `uptime` | Penjadwal dan bobot (nice, cgroup CPU) | `CPUWeight` dengan `--runtime` | `CPUWeight`, `CPUQuota`, jadwal di luar jam sibuk | 13, 14 |
 | Kasir lambat saat backup | Disk I/O | `vmstat` (`wa`, `bi`, `b`) | Antrean I/O disk | Hentikan atau tunda pekerjaan berat | Jadwal *timer* di luar jam sibuk | 13 |
-| Aplikasi mati sendiri | Memori | `free`, `vmstat` (`si`/`so`), `journalctl -k` | Swap, OOM killer, cgroup memori | Restart layanan yang bocor | `MemoryMax`, `MemoryHigh` | 14 |
+| Aplikasi mati sendiri | Memori | `free`, `vmstat` (`si`/`so`), `journalctl -k` | Swap, OOM killer, cgroup memori | Restart layanan yang bocor | `MemoryMax`, `MemorySwapMax`, `MemoryHigh` | 14 |
 | Laporan gagal, *No space left* | Penyimpanan | `df -h`, `du`, `lsof +L1` | Kapasitas sistem berkas | `truncate`, vacuum journal | `logrotate`, `SystemMaxUse`, retensi backup | 15 |
 | Data bisa dibuka orang yang salah | Akses | `ls -l`, `id`, `namei -l`, `sudo -u` | Pemilik, grup, izin rwx | `chmod` satu berkas | Grup per peran, setgid folder, siklus hidup akun | 15 |
 | Data hilang | Penyimpanan | Uji pulih | Backup dan restore | Pulihkan dari backup | 3-2-1, RPO, uji pulih rutin | 15 |
@@ -94,7 +94,7 @@ Berikut contoh satu bagian laporan ALP yang memenuhi jenjang A, untuk insiden me
 >
 > **4. Prinsip SO.** Saat memori tidak bisa disediakan, kernel mematikan proses dengan skor OOM tertinggi, bukan proses penyebabnya. Batas memori per cgroup layanan (`MemoryMax`) mengurung kebocoran di layanannya sendiri.
 >
-> **5. Tindakan.** 13.26 `sudo systemctl restart sinkron-stok` sebagai pertolongan pertama. 13.27 `sudo systemctl set-property sinkron-stok.service MemoryMax=512M` sebagai pencegahan; 512M dari puncak normal layanan di baseline (340 MiB) dikali 1,5. Alternatif: hanya restart (ditolak, kebocoran kembali dalam hitungan menit) dan menambah swap (ditolak, hanya menunda dan membuat server makin lambat).
+> **5. Tindakan.** 13.26 `sudo systemctl restart sinkron-stok` sebagai pertolongan pertama. 13.27 `sudo systemctl set-property sinkron-stok.service MemoryMax=512M MemorySwapMax=0` sebagai pencegahan; 512M dari puncak normal layanan di baseline (340 MiB) dikali 1,5. Alternatif: hanya restart (ditolak, kebocoran kembali dalam hitungan menit) dan menambah swap (ditolak, hanya menunda dan membuat server makin lambat).
 >
 > **6. Data sesudah (13.40).** `free -m`: available 2.050 MiB, swap terpakai 120 MiB. `vmstat 1 5`: `si`/`so` 0, `wa` 0–1. Kasir berjalan tanpa henti selama 13 menit pengamatan; tidak ada baris OOM baru untuk `pos`. Uji pencegahan: `journalctl -k` mencatat `Memory cgroup out of memory: Killed process ... (sinkron-stok)` pukul 13.38, artinya batasnya bekerja dan yang dihentikan adalah layanan yang bocor, bukan kasir. `systemctl status sinkron-stok` menunjukkan drop-in `50-MemoryMax.conf` dan layanan kembali berjalan.
 >
@@ -156,7 +156,7 @@ Paragraf lemah dari sebuah draf laporan insiden disk:
 
 Versi yang memenuhi jenjang A:
 
-> "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 14 GB karena rotasinya gagal sejak log lebih besar daripada sisa ruang. Saya memilih `truncate -s 0`, bukan `rm`, karena aplikasi kasir masih menulis ke berkas itu, lalu menguji aturan rotasi harian (7 salinan, kompresi) dengan `logrotate -f` agar tidak penuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: isi log debug lama hilang, dan selanjutnya hanya 7 hari yang tersimpan."
+> "Pukul 08.21 `df -h` menunjukkan `/` 100%; `du` menelusuri penyebabnya ke `/var/log/app/debug.log` sebesar 13 GB karena rotasinya gagal sejak log lebih besar daripada sisa ruang. Saya memilih `truncate -s 0`, bukan `rm`, karena aplikasi kasir masih menulis ke berkas itu, lalu menguji aturan rotasi harian (7 salinan, kompresi) dengan `logrotate -f` agar tidak penuh lagi. Pukul 08.30 `df -h` menunjukkan 65%, dan `ls -lh /var/log/app` memperlihatkan `debug.log.1.gz` hasil rotasi. Laporan bulanan berhasil dibuat ulang pukul 08.33. Risiko: isi log debug lama hilang, dan selanjutnya hanya 7 hari yang tersimpan."
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg16/pola-paragraf.svg" alt="Perbandingan kedua paragraf. Versi kuat memuat enam unsur yang bisa Anda periksa satu per satu." loading="lazy">
@@ -193,7 +193,7 @@ Vendor LMS bimbel menjanjikan SLA ketersediaan 99,9% per bulan 30 hari. Berapa *
 
 <div class="misi" data-id="mg16-6" data-dec="1" data-h="2345927856" markdown="1">
 
-Aplikasi pesanan kafe (nice 0, bobot 1.024) berebut satu inti dengan proses laporan stok yang sudah di-renice ke 5 (bobot 335). Berapa persen jatah CPU proses laporan? Tulis dengan satu desimal.
+Aplikasi pesanan kafe (nice 0, bobot 1.024) berebut satu inti dengan proses laporan stok dalam kelompok yang sama, yang sudah di-renice ke 5 (bobot 335). Berapa persen jatah CPU proses laporan? Tulis dengan satu desimal.
 
 <div class="petunjuk" markdown="1">Bobot laporan dibagi jumlah kedua bobot, dikali 100.</div>
 

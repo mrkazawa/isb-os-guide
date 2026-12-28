@@ -215,7 +215,7 @@ Filesystem      Inodes   IUsed IFree IUse% Mounted on
 | Sistem berkas | Dipakai di | Catatan untuk analis |
 |---|---|---|
 | ext4 | Bawaan Ubuntu | Matang dan stabil; bisa diperkecil saat tidak dipakai; inode tetap |
-| XFS | Bawaan keluarga Red Hat, banyak di server data | Kuat untuk berkas besar dan akses paralel; tidak bisa diperkecil |
+| XFS | Bawaan keluarga Red Hat, banyak di server data | Kuat untuk berkas besar dan akses paralel; praktis tidak bisa diperkecil |
 | exFAT / NTFS | Flashdisk dan disk eksternal yang dipakai juga di Windows | exFAT tidak menyimpan pemilik dan izin Linux |
 
 ext4 dan XFS sama-sama memakai **journaling**: sebelum mengubah struktur sistem berkas, perubahan yang direncanakan ditulis dulu ke area *journal*. Jika listrik padam di tengah penulisan, saat menyala kembali sistem berkas cukup membaca journal untuk kembali konsisten, tanpa memeriksa seluruh disk berjam-jam. Journaling melindungi **struktur** sistem berkas dari kerusakan, bukan melindungi **data Anda** dari terhapus, ransomware, atau disk rusak. Itu tugas backup.
@@ -273,16 +273,17 @@ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 ```
 
 ```text
-NAME     SIZE TYPE FSTYPE MOUNTPOINTS
-sda       40G disk
-├─sda1     1M part
-├─sda2     2G part ext4   /boot
-└─sda3    38G part ext4   /
-sdb      200G disk
-└─sdb1   200G part xfs    /srv
+NAME                      SIZE TYPE FSTYPE      MOUNTPOINTS
+vda                        40G disk
+├─vda1                      1M part
+├─vda2                      2G part ext4        /boot
+└─vda3                     38G part LVM2_member
+  └─ubuntu--vg-ubuntu--lv  38G lvm  ext4        /
+vdb                       200G disk
+└─vdb1                    200G part xfs         /srv
 ```
 
-`lsblk` menunjukkan **struktur**: dua disk, partisinya, jenis sistem berkasnya, dan di mana masing-masing ditempelkan. Disk kedua (`sdb`) berisi XFS dan dipasang di `/srv`. Pemasangan permanen diatur di berkas `/etc/fstab`.
+`lsblk` menunjukkan **struktur**: dua disk, partisinya, jenis sistem berkasnya, dan di mana masing-masing ditempelkan. Nama panjang di bawah `vda3` adalah volume LVM, seperti di bab 1. Disk kedua (`vdb`) berisi XFS dan dipasang di `/srv`. Pemasangan permanen diatur di berkas `/etc/fstab`.
 
 ```bash
 grep /srv /etc/fstab
@@ -292,10 +293,10 @@ findmnt /srv
 ```text
 UUID=3c1e9a52-7d0b-4f6e-9a51-2b8f0c4d7e11  /srv  xfs  defaults  0  0
 TARGET SOURCE    FSTYPE OPTIONS
-/srv   /dev/sdb1 xfs    rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota
+/srv   /dev/vdb1 xfs    rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota
 ```
 
-Baris `fstab` berarti: sistem berkas dengan UUID itu dipasang di `/srv` sebagai XFS setiap kali server menyala. UUID dipakai, bukan nama `/dev/sdb1`, karena urutan nama disk bisa berubah ketika disk ditambah. `findmnt` memastikan pemasangan itu benar-benar aktif sekarang.
+Baris `fstab` berarti: sistem berkas dengan UUID itu dipasang di `/srv` sebagai XFS setiap kali server menyala. UUID dipakai, bukan nama `/dev/vdb1`, karena urutan nama disk bisa berubah ketika disk ditambah. `findmnt` memastikan pemasangan itu benar-benar aktif sekarang.
 
 Mengapa data usaha ditaruh di disk terpisah? Jika data memenuhi disk, SO di `/` tetap punya ruang bekerja (server yang disk akarnya penuh bisa gagal menjalankan layanan apa pun, termasuk login). Disk data juga bisa diperbesar atau dipindah tanpa memasang ulang SO, dan kapasitasnya bisa dipantau terpisah dengan `df`. Untuk kasus Anda, catat di laporan disk mana berisi apa.
 
@@ -304,10 +305,10 @@ df -h -x tmpfs
 ```
 
 ```text
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda3        38G   21G   15G  59% /
-/dev/sda2       2.0G  182M  1.7G  10% /boot
-/dev/sdb1       200G   60G  140G  30% /srv
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G   21G   15G  59% /
+/dev/vda2                          2.0G  182M  1.7G  10% /boot
+/dev/vdb1                          200G   60G  140G  30% /srv
 ```
 
 `df` menunjukkan **pemakaian** per sistem berkas. Perhatikan baris `/`: 21 + 15 = 36, bukan 38. ext4 menyisakan sekitar 5% ruang yang hanya boleh dipakai root, agar sistem masih bisa bekerja ketika pengguna biasa sudah memenuhi disk. Opsi `-x tmpfs` menyembunyikan sistem berkas sementara di RAM yang tidak relevan untuk kapasitas.
@@ -322,7 +323,7 @@ sudo du -sh /srv/kasus/*
 1.2G	/srv/kasus/laporan
 ```
 
-`du` menghitung ukuran **per direktori**, sehingga Anda tahu siapa yang memakan ruang. Di sini ditemukan masalah: backup (48G) disimpan di disk yang sama dengan data (keduanya di `/srv`, disk `sdb`). Untuk memperkirakan pertumbuhan, ukur dengan `du` yang sama secara berkala, misalnya setiap awal bulan, lalu catat di tabel.
+`du` menghitung ukuran **per direktori**, sehingga Anda tahu siapa yang memakan ruang. Di sini ditemukan masalah: backup (48G) disimpan di disk yang sama dengan data (keduanya di `/srv`, disk `vdb`). Untuk memperkirakan pertumbuhan, ukur dengan `du` yang sama secara berkala, misalnya setiap awal bulan, lalu catat di tabel.
 
 <div class="misi" data-id="mg10-10" data-dec="0" data-h="2498929796" markdown="1">
 

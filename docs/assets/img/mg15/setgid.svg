@@ -10,7 +10,7 @@
   <rect x="64" y="138" width="248" height="62" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
   <text x="80" y="162" font-size="14" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">rekap-12.pdf</text>
   <text x="80" y="188" font-size="15" fill="#9f1239">grup: <tspan font-weight="700">citra</tspan></text>
-  <text x="194" y="248" font-size="15" fill="#9f1239" text-anchor="middle">Rekan keuangan tidak bisa membaca</text>
+  <text x="194" y="248" font-size="15" fill="#9f1239" text-anchor="middle">Rekan keuangan tidak bisa mengubahnya</text>
   <!-- right -->
   <rect x="388" y="14" width="356" height="252" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
   <text x="566" y="42" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">Dengan setgid</text>

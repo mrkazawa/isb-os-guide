@@ -53,7 +53,7 @@ Nilai nice berkisar dari −20 (paling diutamakan) sampai 19 (paling mengalah), 
 
 ### Menghitung jatah
 
-Bila dua proses berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.
+Bila dua proses dalam kelompok yang sama berebut satu inti, jatah masing-masing adalah bobotnya dibagi jumlah bobot. Bila laporan diturunkan ke nice 15 (bobot 36), kasir mendapat 1.024 / (1.024 + 36) = 96,6% dan laporan 3,4%.
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg14/jatah-cpu.svg" alt="Pembagian satu inti antara kasir dan laporan. Bobot hanya berlaku saat berebut; bila kasir menganggur, laporan boleh memakai semuanya." loading="lazy">
@@ -82,13 +82,17 @@ renice: failed to set priority for 3150 (process ID): Permission denied
 
 Di `top`, nilai nice tampil di kolom `NI`, dan kolom `PR` berisi 20 + NI. Proses yang di-renice ke 15 tampil dengan `PR` 35 dan pemakaian CPU-nya pindah dari kolom `us` ke kolom `ni` di baris `%Cpu(s)`.
 
-Kelemahan `renice`: bila laporan berjalan lagi besok sebagai proses baru, nicenya kembali 0. Untuk membuatnya tetap, tulis `Nice=15` di berkas unit layanan atau pakai batas sumber daya systemd (subbab berikutnya).
+### Batas nice: tidak berlaku antarlayanan
 
-Di klinik, rekap klaim BPJS yang berjalan bersamaan dengan pendaftaran pagi bisa dijalankan dengan `nice -n 10`: pendaftaran tetap lancar, rekap memakai sisa CPU.
+Nice hanya membandingkan proses **di dalam kelompok yang sama**. systemd menempatkan setiap layanan dalam kelompoknya sendiri (*cgroup*, dibahas dua subbab lagi), jadi `renice` pada proses laporan tidak mengubah jatah layanan kasir. Dalam uji dua layanan yang berebut satu inti, waktu respons tiruan kasir 105 ms sebelum dan 106 ms sesudah `renice +15` pada laporan. Mudah sekali menulis "sudah di-renice" di laporan dan mengira insidennya selesai; ukur lagi.
+
+Selain itu `renice` hilang ketika laporan berjalan lagi besok sebagai proses baru. Untuk layanan, pakai `CPUWeight` atau `CPUQuota` (subbab setelah berkas unit).
+
+Nice tetap berguna untuk pekerjaan dalam satu sesi. Misalnya admin klinik menjalankan dua skrip rekap dari terminal yang sama, dan yang tidak mendesak diberi `nice -n 10`.
 
 <div class="misi" data-id="mg14-1" data-dec="1" data-h="3707825435" markdown="1">
 
-Dua proses berebut satu inti: aplikasi kasir dengan nice 0 (bobot 1.024) dan ekspor laporan dengan nice 10 (bobot 110). Berapa persen jatah CPU yang didapat ekspor laporan? Tulis dengan satu desimal.
+Dua proses dalam kelompok yang sama berebut satu inti: aplikasi kasir dengan nice 0 (bobot 1.024) dan ekspor laporan dengan nice 10 (bobot 110). Berapa persen jatah CPU yang didapat ekspor laporan? Tulis dengan satu desimal.
 
 <div class="petunjuk" markdown="1">Jatah = bobot sendiri / jumlah kedua bobot × 100.</div>
 
@@ -221,7 +225,7 @@ Berkas unit dari paket (di `/usr/lib/systemd/system/`) bisa tertimpa saat pembar
 
 ```text
 [Service]
-Nice=-5
+CPUWeight=500
 ```
 
 <figure class="gbr" markdown="1">
@@ -269,9 +273,9 @@ Layanan sinkron-stok berjalan sekarang, tetapi setiap kali server di-restart, la
 <details class="sub" markdown="1">
 <summary><span class="sub-no">14.4</span> Membatasi CPU layanan: CPUWeight dan CPUQuota <span class="sub-progres"></span></summary>
 
-`renice` hilang saat proses selesai. Untuk layanan, systemd menyediakan dua pengaturan CPU yang berlaku untuk seluruh cgroup layanan dan tersimpan permanen.
+`renice` tidak berpengaruh antarlayanan dan hilang saat proses selesai. Untuk layanan, systemd menyediakan dua pengaturan CPU yang berlaku untuk seluruh cgroup layanan dan tersimpan permanen.
 
-**CPUWeight** adalah bobot relatif layanan, dari 1 sampai 10.000, dengan bawaan 100. Cara kerjanya mirip nice tetapi untuk kelompok: layanan dengan `CPUWeight=20` mendapat seperlima jatah layanan berbobot 100 **saat berebut**. Bila CPU sedang longgar, layanan berbobot kecil tetap boleh memakai semuanya.
+**CPUWeight** adalah bobot relatif layanan, dari 1 sampai 10.000, dengan bawaan 100. Cara kerjanya mirip nice tetapi untuk kelompok: layanan dengan `CPUWeight=20` mendapat seperlima jatah layanan berbobot 100 **saat berebut**. Bila CPU sedang longgar, layanan berbobot kecil tetap boleh memakai semuanya. Bobot hanya dibandingkan di antara cgroup yang induknya sama; semua layanan biasa berinduk di `system.slice`, jadi periksa baris `CGroup:` bila hasilnya tidak sesuai.
 
 **CPUQuota** adalah batas atas mutlak, dalam persen satu inti. `CPUQuota=30%` berarti layanan paling banyak memakai 0,3 inti, `CPUQuota=200%` berarti 2 inti, **walaupun CPU sedang menganggur**. Batas ini pasti, tetapi ada harganya: pekerjaan berat menjadi jauh lebih lama.
 
@@ -282,8 +286,8 @@ Layanan sinkron-stok berjalan sekarang, tetapi setiap kali server di-restart, la
 
 | Mekanisme | Cakupan | Berlaku kapan | Tetap setelah restart? | Kelemahan |
 |---|---|---|---|---|
-| `renice` | Satu proses | Saat berebut | Tidak | Hilang saat proses baru dibuat |
-| `Nice=` di unit | Proses layanan | Saat berebut | Ya | Hanya prioritas, bukan batas |
+| `renice` | Satu proses | Saat berebut, dalam satu cgroup | Tidak | Tidak berpengaruh antarlayanan |
+| `Nice=` di unit | Proses layanan | Saat berebut, dalam satu cgroup | Ya | Tidak berpengaruh antarlayanan |
 | `CPUWeight=` | Seluruh layanan | Saat berebut | Ya | Tidak membatasi bila CPU longgar |
 | `CPUQuota=` | Seluruh layanan | Selalu | Ya | Pekerjaan menjadi lebih lambat walaupun CPU kosong |
 
@@ -317,7 +321,7 @@ Laporan ditunggu pukul 18.00, jadi waktunya hanya 60 menit dan kuotanya paling k
 
 ### Coba: kasir lambat saat laporan jalan
 
-Tangani insiden ini di simulator. Bandingkan `renice`, `CPUQuota=30%` dan `CPUWeight=20`. Ketiganya memulihkan kasir; perhatikan mana yang bertahan sampai besok dan mana yang membuat laporan terlambat.
+Tangani insiden ini di simulator. Bandingkan `renice`, `CPUQuota=30%` dan `CPUWeight=20`. Perhatikan mana yang tidak menolong kasir, mana yang memulihkannya, dan mana yang membuat laporan terlambat.
 
 <div class="w" data-widget="incident" data-scenario="cpu"></div>
 
@@ -325,7 +329,7 @@ Tangani insiden ini di simulator. Bandingkan `renice`, `CPUQuota=30%` dan `CPUWe
 
 Tangani insiden CPU sampai waktu respons kasir normal **dan** terverifikasi, tanpa menghentikan laporan.
 
-<div class="petunjuk" markdown="1">Cari proses dengan %CPU tertinggi. Turunkan prioritasnya atau batasi CPU-nya.</div>
+<div class="petunjuk" markdown="1">Cari proses dengan %CPU tertinggi. Turunkan bobot layanannya atau batasi CPU-nya.</div>
 
 </div>
 
@@ -367,9 +371,9 @@ Masalah memori jarang datang sebagai "server lambat" saja; keluhan khasnya justr
 
 Pada tahap 4, `kswapd0` tampak sibuk di `top` dan waktu respons melonjak. Pesan tahap 5 dicari dengan `journalctl -k`.
 
-**OOM killer** (*out-of-memory killer*) adalah bagian kernel yang dipanggil ketika memori tidak bisa disediakan lagi. Ia tidak mencari proses yang "bersalah". Ia memberi setiap proses **skor** (`oom_score`, 0–1000) yang terutama bergantung pada besar memori yang dipakai proses itu, lalu mematikan proses dengan skor tertinggi memakai `SIGKILL`. Akibatnya, korban bisa saja aplikasi kasir yang besar dan sehat, sementara penyebabnya tetap hidup.
+**OOM killer** (*out-of-memory killer*) adalah bagian kernel yang dipanggil ketika memori tidak bisa disediakan lagi. Ia tidak mencari proses yang "bersalah". Ia memberi setiap proses **skor** yang terutama bergantung pada besar memori (RAM dan swap) yang dipakai proses itu, lalu mematikan proses dengan skor tertinggi memakai `SIGKILL`. Akibatnya, korban bisa saja aplikasi kasir yang besar dan sehat, sementara penyebabnya tetap hidup.
 
-Skor bisa digeser dengan **oom_score_adj** (−1000 sampai 1000). Nilai negatif melindungi proses; −1000 berarti tidak pernah dipilih. Di systemd pengaturannya `OOMScoreAdjust=`. Masalahnya, perlindungan ini bisa salah tempat. Bila vendor memberi layanan sinkronisasi stok `OOMScoreAdjust=-900` agar "tidak pernah mati", dan justru layanan itu yang bocor memori, maka kernel terpaksa mengorbankan proses lain.
+Skor bisa digeser dengan **oom_score_adj** (−1000 sampai 1000). Nilai negatif melindungi proses; −1000 berarti tidak pernah dipilih. Di systemd pengaturannya `OOMScoreAdjust=`. Masalahnya, perlindungan ini bisa salah tempat. Bila vendor memberi layanan sinkronisasi stok `OOMScoreAdjust=-900` agar "tidak pernah mati", dan justru layanan itu yang bocor memori, maka kernel terpaksa mengorbankan proses lain. Skor akhirnya bisa dibaca di `/proc/PID/oom_score`; pakai hanya untuk membandingkan proses, yang terbesar mati lebih dulu.
 
 ### Kebocoran memori
 
@@ -438,6 +442,8 @@ Solusi yang tepat untuk layanan yang bocor bukan melindungi korban satu per satu
 
 Nilai ditulis dengan satuan `K`, `M`, `G` (misalnya `512M`) atau persen dari RAM.
 
+`MemoryMax` hanya menghitung RAM. Layanan yang bocor dan sudah menyentuh batas itu masih bisa mendorong memorinya ke swap, sehingga swap server habis dan layanan lain ikut lambat. Karena itu pasangkan dengan `MemorySwapMax=0` atau nilai kecil.
+
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg14/kurungan.svg" alt="Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan MemoryMax, kebocoran terkurung di layanannya sendiri." loading="lazy">
 <figcaption markdown="span"><b>Gambar 14.10</b> Tanpa batas, kebocoran sinkron-stok mengorbankan kasir. Dengan `MemoryMax`, kebocoran terkurung di layanannya sendiri.</figcaption>
@@ -467,7 +473,7 @@ Di klinik, sebaliknya, layanan antrean pasien layak diberi `OOMScoreAdjust` nega
 ### Di Linux
 
 ```bash
-sudo systemctl set-property sinkron-stok.service MemoryMax=512M
+sudo systemctl set-property sinkron-stok.service MemoryMax=512M MemorySwapMax=0
 systemctl status sinkron-stok
 ```
 
@@ -475,10 +481,10 @@ systemctl status sinkron-stok
 ● sinkron-stok.service - Sinkronisasi stok gudang-kasir
      Loaded: loaded (/etc/systemd/system/sinkron-stok.service; enabled; preset: enabled)
     Drop-In: /etc/systemd/system.control/sinkron-stok.service.d
-             └─50-MemoryMax.conf
+             └─50-MemoryMax.conf, 50-MemorySwapMax.conf
      Active: active (running) since Thu 2026-12-17 13:24:40 WIB; 2min ago
    Main PID: 3107 (sinkron-stok)
-     Memory: 498.2M (max: 512.0M available: 13.7M peak: 511.9M)
+     Memory: 498.2M (max: 512.0M swap max: 0B available: 13.7M peak: 511.9M)
 ```
 
 Baris `Drop-In` membuktikan batas tersimpan permanen, dan baris `Memory` menunjukkan batasnya bekerja.
@@ -527,8 +533,8 @@ Setiap insiden biasanya punya beberapa tindakan yang "berhasil". Rubrik ALP memb
 | Jenis tindakan | Contoh CPU | Contoh memori | Kapan dipakai | Risiko |
 |---|---|---|---|---|
 | Memadamkan | `kill` laporan | `restart` sinkron-stok | Darurat, pelanggan sedang menunggu | Pekerjaan hilang, insiden kembali |
-| Menahan | `renice +15` | `OOMScoreAdjust` negatif untuk kasir | Memberi waktu sambil mencari penyebab | Tidak permanen atau hanya memindah korban |
-| Mencegah | `CPUQuota`/`CPUWeight` di layanan | `MemoryMax` di layanan bocor | Setelah akar masalah jelas | Batas salah ukur bisa memperlambat atau mematikan layanan |
+| Menahan | `CPUWeight=20` dengan `--runtime` | `OOMScoreAdjust` negatif untuk kasir | Memberi waktu sambil mencari penyebab | Tidak permanen atau hanya memindah korban |
+| Mencegah | `CPUQuota`/`CPUWeight` di layanan | `MemoryMax` dan `MemorySwapMax` di layanan bocor | Setelah akar masalah jelas | Batas salah ukur bisa memperlambat atau mematikan layanan |
 | Memperbaiki penyebab | Jadwal laporan dipindah, query diperbaiki | Vendor memperbaiki kebocoran | Jangka menengah | Butuh pihak lain dan waktu |
 
 <figure class="gbr" markdown="1">
@@ -551,7 +557,7 @@ Batas seperti `CPUWeight` dan `MemoryMax` tidak menambah biaya pembelian, jadi h
 
 ### Contoh penalaran untuk kasus lain
 
-Di lembaga bimbingan belajar, unggah tugas massal pukul 21.00 membuat LMS lambat karena layanan pembuat pratinjau PDF memakan CPU. Alternatifnya: mematikan pembuat pratinjau (siswa tidak bisa melihat pratinjau, keluhan pindah ke pengajar), `renice` (berlaku malam ini saja), atau `CPUWeight=20` pada layanan pratinjau (LMS didahulukan, pratinjau tetap jalan saat CPU longgar). Pilihan ketiga dipilih, dengan risiko pratinjau tertunda beberapa menit di jam sibuk, dan risiko itu dijelaskan kepada admin.
+Di lembaga bimbingan belajar, unggah tugas massal pukul 21.00 membuat LMS lambat karena layanan pembuat pratinjau PDF memakan CPU. Alternatifnya: mematikan pembuat pratinjau (siswa tidak bisa melihat pratinjau, keluhan pindah ke pengajar), `renice` (tidak berpengaruh, karena LMS dan pratinjau adalah dua layanan), atau `CPUWeight=20` pada layanan pratinjau (LMS didahulukan, pratinjau tetap jalan saat CPU longgar). Pilihan ketiga dipilih, dengan risiko pratinjau tertunda beberapa menit di jam sibuk, dan risiko itu dijelaskan kepada admin.
 
 ### Catat setiap perubahan agar bisa dibatalkan
 
@@ -583,13 +589,13 @@ Aplikasi kasir normalnya memakai sekitar 800 MiB. Seorang mahasiswa memasang `Me
 <summary>Rangkuman</summary>
 
 - Nice (−20 sampai 19) menentukan bobot proses saat berebut CPU; jatah = bobot sendiri dibagi jumlah bobot. Hanya root yang boleh menurunkan nice.
-- `renice` hanya berlaku untuk proses yang sedang berjalan; untuk permanen pakai `Nice=`, `CPUWeight=` atau `CPUQuota=` di layanan.
+- Nice hanya berlaku di antara proses dalam satu cgroup, jadi `renice` tidak menolong antarlayanan. Untuk layanan pakai `CPUWeight=` atau `CPUQuota=`.
 - Hentikan proses dengan `SIGTERM` dulu; `SIGKILL` memotong tanpa beres-beres. Untuk layanan, pakai `systemctl stop`.
 - `kill` memadamkan gejala, membuang pekerjaan bisnis, dan bisa dibatalkan oleh `Restart=` systemd.
 - Berkas unit systemd menetapkan akun, perintah, perilaku restart dan batas sumber daya; perubahan ditulis di drop-in.
 - `CPUWeight` membagi CPU saat berebut; `CPUQuota` membatasi mutlak dan membuat pekerjaan berat lebih lama.
 - Saat RAM dan swap habis, OOM killer mematikan proses berskor tertinggi, yang bisa jadi korban, bukan penyebab. Buktinya ada di `journalctl -k`.
-- `MemoryMax` mengurung layanan yang bocor sehingga hanya layanan itu yang terkena; restart hanya menunda.
+- `MemoryMax` bersama `MemorySwapMax` mengurung layanan yang bocor sehingga hanya layanan itu yang terkena; restart hanya menunda.
 - Susun alternatif tindakan (memadamkan, menahan, mencegah, memperbaiki penyebab) dan jelaskan risikonya.
 
 </details>

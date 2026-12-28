@@ -97,12 +97,12 @@
         { t: "Database rusak", why: "mariadbd memakai CPU wajar. Pemakai CPU terbesar adalah proses lain." }
       ],
       p: "cpu",
-      pWhy: "Penjadwal CPU membagi waktu prosesor menurut bobot (nice, CPUWeight) dan batas (CPUQuota). Laporan tidak mendesak, jadi bobotnya diturunkan atau dibatasi agar kasir didahulukan.",
+      pWhy: "Penjadwal CPU membagi waktu prosesor menurut bobot (CPUWeight) dan batas (CPUQuota). Laporan tidak mendesak, jadi bobotnya diturunkan atau dibatasi agar kasir didahulukan.",
       pWrong: "Sumber daya yang habis di sini adalah waktu CPU. Lihat baris %Cpu(s) dan kolom %CPU di top.",
       verify: ["top", "ps", "vmstat", "uptime"],
-      hint: "Turunkan prioritas laporan (renice, CPUWeight) atau batasi CPU-nya (CPUQuota). Laporan ditunggu pemilik pukul 18.00, dan kasir jangan dimatikan.",
+      hint: "Turunkan bobot layanan laporan (CPUWeight) atau batasi CPU-nya (CPUQuota). Laporan ditunggu pemilik pukul 18.00, dan kasir jangan dimatikan.",
       prevOk: "CPUQuota/CPUWeight pada laporan.service tersimpan permanen, jadi laporan besok jam 17.00 tetap dibatasi.",
-      prevNo: "Belum ada. renice hanya berlaku untuk proses yang sedang jalan; besok laporan jalan lagi dengan nice 0.",
+      prevNo: "Belum ada. Pengaturan pada laporan.service harus tersimpan (CPUWeight atau CPUQuota tanpa --runtime) agar besok laporan tidak mengganggu kasir lagi.",
       prevHint: "Saran: sudo systemctl set-property laporan.service CPUWeight=20"
     },
     mem: {
@@ -117,20 +117,20 @@
         { t: "Disk server penuh", why: "df -h normal, sekitar 55%." }
       ],
       p: "mem",
-      pWhy: "Jika RAM dan swap habis, OOM killer di kernel mematikan proses, dan korbannya belum tentu penyebabnya. Batas memori per layanan (cgroup MemoryMax) mengurung kebocoran di layanannya sendiri.",
+      pWhy: "Jika RAM dan swap habis, OOM killer di kernel mematikan proses, dan korbannya belum tentu penyebabnya. Batas memori per layanan (cgroup: MemoryMax dan MemorySwapMax) mengurung kebocoran di layanannya sendiri.",
       pWrong: "Lihat free -m dan journalctl -k: yang habis adalah memori.",
       verify: ["free", "vmstat", "top", "ps"],
-      hint: "Pertolongan pertama: restart sinkron-stok. Pencegahan: batasi memorinya dengan MemoryMax.",
+      hint: "Pertolongan pertama: restart sinkron-stok. Pencegahan: batasi memorinya dengan MemoryMax dan MemorySwapMax.",
       prevOk: "MemoryMax pada sinkron-stok.service: kebocoran tidak bisa lagi menghabiskan RAM server. Vendor tetap perlu memperbaiki kebocorannya.",
       prevNo: "Belum ada. Restart hanya menunda: kebocoran kembali dalam sekitar 1 menit.",
-      prevHint: "Saran: sudo systemctl set-property sinkron-stok.service MemoryMax=512M"
+      prevHint: "Saran: sudo systemctl set-property sinkron-stok.service MemoryMax=512M MemorySwapMax=0"
     },
     disk: {
       clock: 8 * 3600 + 15 * 60 + 20, judul: "Laporan bulanan gagal dibuat", who: "Citra", role: "akuntan", av: "C",
       msg: "Laporan bulanan gagal dibuat, muncul error 'No space left on device'. Hari ini batas kirim ke kantor pajak.",
       msgG: "Laporan bulanan gagal dibuat terus. Hari ini batas kirim ke kantor pajak.",
       causes: [
-        { t: "/var/log/app/debug.log membengkak sampai 14G sehingga partisi / penuh", ok: true },
+        { t: "/var/log/app/debug.log membengkak sampai 13G sehingga partisi / penuh", ok: true },
         { t: "Jurnal systemd terlalu besar", why: "journalctl --disk-usage: 1,4G. Besar, tetapi bukan penyebab utama. Lihat du di /var/log." },
         { t: "Folder laporan tidak boleh ditulis Citra", why: "Pesan errornya 'No space left on device', bukan 'Permission denied'." },
         { t: "RAM server habis", why: "free -m normal, sekitar 45%." },
@@ -169,7 +169,7 @@
 
   var MEM_TOTAL = 3936, SWAP_TOTAL = 2047, RAM_CAP = 3820, OTHER_MEM = 380, MARIA_MEM = 450, POS_MEM = 800,
       SYNC_MEM = 160, SYNC_CAP = 3800, SYNC_LEAK = 30, OOM_SWAP = 1500;
-  var DISK_USABLE = 37.05, FIXED_GB = 5.79, VARNL_GB = 6.9, LOGOTHER_GB = 0.03, APPLOG_GB = 0.12;
+  var DISK_USABLE = 35.95, FIXED_GB = 5.79, VARNL_GB = 6.9, LOGOTHER_GB = 0.03, APPLOG_GB = 0.12;
   var USERS = {
     root: { uid: 0, g: ["root"] }, it: { uid: 1000, g: ["it", "adm", "sudo"] },
     ani: { uid: 1001, g: ["ani", "kasir"] }, budi: { uid: 1002, g: ["budi", "gudang"] },
@@ -202,7 +202,7 @@
     "du -xh --max-depth=1 /var | sort -h", "journalctl -k --grep=oom | tail -5", "journalctl -u pos --since \"10 min ago\" | tail",
     "systemctl status pos", "ls -l /srv/kasus/data", "id ani", "sudo -u ani cat /srv/kasus/data/keuangan.csv"];
   var ACT_CHIPS = ["sudo renice +15 -p 2280", "sudo systemctl set-property laporan.service CPUQuota=30%", "sudo systemctl set-property laporan.service CPUWeight=20", "sudo kill 2280",
-    "sudo kill 1312", "sudo systemctl restart sinkron-stok", "sudo systemctl set-property sinkron-stok.service MemoryMax=512M",
+    "sudo kill 1312", "sudo systemctl restart sinkron-stok", "sudo systemctl set-property sinkron-stok.service MemoryMax=512M MemorySwapMax=0",
     "sudo journalctl --vacuum-size=200M", "sudo truncate -s 0 /var/log/app/debug.log", "sudo logrotate -f /etc/logrotate.d/app", "sudo rm /var/log/app/debug.log",
     "sudo chmod 640 /srv/kasus/data/keuangan.csv", "sudo chgrp keuangan /srv/kasus/data/keuangan.csv",
     "sudo chmod 777 /srv/kasus/data/keuangan.csv", "sudo systemctl restart pos"];
@@ -213,7 +213,6 @@
     "sudo logrotate -d /etc/logrotate.d/app", "help", "clear"];
 
   // =================================================================== simulation
-  function wNice(n) { return 1024 / Math.pow(1.25, n); }
 
   function createSim(o) {
     o = o || {};
@@ -231,10 +230,10 @@
              since: scen === "mem" ? 13 * 3600 + 15 * 60 + 31 : 8 * 3600 + 2 * 60 + 11, restartAt: 0, down: null, downAt: 0 },
       maria: { pid: 902, up: true, since: 8 * 3600 + 1 * 60 + 40, downAt: 0 },
       lap: { pid: 2280, up: scen === "cpu", nice: 0, weight: 100, quota: null, progress: 10, since: 17 * 3600, state: scen === "cpu" ? "running" : "idle", downAt: 0 },
-      sync: { pid: 2417, up: true, rss: scen === "mem" ? 2900 : SYNC_MEM, leak: scen === "mem", memMax: null, memHigh: null,
+      sync: { pid: 2417, up: true, rss: scen === "mem" ? 2900 : SYNC_MEM, leak: scen === "mem", memMax: null, memHigh: null, swapMax: null,
               since: 8 * 3600 + 2 * 60 + 30, restartAt: 0, down: null, downAt: 0, kills: 0 },
       persist: {}, swap: 0, nextPid: 3105,
-      dsk: { srv: scen === "disk" ? 8.93 : 6.2, journal: 1.4, debug: 0.08, gz: 0.02, debugMode: scen === "disk", rotate: scen !== "disk" },
+      dsk: { srv: scen === "disk" ? 8.93 : 5.4, journal: 1.4, debug: 0.08, gz: 0.02, debugMode: scen === "disk", rotate: scen !== "disk" },
       files: {
         "/srv/kasus/data/keuangan.csv": { o: "dewi", g: akses ? "dewi" : "keuangan", m: akses ? 420 : 416, size: 48213, mt: "Dec 17 08:12" },
         "/srv/kasus/data/stok.csv": { o: "budi", g: "gudang", m: 436, size: 912337, mt: "Dec 16 16:58" },
@@ -265,8 +264,8 @@
     function swapping() { return S.swap > 200 && ramPct() > 90; }
     function lapUse() { if (!S.lap.up) return 0; return Math.min(340, S.lap.quota != null ? S.lap.quota : 9999); }
     function ratio() {
-      // bobot cgroup berlaku untuk seluruh layanan (semua thread), jadi pengaruhnya lebih kuat daripada nice satu proses
-      var wl = wNice(S.lap.nice) * Math.pow(S.lap.weight / 100, 2.5), wp = wNice(S.pos.nice) * Math.pow(S.pos.weight / 100, 2.5);
+      // kasir dan laporan ada di dua cgroup: hanya bobot cgroup yang dibandingkan, nice proses tidak berpengaruh
+      var wl = Math.pow(S.lap.weight / 100, 2.5), wp = Math.pow(S.pos.weight / 100, 2.5);
       return Math.min(1, wl / wp);
     }
     function respModel() {
@@ -543,14 +542,14 @@
       var tot = 0, niced = 0; P.forEach(function (p) { tot += p.cpu; if (p.ni > 0) niced += p.cpu; });
       var us = Math.min(96, (tot - niced) / 4), ni = Math.min(96 - us, niced / 4), sy = 2.6, wa = swapping() ? 14.2 : (S.dsk.debugMode ? 2.1 : 0.3);
       var id = Math.max(0, 100 - us - ni - sy - wa - 0.2);
-      var l = load1(), used = ramUsed(), avail = MEM_TOTAL - used, cache = Math.max(60, Math.round(avail * 0.7)), free = Math.max(20, avail - cache);
+      var l = load1(), used = ramUsed(), avail = MEM_TOTAL - used, cache = Math.max(60, Math.round(avail * 0.78)), free = Math.max(20, avail - Math.round(avail * 0.7));
       var run = P.filter(function (p) { return p.cpu > 60; }).length + 1;
       var L = [
         "top - " + hms(clock()) + " up 12 days,  3:41,  1 user,  load average: " + l.toFixed(2) + ", " + (l * 0.92).toFixed(2) + ", " + (l * 0.61).toFixed(2),
         "Tasks: 143 total,   " + run + " running, " + (143 - run) + " sleeping,   0 stopped,   0 zombie",
         "%Cpu(s): " + pad(us.toFixed(1), 4) + " us, " + pad(sy.toFixed(1), 4) + " sy, " + pad(ni.toFixed(1), 4) + " ni, " + pad(id.toFixed(1), 4) + " id, " + pad(wa.toFixed(1), 4) + " wa,  0.0 hi,  0.2 si,  0.0 st",
         "MiB Mem :   3936.0 total, " + pad(free.toFixed(1), 8) + " free, " + pad(used.toFixed(1), 8) + " used, " + pad(cache.toFixed(1), 8) + " buff/cache",
-        "MiB Swap:   2047.0 total, " + pad((SWAP_TOTAL - S.swap).toFixed(1), 8) + " free, " + pad(S.swap.toFixed(1), 8) + " used. " + pad((free + cache * 0.8).toFixed(1), 8) + " avail Mem",
+        "MiB Swap:   2047.0 total, " + pad((SWAP_TOTAL - S.swap).toFixed(1), 8) + " free, " + pad(S.swap.toFixed(1), 8) + " used. " + pad(avail.toFixed(1), 8) + " avail Mem",
         "",
         "    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND"
       ];
@@ -597,42 +596,42 @@
     }
     function outFree(args) {
       var h = args.indexOf("-h") >= 0, m = args.indexOf("-m") >= 0, g = args.indexOf("-g") >= 0;
-      var used = ramUsed(), avail = MEM_TOTAL - used, cache = Math.max(60, Math.round(avail * 0.7)), free = Math.max(20, avail - cache), av = free + cache * 0.8;
+      var used = ramUsed(), avail = MEM_TOTAL - used, cache = Math.max(60, Math.round(avail * 0.78)), free = Math.max(20, avail - Math.round(avail * 0.7));
       var f = function (x) { return h ? humMi(x) : m ? Math.round(x) : g ? Math.floor(x / 1024) : Math.round(x * 1024); };
       var row = function (lab, a) { return rpad(lab, 7) + a.map(function (x) { return pad(f(x), 12); }).join(""); };
       return diag(["               total        used        free      shared  buff/cache   available",
-        row("Mem:", [MEM_TOTAL, used, free, 45, cache, av]), row("Swap:", [SWAP_TOTAL, S.swap, SWAP_TOTAL - S.swap])], "free");
+        row("Mem:", [MEM_TOTAL, used, free, 45, cache, avail]), row("Swap:", [SWAP_TOTAL, S.swap, SWAP_TOTAL - S.swap])], "free");
     }
     function outVmstat(args) {
       var nums = args.filter(function (a) { return /^\d+$/.test(a); }).map(Number);
       var n = nums.length >= 2 ? Math.min(10, nums[1]) : nums.length === 1 ? 5 : 1;
-      var L = ["procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----",
-               " r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st"];
+      var L = ["procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------",
+               " r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu"];
       for (var i = 0; i < n; i++) {
         var c = cpuModel() + (RN() - 0.5) * 3, sw = swapping(), used = ramUsed(), avail = MEM_TOTAL - used;
-        var cache = Math.max(60, avail * 0.7), free = Math.max(20, avail - cache), wa = sw ? 14 : S.dsk.debugMode ? 2 : 0;
+        var cache = Math.max(60, avail * 0.78), free = Math.max(20, avail * 0.3), wa = sw ? 14 : S.dsk.debugMode ? 2 : 0;
         var us = Math.round(clamp(c - 3, 0, 97)), sy = 3, id = Math.max(0, 100 - us - sy - wa);
         L.push(pad(Math.max(0, Math.round(load1() + (RN() - 0.5))), 2) + " " + pad(sw ? 2 : 0, 2) + " " + pad(Math.round(S.swap * 1024), 6) + " " +
           pad(Math.round(free * 1024), 6) + " " + pad(10240, 6) + " " + pad(Math.round(cache * 1024), 6) + " " +
           pad(sw ? 600 + Math.round(RN() * 400) : 0, 4) + " " + pad(sw ? 1100 + Math.round(RN() * 500) : 0, 4) + " " +
           pad(sw ? 2400 : 12 + Math.round(RN() * 20), 5) + " " + pad(S.dsk.debugMode ? 5100 : 40 + Math.round(RN() * 30), 5) + " " +
-          pad(900 + Math.round(RN() * 200), 4) + " " + pad(1800 + Math.round(RN() * 300), 4) + " " + pad(us, 2) + " " + pad(sy, 2) + " " + pad(id, 2) + " " + pad(wa, 2) + "  0");
+          pad(900 + Math.round(RN() * 200), 4) + " " + pad(1800 + Math.round(RN() * 300), 4) + " " + pad(us, 2) + " " + pad(sy, 2) + " " + pad(id, 2) + " " + pad(wa, 2) + "  0  0");
       }
       if (nums.length === 1) L.push("^C");
       return diag(L, "vmstat");
     }
     function outDf(args) {
       var h = args.join(" ").indexOf("h") >= 0, u = diskUsed(), av = diskFree(), pct = Math.ceil(u / (u + av) * 100 - 1e-9);
-      var row = function (fs, size, used, avl, p, mnt) { return rpad(fs, 15) + pad(size, 5) + " " + pad(used, 5) + " " + pad(avl, 5) + " " + pad(p + "%", 4) + " " + mnt; };
+      var row = function (fs, size, used, avl, p, mnt) { return rpad(fs, 34) + pad(size, 5) + " " + pad(used, 5) + " " + pad(avl, 5) + " " + pad(p + "%", 4) + " " + mnt; };
       var k = function (g) { return Math.round(g * 1048576); };
-      if (h) return diag(["Filesystem      Size  Used Avail Use% Mounted on",
-        row("tmpfs", "394M", "1.3M", "393M", 1, "/run"), row("/dev/sda2", "39G", hum(u), hum(av), pct, "/"),
+      if (h) return diag(["Filesystem                         Size  Used Avail Use% Mounted on",
+        row("tmpfs", "394M", "1.3M", "393M", 1, "/run"), row("/dev/mapper/ubuntu--vg-ubuntu--lv", "38G", hum(u), hum(av), pct, "/"),
         row("tmpfs", "2.0G", "0", "2.0G", 0, "/dev/shm"), row("tmpfs", "5.0M", "0", "5.0M", 0, "/run/lock"),
-        row("/dev/sda1", "1.1G", "6.2M", "1.1G", 1, "/boot/efi"), row("tmpfs", "394M", "12K", "394M", 1, "/run/user/1000")], "df");
-      return diag(["Filesystem     1K-blocks     Used Available Use% Mounted on",
-        rpad("tmpfs", 15) + pad(403112, 9) + " " + pad(1324, 8) + " " + pad(401788, 9) + "   1% /run",
-        rpad("/dev/sda2", 15) + pad(40832000, 9) + " " + pad(k(u), 8) + " " + pad(k(av), 9) + " " + pad(pct + "%", 4) + " /",
-        rpad("/dev/sda1", 15) + pad(1098628, 9) + " " + pad(6284, 8) + " " + pad(1092344, 9) + "   1% /boot/efi"], "df");
+        row("/dev/vda2", "2.0G", "182M", "1.7G", 10, "/boot"), row("tmpfs", "394M", "12K", "394M", 1, "/run/user/1000")], "df");
+      return diag(["Filesystem                        1K-blocks     Used Available Use% Mounted on",
+        rpad("tmpfs", 34) + pad(403112, 9) + " " + pad(1324, 8) + " " + pad(401788, 9) + "   1% /run",
+        rpad("/dev/mapper/ubuntu--vg-ubuntu--lv", 34) + pad(39101552, 9) + " " + pad(k(u), 8) + " " + pad(k(av), 9) + " " + pad(pct + "%", 4) + " /",
+        rpad("/dev/vda2", 34) + pad(1992552, 9) + " " + pad(186368, 8) + " " + pad(1684944, 9) + "  10% /boot"], "df");
     }
     function duTree() {
       var d = S.dsk, logApp = d.debug + d.gz + APPLOG_GB, log = logApp + d.journal + LOGOTHER_GB;
@@ -720,14 +719,14 @@
     function unitName(s) { return String(s || "").replace(/\.service$/, ""); }
     function unitLogs(u) { return S.logs.filter(function (e) { return e.unit === u; }).slice(-4).map(function (e) { return jdate(e.t) + " kasir-srv " + e.src + ": " + e.msg; }); }
     function since(t) { return "since Thu 2026-12-17 " + hms(t) + " WIB; " + ago(t); }
-    function memLine(rss, max, peak) {
+    function memLine(rss, max, peak, swapMax) {
       var m = function (x) { return x >= 1024 ? (x / 1024).toFixed(1) + "G" : x.toFixed(1) + "M"; };
-      return "     Memory: " + m(rss) + (max != null ? " (max: " + m(max) + " available: " + m(Math.max(0, max - rss)) + " peak: " + m(Math.max(rss, peak)) + ")" : " (peak: " + m(peak) + ")");
+      return "     Memory: " + m(rss) + (max != null ? " (max: " + m(max) + (swapMax != null ? " swap max: " + (swapMax === 0 ? "0B" : m(swapMax)) : "") + " available: " + m(Math.max(0, max - rss)) + " peak: " + m(Math.max(rss, peak)) + ")" : " (peak: " + m(peak) + ")");
     }
     function dropIns(u, props) {
       var keys = Object.keys(props).filter(function (k) { return props[k] != null; });
       if (!keys.length) return [];
-      return ["    Drop-In: /etc/systemd/system.control/" + u + ".service.d"].concat(keys.map(function (k, i) { return "             " + (i === keys.length - 1 ? "└─" : "├─") + "50-" + k + ".conf"; }));
+      return ["    Drop-In: /etc/systemd/system.control/" + u + ".service.d", "             └─" + keys.sort().map(function (k) { return "50-" + k + ".conf"; }).join(", ")];
     }
     function outStatus(u) {
       u = unitName(u);
@@ -762,9 +761,9 @@
       } else if (u === "sinkron-stok") {
         var s = S.sync;
         L.push((s.up ? "● " : "× ") + "sinkron-stok.service - " + U.desc, loaded);
-        L = L.concat(dropIns(u, { MemoryMax: s.memMax != null ? s.memMax + "M" : null, MemoryHigh: s.memHigh != null ? s.memHigh + "M" : null }));
+        L = L.concat(dropIns(u, { MemoryMax: s.memMax != null ? s.memMax + "M" : null, MemoryHigh: s.memHigh != null ? s.memHigh + "M" : null, MemorySwapMax: s.swapMax }));
         if (s.up) L.push("     Active: active (running) " + since(s.since), "   Main PID: " + s.pid + " (sinkron-stok)", "      Tasks: 6 (limit: 4558)",
-          memLine(s.rss, s.memMax, s.rss), "        CPU: 12min 9.551s", "     CGroup: /system.slice/sinkron-stok.service", "             └─" + s.pid + " " + U.exe);
+          memLine(s.rss, s.memMax, s.rss, s.swapMax), "        CPU: 12min 9.551s", "     CGroup: /system.slice/sinkron-stok.service", "             └─" + s.pid + " " + U.exe);
         else if (s.down === "stop") L.push("     Active: inactive (dead) " + since(s.downAt));
         else L.push("     Active: activating (auto-restart) (Result: " + (s.down === "cgroup" ? "oom-kill" : "signal") + ") " + since(s.downAt));
       } else if (u === "mariadb") {
@@ -825,7 +824,10 @@
             S.persist.syncMem = !runtime && mm != null;
             if (mm != null && mm < 256) note("warn", "Batas " + Math.round(mm) + "M terlalu kecil: sinkron-stok butuh sekitar 160M untuk bekerja normal, jadi akan terus dimatikan dan sinkron stok tidak pernah selesai.");
             if (k === "MemoryHigh" && mm != null) note("hint", "MemoryHigh memperlambat layanan saat melewati batas. MemoryMax adalah batas keras.");
-          } else if (u === "pos") S.pos.memMax = mm;
+          } else if (u === "pos") { if (k === "MemoryMax") S.pos.memMax = mm; }
+        } else if (k === "MemorySwapMax") {
+          var sx = parseMem(v); if (sx == null) return R0(["Failed to parse " + k + " value '" + v + "'."], true);
+          if (u === "sinkron-stok") S.sync.swapMax = sx === Infinity ? null : sx;
         } else {
           return R0(["Failed to set unit properties on " + u + ".service: Cannot set property " + k + ", or unknown property."], true);
         }
@@ -834,6 +836,7 @@
       if (runtime) note("hint", "--runtime: pengaturan hilang setelah reboot. Tanpa --runtime systemd menyimpannya di /etc/systemd/system.control/.");
       if (u === "laporan" && scen === "cpu" && S.lap.quota != null && S.lap.quota < 230) note("warn", "Kasir aman, tetapi dengan kuota " + S.lap.quota + "% laporan baru selesai setelah pukul 18.00, padahal pemilik menunggunya jam itu.");
       if (u === "laporan" && scen === "cpu" && S.lap.quota != null && S.lap.quota < 230) note("hint", "Bandingkan dengan CPUWeight=20. Untuk mencabut kuota: CPUQuota= (nilai kosong).");
+      if (u === "sinkron-stok" && S.sync.memMax != null && S.sync.swapMax == null) note("hint", "MemoryMax hanya menghitung RAM. Di server nyata kelebihannya bisa pindah ke swap dulu; pasangkan dengan MemorySwapMax=0.");
       enforceLimits();
       if (u === "sinkron-stok" && S.sync.down === "cgroup") note("info", "Kernel langsung mematikan sinkron-stok karena melewati batas; systemd menghidupkannya lagi 5 detik kemudian dengan memori kecil.");
       return r;
@@ -864,7 +867,7 @@
     }
     function lapStopped() {
       penalty("lap", "Mematikan laporan (laporan pemilik tidak jadi)", 10, 10);
-      if (scen === "cpu") note("warn", "Kasir cepat lagi, tetapi laporan pemilik tidak jadi: masalah bisnis baru. Lebih baik turunkan prioritasnya.");
+      if (scen === "cpu") note("warn", "Kasir cepat lagi, tetapi laporan pemilik tidak jadi: masalah bisnis baru. Lebih baik turunkan bobotnya (CPUWeight).");
     }
     function outSystemctl(args, root) {
       var a = args.filter(function (x) { return !/^--(no-pager|full|now)$/.test(x) && x !== "-l"; });
@@ -948,9 +951,7 @@
       if (!root && (who !== "sys" || n < old)) return R0(["renice: failed to set priority for " + pid + " (process ID): Permission denied"], true);
       if (ref) ref.nice = n;
       var r = act([pid + " (process ID) old priority " + old + ", new priority " + n]);
-      if (who === "laporan" && n > 0) note("hint", "renice hanya berlaku untuk proses " + pid + " ini. Besok jam 17.00 laporan jalan lagi dengan nice 0.");
-      if (who === "pos" && n < 0) note("hint", "Menaikkan prioritas kasir membantu, tetapi laporan tetap berebut CPU. Bandingkan dengan menurunkan prioritas laporan.");
-      if (who === "laporan" && n > 0 && n < 15 && scen === "cpu" && respModel() > 300) note("hint", "Nice " + n + " belum cukup: respons masih di atas 300 ms. Nilai nice lebih besar berarti bobot CPU lebih kecil.");
+      if ((who === "laporan" || who === "pos") && scen === "cpu") note("hint", "Nice berubah, tetapi respons kasir tetap. Nice hanya membandingkan proses dalam cgroup yang sama, sedangkan pos.service dan laporan.service ada di dua cgroup. Untuk layanan pakai CPUWeight atau CPUQuota.");
       return r;
     }
     function fileArg(p) { return p && p[0] !== "/" ? null : p; }

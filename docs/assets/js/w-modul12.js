@@ -584,7 +584,7 @@
   widget("vmhost", function (el) {
     title(el, "Satu server fisik, banyak mesin virtual");
     el.appendChild(txtEl("div", "w-note", "Server fisik: " + HOST.cpu + " core CPU, " + HOST.ram + " GB RAM, " + HOST.disk + " GB disk. Geser slider untuk mengatur jatah tiap VM."));
-    var vms = [{ name: "POS + database", cpu: 2, ram: 4, disk: 50 }, { name: "Laporan + backup", cpu: 1, ram: 2, disk: 20 }];
+    var vms = [{ name: "POS + database", cpu: 4, ram: 4, disk: 50 }, { name: "Laporan + backup", cpu: 1, ram: 2, disk: 20 }];
     var nextNo = 3;
     var list = mk("div", "w-grid2"); el.appendChild(list);
     var row = mk("div", "w-row"), bAdd = btn("Tambah VM"); row.appendChild(bAdd); el.appendChild(row);

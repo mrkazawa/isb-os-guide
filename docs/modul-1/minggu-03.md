@@ -166,7 +166,7 @@ Disk VM berupa berkas di disk host. Hypervisor bisa membuat disk "tipis" (*thin 
 
 ### Contoh: berapa sisa ruang di server Sinar Jaya?
 
-Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 3 vCPU, 6 GB RAM dan 70 GB disk. Toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk.
+Host Sinar Jaya punya 8 inti, 32 GB RAM dan 500 GB disk. Dua VM yang sudah berjalan memakai total 5 vCPU, 6 GB RAM dan 70 GB disk. Toko online butuh VM baru 2 vCPU, 8 GB RAM dan 100 GB disk.
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg03/sisa-host.svg" alt="Pemakaian host Sinar Jaya setelah VM toko online ditambahkan: CPU, RAM dan disk masih tersisa." loading="lazy">
@@ -317,7 +317,7 @@ Semakin ke kanan, semakin sedikit urusan teknis Anda, tetapi juga semakin sediki
 
 ### Model penempatan
 
-Cloud juga dibedakan menurut pemiliknya: **cloud publik** (milik penyedia, dipakai banyak pelanggan), **cloud privat** (dipakai satu organisasi saja), dan **cloud hibrida** (gabungan, misalnya server kasir di toko dan toko online di cloud publik).
+NIST juga membagi cloud menjadi empat model penempatan: **cloud publik** (milik penyedia, dipakai banyak pelanggan), **cloud privat** (dipakai satu organisasi saja), **cloud komunitas** (dipakai beberapa organisasi dengan kepentingan yang sama), dan **cloud hibrida** (gabungan, misalnya server kasir di toko dan toko online di cloud publik).
 
 ### Tanggung jawab bersama
 
@@ -380,7 +380,7 @@ Panel biaya di simulator `vmhost` membandingkan **membeli server baru** dengan m
 - **Cloud:** Rp 150.000 per vCPU, Rp 75.000 per GB RAM, Rp 1.500 per GB disk, per bulan.
 - **Server sendiri:** harga beli Rp 60.000.000 untuk umur 48 bulan, ditambah listrik dan perawatan Rp 1.000.000 per bulan.
 
-Dengan dua VM awal (total 3 vCPU, 6 GB RAM, 70 GB disk), biaya cloud per bulan adalah 3 × 150.000 + 6 × 75.000 + 70 × 1.500. Biaya server sendiri per bulan adalah 60.000.000 ÷ 48 + 1.000.000. Hitung keduanya, lalu cocokkan dengan panel simulator.
+Dengan dua VM awal (total 5 vCPU, 6 GB RAM, 70 GB disk), biaya cloud per bulan adalah 5 × 150.000 + 6 × 75.000 + 70 × 1.500. Biaya server sendiri per bulan adalah 60.000.000 ÷ 48 + 1.000.000. Hitung keduanya, lalu cocokkan dengan panel simulator.
 
 ### Titik impas
 
@@ -414,11 +414,11 @@ Biaya bukan satu-satunya pertimbangan. Tulis juga faktor ini di AFL-1:
 - **Biaya tersembunyi cloud.** Transfer data keluar, alamat IP publik, backup dan snapshot sering ditagih terpisah.
 - **Lokasi data.** Beberapa penyedia besar sudah punya pusat data di Jakarta. UU Pelindungan Data Pribadi juga mengatur transfer data pribadi ke luar wilayah Indonesia, jadi periksa lokasi penyimpanan untuk data pasien atau tamu.
 
-<div class="misi" data-id="mg03-14" data-dec="0" data-h="2481781065" markdown="1">
+<div class="misi" data-id="mg03-14" data-dec="0" data-h="2233381010" markdown="1">
 
 Dengan dua VM awal dan harga contoh, berapa biaya **cloud** per bulan (Rupiah)?
 
-<div class="petunjuk" markdown="1">Muat ulang halaman (F5) jika VM sudah Anda ubah. Lihat panel biaya, baris cloud per bulan, atau hitung 3 vCPU, 6 GB RAM dan 70 GB disk dengan harga contoh.</div>
+<div class="petunjuk" markdown="1">Muat ulang halaman (F5) jika VM sudah Anda ubah. Lihat panel biaya, baris cloud per bulan, atau hitung 5 vCPU, 6 GB RAM dan 70 GB disk dengan harga contoh.</div>
 
 </div>
 
@@ -430,7 +430,7 @@ Berapa biaya **server sendiri** per bulan?
 
 </div>
 
-<div class="misi" data-id="mg03-16" data-dec="0" data-h="3685844533" markdown="1">
+<div class="misi" data-id="mg03-16" data-dec="0" data-h="2953874056" markdown="1">
 
 Sebuah usaha **belum punya server** dan butuh kapasitas sebesar dua VM awal. Berapa Rupiah **per tahun** yang dihemat bila memilih cloud dibanding membeli server sendiri?
 
@@ -499,7 +499,7 @@ Virtualization:       AMD-V                 Hypervisor vendor:    KVM
 ```text
 $ free -h        (PC lab)
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       4.1Gi       5.9Gi       512Mi       5.0Gi        10Gi
+Mem:            15Gi       5.1Gi       5.9Gi       512Mi       5.0Gi        10Gi
 Swap:          4.0Gi          0B       4.0Gi
 
 $ df -h /        (kasir-srv)
@@ -507,7 +507,7 @@ Filesystem                         Size  Used Avail Use% Mounted on
 /dev/mapper/ubuntu--vg-ubuntu--lv   38G   20G   16G  56% /
 ```
 
-Tafsirannya: PC lab menampilkan baris `Virtualization: AMD-V`, artinya prosesornya **mampu menjadi host** VM. `kasir-srv` menampilkan `Hypervisor vendor: KVM`, artinya ia **adalah** VM. Nama model `Intel Xeon Processor (Icelake)` tanpa nomor seri juga khas CPU virtual.
+Tafsirannya: PC lab menampilkan baris `Virtualization: AMD-V`, artinya prosesornya **mampu menjadi host** VM. Baris itu sendiri bukan bukti mesin fisik, karena bisa juga muncul di dalam VM yang diizinkan membuat VM lagi (*nested virtualization*). Yang menentukan adalah baris `Hypervisor vendor`: `kasir-srv` menampilkan KVM, artinya ia **adalah** VM. Nama model `Intel Xeon Processor (Icelake)` tanpa nomor seri juga khas CPU virtual.
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg03/jatah-vm.svg" alt="Dari dalam kasir-srv hanya terlihat jatah dari hypervisor, bukan kapasitas server fisiknya." loading="lazy">

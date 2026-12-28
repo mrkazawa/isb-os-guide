@@ -3,14 +3,14 @@
   <rect width="760" height="410" rx="18" fill="#ffffff"/>
   <rect x="16" y="16" width="728" height="266" rx="12" fill="#1f2937"/>
   <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
-  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0" xml:space="preserve">
-    <text x="28" y="70">top - 10:21:40 up 12 days, 21:03,  1 user,  load average: 5.84, 4.97, 2.66</text>
-    <text x="28" y="112">%Cpu(s): 41.2 us,  6.8 sy,  0.0 ni, 22.5 id, 29.1 wa,  0.0 hi,  0.4 si,  0.0 st</text>
-    <text x="28" y="160" fill="#94a3b8">    PID USER     S  %CPU     TIME+ COMMAND</text>
-    <text x="28" y="186">   4120 root     R  98.7  21:12.40 gzip</text>
-    <text x="28" y="212">   1312 pos      S  41.5 131:03.20 pos</text>
-    <text x="28" y="238">    902 mysql    S  22.1  88:41.07 mariadbd</text>
-    <text x="28" y="264">   4118 root     D   9.3   2:04.18 tar</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="28" y="70" xml:space="preserve" textLength="623.7" lengthAdjust="spacing">top - 10:21:40 up 12 days, 21:03,  1 user,  load average: 5.84, 4.97, 2.66</text>
+    <text x="28" y="112" xml:space="preserve" textLength="665.9" lengthAdjust="spacing">%Cpu(s): 41.2 us,  6.8 sy,  0.0 ni, 22.5 id, 29.1 wa,  0.0 hi,  0.4 si,  0.0 st</text>
+    <text x="28" y="160" fill="#94a3b8" xml:space="preserve" textLength="354.0" lengthAdjust="spacing">    PID USER     S  %CPU     TIME+ COMMAND</text>
+    <text x="28" y="186" xml:space="preserve" textLength="328.7" lengthAdjust="spacing">   4120 root     R  98.7  21:12.40 gzip</text>
+    <text x="28" y="212" xml:space="preserve" textLength="320.3" lengthAdjust="spacing">   1312 pos      S  41.5 131:03.20 pos</text>
+    <text x="28" y="238" xml:space="preserve" textLength="362.4" lengthAdjust="spacing">    902 mysql    S  22.1  88:41.07 mariadbd</text>
+    <text x="28" y="264" xml:space="preserve" textLength="320.3" lengthAdjust="spacing">   4118 root     D   9.3   2:04.18 tar</text>
   </g>
   <g fill="none" stroke="#fbbf24" stroke-width="2">
     <rect x="395" y="54" width="288" height="22" rx="4"/>

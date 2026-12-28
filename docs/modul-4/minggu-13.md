@@ -211,6 +211,8 @@ Untuk melihat proses terbesar tanpa layar interaktif, pakai `ps` yang diurutkan:
 ps -eo pid,ni,%cpu,%mem,cmd --sort=-%cpu | head -5
 ```
 
+Ingat dari bab 5: `%CPU` di `ps` adalah rata-rata sejak proses dimulai, sedangkan `top` menunjukkan keadaan sekarang.
+
 ### Membaca vmstat
 
 `vmstat 5 3` mencetak keadaan sistem setiap 5 detik sebanyak 3 kali. Baris pertama adalah rata-rata sejak server menyala, bukan keadaan sekarang, jadi baca baris kedua dan seterusnya.
@@ -467,8 +469,8 @@ cat /etc/systemd/system/backup-harian.timer
 ```
 
 ```text
-NEXT                        LEFT     LAST                        PASSED    UNIT                ACTIVATES
-Fri 2026-12-18 10:00:00 WIB 23h left Thu 2026-12-17 10:00:02 WIB 21min ago backup-harian.timer backup-harian.service
+NEXT LEFT LAST                        PASSED    UNIT                ACTIVATES
+-       - Thu 2026-12-17 10:00:02 WIB 21min ago backup-harian.timer backup-harian.service
 
 [Unit]
 Description=Jadwal backup harian
@@ -481,7 +483,7 @@ Persistent=true
 WantedBy=timers.target
 ```
 
-Jadwal backup yang seharusnya 22.00 tertulis 10.00. Teknisi mengubahnya saat uji coba minggu lalu dan lupa mengembalikannya. Backup membaca seluruh data dan memampatkannya, sehingga berebut disk dan CPU dengan kasir tepat di jam sibuk.
+Kolom `NEXT` kosong karena layanan yang dipicu timer itu masih berjalan. Jadwal backup yang seharusnya 22.00 tertulis 10.00. Teknisi mengubahnya saat uji coba minggu lalu dan lupa mengembalikannya. Backup membaca seluruh data dan memampatkannya, sehingga berebut disk dan CPU dengan kasir tepat di jam sibuk.
 
 **4. Prinsip SO.** CPU dan disk adalah sumber daya bersama yang dibagi SO di antara semua proses. Penjadwal memberi giliran CPU, dan disk melayani antrean permintaan baca-tulis. Pekerjaan berat yang tidak mendesak (*batch*) harus dijadwalkan di luar jam sibuk agar tidak memperlambat pekerjaan interaktif.
 
@@ -796,13 +798,13 @@ free -m
 
 ```text
                total        used        free      shared  buff/cache   available
-Mem:            3936        1650         420          45        1866        2180
+Mem:            3936        1756         420          45        1866        2180
 Swap:           2047           0        2047
 ```
 
 <figure class="gbr" markdown="1">
-<img src="../assets/img/mg13/free-bar.svg" alt="Keluaran free -m di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang." loading="lazy">
-<figcaption markdown="span"><b>Gambar 13.17</b> Keluaran `free -m` di atas sebagai satu batang RAM. Kolom available mencakup free dan cache yang bisa dibuang.</figcaption>
+<img src="../assets/img/mg13/free-bar.svg" alt="Keluaran free -m di atas sebagai satu batang RAM. Di Ubuntu 24.04 used = total − available, dan available mencakup free serta cache yang bisa dilepas." loading="lazy">
+<figcaption markdown="span"><b>Gambar 13.17</b> Keluaran `free -m` di atas sebagai satu batang RAM. Di Ubuntu 24.04 `used` = total − available, dan available mencakup free serta cache yang bisa dilepas.</figcaption>
 </figure>
 
 Kolom yang menentukan adalah **available**: perkiraan memori yang masih bisa dipakai aplikasi baru tanpa swap. Kolom `free` yang kecil itu normal karena Linux sengaja memakai RAM kosong sebagai cache disk.
@@ -814,11 +816,11 @@ df -h /
 ```
 
 ```text
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda2        39G   35G  2.1G  95% /
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   38G   34G  2.0G  95% /
 ```
 
-Perhatikan bahwa 35G + 2,1G tidak sama dengan 39G. Sistem berkas ext4 menyisihkan sekitar 5% ruang sebagai **cadangan untuk root** (*reserved blocks*), agar layanan sistem masih bisa menulis ketika pengguna biasa sudah kehabisan ruang. Sistem berkas juga bisa kehabisan *inode* (jatah jumlah berkas): periksa dengan `df -i`.
+Perhatikan bahwa 34G + 2,0G tidak sama dengan 38G. Sistem berkas ext4 menyisihkan sekitar 5% ruang sebagai **cadangan untuk root** (*reserved blocks*), agar layanan sistem masih bisa menulis ketika pengguna biasa sudah kehabisan ruang. Sistem berkas juga bisa kehabisan *inode* (jatah jumlah berkas): periksa dengan `df -i`.
 
 ### Disk mana yang sibuk
 
@@ -842,7 +844,7 @@ Berdasarkan keluaran `free -m` di atas, berapa persen RAM yang masih **tersedia*
 
 <div class="misi opsi" data-id="mg13-p3" data-pilihan="Ada berkas tersembunyi yang tidak dihitung df|Sistem berkas menyisihkan cadangan ruang untuk root|df membulatkan angka secara salah" data-h="3136407821" markdown="1">
 
-Pada `df -h` di atas, Size 39G, Used 35G, Avail 2.1G. Mengapa Used + Avail tidak sama dengan Size?
+Pada `df -h` di atas, Size 38G, Used 34G, Avail 2.0G. Mengapa Used + Avail tidak sama dengan Size?
 
 <div class="petunjuk" markdown="1">Sekitar 5% ruang ext4 hanya boleh dipakai root.</div>
 

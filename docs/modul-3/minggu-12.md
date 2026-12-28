@@ -95,7 +95,7 @@ Rekomendasi: A segera (minggu ini), B sebelum cabang kedua buka. Harga dicek di 
 <figcaption markdown="span"><b>Gambar 12.3</b> Kebutuhan disk Sinar Jaya dibandingkan disk sekarang, dan pembagian disk yang direkomendasikan.</figcaption>
 </figure>
 
-**Temuan organisasi.** Backup disimpan di `/srv/kasus/backup`, di disk yang sama dengan data (`lsblk`: keduanya di `sdb`). Jika `sdb` rusak, data dan semua backup hilang.
+**Temuan organisasi.** Backup disimpan di `/srv/kasus/backup`, di disk yang sama dengan data (`lsblk`: keduanya di `vdb`). Jika `vdb` rusak, data dan semua backup hilang.
 
 **Bukti pemulihan.**
 

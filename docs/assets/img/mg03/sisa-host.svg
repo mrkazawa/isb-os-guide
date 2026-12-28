@@ -17,11 +17,11 @@
 
   <!-- CPU -->
   <rect x="200" y="60" width="520" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-  <rect x="200" y="60" width="195" height="36" rx="8" fill="#f59e0b"/>
-  <rect x="395" y="60" width="130" height="36" fill="#2563eb"/>
-  <text x="297" y="84" font-size="14" fill="#ffffff" text-anchor="middle">3 vCPU</text>
-  <text x="460" y="84" font-size="14" fill="#ffffff" text-anchor="middle">2 vCPU</text>
-  <text x="622" y="84" font-size="14" fill="#475569" text-anchor="middle">sisa 3 inti</text>
+  <rect x="200" y="60" width="325" height="36" rx="8" fill="#f59e0b"/>
+  <rect x="525" y="60" width="130" height="36" fill="#2563eb"/>
+  <text x="362" y="84" font-size="14" fill="#ffffff" text-anchor="middle">5 vCPU</text>
+  <text x="590" y="84" font-size="14" fill="#ffffff" text-anchor="middle">2 vCPU</text>
+  <text x="687" y="84" font-size="14" fill="#475569" text-anchor="middle">sisa 1</text>
 
   <!-- RAM -->
   <rect x="200" y="120" width="520" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>

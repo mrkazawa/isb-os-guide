@@ -81,11 +81,10 @@ Riwayat masuk bisa dilihat dengan `last`, dan setiap pemakaian `sudo` tercatat d
 Akun bukan hanya dibuat, tetapi juga dirawat dan ditutup. Saat staf baru masuk, buat akunnya sendiri dan masukkan ke grup perannya. Saat staf pindah bagian, cabut grup lamanya, jangan hanya menambah grup baru; akses yang menumpuk dari jabatan-jabatan lama adalah sumber akses berlebih yang paling sering ditemukan. Saat staf keluar, kunci akunnya pada hari itu juga:
 
 ```bash
-sudo usermod -L budi
-sudo chage -E 0 budi
+sudo usermod -L -e 1 budi
 ```
 
-Perintah pertama mengunci kata sandi, perintah kedua membuat akun kedaluwarsa sehingga masuk dengan kunci SSH pun ditolak. Akun dikunci, bukan langsung dihapus, agar berkas dan jejak lognya tetap bisa ditelusuri. Prosedur ini sebaiknya tertulis dalam proses keluarnya karyawan.
+Opsi `-L` mengunci kata sandi, dan `-e 1` membuat akun kedaluwarsa sejak 2 Januari 1970 sehingga masuk dengan kunci SSH pun ditolak. Jangan memakai tanggal 0 (`chage -E 0`): manualnya memperingatkan bahwa 0 bisa ditafsirkan sebagai "tidak pernah kedaluwarsa". Akun dikunci, bukan langsung dihapus, agar berkas dan jejak lognya tetap bisa ditelusuri. Prosedur ini sebaiknya tertulis dalam proses keluarnya karyawan.
 
 Untuk kasus Anda, daftar dulu siapa saja yang bekerja dengan sistem: klinik punya dokter, perawat, administrasi dan apoteker; hotel punya resepsionis, housekeeping, keuangan dan manajer. Setiap orang itu membutuhkan akun sendiri.
 
@@ -385,11 +384,13 @@ Perhatikan bahwa waktu di `ls -l` tidak berubah: `chmod` hanya mengubah metadata
 
 ### umask: izin bawaan untuk berkas baru
 
-Program biasanya meminta `666` untuk berkas dan `777` untuk direktori, lalu SO mencabut bit yang tertulis di **umask**. Dengan umask `027`, berkas baru menjadi `640` dan direktori `750`: lainnya tidak mendapat apa pun. Umask `022` menjelaskan mengapa berkas ekspor baru di folder bersama sering langsung bisa dibaca semua orang.
+Program biasanya meminta `666` untuk berkas dan `777` untuk direktori, lalu SO mencabut bit yang tertulis di **umask**. Dengan umask `027`, berkas baru menjadi `640` dan direktori `750`: lainnya tidak mendapat apa pun. Di Ubuntu 24.04, umask pengguna biasa yang masuk lewat terminal adalah `0002` dan umask root `0022`. Pada keduanya set lainnya tetap mendapat `r`; itu sebabnya berkas ekspor baru di folder bersama sering langsung bisa dibaca semua orang.
 
 ### Folder bersama dengan setgid
 
-Ketika ani membuat berkas di folder penjualan, grup berkas itu adalah grup utama ani (`ani`), bukan `kasir`, sehingga kasir lain tidak bisa membukanya. Solusinya adalah bit **setgid** pada direktori: `sudo chmod 2770 /srv/kasus/penjualan`.
+Ketika ani membuat berkas di folder penjualan, grup berkas itu adalah grup utama ani (`ani`), bukan `kasir`, sehingga kasir lain tidak bisa mengubahnya. Solusinya adalah bit **setgid** pada direktori: `sudo chmod 2770 /srv/kasus/penjualan`.
+
+setgid hanya mengatur grup; izinnya tetap ditentukan umask. Dengan umask `0002`, berkas baru ani menjadi `rw-rw-r--` dan kasir lain bisa mengubahnya. Dengan umask `022` hasilnya `rw-r--r--`: kasir lain hanya bisa membaca. Bila hasilnya harus pasti, pasang ACL bawaan (`setfacl -d`, subbab berikutnya).
 
 <figure class="gbr" markdown="1">
 <img src="../assets/img/mg11/berkas-baru.svg" alt="Dua hal yang menentukan berkas baru: umask (izin) dan setgid pada direktori (grup)." loading="lazy">
@@ -525,10 +526,11 @@ Penyelesaiannya: direktori `rekam_medis` dimiliki grup `dokter` dengan izin `770
 ```bash
 sudo chgrp dokter /srv/klinik/rekam_medis
 sudo chmod 770 /srv/klinik/rekam_medis
-sudo setfacl -m g:perawat:rx /srv/klinik/rekam_medis
+sudo setfacl -R -m g:perawat:rX /srv/klinik/rekam_medis
+sudo setfacl -R -d -m g:perawat:rX /srv/klinik/rekam_medis
 ```
 
-ACL yang sama juga harus diberikan pada berkas di dalamnya (opsi `-R`), dan ACL bawaan (opsi `-d`) agar berkas baru ikut mendapatkannya; detail opsinya ada di `man setfacl`. Yang penting bagi analis: ketika matriks menunjukkan dua peran dengan hak berbeda pada data yang sama, catat itu sebagai kebutuhan ACL dan ujilah keduanya.
+Opsi `-R` memberi hak pada folder **dan** semua isinya. Bila ACL hanya dipasang pada folder, perawat melihat daftar berkas tetapi gagal membukanya. Perintah terakhir memasang ACL bawaan (`-d`) yang diwarisi berkas baru. Huruf `X` besar memberi `x` hanya pada direktori. Yang penting bagi analis: ketika matriks menunjukkan dua peran dengan hak berbeda pada data yang sama, catat itu sebagai kebutuhan ACL dan ujilah keduanya.
 
 <div class="misi" data-id="mg11-15" data-pilihan="Publik, karena hanya resepsionis yang memakainya|Internal, cukup ditutup untuk tamu|Rahasia: grup sekecil mungkin, set lainnya kosong, backup ikut dilindungi" data-h="3946245318" markdown="1">
 
@@ -671,7 +673,7 @@ Rekomendasi hak akses yang benar untuk pemilik usaha?
 - Linux mengenali pengguna dari UID dan grup dari GID. `/etc/passwd`, `/etc/group` dan `id` menunjukkan siapa anggota apa. `usermod -aG` menambah grup; tanpa `-a`, daftar grup diganti.
 - Setiap berkas punya pemilik, grup dan tiga set izin rwx. Linux memeriksa satu set saja: pemilik, lalu grup, lalu lainnya.
 - Oktal: r = 4, w = 2, x = 1, dijumlahkan per set. Pada direktori, `x` berarti boleh masuk, dan `w` berarti boleh membuat dan menghapus berkas di dalamnya.
-- `chmod` (oktal atau simbolik), `chown` dan `chgrp` mengubah izin dan kepemilikan. umask menentukan izin berkas baru; setgid membuat berkas baru di folder bersama mewarisi grupnya.
+- `chmod` (oktal atau simbolik), `chown` dan `chgrp` mengubah izin dan kepemilikan. umask menentukan izin berkas baru dan setgid menentukan grupnya, jadi folder bersama membutuhkan keduanya atau ACL bawaan.
 - Root melewati pemeriksaan izin; sudo mencatat tindakan admin atas nama orangnya di `auth.log`. Setiap anggota grup sudo setara root.
 - Least privilege diterapkan lewat matriks peran × data, lalu diterjemahkan menjadi grup, pemilik dan izin.
 - Klasifikasi data (publik, internal, rahasia) menentukan aturan bawaan. Data pribadi seperti rekam medis dan KTP juga dilindungi UU PDP. Dua peran dengan hak berbeda pada data yang sama ditangani dengan ACL.

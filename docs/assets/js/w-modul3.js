@@ -36,13 +36,13 @@
   /* ---------- meminfo */
   var FREE_COLS = ["total", "used", "free", "shared", "buff/cache", "available"];
   var MEM = {
-    normal: { mem: [3936, 1210, 812, 24, 1914, 2462], swap: [2047, 0, 2047] },
-    berat: { mem: [3936, 3610, 92, 24, 234, 118], swap: [2047, 1290, 757] }
+    normal: { mem: [3936, 1474, 812, 24, 1914, 2462], swap: [2047, 0, 2047] },
+    berat: { mem: [3936, 3818, 92, 24, 234, 118], swap: [2047, 1290, 757] }
   };
-  var VM_COLS = ["r", "b", "swpd", "free", "buff", "cache", "si", "so", "bi", "bo", "in", "cs", "us", "sy", "id", "wa", "st"];
+  var VM_COLS = ["r", "b", "swpd", "free", "buff", "cache", "si", "so", "bi", "bo", "in", "cs", "us", "sy", "id", "wa", "st", "gu"];
   var VM = {
-    normal: [1, 0, 0, 831488, 98304, 1861632, 0, 0, 12, 40, 250, 480, 5, 2, 92, 1, 0],
-    berat: [6, 3, 1320960, 94208, 4096, 235520, 1840, 2610, 2100, 2900, 900, 1500, 35, 25, 5, 35, 0]
+    normal: [1, 0, 0, 831488, 98304, 1861632, 0, 0, 12, 40, 250, 480, 5, 2, 92, 1, 0, 0],
+    berat: [6, 3, 1320960, 94208, 4096, 235520, 1840, 2610, 2100, 2900, 900, 1500, 35, 25, 5, 35, 0, 0]
   };
   function memDiag(scn) {
     var m = MEM[scn];
@@ -529,7 +529,7 @@
   /* ================================================================ 2. meminfo */
   var MI_INFO = {
     "f:total": ["Total RAM yang terpasang dan bisa dipakai OS.", "Batas fisik server. Kalau sering penuh, pilihannya tambah RAM atau kurangi aplikasi.", "MB"],
-    "f:used": ["RAM yang sedang dipakai program: aplikasi, database, layanan.", "Naik saat banyak pengguna. Angka ini sendirian belum berarti masalah.", "MB"],
+    "f:used": ["RAM yang tidak tersedia untuk aplikasi baru: total − available (Ubuntu 24.04).", "Naik saat banyak pengguna. Angka ini sendirian belum berarti masalah.", "MB"],
     "f:free": ["RAM yang benar-benar kosong, tidak dipakai apa pun.", "Linux sengaja memakai RAM kosong untuk cache, jadi free kecil itu wajar. Jangan panik hanya karena angka ini.", "MB"],
     "f:shared": ["RAM yang dipakai bersama oleh beberapa proses.", "Biasanya kecil dan jarang jadi masalah.", "MB"],
     "f:buff/cache": ["RAM yang dipakai OS untuk menyimpan salinan file dari disk supaya dibaca lebih cepat.", "Membuat aplikasi terasa cepat. Bisa dilepas kapan saja kalau aplikasi butuh RAM.", "MB"],
@@ -551,7 +551,8 @@
     "v:sy": ["Persen waktu CPU untuk kernel (OS).", "Tinggi = OS sibuk mengurus swap dan I/O, bukan melayani pelanggan.", "%"],
     "v:id": ["Persen waktu CPU menganggur.", "Rendah terus = CPU penuh.", "%"],
     "v:wa": ["Persen waktu CPU menunggu disk (I/O wait).", "Tinggi = CPU menganggur karena menunggu disk. Pada beban berat, penyebabnya swap.", "%"],
-    "v:st": ["Persen waktu yang diambil hypervisor (server virtual/cloud).", "Tinggi = mesin fisik penyedia cloud sedang sibuk. Hubungi penyedia atau naik paket.", "%"]
+    "v:st": ["Persen waktu yang diambil hypervisor (server virtual/cloud).", "Tinggi = mesin fisik penyedia cloud sedang sibuk. Hubungi penyedia atau naik paket.", "%"],
+    "v:gu": ["Persen waktu CPU untuk menjalankan mesin virtual tamu.", "Hanya terisi di server yang menjadi host VM. Di server toko nilainya 0.", "%"]
   };
   var MI_TOTAL = Object.keys(MI_INFO).length;
 
@@ -577,7 +578,7 @@
       m.swap.forEach(function (v) { h += pad(12 - String(v).length) + v; });
       h += '\n\n<span class="m3-dim">$ vmstat 1</span>\n';
       var w = VM_COLS.map(function (c, i) { return Math.max(c.length, String(VM.normal[i]).length, String(VM.berat[i]).length) + 1; });
-      var groups = [["procs", 0, 2], ["memory", 2, 6], ["swap", 6, 8], ["io", 8, 10], ["system", 10, 12], ["cpu", 12, 17]], g = "";
+      var groups = [["procs", 0, 2], ["memory", 2, 6], ["swap", 6, 8], ["io", 8, 10], ["system", 10, 12], ["cpu", 12, 18]], g = "";
       groups.forEach(function (gr) {
         var W = 0; for (var i = gr[1]; i < gr[2]; i++) W += w[i];
         if (gr[0] === "procs") { g += gr[0] + pad(W - gr[0].length); return; }

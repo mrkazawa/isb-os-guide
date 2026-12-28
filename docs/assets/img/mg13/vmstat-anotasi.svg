@@ -4,17 +4,17 @@
   <rect x="16" y="16" width="728" height="166" rx="12" fill="#1f2937"/>
   <circle cx="36" cy="34" r="5" fill="#475569"/><circle cx="54" cy="34" r="5" fill="#475569"/><circle cx="72" cy="34" r="5" fill="#475569"/>
   <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
-    <text x="28" y="66" xml:space="preserve" fill="#94a3b8">procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----</text>
-    <text x="28" y="90" xml:space="preserve" fill="#94a3b8"> r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st</text>
-    <text x="28" y="118" xml:space="preserve" fill="#64748b"> 1  0      0 430080  48120 1862400    0    0    15    42  260  490  6  2 91  1  0</text>
-    <text x="28" y="142" xml:space="preserve"> 3  2      0 215440  48120 2033880    0    0 48210  9120 2410 3980 41  7 23 29  0</text>
-    <text x="28" y="166" xml:space="preserve"> 4  2      0 213900  48120 2034020    0    0 47960  9300 2390 4010 42  7 22 29  0</text>
+    <text x="28" y="66" xml:space="preserve" textLength="699.6" lengthAdjust="spacing" fill="#94a3b8">procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------</text>
+    <text x="28" y="90" xml:space="preserve" textLength="699.6" lengthAdjust="spacing" fill="#94a3b8"> r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu</text>
+    <text x="28" y="118" xml:space="preserve" textLength="699.6" lengthAdjust="spacing" fill="#64748b"> 1  0      0 430080  48120 1862400   0    0    15    42  260  490  6  2 91  1  0  0</text>
+    <text x="28" y="142" xml:space="preserve" textLength="699.6" lengthAdjust="spacing"> 3  2      0 215440  48120 2033880   0    0 48210  9120 2410 3980 41  7 23 29  0  0</text>
+    <text x="28" y="166" xml:space="preserve" textLength="699.6" lengthAdjust="spacing"> 4  2      0 213900  48120 2034020   0    0 47960  9300 2390 4010 42  7 22 29  0  0</text>
   </g>
   <g fill="none" stroke="#fbbf24" stroke-width="2">
-    <rect x="30" y="74" width="40" height="100" rx="4"/>
-    <rect x="327" y="74" width="72" height="100" rx="4"/>
-    <rect x="404" y="74" width="100" height="100" rx="4"/>
-    <rect x="656" y="74" width="33" height="100" rx="4"/>
+    <rect x="30" y="74" width="43" height="100" rx="4"/>
+    <rect x="327" y="74" width="67" height="100" rx="4"/>
+    <rect x="397" y="74" width="99" height="100" rx="4"/>
+    <rect x="656" y="74" width="26" height="100" rx="4"/>
   </g>
   <!-- legend table -->
   <g font-size="15" font-weight="700" fill="#1f2937">

@@ -40,7 +40,7 @@ Buka subbab satu per satu. Setiap kuis terbuka di jendela kecil; kuis berikutnya
 
 **Program** adalah berkas berisi instruksi yang tersimpan di disk, misalnya `/usr/sbin/mariadbd` atau `/opt/sinarjaya/pos`. Program itu pasif: selama tidak dijalankan, ia tidak memakai CPU maupun RAM. **Proses** (*process*) adalah program yang sedang dijalankan. Proses punya memori sendiri, status sendiri, berkas yang sedang dibuka, dan pemilik (pengguna yang menjalankannya).
 
-Perbandingan sederhananya: program adalah resep, proses adalah kegiatan memasak dengan resep itu. Satu resep bisa dimasak tiga koki sekaligus. Begitu pula, jika tiga kasir Sinar Jaya (ani, budi, citra) membuka aplikasi POS di server yang sama, ada **satu** program POS tetapi **tiga** proses POS. Masing-masing memegang keranjang belanja pelanggannya sendiri, sehingga transaksi ani tidak tercampur dengan transaksi budi.
+Perbandingan sederhananya: program adalah resep, proses adalah kegiatan memasak dengan resep itu. Satu resep bisa dimasak tiga koki sekaligus. Begitu pula, jika ani, budi dan citra membuka aplikasi POS di server yang sama, ada **satu** program POS tetapi **tiga** proses POS. Masing-masing memegang keranjang belanja pelanggannya sendiri, sehingga transaksi ani tidak tercampur dengan transaksi budi.
 
 ### Apa yang dicatat SO untuk setiap proses
 
@@ -91,6 +91,8 @@ ps -eo pid,user,stat,%cpu,%mem,cmd --sort=-%cpu | head -6
 ```
 
 Kolom `%CPU` dihitung per satu CPU, sehingga proses yang memakai satu CPU penuh tampil mendekati 100. Di server 4 CPU, total semua proses bisa mencapai 400. Anda juga akan sering melihat dua bentuk lain untuk menampilkan semua proses: `ps aux` (gaya BSD) dan `ps -ef` (gaya standar). Isinya sama; susunan kolomnya berbeda.
+
+Satu jebakan: `%CPU` di `ps` adalah waktu CPU dibagi umur proses, jadi rata-rata **sejak proses dimulai**. Proses yang baru sibuk setelah berhari-hari diam tetap tampak kecil. Untuk melihat pemakaian saat ini, pakai `top`.
 
 <div class="misi" data-id="mg05-1" data-dec="0" data-h="906799682" markdown="1">
 
@@ -411,7 +413,7 @@ $ jobs
 
 ### Jebakan: menutup terminal
 
-Job latar belakang tetap milik sesi terminal. Bila sesi SSH ditutup, shell mengirim sinyal HUP (*hang up*) ke job-nya dan sebagian besar program akan berhenti. Kejadian yang sering terjadi di usaha kecil: staf menjalankan laporan bulanan lewat SSH dengan `&`, menutup laptop, dan keesokan paginya laporan tidak ada. `nohup ./laporan.sh &` mencegah hal itu, tetapi untuk pekerjaan rutin cara yang benar adalah menjadikannya layanan atau jadwal yang diatur systemd atau `cron`.
+Job latar belakang tetap milik sesi terminal. Bila koneksi SSH terputus, misalnya karena laptop ditutup, shell mengirim sinyal HUP (*hang up*) ke job-nya dan sebagian besar program akan berhenti. Bila sesi diakhiri rapi dengan `exit`, bash bawaan Ubuntu tidak mengirim HUP, tetapi pekerjaan rutin tidak layak bergantung pada cara staf menutup sesi. Kejadian yang sering terjadi di usaha kecil: staf menjalankan laporan bulanan lewat SSH dengan `&`, menutup laptop, dan keesokan paginya laporan tidak ada. `nohup ./laporan.sh &` mencegah hal itu, tetapi untuk pekerjaan rutin cara yang benar adalah menjadikannya layanan atau jadwal yang diatur systemd atau `cron`.
 
 ### Daemon dan systemd
 
@@ -466,7 +468,7 @@ Pada keluaran `systemctl status mariadb` di atas, berapa PID proses utama MariaD
 
 Staf keuangan distributor menjalankan `./rekap_piutang.sh &` lewat SSH, lalu menutup laptop dan pulang. Apa yang paling mungkin terjadi, dan apa sarannya?
 
-<div class="petunjuk" markdown="1">Menutup sesi mengirim sinyal HUP ke job di sesi itu.</div>
+<div class="petunjuk" markdown="1">Laptop yang ditutup memutus koneksi SSH, lalu shell mengirim sinyal HUP ke job di sesi itu.</div>
 
 </div>
 
@@ -518,7 +520,7 @@ $ kill -TERM 4211
 
 ### Akibat bisnis dari setiap sinyal
 
-Urutan yang aman untuk menghentikan proses adalah **TERM dulu, tunggu, baru KILL**. TERM memberi kesempatan program menyimpan pekerjaannya. KILL menghentikan seketika: transaksi yang setengah jalan dibatalkan, berkas sementara tertinggal, dan database harus memulihkan diri dari log saat dinyalakan lagi, yang bisa memakan waktu di jam buka toko. `systemctl stop` sudah mengikuti urutan ini: ia mengirim TERM, menunggu (bawaan 90 detik), lalu mengirim KILL bila layanan belum berhenti.
+Urutan yang aman untuk menghentikan proses adalah **TERM dulu, tunggu, baru KILL**. TERM memberi kesempatan program menyimpan pekerjaannya. KILL menghentikan seketika: transaksi yang setengah jalan dibatalkan, berkas sementara tertinggal, dan database harus memulihkan diri dari log saat dinyalakan lagi, yang bisa memakan waktu di jam buka toko. `systemctl stop` sudah mengikuti urutan ini: ia mengirim TERM, menunggu (bawaan 90 detik), lalu mengirim KILL bila layanan belum berhenti. Batas ini bisa diatur per layanan: unit MariaDB di Ubuntu 24.04 memberi waktu 15 menit dan tidak mengizinkan KILL, jadi jangan memaksanya mati bila `systemctl stop mariadb` terasa lama.
 
 STOP dan CONT terdengar ideal untuk "menunda laporan saat kasir ramai", tetapi proses yang dibekukan tetap memegang semua sumber dayanya, termasuk memori dan kunci data. Hubungan ini akan Anda lihat lagi di bab 7.
 
