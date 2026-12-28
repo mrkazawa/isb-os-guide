@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Citra sang akuntan gagal membuat laporan karena disk server penuh, sementara Eko yang sudah keluar masih bisa masuk ke server dari luar kantor</title>
+  <rect width="760" height="300" rx="18" fill="#f5f7fa"/>
+  <!-- office wall -->
+  <rect x="20" y="20" width="470" height="250" rx="14" fill="#e8edf4"/>
+  <text x="40" y="46" font-size="15" fill="#6b7280">kantor Sinar Jaya</text>
+  <!-- error bubble -->
+  <rect x="108" y="64" width="212" height="42" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <path d="M190 105 L204 105 L200 128z" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="191" y="102" width="12" height="5" fill="#ffe4e6"/>
+  <text x="214" y="91" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">No space left on device</text>
+  <!-- Citra -->
+  <g transform="translate(72 162)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="84" rx="22" fill="#64748b"/>
+    <text y="72" font-size="14" fill="#ffffff" text-anchor="middle">Citra</text>
+  </g>
+  <!-- desk + laptop -->
+  <rect x="110" y="206" width="190" height="16" rx="6" fill="#64748b"/>
+  <rect x="124" y="222" width="12" height="48" fill="#94a3b8"/><rect x="274" y="222" width="12" height="48" fill="#94a3b8"/>
+  <rect x="150" y="140" width="104" height="64" rx="8" fill="#1f2937"/>
+  <rect x="157" y="147" width="90" height="50" rx="4" fill="#ffe4e6"/>
+  <circle cx="202" cy="172" r="13" fill="#e11d48"/>
+  <path d="M196 166 l12 12 M208 166 l-12 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- server -->
+  <rect x="350" y="80" width="80" height="170" rx="10" fill="#334155"/>
+  <rect x="360" y="92" width="60" height="28" rx="5" fill="#475569"/>
+  <rect x="360" y="128" width="60" height="28" rx="5" fill="#475569"/>
+  <rect x="360" y="164" width="60" height="28" rx="5" fill="#475569"/>
+  <circle cx="372" cy="106" r="4" fill="#e11d48"/><circle cx="372" cy="142" r="4" fill="#e11d48"/><circle cx="372" cy="178" r="4" fill="#38bdf8"/>
+  <rect x="362" y="206" width="56" height="16" rx="4" fill="#ffe4e6"/>
+  <rect x="362" y="206" width="56" height="16" rx="4" fill="#e11d48"/>
+  <text x="390" y="240" font-size="14" font-weight="700" fill="#ffe4e6" text-anchor="middle">disk 100%</text>
+  <path d="M300 172 H 350" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <!-- door -->
+  <rect x="440" y="96" width="50" height="174" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+  <circle cx="452" cy="186" r="4" fill="#475569"/>
+  <!-- Eko outside -->
+  <rect x="540" y="40" width="190" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M656 81 L668 81 L676 124z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="657" y="78" width="10" height="5" fill="#ffffff"/>
+  <text x="635" y="67" font-size="15" fill="#1f2937" text-anchor="middle">Kok masih bisa login?</text>
+  <g transform="translate(680 158)">
+    <circle r="20" fill="#c98b5e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 a20 13 0 0 0 -40 0z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="88" rx="22" fill="#475569"/>
+    <text x="8" y="94" font-size="14" fill="#ffffff" text-anchor="middle">Eko</text>
+  </g>
+  <rect x="616" y="196" width="50" height="34" rx="5" fill="#1f2937"/>
+  <rect x="621" y="201" width="40" height="24" rx="3" fill="#dbeafe"/>
+  <path d="M630 213 l5 5 l10 -10" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="600" y="262" font-size="14" fill="#9f1239" text-anchor="middle">sudah keluar</text>
+  <path d="M616 212 C 560 212, 500 150, 430 150" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+</svg>

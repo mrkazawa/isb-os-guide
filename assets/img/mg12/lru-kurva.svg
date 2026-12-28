@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Hasil simulasi LRU Sinar Jaya: 13, 11, 9, 6 page fault untuk 1 sampai 4 frame, lalu tetap 6</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <text x="40" y="36" font-size="15" font-weight="700" fill="#1f2937">page fault (LRU, reference string kelas)</text>
+  <path d="M60 240 H720" stroke="#1f2937" stroke-width="2"/>
+  <!-- scale: 13 fault = 169 px -> 13 px per fault; baseline 240 -->
+  <g stroke-width="1.5">
+    <rect x="90" y="71" width="70" height="169" rx="8" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="195" y="97" width="70" height="143" rx="8" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="300" y="123" width="70" height="117" rx="8" fill="#ffe4e6" stroke="#e11d48"/>
+    <rect x="405" y="162" width="70" height="78" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <rect x="510" y="162" width="70" height="78" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="615" y="162" width="70" height="78" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <text x="125" y="63" fill="#9f1239">13</text><text x="230" y="89" fill="#9f1239">11</text><text x="335" y="115" fill="#9f1239">9</text>
+    <text x="440" y="154" fill="#1e40af">6</text><text x="545" y="154" fill="#6b7280">6</text><text x="650" y="154" fill="#6b7280">6</text>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="125" y="262">1</text><text x="230" y="262">2</text><text x="335" y="262">3</text><text x="440" y="262">4</text><text x="545" y="262">5</text><text x="650" y="262">6</text>
+    <text x="390" y="286">jumlah frame</text>
+  </g>
+  <text x="500" y="84" font-size="15" font-weight="700" fill="#1e40af">cukup untuk working set</text>
+  <text x="500" y="106" font-size="14" fill="#475569">frame tambahan tidak lagi</text>
+  <text x="500" y="124" font-size="14" fill="#475569">mengurangi page fault</text>
+  <path d="M496 100 L462 150" stroke="#2563eb" stroke-width="2"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Siklus hidup akun Eko: masuk sebagai kasir, pindah ke gudang, lalu keluar</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- masuk -->
+  <rect x="16" y="16" width="226" height="268" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="129" y="46" font-size="18" font-weight="700" fill="#1e40af" text-anchor="middle">Masuk</text>
+  <text x="129" y="68" font-size="14" fill="#1e40af" text-anchor="middle">joiner</text>
+  <text x="34" y="100" font-size="15" fill="#1f2937">Buat akun pribadi,</text>
+  <text x="34" y="122" font-size="15" fill="#1f2937">masukkan ke grup peran</text>
+  <rect x="30" y="140" width="198" height="34" rx="17" fill="#2563eb"/>
+  <text x="129" y="162" font-size="14" fill="#ffffff" text-anchor="middle">grup: kasir</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#1e40af">
+    <text x="34" y="214">adduser eko</text>
+    <text x="34" y="240">usermod -aG kasir eko</text>
+  </g>
+  <path d="M244 150 H 264" stroke="#475569" stroke-width="2.5" marker-end="url(#sa)"/>
+  <!-- pindah -->
+  <rect x="268" y="16" width="226" height="268" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="381" y="46" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">Pindah</text>
+  <text x="381" y="68" font-size="14" fill="#92400e" text-anchor="middle">mover</text>
+  <text x="286" y="100" font-size="15" fill="#1f2937">Tambah grup baru,</text>
+  <text x="286" y="122" font-size="15" font-weight="700" fill="#1f2937">cabut grup lama</text>
+  <rect x="282" y="140" width="94" height="34" rx="17" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="329" y="162" font-size="14" fill="#6b7280" text-anchor="middle">kasir</text>
+  <path d="M296 157 H362" stroke="#e11d48" stroke-width="2.5"/>
+  <rect x="386" y="140" width="94" height="34" rx="17" fill="#d97706"/>
+  <text x="433" y="162" font-size="14" fill="#ffffff" text-anchor="middle">gudang</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#92400e">
+    <text x="286" y="214">usermod -aG gudang eko</text>
+    <text x="286" y="240">gpasswd -d eko kasir</text>
+  </g>
+  <path d="M496 150 H 516" stroke="#475569" stroke-width="2.5" marker-end="url(#sa)"/>
+  <!-- keluar -->
+  <rect x="520" y="16" width="226" height="268" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="633" y="46" font-size="18" font-weight="700" fill="#9f1239" text-anchor="middle">Keluar</text>
+  <text x="633" y="68" font-size="14" fill="#9f1239" text-anchor="middle">leaver</text>
+  <g font-size="15" fill="#1f2937">
+    <text x="538" y="100">1. kunci akun</text>
+    <text x="538" y="126">2. hentikan sesi</text>
+    <text x="538" y="152">3. alihkan berkas</text>
+    <text x="538" y="178">4. hapus akun</text>
+  </g>
+  <text x="538" y="214" font-size="14" fill="#9f1239">langkah 4 belakangan,</text>
+  <text x="538" y="236" font-size="14" fill="#9f1239">setelah log dan berkas</text>
+  <text x="538" y="258" font-size="14" fill="#9f1239">diamankan</text>
+</svg>

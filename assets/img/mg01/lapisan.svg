@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat lapisan sistem: pengguna, aplikasi, sistem operasi, perangkat keras</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <!-- layer: users -->
+  <rect x="30" y="24" width="560" height="58" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="52" y="59" font-size="17" font-weight="700" fill="#1f2937">Pengguna</text>
+  <text x="232" y="59" font-size="15" fill="#475569">kasir, staf gudang, pemilik</text>
+  <!-- layer: apps -->
+  <rect x="30" y="98" width="560" height="58" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="52" y="133" font-size="17" font-weight="700" fill="#92400e">Aplikasi</text>
+  <text x="232" y="133" font-size="15" fill="#92400e">POS, database stok, laporan harian</text>
+  <!-- layer: OS -->
+  <rect x="30" y="172" width="560" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="52" y="207" font-size="17" font-weight="700" fill="#1e40af">Sistem operasi</text>
+  <text x="232" y="207" font-size="15" fill="#1e40af">membagi CPU, memori, disk, hak akses</text>
+  <!-- layer: hardware -->
+  <rect x="30" y="246" width="560" height="58" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="52" y="281" font-size="17" font-weight="700" fill="#5b21b6">Perangkat keras</text>
+  <text x="232" y="281" font-size="15" fill="#5b21b6">CPU, RAM, disk, jaringan, printer</text>
+  <!-- request arrow -->
+  <path d="M620 46 V 286" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <path d="M670 286 V 46" stroke="#64748b" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#b)"/>
+  <text x="620" y="316" font-size="14" fill="#2563eb" text-anchor="middle">permintaan</text>
+  <text x="706" y="40" font-size="14" fill="#64748b" text-anchor="middle">hasil</text>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+</svg>

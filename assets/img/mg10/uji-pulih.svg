@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Lima langkah backup dan uji pulih dengan tar: buat arsip, cek isi, pulihkan ke folder lain, bandingkan dengan diff -r, lalu catat</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="upA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <!-- cards -->
+  <g fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="20" y="24" width="132" height="170" rx="12"/><rect x="166" y="24" width="132" height="170" rx="12"/><rect x="312" y="24" width="132" height="170" rx="12"/><rect x="458" y="24" width="132" height="170" rx="12"/>
+  </g>
+  <rect x="604" y="24" width="132" height="170" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <g font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <text x="86" y="54">Buat arsip</text><text x="232" y="54">Cek isi</text><text x="378" y="54">Pulihkan</text><text x="524" y="54">Bandingkan</text><text x="670" y="54" fill="#1e40af">Catat</text>
+  </g>
+  <!-- command chips -->
+  <g fill="#1f2937">
+    <rect x="36" y="70" width="100" height="32" rx="7"/><rect x="182" y="70" width="100" height="32" rx="7"/><rect x="328" y="70" width="100" height="32" rx="7"/><rect x="474" y="70" width="100" height="32" rx="7"/>
+  </g>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0" text-anchor="middle">
+    <text x="86" y="91">tar -czf</text><text x="232" y="91">tar -tzf</text><text x="378" y="91">tar -xzf</text><text x="524" y="91">diff -r</text>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="86" y="134">data jadi</text><text x="86" y="154">.tar.gz</text>
+    <text x="232" y="134">daftar berkas</text><text x="232" y="154">di arsip</text>
+    <text x="378" y="134">ke ~/pulih,</text><text x="378" y="154" fill="#9f1239">bukan menimpa</text>
+    <text x="524" y="134">data asli</text><text x="524" y="154">vs ~/pulih</text>
+  </g>
+  <g font-size="14" fill="#1e40af" text-anchor="middle">
+    <text x="670" y="92">tanggal</text><text x="670" y="114">set backup</text><text x="670" y="136">waktu pulih</text><text x="670" y="158">hasil diff</text>
+  </g>
+  <path d="M153 109 H 164" stroke="#64748b" stroke-width="2.5" marker-end="url(#upA)"/>
+  <path d="M299 109 H 310" stroke="#64748b" stroke-width="2.5" marker-end="url(#upA)"/>
+  <path d="M445 109 H 456" stroke="#64748b" stroke-width="2.5" marker-end="url(#upA)"/>
+  <path d="M591 109 H 602" stroke="#64748b" stroke-width="2.5" marker-end="url(#upA)"/>
+  <text x="20" y="226" font-size="15" fill="#1f2937">Ulangi berkala, misalnya sebulan sekali. Catatan inilah bukti backup di laporan.</text>
+  <text x="20" y="250" font-size="14" fill="#475569">Pemulihan sungguhan dijalankan dengan sudo agar pemilik dan izin berkas ikut kembali.</text>
+</svg>

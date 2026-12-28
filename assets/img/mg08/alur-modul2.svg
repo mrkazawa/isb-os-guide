@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Alur Modul 2: peta proses menghasilkan job mix dan data bersama; job mix dihitung, disimulasikan dan diuji di Linux; data bersama diuji race, diberi kunci dan dianalisis deadlock; semuanya bermuara pada rekomendasi</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="am-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- boxes -->
+  <rect x="16" y="112" width="124" height="66" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="180" y="40" width="112" height="60" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="318" y="40" width="264" height="60" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="180" y="190" width="112" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="318" y="190" width="124" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="468" y="190" width="114" height="60" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <rect x="616" y="112" width="128" height="66" rx="12" fill="#1f2937"/>
+  <g font-size="15" text-anchor="middle">
+    <text x="78" y="141" fill="#5b21b6" font-weight="700">Peta proses</text>
+    <text x="78" y="161" fill="#5b21b6">dan thread</text>
+    <text x="236" y="76" fill="#1e40af" font-weight="700">Job mix</text>
+    <text x="450" y="76" fill="#1e40af" font-weight="700">Hitung, simulator, Linux</text>
+    <text x="236" y="216" fill="#92400e" font-weight="700">Data</text>
+    <text x="236" y="236" fill="#92400e" font-weight="700">bersama</text>
+    <text x="380" y="216" fill="#92400e" font-weight="700">Uji race</text>
+    <text x="380" y="236" fill="#92400e" font-weight="700">dan kunci</text>
+    <text x="525" y="216" fill="#9f1239" font-weight="700">Graf</text>
+    <text x="525" y="236" fill="#9f1239" font-weight="700">deadlock</text>
+    <text x="680" y="141" fill="#ffffff" font-weight="700">Rekomendasi</text>
+    <text x="680" y="161" fill="#e2e8f0">merujuk angka</text>
+  </g>
+  <!-- chapter tags -->
+  <g font-size="14" fill="#6b7280" text-anchor="middle">
+    <text x="78" y="200">bab 5</text>
+    <text x="450" y="124">bab 6</text>
+    <text x="380" y="272">bab 6–7</text>
+    <text x="525" y="272">bab 7</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#475569" stroke-width="2.5" fill="none">
+    <path d="M110 112 C 120 80, 140 70, 172 70" marker-end="url(#am-a)"/>
+    <path d="M110 178 C 120 210, 140 220, 172 220" marker-end="url(#am-a)"/>
+    <path d="M292 70 H310" marker-end="url(#am-a)"/>
+    <path d="M292 220 H310" marker-end="url(#am-a)"/>
+    <path d="M442 220 H460" marker-end="url(#am-a)"/>
+    <path d="M582 70 C 620 70, 650 80, 664 104" marker-end="url(#am-a)"/>
+    <path d="M582 220 C 620 220, 650 210, 664 186" marker-end="url(#am-a)"/>
+  </g>
+</svg>

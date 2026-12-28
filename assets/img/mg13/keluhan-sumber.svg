@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dari keluhan bisnis ke indikator layanan yang memburuk ke sumber daya yang dicurigai</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ks" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <text x="125" y="36" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Keluhan bisnis</text>
+  <text x="366" y="36" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Indikator</text>
+  <text x="621" y="36" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">Sumber daya dicurigai</text>
+  <!-- row 1 -->
+  <rect x="20" y="52" width="210" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="85" font-size="15" fill="#92400e" text-anchor="middle">“Kasir lambat”</text>
+  <rect x="266" y="52" width="200" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="366" y="85" font-size="15" fill="#1e40af" text-anchor="middle">Waktu respons naik</text>
+  <rect x="502" y="52" width="238" height="56" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="621" y="75" font-size="15" fill="#5b21b6" text-anchor="middle">CPU, memori (swap),</text>
+  <text x="621" y="97" font-size="15" fill="#5b21b6" text-anchor="middle">I/O disk</text>
+  <!-- row 2 -->
+  <rect x="20" y="120" width="210" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="143" font-size="15" fill="#92400e" text-anchor="middle">“Aplikasi mati</text>
+  <text x="125" y="165" font-size="15" fill="#92400e" text-anchor="middle">sendiri”</text>
+  <rect x="266" y="120" width="200" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="366" y="153" font-size="15" fill="#1e40af" text-anchor="middle">Ketersediaan turun</text>
+  <rect x="502" y="120" width="238" height="56" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="621" y="143" font-size="15" fill="#5b21b6" text-anchor="middle">Memori (OOM killer),</text>
+  <text x="621" y="165" font-size="15" fill="#5b21b6" text-anchor="middle">layanan gagal</text>
+  <!-- row 3 -->
+  <rect x="20" y="188" width="210" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="211" font-size="15" fill="#92400e" text-anchor="middle">“Laporan gagal</text>
+  <text x="125" y="233" font-size="15" fill="#92400e" text-anchor="middle">dibuat”</text>
+  <rect x="266" y="188" width="200" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="366" y="211" font-size="15" fill="#1e40af" text-anchor="middle">Tingkat kesalahan</text>
+  <text x="366" y="233" font-size="15" fill="#1e40af" text-anchor="middle">naik</text>
+  <rect x="502" y="188" width="238" height="56" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="621" y="221" font-size="15" fill="#5b21b6" text-anchor="middle">Ruang disk penuh</text>
+  <!-- row 4 -->
+  <rect x="20" y="256" width="210" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="125" y="279" font-size="15" fill="#92400e" text-anchor="middle">“Staf melihat data</text>
+  <text x="125" y="301" font-size="15" fill="#92400e" text-anchor="middle">yang bukan haknya”</text>
+  <rect x="266" y="256" width="200" height="56" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="366" y="279" font-size="15" fill="#9f1239" text-anchor="middle">Kerahasiaan</text>
+  <text x="366" y="301" font-size="15" fill="#9f1239" text-anchor="middle">terlanggar</text>
+  <rect x="502" y="256" width="238" height="56" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="621" y="279" font-size="15" fill="#9f1239" text-anchor="middle">Hak akses berkas</text>
+  <text x="621" y="301" font-size="15" fill="#9f1239" text-anchor="middle">dan akun</text>
+  <!-- arrows -->
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ks)">
+    <path d="M232 80 H262"/><path d="M468 80 H498"/>
+    <path d="M232 148 H262"/><path d="M468 148 H498"/>
+    <path d="M232 216 H262"/><path d="M468 216 H498"/>
+    <path d="M232 284 H262"/><path d="M468 284 H498"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Matriks prioritas: dampak dikali urgensi. Kritis bila keduanya tinggi; segera bila satu tinggi dan satu sedang; selain itu normal</title>
+  <rect width="760" height="340" rx="18" fill="#ffffff"/>
+  <text x="475" y="32" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Urgensi: seberapa cepat kerugian bertambah</text>
+  <g font-size="15" fill="#475569" text-anchor="middle"><text x="305" y="60">tinggi</text><text x="475" y="60">sedang</text><text x="645" y="60">rendah</text></g>
+  <text x="24" y="60" font-size="16" font-weight="700" fill="#1f2937">Dampak</text>
+  <g font-size="15" font-weight="700" fill="#1f2937"><text x="24" y="104">tinggi</text><text x="24" y="190">sedang</text><text x="24" y="276">rendah</text></g>
+  <g font-size="14" fill="#475569">
+    <text x="24" y="124">semua pelanggan, uang,</text><text x="24" y="142">atau data rahasia</text>
+    <text x="24" y="210">satu bagian usaha</text>
+    <text x="24" y="296">satu orang atau alat</text></g>
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="222" y="74" width="168" height="80" rx="10" fill="#be123c"/><rect x="392" y="74" width="168" height="80" rx="10" fill="#fbbf24"/><rect x="562" y="74" width="168" height="80" rx="10" fill="#e2e8f0"/>
+    <rect x="222" y="158" width="168" height="80" rx="10" fill="#fbbf24"/><rect x="392" y="158" width="168" height="80" rx="10" fill="#e2e8f0"/><rect x="562" y="158" width="168" height="80" rx="10" fill="#e2e8f0"/>
+    <rect x="222" y="242" width="168" height="80" rx="10" fill="#e2e8f0"/><rect x="392" y="242" width="168" height="80" rx="10" fill="#e2e8f0"/><rect x="562" y="242" width="168" height="80" rx="10" fill="#e2e8f0"/></g>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <text x="306" y="120" fill="#ffffff">Kritis</text><text x="476" y="120" fill="#1f2937">Segera</text><text x="646" y="120" fill="#1f2937">Normal</text>
+    <text x="306" y="204" fill="#1f2937">Segera</text><text x="476" y="204" fill="#1f2937">Normal</text><text x="646" y="204" fill="#1f2937">Normal</text>
+    <text x="306" y="288" fill="#1f2937">Normal</text><text x="476" y="288" fill="#1f2937">Normal</text><text x="646" y="288" fill="#1f2937">Normal</text></g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Insiden yang menyamar: penyebab sebenarnya, gejala yang tampak, dan petunjuk yang membedakannya</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <g font-size="15" font-weight="700" fill="#475569">
+    <text x="24" y="34">Penyebab sebenarnya</text>
+    <text x="288" y="34">Yang tampak</text>
+    <text x="536" y="34">Petunjuk pembeda</text>
+  </g>
+  <g font-size="15">
+    <rect x="24" y="50" width="220" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="40" y="80" fill="#5b21b6" font-weight="700">Memori habis</text>
+    <rect x="288" y="50" width="216" height="48" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="304" y="80" fill="#1f2937">load naik: "masalah CPU"</text>
+    <rect x="536" y="50" width="200" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="552" y="80" fill="#92400e"><tspan font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">si</tspan>/<tspan font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">so</tspan>, kswapd0 sibuk</text>
+
+    <rect x="24" y="112" width="220" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="40" y="142" fill="#5b21b6" font-weight="700">Swap ramai</text>
+    <rect x="288" y="112" width="216" height="48" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="304" y="142" fill="#1f2937">wa naik: "masalah disk"</text>
+    <rect x="536" y="112" width="200" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="552" y="142" fill="#92400e"><tspan font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">si</tspan>/<tspan font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14">so</tspan> ikut tinggi</text>
+
+    <rect x="24" y="174" width="220" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="40" y="204" fill="#5b21b6" font-weight="700">Disk penuh</text>
+    <rect x="288" y="174" width="216" height="48" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="304" y="204" fill="#1f2937">layanan mati: "rusak"</text>
+    <rect x="536" y="174" width="200" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="552" y="204" fill="#92400e">pesan galat di log</text>
+
+    <rect x="24" y="236" width="220" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="40" y="266" fill="#5b21b6" font-weight="700">Akses salah</text>
+    <rect x="288" y="236" width="216" height="48" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="304" y="266" fill="#1f2937">grafik semua normal</text>
+    <rect x="536" y="236" width="200" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="552" y="266" fill="#92400e">ls -l, id, uji sudo -u</text>
+  </g>
+  <g stroke="#475569" stroke-width="2">
+    <path d="M246 74 H284" marker-end="url(#sm)"/><path d="M506 74 H532" marker-end="url(#sm)"/>
+    <path d="M246 136 H284" marker-end="url(#sm)"/><path d="M506 136 H532" marker-end="url(#sm)"/>
+    <path d="M246 198 H284" marker-end="url(#sm)"/><path d="M506 198 H532" marker-end="url(#sm)"/>
+    <path d="M246 260 H284" marker-end="url(#sm)"/><path d="M506 260 H532" marker-end="url(#sm)"/>
+  </g>
+</svg>

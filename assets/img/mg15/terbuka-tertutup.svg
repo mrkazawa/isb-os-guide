@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua arah insiden akses: terlalu terbuka (kasir bisa membaca data laba) dan terlalu tertutup (akuntan ditolak)</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- terbuka -->
+  <rect x="16" y="14" width="356" height="272" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <text x="194" y="44" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">Terlalu terbuka</text>
+  <g transform="translate(80 118)">
+    <circle r="20" fill="#f2c7a5"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="66" rx="22" fill="#2563eb"/>
+    <text y="64" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  </g>
+  <rect x="200" y="78" width="120" height="100" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="260" y="112" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">data laba</text>
+  <path d="M232 140 q28 -22 56 0 q-28 22 -56 0z" fill="#ffffff" stroke="#92400e" stroke-width="2"/>
+  <circle cx="260" cy="140" r="7" fill="#92400e"/>
+  <path d="M112 128 H 196" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="194" y="226" font-size="15" fill="#1f2937" text-anchor="middle">Yang tidak berhak bisa membaca.</text>
+  <text x="194" y="250" font-size="15" fill="#92400e" text-anchor="middle">Tidak terasa, bisa berbulan-bulan.</text>
+  <!-- tertutup -->
+  <rect x="388" y="14" width="356" height="272" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="566" y="44" font-size="18" font-weight="700" fill="#9f1239" text-anchor="middle">Terlalu tertutup</text>
+  <g transform="translate(452 118)">
+    <circle r="20" fill="#e0ac7e"/>
+    <path d="M-20 -2 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+    <rect x="-28" y="24" width="56" height="66" rx="22" fill="#64748b"/>
+    <text y="64" font-size="14" fill="#ffffff" text-anchor="middle">Citra</text>
+  </g>
+  <rect x="572" y="78" width="120" height="100" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="632" y="104" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">data laba</text>
+  <rect x="616" y="140" width="32" height="26" rx="4" fill="#7c3aed"/>
+  <path d="M622 140 v-8 a10 10 0 0 1 20 0 v8" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <path d="M484 128 H 524" stroke="#e11d48" stroke-width="2.5"/>
+  <path d="M530 116 v26" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  <text x="566" y="226" font-size="15" fill="#1f2937" text-anchor="middle">Yang berhak ditolak:</text>
+  <text x="566" y="250" font-size="15" fill="#9f1239" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">Permission denied</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Direktori berisi pasangan nama dan nomor inode; inode 393246 menyimpan metadata penjualan.csv dan letak blok isinya</title>
+  <rect width="760" height="370" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="inA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <!-- directory -->
+  <rect x="20" y="40" width="230" height="190" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="36" y="68" font-size="16" font-weight="700" fill="#92400e">Direktori data/</text>
+  <text x="36" y="90" font-size="14" fill="#92400e">nama → nomor inode</text>
+  <rect x="32" y="104" width="206" height="34" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="44" y="127" font-size="15" fill="#1f2937">penjualan.csv → 393246</text>
+  <rect x="32" y="144" width="206" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="167" font-size="15" fill="#6b7280">stok.csv → …</text>
+  <rect x="32" y="184" width="206" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="207" font-size="15" fill="#6b7280">gaji.csv → …</text>
+  <!-- inode -->
+  <path d="M238 121 H 284" stroke="#2563eb" stroke-width="2.5" marker-end="url(#inA)"/>
+  <rect x="290" y="40" width="230" height="250" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="306" y="68" font-size="16" font-weight="700" fill="#1e40af">Inode 393246</text>
+  <text x="306" y="90" font-size="14" fill="#1e40af">metadata, bukan isi</text>
+  <g font-size="15" fill="#1f2937">
+    <text x="306" y="122">ukuran: 18432 byte</text>
+    <text x="306" y="146">pemilik: dewi</text>
+    <text x="306" y="170">grup: kasir</text>
+    <text x="306" y="194">izin: 664</text>
+    <text x="306" y="218">diubah: 16 Des 20.14</text>
+    <text x="306" y="242" font-weight="700" fill="#1e40af">letak blok isi →</text>
+  </g>
+  <text x="306" y="274" font-size="14" fill="#9f1239">nama berkas tidak di sini</text>
+  <!-- blocks -->
+  <path d="M440 237 C 500 237, 520 150, 566 150" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#inA)"/>
+  <rect x="570" y="40" width="170" height="250" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="655" y="68" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">Blok di disk</text>
+  <text x="655" y="90" font-size="14" fill="#5b21b6" text-anchor="middle">isi CSV</text>
+  <g fill="#ffffff" stroke="#7c3aed" stroke-width="1.5">
+    <rect x="590" y="108" width="60" height="40" rx="6"/><rect x="660" y="108" width="60" height="40" rx="6"/>
+    <rect x="590" y="156" width="60" height="40" rx="6"/><rect x="660" y="156" width="60" height="40" rx="6"/>
+    <rect x="590" y="204" width="60" height="40" rx="6"/>
+  </g>
+  <g fill="#7c3aed">
+    <rect x="598" y="118" width="44" height="5" rx="2"/><rect x="598" y="130" width="36" height="5" rx="2"/>
+    <rect x="668" y="118" width="44" height="5" rx="2"/><rect x="668" y="130" width="40" height="5" rx="2"/>
+    <rect x="598" y="166" width="44" height="5" rx="2"/><rect x="598" y="178" width="30" height="5" rx="2"/>
+    <rect x="668" y="166" width="44" height="5" rx="2"/><rect x="668" y="178" width="38" height="5" rx="2"/>
+    <rect x="598" y="214" width="28" height="5" rx="2"/>
+  </g>
+  <!-- notes -->
+  <text x="20" y="324" font-size="15" fill="#1f2937"><tspan font-weight="700">mv</tspan> di disk yang sama: cukup ubah daftar di direktori, selesai seketika.</text>
+  <text x="20" y="350" font-size="15" fill="#1f2937"><tspan font-weight="700">rm</tspan> menghapus nama; blok baru bebas jika tak ada nama dan proses yang memakainya.</text>
+</svg>

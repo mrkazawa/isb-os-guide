@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Enam unsur paragraf laporan yang kuat dibandingkan paragraf lemah</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <!-- weak -->
+  <rect x="16" y="16" width="236" height="258" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="134" y="46" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">Paragraf lemah</text>
+  <g font-size="15" fill="#1f2937">
+    <text x="34" y="86">"Disk penuh. Saya</text>
+    <text x="34" y="108">hapus log lalu disk</text>
+    <text x="34" y="130">jadi normal. Sebaiknya</text>
+    <text x="34" y="152">log dirotasi."</text>
+  </g>
+  <g font-size="14" fill="#9f1239">
+    <text x="34" y="196">tanpa angka dan jam</text>
+    <text x="34" y="218">tanpa bukti sesudah</text>
+    <text x="34" y="240">pencegahan hanya saran</text>
+  </g>
+  <!-- strong: six elements -->
+  <rect x="268" y="16" width="476" height="258" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="506" y="46" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">Paragraf kuat memuat enam unsur</text>
+  <g font-size="15" fill="#1f2937">
+    <circle cx="300" cy="82" r="13" fill="#2563eb"/><text x="300" y="87" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="322" y="87">angka dengan jam</text>
+    <circle cx="300" cy="120" r="13" fill="#2563eb"/><text x="300" y="125" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="322" y="125">berkas atau proses penyebab</text>
+    <circle cx="300" cy="158" r="13" fill="#2563eb"/><text x="300" y="163" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="322" y="163">alasan memilih tindakan</text>
+    <circle cx="300" cy="196" r="13" fill="#7c3aed"/><text x="300" y="201" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="322" y="201">bukti sesudah, dengan perintah yang sama</text>
+    <circle cx="300" cy="234" r="13" fill="#7c3aed"/><text x="300" y="239" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="322" y="239">bukti pencegahan bekerja</text>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <circle cx="580" cy="234" r="13" fill="#d97706"/><text x="580" y="239" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+    <text x="602" y="239">risiko tersisa</text>
+  </g>
+</svg>

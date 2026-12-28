@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Analogi toko: jika satu akses RAM dibayangkan 1 detik, SSD setara sekitar 17 menit dan HDD lebih dari satu hari</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <text x="30" y="36" font-size="17" font-weight="700" fill="#1f2937">Bayangkan satu akses RAM = 1 detik</text>
+  <!-- row 1: cache -->
+  <rect x="20" y="56" width="720" height="58" rx="12" fill="#f1f5f9"/>
+  <rect x="44" y="70" width="34" height="30" rx="5" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+  <path d="M40 98 h42 v8 a6 6 0 0 1 -6 6 h-30 a6 6 0 0 1 -6 -6z" fill="#f2c7a5"/>
+  <text x="110" y="80" font-size="16" font-weight="700" fill="#5b21b6">Register dan cache</text>
+  <text x="110" y="102" font-size="14" fill="#475569">barang di tangan kasir</text>
+  <rect x="520" y="66" width="200" height="38" rx="19" fill="#dbeafe"/>
+  <text x="620" y="91" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">sekejap</text>
+  <!-- row 2: RAM -->
+  <rect x="20" y="122" width="720" height="58" rx="12" fill="#f1f5f9"/>
+  <rect x="38" y="140" width="52" height="6" rx="3" fill="#64748b"/>
+  <rect x="38" y="164" width="52" height="6" rx="3" fill="#64748b"/>
+  <rect x="42" y="128" width="14" height="12" rx="2" fill="#2563eb"/><rect x="60" y="130" width="18" height="10" rx="2" fill="#fbbf24"/>
+  <rect x="44" y="152" width="20" height="12" rx="2" fill="#e11d48"/><rect x="68" y="154" width="16" height="10" rx="2" fill="#7c3aed"/>
+  <text x="110" y="146" font-size="16" font-weight="700" fill="#5b21b6">RAM</text>
+  <text x="110" y="168" font-size="14" fill="#475569">rak di belakang meja kasir</text>
+  <rect x="520" y="132" width="200" height="38" rx="19" fill="#dbeafe"/>
+  <text x="620" y="157" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">1 detik</text>
+  <!-- row 3: SSD -->
+  <rect x="20" y="188" width="720" height="58" rx="12" fill="#f1f5f9"/>
+  <path d="M38 214 L64 196 L90 214 V238 H38z" fill="#e8edf4" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="56" y="222" width="16" height="16" fill="#64748b"/>
+  <text x="110" y="212" font-size="16" font-weight="700" fill="#1f2937">SSD</text>
+  <text x="110" y="234" font-size="14" fill="#475569">gudang di belakang toko</text>
+  <rect x="520" y="198" width="200" height="38" rx="19" fill="#fef3c7"/>
+  <text x="620" y="223" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">± 17 menit</text>
+  <!-- row 4: HDD -->
+  <rect x="20" y="254" width="720" height="58" rx="12" fill="#f1f5f9"/>
+  <rect x="34" y="270" width="36" height="24" rx="3" fill="#64748b"/>
+  <path d="M70 276 h12 l8 8 v10 h-20z" fill="#475569"/>
+  <circle cx="44" cy="298" r="5" fill="#1f2937"/><circle cx="80" cy="298" r="5" fill="#1f2937"/>
+  <text x="110" y="278" font-size="16" font-weight="700" fill="#1f2937">HDD</text>
+  <text x="110" y="300" font-size="14" fill="#475569">gudang di kota lain</text>
+  <rect x="520" y="264" width="200" height="38" rx="19" fill="#ffe4e6"/>
+  <text x="620" y="289" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">&gt; 1 hari</text>
+  <!-- arrows from row to pill -->
+  <path d="M360 85 H505 M360 151 H505 M360 217 H505 M360 283 H505" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+</svg>

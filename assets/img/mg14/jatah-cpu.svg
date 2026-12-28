@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pembagian satu inti CPU antara kasir dan laporan menurut bobot nice</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <!-- row 1 -->
+  <text x="40" y="36" font-size="15" font-weight="700" fill="#1f2937">Kasir nice 0 (bobot 1.024) lawan laporan nice 0 (bobot 1.024)</text>
+  <rect x="40" y="46" width="340" height="40" rx="8" fill="#2563eb"/>
+  <rect x="380" y="46" width="340" height="40" rx="8" fill="#d97706"/>
+  <text x="210" y="72" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kasir 50%</text>
+  <text x="550" y="72" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">laporan 50%</text>
+  <!-- row 2 -->
+  <text x="40" y="122" font-size="15" font-weight="700" fill="#1f2937">Kasir nice 0 (bobot 1.024) lawan laporan nice 15 (bobot 36)</text>
+  <rect x="40" y="132" width="657" height="40" rx="8" fill="#2563eb"/>
+  <rect x="697" y="132" width="23" height="40" rx="4" fill="#d97706"/>
+  <text x="368" y="158" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">kasir 96,6%</text>
+  <path d="M708 176 V186" stroke="#d97706" stroke-width="2"/>
+  <text x="720" y="202" font-size="14" font-weight="700" fill="#92400e" text-anchor="end">laporan 3,4%</text>
+  <!-- row 3 -->
+  <text x="40" y="226" font-size="15" font-weight="700" fill="#1f2937">Kasir menganggur, laporan nice 15</text>
+  <rect x="40" y="236" width="680" height="40" rx="8" fill="#d97706"/>
+  <text x="380" y="262" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">laporan 100%: tidak ada waktu CPU terbuang</text>
+</svg>

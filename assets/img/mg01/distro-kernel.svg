@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Distribusi Ubuntu berisi kernel Linux ditambah systemd, shell, utilitas dan pengelola paket; uname melaporkan kernel, os-release melaporkan distribusi</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="dk-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="dk-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- commands -->
+  <rect x="20" y="64" width="240" height="46" rx="10" fill="#1f2937"/>
+  <text x="38" y="93" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="15" fill="#e2e8f0">$ uname -a</text>
+  <text x="140" y="134" font-size="14" fill="#1e40af" text-anchor="middle">melaporkan kernel</text>
+  <rect x="20" y="186" width="240" height="46" rx="10" fill="#1f2937"/>
+  <text x="38" y="215" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="15" fill="#e2e8f0">$ cat /etc/os-release</text>
+  <text x="140" y="256" font-size="14" fill="#475569" text-anchor="middle">melaporkan distribusi</text>
+
+  <!-- distribution -->
+  <rect x="324" y="20" width="416" height="262" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="532" y="48" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Distribusi Ubuntu 24.04 LTS</text>
+  <rect x="362" y="64" width="340" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="532" y="94" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Kernel Linux</text>
+  <rect x="344" y="130" width="182" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="435" y="153" font-size="14" fill="#1f2937" text-anchor="middle">systemd</text>
+  <rect x="538" y="130" width="182" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="629" y="153" font-size="14" fill="#1f2937" text-anchor="middle">shell bash</text>
+  <rect x="344" y="176" width="182" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="435" y="199" font-size="14" fill="#1f2937" text-anchor="middle">utilitas: ls, ps, free</text>
+  <rect x="538" y="176" width="182" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="629" y="199" font-size="14" fill="#1f2937" text-anchor="middle">pengelola paket apt</text>
+  <rect x="344" y="222" width="376" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="532" y="245" font-size="14" fill="#1f2937" text-anchor="middle">pembaruan keamanan jangka panjang (LTS)</text>
+  <path d="M262 87 H 356" stroke="#2563eb" stroke-width="2.5" marker-end="url(#dk-b)"/>
+  <path d="M262 209 H 318" stroke="#475569" stroke-width="2.5" marker-end="url(#dk-s)"/>
+</svg>

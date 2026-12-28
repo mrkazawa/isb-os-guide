@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Graf alokasi sumber daya: Stok dipegang T1, T1 meminta Pesanan, Pesanan dipegang T2, T2 meminta Stok; panah membentuk siklus</title>
+  <rect width="760" height="316" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="dg-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="dg-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+  </defs>
+  <!-- nodes -->
+  <circle cx="200" cy="80" r="34" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="200" y="86" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">T1</text>
+  <rect x="480" y="50" width="140" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+  <text x="550" y="86" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Pesanan</text>
+  <circle cx="550" cy="230" r="34" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="550" y="236" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">T2</text>
+  <rect x="130" y="200" width="140" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+  <text x="200" y="236" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Stok</text>
+  <!-- edges -->
+  <path d="M238 80 H472" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#dg-r)"/>
+  <text x="356" y="66" font-size="15" fill="#9f1239" text-anchor="middle">meminta</text>
+  <path d="M550 114 V188" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#dg-h)"/>
+  <text x="564" y="158" font-size="15" fill="#1e40af">dipegang oleh</text>
+  <path d="M512 230 H278" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#dg-r)"/>
+  <text x="394" y="218" font-size="15" fill="#9f1239" text-anchor="middle">meminta</text>
+  <path d="M200 196 V122" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#dg-h)"/>
+  <text x="186" y="158" font-size="15" fill="#1e40af" text-anchor="end">dipegang oleh</text>
+  <text x="375" y="160" font-size="17" font-weight="700" fill="#e11d48" text-anchor="middle">siklus</text>
+  <!-- legend -->
+  <g font-size="14" fill="#475569">
+    <circle cx="146" cy="290" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="164" y="295">transaksi</text>
+    <rect x="262" y="281" width="22" height="18" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="292" y="295">sumber daya (kunci)</text>
+    <path d="M462 290 H500" stroke="#2563eb" stroke-width="3"/><text x="508" y="295">dipegang</text>
+    <path d="M590 290 H628" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 6"/><text x="636" y="295">meminta</text>
+  </g>
+</svg>

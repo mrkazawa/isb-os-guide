@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Program adalah berkas pasif di disk; saat dijalankan menjadi proses, dan SO mencatat proses itu di PCB</title>
+  <rect width="760" height="318" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="pp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <!-- program file -->
+  <path d="M20 70 a12 12 0 0 1 12 -12 h146 l36 36 v168 a12 12 0 0 1 -12 12 h-170 a12 12 0 0 1 -12 -12z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M178 58 v36 h36" fill="#e8edf4" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="38" y="96" font-size="17" font-weight="700" fill="#1f2937">Program</text>
+  <text x="38" y="124" font-size="15" fill="#475569">berkas di disk</text>
+  <text x="38" y="156" font-size="14" fill="#5b21b6" font-family="'DejaVu Sans Mono', Consolas, monospace">/opt/sinarjaya/pos</text>
+  <text x="38" y="204" font-size="15" fill="#6b7280">pasif: tidak</text>
+  <text x="38" y="226" font-size="15" fill="#6b7280">memakai CPU</text>
+  <text x="38" y="248" font-size="15" fill="#6b7280">maupun RAM</text>
+  <!-- arrow -->
+  <path d="M226 170 H306" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#pp-a)"/>
+  <text x="266" y="156" font-size="14" fill="#1e40af" text-anchor="middle">dijalankan</text>
+  <!-- process box -->
+  <rect x="316" y="18" width="426" height="284" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="332" y="48" font-size="17" font-weight="700" fill="#1e40af">Proses: program yang sedang berjalan</text>
+  <text x="332" y="72" font-size="14" fill="#1e40af">Catatan SO tentang proses ini (PCB):</text>
+  <!-- PCB fields -->
+  <g font-size="14" fill="#6b7280">
+    <rect x="330" y="84" width="196" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="342" y="102">PID</text>
+    <rect x="536" y="84" width="194" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="548" y="102">PPID (induk)</text>
+    <rect x="330" y="138" width="196" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="342" y="156">Pemilik</text>
+    <rect x="536" y="138" width="194" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="548" y="156">Status</text>
+    <rect x="330" y="192" width="196" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="342" y="210">Memori</text>
+    <rect x="536" y="192" width="194" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="548" y="210">Berkas dibuka</text>
+    <rect x="330" y="246" width="196" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="342" y="264">Prioritas</text>
+    <rect x="536" y="246" width="194" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="548" y="264">Isi register</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#1f2937">
+    <text x="342" y="124">1312</text>
+    <text x="548" y="124">1 (systemd)</text>
+    <text x="342" y="178">pos</text>
+    <text x="548" y="178">Berjalan</text>
+    <text x="342" y="232">88 MB</text>
+    <text x="548" y="232">penjualan.db</text>
+    <text x="342" y="286">nice 0</text>
+    <text x="548" y="286" font-weight="400" fill="#475569">disimpan saat ganti</text>
+  </g>
+</svg>

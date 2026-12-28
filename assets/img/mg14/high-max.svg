@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Memori layanan yang bocor melewati MemoryHigh=400M lalu ditekan dan melambat, kemudian mencapai MemoryMax=512M dan dimatikan di dalam cgroup-nya</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <!-- zones -->
+  <rect x="80" y="40" width="390" height="40" fill="#fef3c7"/>
+  <path d="M80 40 H470" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <path d="M80 80 H470" stroke="#d97706" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="72" y="45" font-size="14" font-weight="700" fill="#9f1239" text-anchor="end">512M</text>
+  <text x="72" y="85" font-size="14" font-weight="700" fill="#92400e" text-anchor="end">400M</text>
+  <!-- axes -->
+  <path d="M80 30 V230 H470" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <text x="470" y="252" font-size="14" fill="#6b7280" text-anchor="end">waktu</text>
+  <!-- usage line -->
+  <polyline points="80,214 116,190 152,166 188,140 212,120 230,104 242,92 260,86 272,84 284,90 296,80 308,76 320,82 332,70 344,64 356,56 368,48 380,40" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M380 40 V206" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5 5"/>
+  <polyline points="380,206 416,186 452,166" fill="none" stroke="#7c3aed" stroke-width="3"/>
+  <circle cx="380" cy="40" r="7" fill="#e11d48"/>
+  <text x="120" y="196" font-size="14" fill="#475569">normal</text>
+  <text x="370" y="224" font-size="14" fill="#5b21b6" text-anchor="end">systemd menyalakan lagi</text>
+  <!-- labels -->
+  <g font-size="15">
+    <text x="492" y="56" font-weight="700" fill="#9f1239">MemoryMax</text>
+    <text x="492" y="76" fill="#9f1239">dimatikan di dalam cgroup</text>
+    <text x="492" y="104" font-weight="700" fill="#92400e">MemoryHigh</text>
+    <text x="492" y="124" fill="#92400e">ditekan dan melambat</text>
+    <text x="492" y="196" font-weight="700" fill="#475569">Di bawah batas</text>
+    <text x="492" y="216" fill="#475569">berjalan normal</text>
+  </g>
+</svg>

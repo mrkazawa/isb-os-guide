@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Banyak proses (nginx: master dan worker dengan memori masing-masing) dibandingkan satu proses dengan banyak thread (MariaDB berbagi memori)</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <!-- left: processes -->
+  <rect x="20" y="16" width="344" height="296" rx="14" fill="#f1f5f9"/>
+  <text x="38" y="46" font-size="17" font-weight="700" fill="#1f2937">Banyak proses: nginx</text>
+  <rect x="40" y="62" width="304" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="192" y="88" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">nginx: master</text>
+  <g stroke="#d97706" stroke-width="2">
+    <path d="M86 102 V130"/><path d="M192 102 V130"/><path d="M298 102 V130"/>
+  </g>
+  <g>
+    <rect x="40" y="130" width="92" height="124" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="146" y="130" width="92" height="124" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="252" y="130" width="92" height="124" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="52" y="172" width="68" height="64" rx="8" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="158" y="172" width="68" height="64" rx="8" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="264" y="172" width="68" height="64" rx="8" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">
+    <text x="86" y="156">worker</text><text x="192" y="156">worker</text><text x="298" y="156">worker</text>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="86" y="200">memori</text><text x="192" y="200">memori</text><text x="298" y="200">memori</text>
+    <text x="86" y="222">sendiri</text><text x="192" y="222">sendiri</text><text x="298" y="222">sendiri</text>
+  </g>
+  <text x="192" y="290" font-size="14" fill="#475569" text-anchor="middle">tiap worker proses terpisah</text>
+  <!-- right: threads -->
+  <rect x="396" y="16" width="344" height="296" rx="14" fill="#f1f5f9"/>
+  <text x="414" y="46" font-size="17" font-weight="700" fill="#1f2937">Banyak thread: MariaDB</text>
+  <rect x="414" y="62" width="308" height="200" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="428" y="76" width="280" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="568" y="104" font-size="15" fill="#92400e" text-anchor="middle">memori dan berkas bersama</text>
+  <g stroke="#d97706" stroke-width="2">
+    <path d="M460 120 V140"/><path d="M533 120 V140"/><path d="M606 120 V140"/><path d="M679 120 V140"/>
+  </g>
+  <g fill="#ffffff" stroke="#d97706" stroke-width="1.5">
+    <rect x="430" y="140" width="60" height="108" rx="8"/>
+    <rect x="503" y="140" width="60" height="108" rx="8"/>
+    <rect x="576" y="140" width="60" height="108" rx="8"/>
+    <rect x="649" y="140" width="60" height="108" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">
+    <text x="460" y="164">T1</text><text x="533" y="164">T2</text><text x="606" y="164">T3</text><text x="679" y="164">T4</text>
+  </g>
+  <g fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round">
+    <path d="M460 174 c-10 8 10 14 0 22 c-10 8 10 14 0 22"/>
+    <path d="M533 174 c-10 8 10 14 0 22 c-10 8 10 14 0 22"/>
+    <path d="M606 174 c-10 8 10 14 0 22 c-10 8 10 14 0 22"/>
+    <path d="M679 174 c-10 8 10 14 0 22 c-10 8 10 14 0 22"/>
+  </g>
+  <text x="568" y="290" font-size="14" fill="#475569" text-anchor="middle">tiap thread: stack dan register sendiri</text>
+</svg>

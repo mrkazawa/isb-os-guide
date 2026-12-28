@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Aplikasi POS, laporan dan email antre di loket system call; hanya kernel yang masuk ke ruang mesin berisi CPU, memori dan disk; pemilik Dewi memikirkan biaya lisensi</title>
+  <rect width="760" height="290" rx="18" fill="#f5f7fa"/>
+  <defs>
+    <marker id="s2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="20" y="252" width="720" height="10" rx="5" fill="#e8edf4"/>
+
+  <!-- Dewi with thought bubble -->
+  <rect x="18" y="18" width="150" height="46" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="93" y="47" font-size="15" fill="#92400e" text-anchor="middle">SO dan lisensi?</text>
+  <circle cx="70" cy="76" r="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="64" cy="90" r="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="60" cy="128" r="20" fill="#f2c7a5"/>
+  <path d="M40 126 a20 20 0 0 1 40 0 v12 h-6 v-14 a14 10 0 0 0 -28 0 v14 h-6z" fill="#3b2f2f"/>
+  <rect x="30" y="152" width="60" height="100" rx="22" fill="#d97706"/>
+  <text x="60" y="208" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+
+  <!-- queue of apps -->
+  <g>
+    <rect x="98" y="176" width="64" height="46" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="98" y="176" width="64" height="10" rx="4" fill="#d97706"/>
+    <text x="130" y="210" font-size="14" fill="#92400e" text-anchor="middle">Email</text>
+    <path d="M118 222 v28 M142 222 v28" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="164" y="176" width="64" height="46" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="164" y="176" width="64" height="10" rx="4" fill="#d97706"/>
+    <text x="196" y="210" font-size="14" fill="#92400e" text-anchor="middle">Laporan</text>
+    <path d="M184 222 v28 M208 222 v28" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="230" y="176" width="64" height="46" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <rect x="230" y="176" width="64" height="10" rx="4" fill="#d97706"/>
+    <text x="262" y="210" font-size="14" fill="#92400e" text-anchor="middle">POS</text>
+    <path d="M250 222 v28 M274 222 v28" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+    <rect x="282" y="190" width="22" height="26" rx="3" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <path d="M286 198 h14 M286 204 h14 M286 210 h9" stroke="#475569" stroke-width="1.5"/>
+  </g>
+
+  <!-- loket -->
+  <rect x="306" y="70" width="128" height="182" rx="10" fill="#e8edf4"/>
+  <rect x="316" y="80" width="108" height="46" rx="6" fill="#1f2937"/>
+  <text x="370" y="99" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">LOKET</text>
+  <text x="370" y="118" font-size="14" fill="#e2e8f0" text-anchor="middle">system call</text>
+  <rect x="320" y="136" width="100" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="302" y="194" width="136" height="12" rx="4" fill="#64748b"/>
+
+  <!-- kernel clerk -->
+  <circle cx="482" cy="138" r="20" fill="#e0ac7e"/>
+  <path d="M462 136 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="448" y="162" width="68" height="90" rx="22" fill="#2563eb"/>
+  <text x="482" y="212" font-size="14" fill="#ffffff" text-anchor="middle">Kernel</text>
+  <path d="M520 190 H 546" stroke="#2563eb" stroke-width="2.5" marker-end="url(#s2-b)"/>
+
+  <!-- engine room -->
+  <rect x="552" y="30" width="188" height="222" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="646" y="58" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">ruang mesin</text>
+  <rect x="574" y="82" width="34" height="34" rx="4" fill="#7c3aed"/>
+  <path d="M580 76 v6 M591 76 v6 M602 76 v6 M580 116 v6 M591 116 v6 M602 116 v6 M568 88 h6 M568 99 h6 M568 110 h6 M608 88 h6 M608 99 h6 M608 110 h6" stroke="#7c3aed" stroke-width="2"/>
+  <text x="591" y="142" font-size="14" fill="#5b21b6" text-anchor="middle">CPU</text>
+  <rect x="644" y="88" width="72" height="22" rx="3" fill="#7c3aed"/>
+  <rect x="650" y="94" width="10" height="10" fill="#ede9fe"/><rect x="665" y="94" width="10" height="10" fill="#ede9fe"/><rect x="680" y="94" width="10" height="10" fill="#ede9fe"/><rect x="695" y="94" width="10" height="10" fill="#ede9fe"/>
+  <text x="680" y="142" font-size="14" fill="#5b21b6" text-anchor="middle">memori</text>
+  <path d="M590 172 v34 a28 8 0 0 0 56 0 v-34" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <ellipse cx="618" cy="172" rx="28" ry="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="618" y="236" font-size="14" fill="#5b21b6" text-anchor="middle">disk</text>
+  <rect x="662" y="172" width="54" height="30" rx="5" fill="#7c3aed"/>
+  <rect x="672" y="162" width="34" height="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="689" y="236" font-size="14" fill="#5b21b6" text-anchor="middle">printer</text>
+</svg>

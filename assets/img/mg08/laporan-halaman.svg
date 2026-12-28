@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Alokasi 6 halaman laporan AFL-2: peta proses 0,5; analisis penjadwalan 2; uji race dan deadlock 1,5; rekomendasi 1,5; sumber 0,5; ditambah lampiran</title>
+  <rect width="760" height="224" rx="18" fill="#ffffff"/>
+  <text x="20" y="36" font-size="16" font-weight="700" fill="#1f2937">Laporan maks. 6 halaman</text>
+  <!-- bar: 6 pages * 112 = 672, x0=20 -->
+  <rect x="20" y="56" width="56" height="64" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="78" y="56" width="222" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="302" y="56" width="166" height="64" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="470" y="56" width="166" height="64" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <rect x="638" y="56" width="54" height="64" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <g font-size="17" font-weight="700" text-anchor="middle">
+    <text x="48" y="94" fill="#5b21b6">0,5</text>
+    <text x="189" y="94" fill="#1e40af">2</text>
+    <text x="385" y="94" fill="#92400e">1,5</text>
+    <text x="553" y="94" fill="#9f1239">1,5</text>
+    <text x="665" y="94" fill="#334155">0,5</text>
+  </g>
+  <g font-size="14" fill="#1f2937" text-anchor="middle">
+    <text x="48" y="144">peta</text><text x="48" y="162">proses</text>
+    <text x="189" y="144">analisis penjadwalan:</text><text x="189" y="162">hitungan, simulator,</text><text x="189" y="180">eksperimen</text>
+    <text x="385" y="144">uji race dan</text><text x="385" y="162">analisis deadlock</text>
+    <text x="553" y="144">rekomendasi</text><text x="553" y="162">dan dampaknya</text>
+    <text x="665" y="144">sumber</text>
+  </g>
+  <text x="20" y="210" font-size="14" fill="#475569">Ditambah lampiran: penggunaan AI, hasil pendeteksi AI, Gantt lengkap, keluaran panjang.</text>
+</svg>

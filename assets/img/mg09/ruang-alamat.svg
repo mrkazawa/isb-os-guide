@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 395" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua proses, POS dan MariaDB, masing-masing punya ruang alamat virtual sendiri; MMU memetakan bagiannya ke frame RAM fisik yang terpencar</title>
+  <rect width="760" height="395" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="raA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#d97706"/></marker>
+    <marker id="raB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- headers -->
+  <text x="100" y="50" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Proses POS</text>
+  <text x="660" y="50" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Proses MariaDB</text>
+  <text x="380" y="50" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">RAM fisik</text>
+  <!-- MMU bands -->
+  <rect x="226" y="64" width="34" height="272" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="500" y="64" width="34" height="272" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="243" y="356" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">MMU</text>
+  <text x="517" y="356" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">MMU</text>
+  <!-- POS blocks -->
+  <rect x="40" y="70" width="120" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="100" y="95" font-size="15" fill="#92400e" text-anchor="middle">kode</text>
+  <rect x="40" y="116" width="120" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="100" y="141" font-size="15" fill="#92400e" text-anchor="middle">data</text>
+  <rect x="40" y="162" width="120" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="100" y="187" font-size="15" fill="#92400e" text-anchor="middle">heap</text>
+  <text x="100" y="232" font-size="14" fill="#6b7280" text-anchor="middle">alamat virtual,</text>
+  <text x="100" y="250" font-size="14" fill="#6b7280" text-anchor="middle">mulai dari 0</text>
+  <!-- DB blocks -->
+  <rect x="600" y="70" width="120" height="40" rx="10" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="95" font-size="15" fill="#1f2937" text-anchor="middle">kode</text>
+  <rect x="600" y="116" width="120" height="40" rx="10" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="141" font-size="15" fill="#1f2937" text-anchor="middle">data</text>
+  <rect x="600" y="162" width="120" height="40" rx="10" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="660" y="187" font-size="15" fill="#1f2937" text-anchor="middle">heap</text>
+  <text x="660" y="232" font-size="14" fill="#6b7280" text-anchor="middle">alamat virtual,</text>
+  <text x="660" y="250" font-size="14" fill="#6b7280" text-anchor="middle">juga mulai dari 0</text>
+  <!-- RAM frames -->
+  <rect x="320" y="66" width="120" height="30" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="86" font-size="14" fill="#6b7280" text-anchor="middle">kosong</text>
+  <rect x="320" y="100" width="120" height="30" rx="7" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="380" y="120" font-size="14" fill="#1f2937" text-anchor="middle">DB kode</text>
+  <rect x="320" y="134" width="120" height="30" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="154" font-size="14" fill="#92400e" text-anchor="middle">POS data</text>
+  <rect x="320" y="168" width="120" height="30" rx="7" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="380" y="188" font-size="14" fill="#1f2937" text-anchor="middle">DB heap</text>
+  <rect x="320" y="202" width="120" height="30" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="222" font-size="14" fill="#6b7280" text-anchor="middle">kosong</text>
+  <rect x="320" y="236" width="120" height="30" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="256" font-size="14" fill="#92400e" text-anchor="middle">POS kode</text>
+  <rect x="320" y="270" width="120" height="30" rx="7" fill="#e8edf4" stroke="#64748b" stroke-width="1.5"/>
+  <text x="380" y="290" font-size="14" fill="#1f2937" text-anchor="middle">DB data</text>
+  <rect x="320" y="304" width="120" height="30" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="324" font-size="14" fill="#92400e" text-anchor="middle">POS heap</text>
+  <!-- mappings -->
+  <path d="M160 90 L316 251" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#raA)"/>
+  <path d="M160 136 L316 149" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#raA)"/>
+  <path d="M160 182 L316 319" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#raA)"/>
+  <path d="M600 90 L444 115" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#raB)"/>
+  <path d="M600 136 L444 285" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#raB)"/>
+  <path d="M600 182 L444 183" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#raB)"/>
+  <text x="380" y="382" font-size="15" fill="#1f2937" text-anchor="middle">Setiap proses hanya mencapai frame miliknya sendiri; akses lain ditolak.</text>
+</svg>

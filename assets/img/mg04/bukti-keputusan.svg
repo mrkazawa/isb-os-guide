@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dari keluaran perintah ke keputusan: tunjuk baris yang relevan, hitung, lalu tulis keputusan untuk pemilik usaha</title>
+  <rect width="760" height="210" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="bk-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+
+  <!-- 1 output -->
+  <rect x="20" y="30" width="160" height="110" rx="12" fill="#1f2937"/>
+  <rect x="36" y="50" width="70" height="8" rx="3" fill="#cbd5e1"/>
+  <rect x="36" y="66" width="110" height="8" rx="3" fill="#64748b"/>
+  <rect x="36" y="82" width="96" height="8" rx="3" fill="#64748b"/>
+  <rect x="36" y="98" width="120" height="8" rx="3" fill="#fbbf24"/>
+  <rect x="36" y="114" width="80" height="8" rx="3" fill="#64748b"/>
+  <text x="100" y="170" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">keluaran</text>
+  <text x="100" y="190" font-size="14" fill="#475569" text-anchor="middle">perintah atau tabel</text>
+  <path d="M184 85 H 206" stroke="#64748b" stroke-width="2.5" marker-end="url(#bk-s)"/>
+
+  <!-- 2 point -->
+  <rect x="210" y="30" width="160" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="282" cy="78" r="24" fill="#ffffff" stroke="#d97706" stroke-width="4"/>
+  <path d="M299 95 l20 20" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+  <text x="290" y="170" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">tunjuk baris</text>
+  <text x="290" y="190" font-size="14" fill="#92400e" text-anchor="middle">yang relevan</text>
+  <path d="M374 85 H 396" stroke="#64748b" stroke-width="2.5" marker-end="url(#bk-s)"/>
+
+  <!-- 3 compute -->
+  <rect x="400" y="30" width="160" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="452" y="46" width="56" height="78" rx="8" fill="#2563eb"/>
+  <rect x="460" y="54" width="40" height="16" rx="3" fill="#dbeafe"/>
+  <g fill="#dbeafe">
+    <rect x="460" y="78" width="10" height="9" rx="2"/><rect x="475" y="78" width="10" height="9" rx="2"/><rect x="490" y="78" width="10" height="9" rx="2"/>
+    <rect x="460" y="92" width="10" height="9" rx="2"/><rect x="475" y="92" width="10" height="9" rx="2"/><rect x="490" y="92" width="10" height="9" rx="2"/>
+    <rect x="460" y="106" width="10" height="9" rx="2"/><rect x="475" y="106" width="10" height="9" rx="2"/><rect x="490" y="106" width="10" height="9" rx="2"/>
+  </g>
+  <text x="480" y="170" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">hitung</text>
+  <text x="480" y="190" font-size="14" fill="#1e40af" text-anchor="middle">jumlah, selisih, rasio</text>
+  <path d="M564 85 H 586" stroke="#64748b" stroke-width="2.5" marker-end="url(#bk-s)"/>
+
+  <!-- 4 decide -->
+  <rect x="590" y="30" width="150" height="110" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="633" y="48" width="64" height="74" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M643 64 h44 M643 78 h44 M643 92 h30" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M651 104 l8 8 l18 -18" stroke="#7c3aed" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="665" y="170" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">putuskan</text>
+  <text x="665" y="190" font-size="14" fill="#5b21b6" text-anchor="middle">untuk pemilik</text>
+</svg>

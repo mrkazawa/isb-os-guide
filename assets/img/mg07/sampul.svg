@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Kebuntuan di Sinar Jaya: Ani memegang kunci Stok dan menunggu Pesanan, Dewi memegang kunci Pesanan dan menunggu Stok, pelanggan ikut menunggu</title>
+  <rect width="760" height="310" rx="18" fill="#f5f7fa"/>
+  <defs>
+    <marker id="s7-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+  </defs>
+  <!-- customer -->
+  <circle cx="54" cy="160" r="20" fill="#c98b5e"/>
+  <path d="M34 158 a20 20 0 0 1 40 0 v-2 a20 22 0 0 0 -40 0z" fill="#3b2f2f"/>
+  <rect x="26" y="184" width="56" height="94" rx="22" fill="#64748b"/>
+  <rect x="14" y="66" width="104" height="48" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M50 114 l6 14 l8 -14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="51" y="110" width="12" height="6" fill="#ffffff"/>
+  <text x="66" y="96" font-size="15" fill="#475569" text-anchor="middle">Kok lama?</text>
+  <!-- POS with hourglass -->
+  <rect x="104" y="160" width="74" height="52" rx="7" fill="#1f2937"/>
+  <rect x="110" y="166" width="62" height="40" rx="3" fill="#dbeafe"/>
+  <path d="M131 172 h20 l-10 14 l10 14 h-20 l10 -14z" fill="#f59e0b"/>
+  <rect x="135" y="212" width="12" height="10" fill="#1f2937"/>
+  <rect x="116" y="222" width="50" height="8" rx="3" fill="#475569"/>
+  <!-- Ani -->
+  <circle cx="240" cy="160" r="20" fill="#f2c7a5"/>
+  <path d="M220 158 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="212" y="184" width="56" height="94" rx="22" fill="#2563eb"/>
+  <text x="240" y="264" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  <!-- Stok box held -->
+  <rect x="256" y="196" width="88" height="56" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="300" y="230" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Stok</text>
+  <path d="M328 196 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#1e40af" stroke-width="3"/>
+  <rect x="324" y="192" width="24" height="18" rx="3" fill="#1e40af"/>
+  <!-- Dewi -->
+  <circle cx="560" cy="160" r="20" fill="#e0ac7e"/>
+  <path d="M540 158 a20 20 0 0 1 40 0 v14 h-6 v-16 a14 10 0 0 0 -28 0 v16 h-6z" fill="#3b2f2f"/>
+  <rect x="532" y="184" width="56" height="94" rx="22" fill="#d97706"/>
+  <text x="560" y="264" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  <!-- Pesanan folder held -->
+  <path d="M456 202 h30 l8 -8 h48 a6 6 0 0 1 6 6 v50 a6 6 0 0 1 -6 6 h-80 a6 6 0 0 1 -6 -6 z" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="502" y="236" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Pesanan</text>
+  <path d="M458 196 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#92400e" stroke-width="3"/>
+  <rect x="454" y="192" width="24" height="18" rx="3" fill="#92400e"/>
+  <!-- bubbles -->
+  <rect x="166" y="40" width="150" height="48" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M232 88 l6 14 l8 -14" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="233" y="84" width="12" height="6" fill="#ffffff"/>
+  <text x="241" y="70" font-size="15" fill="#1e40af" text-anchor="middle">Perlu Pesanan</text>
+  <rect x="496" y="40" width="130" height="48" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <path d="M552 88 l6 14 l8 -14" fill="#ffffff" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="553" y="84" width="12" height="6" fill="#ffffff"/>
+  <text x="561" y="70" font-size="15" fill="#92400e" text-anchor="middle">Perlu Stok</text>
+  <!-- waiting loop -->
+  <path d="M344 190 C 380 120, 420 120, 452 186" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#s7-a)"/>
+  <path d="M456 262 C 420 300, 380 300, 346 258" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7 5" fill="none" marker-end="url(#s7-a)"/>
+  <!-- server -->
+  <rect x="644" y="112" width="92" height="166" rx="10" fill="#334155"/>
+  <rect x="656" y="126" width="68" height="30" rx="5" fill="#475569"/>
+  <rect x="656" y="164" width="68" height="30" rx="5" fill="#475569"/>
+  <rect x="656" y="202" width="68" height="30" rx="5" fill="#475569"/>
+  <circle cx="668" cy="141" r="4" fill="#e11d48"/><circle cx="668" cy="179" r="4" fill="#e11d48"/><circle cx="668" cy="217" r="4" fill="#38bdf8"/>
+  <rect x="682" y="137" width="30" height="8" rx="2" fill="#64748b"/><rect x="682" y="175" width="30" height="8" rx="2" fill="#64748b"/><rect x="682" y="213" width="30" height="8" rx="2" fill="#64748b"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Ukuran kunci: kunci per baris membiarkan dua kasir yang menjual barang berbeda berjalan bersamaan; kunci seluruh tabel membuat kasir kedua menunggu</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <defs>
+    <g id="gr-lock"><path d="M-6 0 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="-9" y="-1" width="18" height="13" rx="2" fill="currentColor"/></g>
+  </defs>
+  <!-- left panel -->
+  <rect x="20" y="16" width="350" height="242" rx="14" fill="#f1f5f9"/>
+  <text x="40" y="44" font-size="16" font-weight="700" fill="#1f2937">Kunci per baris</text>
+  <text x="40" y="64" font-size="14" fill="#6b7280">InnoDB (MariaDB, MySQL)</text>
+  <g stroke="#cbd5e1" stroke-width="1.5">
+    <rect x="40" y="80" width="190" height="30" fill="#dbeafe"/>
+    <rect x="40" y="112" width="190" height="30" fill="#ffffff"/>
+    <rect x="40" y="144" width="190" height="30" fill="#fef3c7"/>
+    <rect x="40" y="176" width="190" height="30" fill="#ffffff"/>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="52" y="100">8</text><text x="92" y="100">paku</text>
+    <text x="52" y="132">17</text><text x="92" y="132">semen</text>
+    <text x="52" y="164">23</text><text x="92" y="164">pipa</text>
+    <text x="52" y="196">42</text><text x="92" y="196">cat</text>
+  </g>
+  <use href="#gr-lock" x="210" y="94" color="#1e40af"/>
+  <use href="#gr-lock" x="210" y="158" color="#92400e"/>
+  <text x="244" y="101" font-size="14" fill="#1e40af">kasir 1 jalan</text>
+  <text x="244" y="165" font-size="14" fill="#92400e">kasir 2 jalan</text>
+  <text x="195" y="240" font-size="14" fill="#475569" text-anchor="middle">barang berbeda tidak saling menunggu</text>
+  <!-- right panel -->
+  <rect x="390" y="16" width="350" height="242" rx="14" fill="#f1f5f9"/>
+  <text x="410" y="44" font-size="16" font-weight="700" fill="#1f2937">Kunci seluruh tabel</text>
+  <text x="410" y="64" font-size="14" fill="#6b7280">LOCK TABLES, MyISAM</text>
+  <rect x="404" y="74" width="202" height="138" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+  <g stroke="#cbd5e1" stroke-width="1.5" fill="#ffffff">
+    <rect x="410" y="80" width="190" height="30"/>
+    <rect x="410" y="112" width="190" height="30"/>
+    <rect x="410" y="144" width="190" height="30"/>
+    <rect x="410" y="176" width="190" height="30"/>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="422" y="100">8</text><text x="462" y="100">paku</text>
+    <text x="422" y="132">17</text><text x="462" y="132">semen</text>
+    <text x="422" y="164">23</text><text x="462" y="164">pipa</text>
+    <text x="422" y="196">42</text><text x="462" y="196">cat</text>
+  </g>
+  <use href="#gr-lock" x="606" y="74" color="#e11d48"/>
+  <text x="622" y="101" font-size="14" fill="#1e40af">kasir 1 jalan</text>
+  <text x="622" y="165" font-size="14" fill="#9f1239">kasir 2 antre</text>
+  <text x="565" y="240" font-size="14" fill="#475569" text-anchor="middle">semua kasir menunggu, apa pun barangnya</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat kesalahan yang sering muncul di laporan dan perbaikannya</title>
+  <rect width="760" height="360" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ku-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+    <g id="ku-n"><circle r="11" fill="#e11d48"/><path d="M-4.5 -4.5 l9 9 M4.5 -4.5 l-9 9" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g id="ku-y"><circle r="11" fill="#0d9488"/><path d="M-5 0 l3.5 4 l6.5 -8" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <text x="185" y="34" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">Sering ditulis</text>
+  <text x="560" y="34" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Perbaikan</text>
+
+  <g font-size="14">
+    <rect x="20" y="48" width="330" height="64" rx="12" fill="#ffe4e6"/>
+    <use href="#ku-n" x="44" y="80"/>
+    <text x="66" y="85" fill="#9f1239">"Kernelnya Ubuntu 24.04"</text>
+    <path d="M354 80 H 384" stroke="#64748b" stroke-width="2.5" marker-end="url(#ku-s)"/>
+    <rect x="390" y="48" width="350" height="64" rx="12" fill="#dbeafe"/>
+    <use href="#ku-y" x="414" y="80"/>
+    <text x="436" y="75" fill="#1e40af">sebut kernel (6.8.0-87-generic)</text>
+    <text x="436" y="97" fill="#1e40af">dan distribusi (24.04.3 LTS)</text>
+
+    <rect x="20" y="126" width="330" height="64" rx="12" fill="#ffe4e6"/>
+    <use href="#ku-n" x="44" y="158"/>
+    <text x="66" y="163" fill="#9f1239">"free 812Mi, memori habis"</text>
+    <path d="M354 158 H 384" stroke="#64748b" stroke-width="2.5" marker-end="url(#ku-s)"/>
+    <rect x="390" y="126" width="350" height="64" rx="12" fill="#dbeafe"/>
+    <use href="#ku-y" x="414" y="158"/>
+    <text x="436" y="153" fill="#1e40af">baca kolom available;</text>
+    <text x="436" y="175" fill="#1e40af">cache bisa dilepas</text>
+
+    <rect x="20" y="204" width="330" height="64" rx="12" fill="#ffe4e6"/>
+    <use href="#ku-n" x="44" y="236"/>
+    <text x="66" y="241" fill="#9f1239">ratusan baris strace ditempel</text>
+    <path d="M354 236 H 384" stroke="#64748b" stroke-width="2.5" marker-end="url(#ku-s)"/>
+    <rect x="390" y="204" width="350" height="64" rx="12" fill="#dbeafe"/>
+    <use href="#ku-y" x="414" y="236"/>
+    <text x="436" y="231" fill="#1e40af">saring dengan -e trace=...,</text>
+    <text x="436" y="253" fill="#1e40af">kutip 3 baris kunci</text>
+
+    <rect x="20" y="282" width="330" height="64" rx="12" fill="#ffe4e6"/>
+    <use href="#ku-n" x="44" y="314"/>
+    <text x="66" y="319" fill="#9f1239">harga lisensi dari blog atau AI</text>
+    <path d="M354 314 H 384" stroke="#64748b" stroke-width="2.5" marker-end="url(#ku-s)"/>
+    <rect x="390" y="282" width="350" height="64" rx="12" fill="#dbeafe"/>
+    <use href="#ku-y" x="414" y="314"/>
+    <text x="436" y="309" fill="#1e40af">situs resmi vendor,</text>
+    <text x="436" y="331" fill="#1e40af">dengan tanggal akses</text>
+  </g>
+</svg>

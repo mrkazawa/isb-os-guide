@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tanpa MemoryMax kebocoran sinkron-stok memenuhi RAM dan kasir yang dimatikan; dengan MemoryMax=512M kebocoran terkurung dan hanya sinkron-stok yang dimatikan</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- left -->
+  <rect x="16" y="14" width="356" height="272" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="194" y="42" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">Tanpa MemoryMax</text>
+  <rect x="32" y="58" width="324" height="150" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="44" y="200" font-size="14" fill="#6b7280">RAM</text>
+  <rect x="44" y="70" width="84" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="86" y="120" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">pos</text>
+  <text x="86" y="140" font-size="14" fill="#1e40af" text-anchor="middle">kasir</text>
+  <circle cx="124" cy="74" r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2"/><path d="M118 68 l12 12 M130 68 l-12 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><text x="86" y="166" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">mati</text>
+  <rect x="138" y="70" width="206" height="126" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="241" y="126" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">sinkron-stok</text>
+  <text x="241" y="148" font-size="14" fill="#9f1239" text-anchor="middle">terus membesar</text>
+  <text x="194" y="240" font-size="15" fill="#9f1239" text-anchor="middle">RAM dan swap habis:</text>
+  <text x="194" y="262" font-size="15" fill="#9f1239" text-anchor="middle">OOM killer mematikan kasir</text>
+  <!-- right -->
+  <rect x="388" y="14" width="356" height="272" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="566" y="42" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">Dengan MemoryMax=512M</text>
+  <rect x="404" y="58" width="324" height="150" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="416" y="200" font-size="14" fill="#6b7280">RAM</text>
+  <rect x="416" y="70" width="84" height="110" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="458" y="120" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">pos</text>
+  <text x="458" y="140" font-size="14" fill="#1e40af" text-anchor="middle">kasir</text>
+  <rect x="512" y="68" width="112" height="128" rx="8" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <rect x="520" y="100" width="96" height="88" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="568" y="88" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">batas 512M</text>
+  <text x="568" y="140" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">sinkron-</text>
+  <text x="568" y="158" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">stok</text>
+  <text x="676" y="136" font-size="14" fill="#6b7280" text-anchor="middle">ruang</text>
+  <text x="676" y="154" font-size="14" fill="#6b7280" text-anchor="middle">aman</text>
+  <text x="566" y="240" font-size="15" fill="#1e40af" text-anchor="middle">Hanya sinkron-stok yang dimatikan,</text>
+  <text x="566" y="262" font-size="15" fill="#1e40af" text-anchor="middle">systemd menyalakannya lagi</text>
+</svg>

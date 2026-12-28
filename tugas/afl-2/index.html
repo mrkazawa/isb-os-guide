@@ -1,0 +1,2224 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RPS, rencana 16 minggu dan tugas mata kuliah Sistem Operasi (ISB02503203), Sistem Informasi, Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/isb-os-guide/tugas/afl-2/">
+      
+      
+      
+      
+        <link rel="prev" href="../../modul-2/minggu-08/">
+      
+      
+        <link rel="next" href="../../modul-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Tugas AFL-2 - Sistem Operasi · ISB</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+      <link rel="stylesheet" href="../../assets/ebook.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-header__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sistem Operasi · ISB
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tugas AFL-2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sistem Operasi · ISB" class="md-nav__button md-logo" aria-label="Sistem Operasi · ISB" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9zm0 8h1v-2H9zm0 8h1v-2H9zM5 3v2h2V3zm0 8v2h2v-2zm0 8v2h2v-2z"/></svg>
+
+    </a>
+    Sistem Operasi · ISB
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../belajar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cara belajar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 1 · Konsep dasar SO dalam sistem informasi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 1 · Di mana sistem operasi dalam bisnis Anda?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 2 · Bagaimana aplikasi meminta tolong ke SO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 3 · Satu server, banyak mesin: virtualisasi dan cloud
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-1/minggu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 4 · Presentasi AFL-1 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afl-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 2 · Manajemen proses dan beban kerja
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 5 · Proses: pekerja di balik aplikasi bisnis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-2/minggu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-2
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Situasi
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#materi-ebook-untuk-tugas-ini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Materi ebook untuk tugas ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keterkaitan-dengan-indikator-cpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keterkaitan dengan indikator CPL
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktivitas-yang-membangun-tugas-ini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aktivitas yang membangun tugas ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-pengerjaan-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Langkah pengerjaan tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isi-laporan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Isi laporan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yang-dikumpulkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yang dikumpulkan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penggunaan-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Penggunaan AI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrik-penilaian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rubrik penilaian
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cek-sebelum-mengumpulkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cek sebelum mengumpulkan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 3 · Memori, penyimpanan dan hak akses
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 9 · RAM, swap, dan kenapa server tiba-tiba lambat
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 10 · Berapa RAM dan disk yang dibutuhkan tahun depan?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 11 · Siapa boleh membuka apa: hak akses per peran
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-3/minggu-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 12 · Uji silang hak akses dan presentasi AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../afl-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas AFL-3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../modul-4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modul 4 · Penanganan insiden sumber daya
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 13 · Server sehat itu seperti apa? Pemantauan dan metode insiden
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 14 · Kasir lambat dan layanan mati: CPU dan memori
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 15 · Disk penuh dan akses salah
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modul-4/minggu-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minggu 16 · Penanganan langsung: insiden baru
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tugas ALP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perkuliahan
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Perkuliahan
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RPS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rencana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rencana 16 minggu
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Penggunaan AI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kasus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kartu kasus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keselarasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keselarasan OBE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#situasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Situasi
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#materi-ebook-untuk-tugas-ini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Materi ebook untuk tugas ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keterkaitan-dengan-indikator-cpl" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Keterkaitan dengan indikator CPL
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktivitas-yang-membangun-tugas-ini" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aktivitas yang membangun tugas ini
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-pengerjaan-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Langkah pengerjaan tugas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isi-laporan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Isi laporan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yang-dikumpulkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yang dikumpulkan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penggunaan-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Penggunaan AI
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrik-penilaian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rubrik penilaian
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cek-sebelum-mengumpulkan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cek sebelum mengumpulkan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="afl-2-analisis-manajemen-proses-dan-rekomendasi-kebijakan-beban-kerja">AFL-2 · Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja<a class="headerlink" href="#afl-2-analisis-manajemen-proses-dan-rekomendasi-kebijakan-beban-kerja" title="Permanent link">&para;</a></h1>
+<p><span class="lbl task" title="Analisis Manajemen Proses dan Rekomendasi Kebijakan Beban Kerja">AFL-2</span> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span></p>
+<ul>
+<li><strong>Sub-CPMK:</strong> <span class="lbl sub" title="Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.">CPMK-1.2</span> <span class="lbl bloom b4">C4 Menganalisis</span> Mahasiswa mampu menganalisis manajemen proses (proses, thread, penjadwalan CPU, sinkronisasi, deadlock) pada beban kerja aplikasi kasus bisnisnya melalui perhitungan, simulasi dan eksperimen di Linux, hingga menghasilkan rekomendasi kebijakan bagi organisasi yang didukung data.</li>
+<li><strong>Bobot:</strong> 25% nilai akhir</li>
+<li><strong>Indikator CPL yang dinilai:</strong> <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> 50% <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> 50%</li>
+<li><strong>Lama pengerjaan:</strong> Minggu 5–8 · check-in minggu 7 · dikumpulkan minggu 8</li>
+<li><strong>Bentuk:</strong> Individu, berbasis kasus</li>
+<li><strong>Level AI:</strong> <span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> AI-Assisted Idea Generation and Structuring</li>
+<li><strong>Luaran (CEdX):</strong> Presentasi (ppt, poster, dll.); Laporan yang berisi usulan solusi yang didukung konsep hasil analisis</li>
+</ul>
+<h2 id="situasi">Situasi<a class="headerlink" href="#situasi" title="Permanent link">&para;</a></h2>
+<p>Saat jam sibuk, kasir di usaha Anda terasa lambat dan stok kadang tidak cocok. Pemilik usaha meminta analisis dan rekomendasi: pekerjaan apa yang didahulukan, kapan laporan dan backup dijalankan, dan bagaimana mencegah data stok rusak.</p>
+<p>Pertanyaan yang harus Anda jawab:</p>
+<ul>
+<li>Proses dan thread apa yang melayani pekerjaan usaha saya?</li>
+<li>Kebijakan penjadwalan mana yang memberi waktu respons terbaik untuk transaksi pelanggan?</li>
+<li>Kapan data bersama (stok) bisa rusak, dan bagaimana mencegahnya?</li>
+<li>Apa risiko deadlock di aplikasi saya, dan kebijakan apa yang saya sarankan?</li>
+</ul>
+<h2 id="materi-ebook-untuk-tugas-ini">Materi ebook untuk tugas ini<a class="headerlink" href="#materi-ebook-untuk-tugas-ini" title="Permanent link">&para;</a></h2>
+<p>Setiap bab dipelajari di rumah sebelum kelas (teori, simulator, kuis). Di kelas Anda langsung mengerjakan aktivitasnya; angka dan bukti dari aktivitas itu dipakai di laporan.</p>
+<ul>
+<li><a href="../../modul-2/minggu-05/">Minggu 5 · Proses: pekerja di balik aplikasi bisnis</a></li>
+<li><a href="../../modul-2/minggu-06/">Minggu 6 · Siapa duluan? Penjadwalan CPU dan race condition</a></li>
+<li><a href="../../modul-2/minggu-07/">Minggu 7 · Kunci dan saling tunggu: sinkronisasi dan deadlock</a></li>
+<li><a href="../../modul-2/minggu-08/">Minggu 8 · Presentasi AFL-2 dan umpan balik rekan</a></li>
+</ul>
+<h2 id="keterkaitan-dengan-indikator-cpl">Keterkaitan dengan indikator CPL<a class="headerlink" href="#keterkaitan-dengan-indikator-cpl" title="Permanent link">&para;</a></h2>
+<p>Tugas ini menilai 2 indikator CPL. Diagram di bawah menunjukkan aktivitas mana melatih kriteria mana, dan kriteria itu mengukur indikator apa. Tabel sesudahnya menjelaskan alasannya dan di mana buktinya dinilai.</p>
+<figure class="viz-fig"><svg class="viz" viewBox="0 0 1000 404" role="img" aria-label="Aktivitas minggu belajar → kriteria rubrik AFL-2, masing-masing dengan indikator CPL yang diukurnya. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya." xmlns="http://www.w3.org/2000/svg"><path class="lk c3" d="M282.0,4.0 C485.0,4.0 485.0,46.0 688.0,46.0 L688.0,76.0 C485.0,76.0 485.0,34.0 282.0,34.0 Z"><title>Bab 5 → Analisis penjadwalan: Membaca status proses adalah dasar memilah proses yang sibuk melayani pelanggan dari yang menunggu, langkah pertama analisis yang dinilai.</title></path><path class="lk c3" d="M282.0,46.0 C485.0,46.0 485.0,76.0 688.0,76.0 L688.0,106.0 C485.0,106.0 485.0,76.0 282.0,76.0 Z"><title>LK4 → Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.</title></path><path class="lk c3" d="M282.0,88.0 C485.0,88.0 485.0,106.0 688.0,106.0 L688.0,136.0 C485.0,136.0 485.0,118.0 282.0,118.0 Z"><title>Bab 6 → Analisis penjadwalan: Kesesuaian hitungan adalah bagian rubrik kriteria ini; misi yang dicek otomatis melatih ketelitian itu sebelum Anda menghitung job mix sendiri.</title></path><path class="lk c3" d="M282.0,130.0 C485.0,130.0 485.0,136.0 688.0,136.0 L688.0,166.0 C485.0,166.0 485.0,160.0 282.0,160.0 Z"><title>LK5 → Analisis penjadwalan: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).</title></path><path class="lk c3" d="M282.0,172.0 C485.0,172.0 485.0,208.0 688.0,208.0 L688.0,238.0 C485.0,238.0 485.0,202.0 282.0,202.0 Z"><title>Uji race → Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.</title></path><path class="lk c3" d="M282.0,214.0 C485.0,214.0 485.0,238.0 688.0,238.0 L688.0,268.0 C485.0,268.0 485.0,244.0 282.0,244.0 Z"><title>Bab 7 → Kajian konkurensi dan kebijakan: Anda membuktikan masalah lalu menguji pencegahannya: pola kajian yang dinilai di kriteria ini.</title></path><path class="lk c3" d="M282.0,256.0 C485.0,256.0 485.0,268.0 688.0,268.0 L688.0,298.0 C485.0,298.0 485.0,286.0 282.0,286.0 Z"><title>Uji kunci → Kajian konkurensi dan kebijakan: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.</title></path><path class="lk c3" d="M282.0,298.0 C485.0,298.0 485.0,298.0 688.0,298.0 L688.0,328.0 C485.0,328.0 485.0,328.0 282.0,328.0 Z"><title>Graf → Kajian konkurensi dan kebijakan: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A kriteria ini.</title></path><path class="lk c3" d="M282.0,340.0 C485.0,340.0 485.0,166.0 688.0,166.0 L688.0,196.0 C485.0,196.0 485.0,370.0 282.0,370.0 Z"><title>Check-in → Analisis penjadwalan: Umpan balik pada hitungan dan eksperimen sebelum dinilai.</title></path><path class="lk c3" d="M282.0,370.0 C485.0,370.0 485.0,328.0 688.0,328.0 L688.0,358.0 C485.0,358.0 485.0,400.0 282.0,400.0 Z"><title>Check-in → Kajian konkurensi dan kebijakan: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.</title></path><rect class="nd neut" x="270.0" y="4.0" width="12" height="30.0" rx="3"><title>Status proses dan kode STAT: Mengerti mengapa hanya satu proses yang berjalan per CPU dan apa arti R, S dan Z di `ps`.</title></rect><text class="tl" x="262.0" y="17.0" text-anchor="end">Mg 5 · Bab 5</text><text class="ts" x="262.0" y="31.0" text-anchor="end">Status proses dan kode STAT</text><rect class="nd neut" x="270.0" y="46.0" width="12" height="30.0" rx="3"><title>Proses dan thread aplikasi bisnis: Memetakan proses dan thread yang melayani aplikasi kasus.</title></rect><text class="tl" x="262.0" y="59.0" text-anchor="end">Mg 5 · LK4</text><text class="ts" x="262.0" y="73.0" text-anchor="end">Proses dan thread aplikasi bisnis</text><rect class="nd neut" x="270.0" y="88.0" width="12" height="30.0" rx="3"><title>Simulator penjadwalan: kasir vs laporan: Melihat efek FCFS, SJF, RR dan Priority pada waktu respons kasir sebelum menghitung sendiri.</title></rect><text class="tl" x="262.0" y="101.0" text-anchor="end">Mg 6 · Bab 6</text><text class="ts" x="262.0" y="115.0" text-anchor="end">Simulator penjadwalan: kasir vs lapor…</text><rect class="nd neut" x="270.0" y="130.0" width="12" height="30.0" rx="3"><title>Hitung, simulator dan Linux: Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.</title></rect><text class="tl" x="262.0" y="143.0" text-anchor="end">Mg 6 · LK5</text><text class="ts" x="262.0" y="157.0" text-anchor="end">Hitung, simulator dan Linux</text><rect class="nd neut" x="270.0" y="172.0" width="12" height="30.0" rx="3"><title>Dua kasir, satu stok: Membuktikan race condition pada data bersama.</title></rect><text class="tl" x="262.0" y="185.0" text-anchor="end">Mg 6 · Uji race</text><text class="ts" x="262.0" y="199.0" text-anchor="end">Dua kasir, satu stok</text><rect class="nd neut" x="270.0" y="214.0" width="12" height="30.0" rx="3"><title>Lost update, kunci dan deadlock: Membuat sendiri lost update dan deadlock, lalu mencegahnya.</title></rect><text class="tl" x="262.0" y="227.0" text-anchor="end">Mg 7 · Bab 7</text><text class="ts" x="262.0" y="241.0" text-anchor="end">Lost update, kunci dan deadlock</text><rect class="nd neut" x="270.0" y="256.0" width="12" height="30.0" rx="3"><title>Race dengan penguncian: Menguji solusi dan mengukur harganya.</title></rect><text class="tl" x="262.0" y="269.0" text-anchor="end">Mg 7 · Uji kunci</text><text class="ts" x="262.0" y="283.0" text-anchor="end">Race dengan penguncian</text><rect class="nd neut" x="270.0" y="298.0" width="12" height="30.0" rx="3"><title>Graf alokasi sumber daya: Mengenali deadlock pada transaksi kasus.</title></rect><text class="tl" x="262.0" y="311.0" text-anchor="end">Mg 7 · Graf</text><text class="ts" x="262.0" y="325.0" text-anchor="end">Graf alokasi sumber daya</text><rect class="nd neut" x="270.0" y="340.0" width="12" height="60.0" rx="3"><title>Hitungan, eksperimen dan draf rekomendasi: Mendapat umpan balik sebelum dinilai.</title></rect><text class="tl" x="262.0" y="368.0" text-anchor="end">Mg 7 · Check-in</text><text class="ts" x="262.0" y="382.0" text-anchor="end">Hitungan, eksperimen dan draf rekomen…</text><rect class="nd c3" x="688.0" y="46.0" width="12" height="150.0" rx="3"><title>Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)</title></rect><text class="tl" x="708.0" y="119.0" text-anchor="start">CPL-3.2 · Analisis penjadwalan</text><text class="ts" x="708.0" y="133.0" text-anchor="start">50% tugas · Ketajaman analisis</text><rect class="nd c3" x="688.0" y="208.0" width="12" height="150.0" rx="3"><title>Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)</title></rect><text class="tl" x="708.0" y="281.0" text-anchor="start">CPL-3.3 · Kajian konkurensi dan kebijakan</text><text class="ts" x="708.0" y="295.0" text-anchor="start">50% tugas · Kekritisan kajian</text></svg><figcaption>Aktivitas minggu belajar → kriteria rubrik AFL-2, masing-masing dengan indikator CPL yang diukurnya. Setiap pita adalah satu tautan aktivitas–kriteria; arahkan kursor ke pita untuk membaca alasannya. Tinggi kriteria = jumlah aktivitas yang melatihnya.</figcaption></figure>
+
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:39.8%;--c3:35.1%;--c4:25.2%;--c5:1%;--ws5:nowrap;">
+<table>
+<thead>
+<tr>
+<th>Indikator CPL</th>
+<th>Kriteria (bobot)</th>
+<th>Mengapa kriteria ini mengukur indikator</th>
+<th>Bukti yang dinilai</th>
+<th>Dilatih di</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span><br>Ketajaman analisis</td>
+<td><strong>Analisis penjadwalan</strong> (50%)<br>Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen)</td>
+<td>Ketajaman analisis berarti memecah beban kerja usaha menjadi proses dan job mix, menghitung metriknya dengan benar, lalu mencocokkan teori, simulator dan Linux.</td>
+<td>Bagian 1–2 laporan: peta proses, tabel hitungan, keluaran simulator, hasil eksperimen <code>nice</code>.</td>
+<td><span class="lbl wk">Mg 5</span> Bab 5<br><span class="lbl wk">Mg 5</span> LK4<br><span class="lbl wk">Mg 6</span> Bab 6<br><span class="lbl wk">Mg 6</span> LK5<br><span class="lbl wk">Mg 7</span> Check-in</td>
+</tr>
+<tr>
+<td><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span><br>Kekritisan kajian</td>
+<td><strong>Kajian konkurensi dan kebijakan</strong> (50%)<br>Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan)</td>
+<td>Kekritisan kajian berarti tidak berhenti pada temuan: membuktikan masalah dengan uji, menguji solusinya, menimbang trade-off, dan menyatakan batas rekomendasi.</td>
+<td>Bagian 3–4 laporan: uji race tanpa/dengan kunci, graf deadlock, rekomendasi kebijakan dengan trade-off dan dampak.</td>
+<td><span class="lbl wk">Mg 6</span> Uji race<br><span class="lbl wk">Mg 7</span> Bab 7<br><span class="lbl wk">Mg 7</span> Uji kunci<br><span class="lbl wk">Mg 7</span> Graf<br><span class="lbl wk">Mg 7</span> Check-in</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="aktivitas-yang-membangun-tugas-ini">Aktivitas yang membangun tugas ini<a class="headerlink" href="#aktivitas-yang-membangun-tugas-ini" title="Permanent link">&para;</a></h2>
+<p>Dikerjakan di minggu belajar. Setiap aktivitas menyebut indikator yang dilatihnya dan bagaimana. Hasilnya menjadi bahan laporan.</p>
+<div class="tw wide" style="--c1:1%;--ws1:nowrap;--c2:49.8%;--c3:1%;--ws3:nowrap;--c4:50.2%;">
+<table>
+<thead>
+<tr>
+<th>Minggu</th>
+<th>Aktivitas</th>
+<th>Jenis</th>
+<th>Melatih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl wk">Mg 5</span></td>
+<td>Bab 5: Status proses dan kode STAT</td>
+<td><span class="lbl kind">Belajar mandiri</span></td>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 5</span></td>
+<td>LK4: Proses dan thread aplikasi bisnis</td>
+<td><span class="lbl kind">Aktivitas kelas</span></td>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 6</span></td>
+<td>Bab 6: Simulator penjadwalan: kasir vs laporan</td>
+<td><span class="lbl kind">Belajar mandiri</span></td>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 6</span></td>
+<td>LK5: Hitung, simulator dan Linux</td>
+<td><span class="lbl kind">Aktivitas kelas</span></td>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 6</span></td>
+<td>Uji race: Dua kasir, satu stok</td>
+<td><span class="lbl kind">Uji</span></td>
+<td><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 7</span></td>
+<td>Bab 7: Lost update, kunci dan deadlock</td>
+<td><span class="lbl kind">Belajar mandiri</span></td>
+<td><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 7</span></td>
+<td>Uji kunci: Race dengan penguncian</td>
+<td><span class="lbl kind">Uji</span></td>
+<td><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 7</span></td>
+<td>Graf: Graf alokasi sumber daya</td>
+<td><span class="lbl kind">Latihan</span></td>
+<td><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</td>
+</tr>
+<tr>
+<td><span class="lbl wk">Mg 7</span></td>
+<td>Check-in: Hitungan, eksperimen dan draf rekomendasi</td>
+<td><span class="lbl kind">Check-in</span></td>
+<td><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan<br><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="note">
+<summary>Minggu 5 · Bab 5: Status proses dan kode STAT</summary>
+<p><span class="lbl wk">Mg 5</span> <span class="lbl kind">Belajar mandiri</span> Mengerti mengapa hanya satu proses yang berjalan per CPU dan apa arti R, S dan Z di <code>ps</code>.</p>
+<ol>
+<li>Gerakkan proses di simulator status proses: dispatch, minta I/O, interupsi timer, selesai.</li>
+<li>Pelajari teori Bab 5 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.</li>
+</ol>
+<p><strong>Bukti:</strong> Kode selesai Bab 5 (tidak dinilai).</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Membaca status proses adalah dasar memilah proses yang sibuk melayani pelanggan dari yang menunggu, langkah pertama analisis yang dinilai.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 5 · LK4: Proses dan thread aplikasi bisnis</summary>
+<p><span class="lbl wk">Mg 5</span> <span class="lbl kind">Aktivitas kelas</span> Memetakan proses dan thread yang melayani aplikasi kasus.</p>
+<ol>
+<li>Di server kelas, lihat layanan DBMS dan web: <code>ps -eLf | grep -E 'mysql|mariadb|postgres|nginx|apache'</code> (kolom LWP dan NLWP = thread).</li>
+<li>Lihat hubungan induk-anak: <code>pstree -p</code>. Pantau thread aktif: <code>top -H</code> lalu tekan <code>q</code>.</li>
+<li>Kirim sinyal ke proses latihan milik Anda: <code>sleep 600 &amp;</code>, lalu <code>kill -STOP</code>, <code>kill -CONT</code>, <code>kill -TERM</code> dan amati statusnya dengan <code>ps -o pid,stat,cmd</code>.</li>
+<li>Tentukan untuk kasus Anda: proses mana yang melayani pelanggan langsung dan mana yang bekerja di belakang layar.</li>
+</ol>
+<p><strong>Bukti:</strong> Peta proses/thread aplikasi kasus + keluaran yang mendukung.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Memilah proses yang melayani pelanggan dari proses latar belakang adalah langkah pertama analisis beban kerja yang dinilai.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 6 · Bab 6: Simulator penjadwalan: kasir vs laporan</summary>
+<p><span class="lbl wk">Mg 6</span> <span class="lbl kind">Belajar mandiri</span> Melihat efek FCFS, SJF, RR dan Priority pada waktu respons kasir sebelum menghitung sendiri.</p>
+<ol>
+<li>Jalankan keempat algoritme pada job mix contoh di simulator; perhatikan Gantt chart-nya.</li>
+<li>Selesaikan misi bab 6: angka waktu tunggu dan respons dicek otomatis.</li>
+<li>Ganti job mix dengan pekerjaan usaha kasus Anda dan cari kebijakan yang paling cepat untuk kasir.</li>
+</ol>
+<p><strong>Bukti:</strong> Kode selesai Bab 6; job mix kasus Anda dipakai di bagian 2 AFL-2.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Kesesuaian hitungan adalah bagian rubrik kriteria ini; misi yang dicek otomatis melatih ketelitian itu sebelum Anda menghitung job mix sendiri.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 6 · LK5: Hitung, simulator dan Linux</summary>
+<p><span class="lbl wk">Mg 6</span> <span class="lbl kind">Aktivitas kelas</span> Membandingkan hasil hitungan, simulator dan eksperimen untuk job mix kasus.</p>
+<ol>
+<li>Susun job mix kasus Anda (4–5 pekerjaan), misalnya transaksi kasir, laporan harian, backup, sinkron stok: lama eksekusi, waktu datang, prioritas.</li>
+<li>Hitung waktu tunggu dan waktu respons rata-rata untuk FCFS, SJF, RR (quantum 2 dan 4) dan Priority dengan Gantt chart.</li>
+<li>Cocokkan FCFS, SJF dan RR dengan simulator OSTEP: <code>python3 scheduler.py -p RR -q 2 -l 3,8,2,6 -c</code> (semua job datang di waktu 0; sesuaikan hitungan Anda).</li>
+<li>Eksperimen Linux: jalankan <code>laporan.sh</code> (beban CPU) bersamaan dengan <code>transaksi.sh</code>, ukur dengan <code>time</code>. Ulangi dengan <code>nice -n 19 ./laporan.sh</code>. Catat 3 kali percobaan.</li>
+<li>Jelaskan setiap perbedaan antara hitungan, simulator dan Linux.</li>
+</ol>
+<p><strong>Bukti:</strong> Tabel hitungan, keluaran simulator, tabel waktu eksperimen dengan dan tanpa <code>nice</code>.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Ini adalah analisis penjadwalan yang dinilai, dalam versi latihan: hitung, cocokkan, dan jelaskan perbedaannya (jenjang A).</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 6 · Uji race: Dua kasir, satu stok</summary>
+<p><span class="lbl wk">Mg 6</span> <span class="lbl kind">Uji</span> Membuktikan race condition pada data bersama.</p>
+<ol>
+<li>Jalankan <code>./kasir.sh 1000 &amp; ./kasir.sh 1000 &amp; wait</code> (skrip dosen: setiap kasir mengurangi stok 1 sebanyak 1000 kali).</li>
+<li>Bandingkan stok akhir dengan seharusnya (stok awal − 2000). Ulangi 5 kali.</li>
+<li>Jelaskan baris mana yang menjadi critical section dan mengapa hasilnya berbeda.</li>
+</ol>
+<p><strong>Bukti:</strong> Tabel 5 percobaan + penjelasan penyebab.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Masalah dibuktikan dengan uji, bukan diasumsikan: syarat pertama jenjang B kriteria ini.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 7 · Bab 7: Lost update, kunci dan deadlock</summary>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl kind">Belajar mandiri</span> Membuat sendiri lost update dan deadlock, lalu mencegahnya.</p>
+<ol>
+<li>Atur urutan langkah dua kasir di simulator race sampai satu penjualan hilang, lalu ulangi dengan kunci.</li>
+<li>Buat deadlock di simulator graf alokasi, lalu cegah dengan aturan urutan penguncian.</li>
+<li>Pelajari teori Bab 7 dan selesaikan misinya sebelum kelas; jawaban dicek otomatis.</li>
+</ol>
+<p><strong>Bukti:</strong> Kode selesai Bab 7 (tidak dinilai).</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Anda membuktikan masalah lalu menguji pencegahannya: pola kajian yang dinilai di kriteria ini.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 7 · Uji kunci: Race dengan penguncian</summary>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl kind">Uji</span> Menguji solusi dan mengukur harganya.</p>
+<ol>
+<li>Jalankan versi dengan kunci: <code>./kasir-flock.sh 1000 &amp; ./kasir-flock.sh 1000 &amp; wait</code> (memakai <code>flock</code>).</li>
+<li>Bandingkan stok akhir dan lama eksekusi (<code>time</code>) dengan versi tanpa kunci.</li>
+<li>Tulis trade-off: data benar vs lebih lambat. Apa artinya bagi kasir di jam sibuk?</li>
+</ol>
+<p><strong>Bukti:</strong> Tabel sebelum–sesudah (stok akhir dan waktu).</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Solusi diuji ulang dan trade-off dinyatakan dengan angka: inti kekritisan kajian.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 7 · Graf: Graf alokasi sumber daya</summary>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl kind">Latihan</span> Mengenali deadlock pada transaksi kasus.</p>
+<ol>
+<li>Gambar graf: transaksi A mengunci <em>stok</em> lalu menunggu <em>pesanan</em>; transaksi B mengunci <em>pesanan</em> lalu menunggu <em>stok</em>.</li>
+<li>Tunjukkan empat kondisi deadlock pada graf.</li>
+<li>Usulkan satu pencegahan (mis. urutan penguncian yang sama), gambar ulang grafnya, dan tulis kapan pencegahan itu tidak berlaku.</li>
+</ol>
+<p><strong>Bukti:</strong> Dua graf + penjelasan.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Membandingkan sebelum–sesudah pencegahan dan menyatakan batasnya adalah jenjang A kriteria ini.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Minggu 7 · Check-in: Hitungan, eksperimen dan draf rekomendasi</summary>
+<p><span class="lbl wk">Mg 7</span> <span class="lbl kind">Check-in</span> Mendapat umpan balik sebelum dinilai.</p>
+<ol>
+<li>Unggah hitungan, hasil eksperimen dan draf rekomendasi.</li>
+<li>Dosen memberi umpan balik tertulis memakai rubrik AFL-2.</li>
+</ol>
+<p><strong>Bukti:</strong> Draf + catatan tindak lanjut.</p>
+<p><strong>Indikator yang dilatih:</strong></p>
+<ul>
+<li><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan: Umpan balik pada hitungan dan eksperimen sebelum dinilai.</li>
+<li><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan: Umpan balik pada rekomendasi: apakah sudah ada data, trade-off dan dampak.</li>
+</ul>
+</details>
+<h2 id="langkah-pengerjaan-tugas">Langkah pengerjaan tugas<a class="headerlink" href="#langkah-pengerjaan-tugas" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Peta proses dan thread</strong> aplikasi kasus, dengan bukti LK4.</li>
+<li><strong>Analisis penjadwalan.</strong> Job mix kasus, hitungan lima kebijakan, kecocokan dengan simulator, dan hasil eksperimen <code>nice</code>. Jelaskan setiap perbedaan antara teori, simulator dan Linux.</li>
+<li><strong>Konkurensi.</strong> Hasil uji race tanpa dan dengan kunci, dengan angka sebelum–sesudah.</li>
+<li><strong>Deadlock.</strong> Graf alokasi kasus, kondisi yang terpenuhi, dan pencegahannya.</li>
+<li><strong>Rekomendasi kebijakan beban kerja</strong> bagi pemilik usaha: urutan dan jadwal pekerjaan, prioritas, penguncian data. Setiap rekomendasi diberi data, trade-off, dampak pada layanan, dan batasan (kapan tidak berlaku).</li>
+<li><strong>Video</strong> maks. 5 menit: masalah, data utama, rekomendasi.</li>
+</ol>
+<h2 id="isi-laporan">Isi laporan<a class="headerlink" href="#isi-laporan" title="Permanent link">&para;</a></h2>
+<div class="tw" style="--c1:100.0%;--c2:1%;--ws2:nowrap;">
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Halaman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Peta proses dan thread</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>2. Analisis penjadwalan (hitung, simulator, Linux)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3. Uji race dan analisis deadlock</td>
+<td>1,5</td>
+</tr>
+<tr>
+<td>4. Rekomendasi kebijakan dan dampaknya</td>
+<td>1,5</td>
+</tr>
+<tr>
+<td>5. Sumber</td>
+<td>0,5</td>
+</tr>
+<tr>
+<td>Lampiran penggunaan AI dan hasil pendeteksi AI</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="yang-dikumpulkan">Yang dikumpulkan<a class="headerlink" href="#yang-dikumpulkan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Laporan PDF maks. 6 halaman (tanpa lampiran)</li>
+<li>Tautan video maks. 5 menit</li>
+<li>Catatan tindak lanjut check-in (maks. 1 halaman)</li>
+</ul>
+<h2 id="penggunaan-ai">Penggunaan AI<a class="headerlink" href="#penggunaan-ai" title="Permanent link">&para;</a></h2>
+<p><span class="lbl ai a2" title="AI-Assisted Idea Generation and Structuring">AI-2</span> <strong>AI-Assisted Idea Generation and Structuring.</strong> AI boleh untuk curah gagasan, kerangka dan mencari sumber. Teks atau konten buatan AI tidak boleh masuk ke hasil akhir.</p>
+<p>Yang dinilai adalah analisis dan kajian kritis Anda (3.2, 3.3). AI boleh memberi titik awal, tetapi setiap hitungan, uji dan rekomendasi harus Anda buat dan buktikan sendiri.</p>
+<p><strong>Boleh:</strong></p>
+<ul>
+<li>Curah gagasan: kebijakan apa saja yang mungkin untuk job mix Anda.</li>
+<li>Menyusun kerangka laporan dan mencari sumber yang relevan.</li>
+</ul>
+<p><strong>Tidak boleh:</strong></p>
+<ul>
+<li>Memasukkan teks, hitungan atau tabel buatan AI ke laporan.</li>
+<li>Meminta AI menghitung Gantt chart atau menuliskan rekomendasi untuk Anda.</li>
+<li>Memakai AI untuk merapikan bahasa (itu level 3, tidak diizinkan di tugas ini).</li>
+</ul>
+<p><strong>Wajib</strong> (Pedoman Gen AI UC, <a href="../../ai/">rincian</a>):</p>
+<ul>
+<li>Cantumkan <strong>lampiran penggunaan AI</strong> di akhir laporan: alat, tujuan, perintah (prompt) utama, bagian yang terpengaruh, dan cara Anda memverifikasi hasilnya. Tulis "Tidak memakai AI" bila tidak memakai.</li>
+<li>Periksa laporan dengan pendeteksi AI (mis. ZeroGPT) sebelum mengumpulkan, dan lampirkan tangkapan layar hasilnya.</li>
+<li>Konten teks hasil AI <strong>maksimal 30%</strong>. Di atas 30% laporan ditolak. Laporan yang ditolak boleh direvisi dalam tenggang waktu dari dosen dan tetap dinilai penuh dengan rubrik. Revisi yang terlambat dikenai sanksi keterlambatan.</li>
+<li>Video harus memakai suara dan rekaman layar Anda sendiri. Suara, wajah atau avatar buatan AI tidak diterima.</li>
+<li>Keluaran perintah, angka dan bukti harus berasal dari perintah yang benar-benar Anda jalankan. Data buatan AI dianggap pemalsuan.</li>
+</ul>
+<h2 id="rubrik-penilaian">Rubrik penilaian<a class="headerlink" href="#rubrik-penilaian" title="Permanent link">&para;</a></h2>
+<p>Mastery = <span class="lbl band B">B</span> (nilai 70). Bobot di bawah adalah bobot kriteria dalam tugas ini.</p>
+<h3 id="cpl-32-analisis-penjadwalan-50"><span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Analisis penjadwalan · 50%<a class="headerlink" href="#cpl-32-analisis-penjadwalan-50" title="Permanent link">&para;</a></h3>
+<p>Mengukur indikator <span class="lbl ind c3" title="Ketajaman analisis">CPL-3.2</span> Ketajaman analisis. Ketepatan analisis proses, thread dan penjadwalan CPU pada beban kerja bisnis kasus (metrik waktu tunggu dan waktu respons, kesesuaian hitungan, simulator dan eksperimen).</p>
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;">
+<table>
+<thead>
+<tr>
+<th>Nilai</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl band D">D</span> 45–54,99</td>
+<td>Perhitungan sebagian besar salah atau tidak memakai job mix kasus.</td>
+</tr>
+<tr>
+<td><span class="lbl band C">C</span> 55–69,99</td>
+<td>Perhitungan benar untuk sebagian algoritma, atau tidak dicocokkan dengan simulator/eksperimen.</td>
+</tr>
+<tr>
+<td><span class="lbl band B">B</span> <strong>70–84,99 (mastery)</strong></td>
+<td><strong>Perhitungan semua algoritma benar, cocok dengan simulator, dan eksperimen Linux ditafsirkan dengan benar.</strong></td>
+</tr>
+<tr>
+<td><span class="lbl band A">A</span> 85–100</td>
+<td>Seperti B, ditambah perbedaan antara teori, simulator dan Linux dijelaskan penyebabnya.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="cpl-33-kajian-konkurensi-dan-kebijakan-50"><span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kajian konkurensi dan kebijakan · 50%<a class="headerlink" href="#cpl-33-kajian-konkurensi-dan-kebijakan-50" title="Permanent link">&para;</a></h3>
+<p>Mengukur indikator <span class="lbl ind c3" title="Kekritisan kajian">CPL-3.3</span> Kekritisan kajian. Kedalaman telaah kritis konkurensi, deadlock dan rekomendasi kebijakan beban kerja bagi organisasi (bukti uji, trade-off, dampak pada layanan).</p>
+<div class="tw" style="--c1:1%;--ws1:nowrap;--c2:100.0%;">
+<table>
+<thead>
+<tr>
+<th>Nilai</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="lbl band D">D</span> 45–54,99</td>
+<td>Race condition atau risiko deadlock tidak dikenali pada kasus; rekomendasi tidak ada.</td>
+</tr>
+<tr>
+<td><span class="lbl band C">C</span> 55–69,99</td>
+<td>Masalah dikenali, tetapi rekomendasi tidak didukung data atau tidak membahas trade-off.</td>
+</tr>
+<tr>
+<td><span class="lbl band B">B</span> <strong>70–84,99 (mastery)</strong></td>
+<td><strong>Masalah dibuktikan dengan uji, solusi diuji ulang, dan rekomendasi didukung data dengan trade-off dan dampaknya pada layanan.</strong></td>
+</tr>
+<tr>
+<td><span class="lbl band A">A</span> 85–100</td>
+<td>Seperti B, ditambah alternatif dibandingkan dan batasan rekomendasi (kapan tidak berlaku) dinyatakan.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="cek-sebelum-mengumpulkan">Cek sebelum mengumpulkan<a class="headerlink" href="#cek-sebelum-mengumpulkan" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Hitungan cocok dengan simulator; jika tidak, penyebabnya dijelaskan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Eksperimen diulang dan angkanya dilaporkan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Race condition dibuktikan, solusi diuji ulang.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Setiap rekomendasi punya data, trade-off dan dampak pada layanan.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Umpan balik check-in sudah ditindaklanjuti.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Lampiran AI ada dan hasil pendeteksi AI ≤ 30%.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../modul-2/minggu-08/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Minggu 8 · Presentasi AFL-2 dan umpan balik rekan">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Minggu 8 · Presentasi AFL-2 dan umpan balik rekan
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../modul-3/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Modul 3 · Memori, penyimpanan dan hak akses">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Modul 3 · Memori, penyimpanan dan hak akses
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sistem Operasi ISB02503203 · Sistem Informasi, Universitas Ciputra · 2026-2
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/js/ebook.js"></script>
+      
+        <script src="../../assets/js/w-teori-m3.js"></script>
+      
+        <script src="../../assets/js/w-modul12.js"></script>
+      
+        <script src="../../assets/js/w-modul3.js"></script>
+      
+        <script src="../../assets/js/w-modul4.js"></script>
+      
+        <script src="../../assets/js/w-bisnis.js"></script>
+      
+    
+  </body>
+</html>

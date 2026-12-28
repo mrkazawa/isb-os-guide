@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Akhir bulan di Sinar Jaya: antrean panjang di kasir, POS menunggu, CPU santai tetapi disk server sibuk, teknisi menyarankan tambah RAM dan pemilik ragu</title>
+  <rect width="760" height="320" rx="18" fill="#f5f7fa"/>
+  <!-- server room -->
+  <rect x="574" y="86" width="166" height="214" rx="14" fill="#e8edf4"/>
+  <text x="657" y="110" font-size="14" fill="#6b7280" text-anchor="middle">ruang server</text>
+  <rect x="660" y="124" width="66" height="150" rx="10" fill="#334155"/>
+  <rect x="670" y="136" width="46" height="26" rx="5" fill="#475569"/>
+  <rect x="670" y="170" width="46" height="26" rx="5" fill="#475569"/>
+  <rect x="670" y="204" width="46" height="26" rx="5" fill="#475569"/>
+  <circle cx="681" cy="149" r="4" fill="#38bdf8"/><circle cx="681" cy="183" r="4" fill="#38bdf8"/>
+  <circle cx="681" cy="217" r="5" fill="#f59e0b"/><circle cx="695" cy="217" r="5" fill="#f59e0b"/>
+  <!-- meters -->
+  <text x="588" y="146" font-size="14" fill="#1f2937">CPU</text>
+  <rect x="588" y="154" width="60" height="12" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="588" y="154" width="12" height="12" rx="6" fill="#2563eb"/>
+  <text x="588" y="198" font-size="14" fill="#1f2937">Disk</text>
+  <rect x="588" y="206" width="60" height="12" rx="6" fill="#e11d48"/>
+  <text x="618" y="244" font-size="14" fill="#9f1239" text-anchor="middle">swap!</text>
+  <!-- queue of customers -->
+  <circle cx="52" cy="160" r="19" fill="#e0ac7e"/>
+  <path d="M33 158 a19 19 0 0 1 38 0 a19 12 0 0 0 -38 0z" fill="#3b2f2f"/>
+  <rect x="30" y="182" width="44" height="98" rx="22" fill="#64748b"/>
+  <circle cx="104" cy="156" r="19" fill="#c98b5e"/>
+  <path d="M85 154 a19 19 0 0 1 38 0 a19 12 0 0 0 -38 0z" fill="#3b2f2f"/>
+  <rect x="82" y="178" width="44" height="102" rx="22" fill="#f59e0b"/>
+  <circle cx="156" cy="158" r="19" fill="#f2c7a5"/>
+  <path d="M137 156 a19 19 0 0 1 38 0 v6 h-5 v-8 a14 10 0 0 0 -28 0 v8 h-5z" fill="#3b2f2f"/>
+  <rect x="134" y="180" width="44" height="100" rx="22" fill="#475569"/>
+  <rect x="168" y="204" width="30" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <!-- customer bubble -->
+  <rect x="34" y="78" width="118" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M90 118 l8 14 l6 -14z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="91" y="115" width="12" height="5" fill="#ffffff"/>
+  <text x="93" y="104" font-size="15" fill="#1f2937" text-anchor="middle">Kok lama?</text>
+  <!-- counter -->
+  <rect x="206" y="206" width="150" height="74" rx="10" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- POS monitor with hourglass -->
+  <rect x="236" y="140" width="90" height="60" rx="8" fill="#1f2937"/>
+  <rect x="243" y="147" width="76" height="46" rx="4" fill="#dbeafe"/>
+  <path d="M270 153 h22 l-11 14z M270 187 h22 l-11 -14z" fill="#d97706"/>
+  <rect x="275" y="200" width="12" height="6" fill="#1f2937"/>
+  <text x="281" y="130" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="700">POS</text>
+  <!-- cashier -->
+  <circle cx="390" cy="150" r="20" fill="#f2c7a5"/>
+  <path d="M370 148 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="362" y="174" width="56" height="106" rx="22" fill="#2563eb"/>
+  <text x="390" y="230" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+  <!-- owner -->
+  <circle cx="460" cy="150" r="20" fill="#e0ac7e"/>
+  <path d="M440 148 a20 20 0 0 1 40 0 v14 h-6 v-16 a14 10 0 0 0 -28 0 v16 h-6z" fill="#3b2f2f"/>
+  <rect x="432" y="174" width="56" height="106" rx="22" fill="#d97706"/>
+  <text x="460" y="230" font-size="14" fill="#ffffff" text-anchor="middle">Dewi</text>
+  <!-- technician -->
+  <circle cx="534" cy="148" r="20" fill="#c98b5e"/>
+  <path d="M514 146 a20 20 0 0 1 40 0 a20 12 0 0 0 -40 0z" fill="#3b2f2f"/>
+  <rect x="500" y="172" width="68" height="108" rx="22" fill="#7c3aed"/>
+  <text x="534" y="230" font-size="14" fill="#ffffff" text-anchor="middle">Teknisi</text>
+  <!-- owner bubble -->
+  <rect x="330" y="70" width="140" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M440 110 l10 16 l4 -16z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="441" y="107" width="12" height="5" fill="#ffffff"/>
+  <text x="400" y="96" font-size="15" fill="#1f2937" text-anchor="middle">Swap itu apa?</text>
+  <!-- technician bubble -->
+  <rect x="490" y="22" width="220" height="42" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M530 64 l2 18 l12 -18z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="531" y="61" width="12" height="5" fill="#ffffff"/>
+  <text x="600" y="49" font-size="15" fill="#1f2937" text-anchor="middle">"Tambah RAM saja, Bu."</text>
+</svg>

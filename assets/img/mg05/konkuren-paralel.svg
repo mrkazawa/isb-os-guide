@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Konkuren: dua pekerjaan bergantian di satu CPU. Paralel: dua pekerjaan benar-benar bersamaan di dua CPU</title>
+  <rect width="760" height="262" rx="18" fill="#ffffff"/>
+  <!-- concurrent -->
+  <text x="24" y="66" font-size="17" font-weight="700" fill="#1f2937">Konkuren</text>
+  <text x="24" y="88" font-size="15" fill="#475569">1 CPU, bergantian</text>
+  <g stroke="#ffffff" stroke-width="2">
+    <rect x="200" y="46" width="65" height="44" rx="6" fill="#2563eb"/>
+    <rect x="265" y="46" width="65" height="44" rx="6" fill="#d97706"/>
+    <rect x="330" y="46" width="65" height="44" rx="6" fill="#2563eb"/>
+    <rect x="395" y="46" width="65" height="44" rx="6" fill="#d97706"/>
+    <rect x="460" y="46" width="65" height="44" rx="6" fill="#2563eb"/>
+    <rect x="525" y="46" width="65" height="44" rx="6" fill="#d97706"/>
+    <rect x="590" y="46" width="65" height="44" rx="6" fill="#2563eb"/>
+    <rect x="655" y="46" width="65" height="44" rx="6" fill="#d97706"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="232" y="73">A</text><text x="297" y="73">B</text><text x="362" y="73">A</text><text x="427" y="73">B</text>
+    <text x="492" y="73">A</text><text x="557" y="73">B</text><text x="622" y="73">A</text><text x="687" y="73">B</text>
+  </g>
+  <path d="M20 118 H740" stroke="#e8edf4" stroke-width="2"/>
+  <!-- parallel -->
+  <text x="24" y="166" font-size="17" font-weight="700" fill="#1f2937">Paralel</text>
+  <text x="24" y="188" font-size="15" fill="#475569">2 CPU, bersamaan</text>
+  <rect x="200" y="136" width="520" height="38" rx="6" fill="#2563eb"/>
+  <rect x="200" y="180" width="520" height="38" rx="6" fill="#d97706"/>
+  <text x="212" y="161" font-size="14" fill="#ffffff">CPU 1</text>
+  <text x="212" y="205" font-size="14" fill="#ffffff">CPU 2</text>
+  <text x="460" y="161" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+  <text x="460" y="205" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+  <!-- legend / axis -->
+  <g font-size="14" fill="#475569">
+    <rect x="200" y="234" width="18" height="16" rx="3" fill="#2563eb"/><text x="226" y="247">Kasir A</text>
+    <rect x="310" y="234" width="18" height="16" rx="3" fill="#d97706"/><text x="336" y="247">Kasir B</text>
+    <text x="720" y="247" text-anchor="end">waktu</text>
+  </g>
+  <path d="M600 242 H664" stroke="#64748b" stroke-width="2"/>
+  <path d="M664 237 l8 5 l-8 5z" fill="#64748b"/>
+</svg>

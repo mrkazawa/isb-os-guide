@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Perbandingan VSZ dan RSS dari keluaran ps untuk mariadbd dan pos: ruang alamat yang dipesan jauh lebih besar daripada bagian yang benar-benar di RAM</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- mariadbd -->
+  <text x="30" y="36" font-size="16" font-weight="700" fill="#1f2937">mariadbd (PID 902)</text>
+  <text x="84" y="65" font-size="14" fill="#475569" text-anchor="end">VSZ</text>
+  <rect x="100" y="46" width="400" height="26" rx="8" fill="#e8edf4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="512" y="65" font-size="15" fill="#1f2937">1834512 KiB</text>
+  <text x="84" y="97" font-size="14" fill="#475569" text-anchor="end">RSS</text>
+  <rect x="100" y="78" width="133.5" height="26" rx="8" fill="#2563eb"/>
+  <text x="245" y="97" font-size="15" font-weight="700" fill="#1e40af">612340 KiB</text>
+  <!-- pos -->
+  <text x="30" y="146" font-size="16" font-weight="700" fill="#1f2937">pos (PID 1312)</text>
+  <text x="84" y="175" font-size="14" fill="#475569" text-anchor="end">VSZ</text>
+  <rect x="100" y="156" width="238.3" height="26" rx="8" fill="#e8edf4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="350" y="175" font-size="15" fill="#1f2937">1092800 KiB</text>
+  <text x="84" y="207" font-size="14" fill="#475569" text-anchor="end">RSS</text>
+  <rect x="100" y="188" width="54.1" height="26" rx="8" fill="#2563eb"/>
+  <text x="166" y="207" font-size="15" font-weight="700" fill="#1e40af">248116 KiB</text>
+  <!-- legend -->
+  <rect x="30" y="236" width="340" height="48" rx="10" fill="#f1f5f9"/>
+  <rect x="44" y="252" width="30" height="16" rx="5" fill="#e8edf4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="84" y="265" font-size="15" fill="#1f2937">VSZ: ruang alamat yang dipesan</text>
+  <rect x="390" y="236" width="340" height="48" rx="10" fill="#dbeafe"/>
+  <rect x="404" y="252" width="30" height="16" rx="5" fill="#2563eb"/>
+  <text x="444" y="265" font-size="15" fill="#1e40af">RSS: yang benar-benar di RAM</text>
+</svg>

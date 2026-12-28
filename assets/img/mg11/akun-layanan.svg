@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Setiap layanan berjalan sebagai pengguna sendiri; jika aplikasi kasir dibobol, penyerang hanya mendapat hak pengguna pos, berbeda jika layanan berjalan sebagai root</title>
+  <rect width="760" height="310" rx="18" fill="#ffffff"/>
+  <!-- services -->
+  <rect x="20" y="20" width="230" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="50" font-size="16" font-weight="700" fill="#1f2937">mariadbd</text>
+  <text x="36" y="76" font-size="14" fill="#475569">berjalan sebagai <tspan font-weight="700" fill="#1e40af">mysql</tspan></text>
+  <rect x="265" y="20" width="230" height="76" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="281" y="50" font-size="16" font-weight="700" fill="#1f2937">nginx (web)</text>
+  <text x="281" y="76" font-size="14" fill="#475569">berjalan sebagai <tspan font-weight="700" fill="#1e40af">www-data</tspan></text>
+  <rect x="510" y="20" width="230" height="76" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="526" y="50" font-size="16" font-weight="700" fill="#92400e">pos (aplikasi kasir)</text>
+  <text x="526" y="76" font-size="14" fill="#92400e">berjalan sebagai <tspan font-weight="700">pos</tspan></text>
+  <!-- scenario titles -->
+  <text x="20" y="132" font-size="16" font-weight="700" fill="#1f2937">Jika aplikasi kasir dibobol lewat celah keamanan:</text>
+  <!-- good panel -->
+  <rect x="20" y="146" width="350" height="146" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="38" y="174" font-size="15" font-weight="700" fill="#1e40af">berjalan sebagai pos</text>
+  <path d="M50 214 v-10 a12 12 0 0 1 24 0 v10" fill="none" stroke="#1e40af" stroke-width="3.5"/>
+  <rect x="42" y="212" width="40" height="30" rx="5" fill="#2563eb"/>
+  <path d="M152 214 v-10 a12 12 0 0 1 24 0 v10" fill="none" stroke="#1e40af" stroke-width="3.5"/>
+  <rect x="144" y="212" width="40" height="30" rx="5" fill="#2563eb"/>
+  <text x="62" y="264" font-size="14" fill="#1e40af" text-anchor="middle">gaji.csv</text>
+  <text x="164" y="264" font-size="14" fill="#1e40af" text-anchor="middle">/etc</text>
+  <text x="220" y="222" font-size="14" fill="#1e40af">penyerang hanya</text>
+  <text x="220" y="242" font-size="14" fill="#1e40af">mendapat hak pos</text>
+  <!-- bad panel -->
+  <rect x="390" y="146" width="350" height="146" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="408" y="174" font-size="15" font-weight="700" fill="#9f1239">berjalan sebagai root</text>
+  <path d="M432 206 v-12 a12 12 0 0 1 24 0" fill="none" stroke="#9f1239" stroke-width="3.5"/>
+  <rect x="412" y="212" width="40" height="30" rx="5" fill="#e11d48"/>
+  <path d="M534 206 v-12 a12 12 0 0 1 24 0" fill="none" stroke="#9f1239" stroke-width="3.5"/>
+  <rect x="514" y="212" width="40" height="30" rx="5" fill="#e11d48"/>
+  <text x="432" y="264" font-size="14" fill="#9f1239" text-anchor="middle">gaji.csv</text>
+  <text x="534" y="264" font-size="14" fill="#9f1239" text-anchor="middle">/etc</text>
+  <text x="590" y="222" font-size="14" fill="#9f1239">semua berkas</text>
+  <text x="590" y="242" font-size="14" fill="#9f1239">terbuka</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Alur verifikasi jawaban AI: cek man page versi terpasang, uji dengan hasil perintah, beri status, catat di log; contoh klaim rumus used yang ternyata kurang tepat</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="caA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <!-- flow -->
+  <rect x="20" y="30" width="128" height="104" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="84" y="70" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Jawaban AI</text>
+  <text x="84" y="92" font-size="14" fill="#92400e" text-anchor="middle">atau forum</text>
+  <rect x="168" y="30" width="128" height="104" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="232" y="64" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Cek man page</text>
+  <text x="232" y="86" font-size="14" fill="#1e40af" text-anchor="middle">versi yang</text>
+  <text x="232" y="105" font-size="14" fill="#1e40af" text-anchor="middle">terpasang</text>
+  <rect x="316" y="30" width="128" height="104" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="64" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Uji di server</text>
+  <text x="380" y="86" font-size="14" fill="#1e40af" text-anchor="middle">hitung ulang</text>
+  <text x="380" y="105" font-size="14" fill="#1e40af" text-anchor="middle">dari keluaran</text>
+  <rect x="464" y="30" width="128" height="104" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="528" y="64" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Beri status</text>
+  <text x="528" y="86" font-size="14" fill="#475569" text-anchor="middle">benar, kurang</text>
+  <text x="528" y="105" font-size="14" fill="#475569" text-anchor="middle">tepat, salah</text>
+  <rect x="612" y="30" width="128" height="104" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="676" y="64" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Catat di log</text>
+  <text x="676" y="86" font-size="14" fill="#475569" text-anchor="middle">kutip sumber</text>
+  <text x="676" y="105" font-size="14" fill="#475569" text-anchor="middle">resmi</text>
+  <path d="M149 82 H165" stroke="#64748b" stroke-width="2.5" marker-end="url(#caA)"/><path d="M297 82 H313" stroke="#64748b" stroke-width="2.5" marker-end="url(#caA)"/><path d="M445 82 H461" stroke="#64748b" stroke-width="2.5" marker-end="url(#caA)"/><path d="M593 82 H609" stroke="#64748b" stroke-width="2.5" marker-end="url(#caA)"/>
+  <!-- example -->
+  <text x="20" y="176" font-size="16" font-weight="700" fill="#1f2937">Contoh dari server Sinar Jaya</text>
+  <rect x="20" y="192" width="228" height="112" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="36" y="220" font-size="15" font-weight="700" fill="#92400e">Klaim:</text>
+  <text x="36" y="244" font-size="15" fill="#92400e">used + free +</text>
+  <text x="36" y="266" font-size="15" fill="#92400e">buff/cache = total</text>
+  <rect x="266" y="192" width="228" height="112" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="282" y="220" font-size="15" font-weight="700" fill="#9f1239">Hasil free -m:</text>
+  <text x="282" y="244" font-size="15" fill="#9f1239">1474 + 812 + 1914</text>
+  <text x="282" y="266" font-size="15" fill="#9f1239">= 4200, bukan 3936</text>
+  <rect x="512" y="192" width="228" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="528" y="220" font-size="15" font-weight="700" fill="#1e40af">man free 4.0.4:</text>
+  <text x="528" y="244" font-size="15" fill="#1e40af">used = total − available</text>
+  <text x="528" y="266" font-size="15" fill="#1e40af">3936 − 2462 = 1474</text>
+  <text x="528" y="290" font-size="15" font-weight="700" fill="#1e40af">status: kurang tepat</text>
+</svg>

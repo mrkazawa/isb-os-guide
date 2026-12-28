@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Menghitung izin oktal: r bernilai 4, w 2, x 1, dijumlahkan per set; contoh rw-r--r-- menjadi 644</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- weights -->
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle">
+    <rect x="40" y="24" width="70" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="75" y="53" fill="#1e40af">r=4</text>
+    <rect x="122" y="24" width="70" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="157" y="53" fill="#1e40af">w=2</text>
+    <rect x="204" y="24" width="70" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="239" y="53" fill="#1e40af">x=1</text>
+    <rect x="286" y="24" width="70" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/><text x="321" y="53" fill="#475569">-=0</text>
+  </g>
+  <text x="378" y="52" font-size="15" fill="#475569">jumlahkan per tiga huruf</text>
+  <!-- sets -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="190" y="104" fill="#92400e">pemilik</text><text x="380" y="104" fill="#1e40af">grup</text><text x="570" y="104" fill="#9f1239">lainnya</text>
+  </g>
+  <rect x="110" y="114" width="160" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <rect x="300" y="114" width="160" height="56" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="490" y="114" width="160" height="56" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle" fill="#1f2937">
+    <text x="190" y="151">r w -</text><text x="380" y="151">r - -</text><text x="570" y="151">r - -</text>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#475569">
+    <text x="190" y="198">4 + 2 + 0</text><text x="380" y="198">4 + 0 + 0</text><text x="570" y="198">4 + 0 + 0</text>
+  </g>
+  <defs><marker id="ok-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs>
+  <path d="M190 206 V222" stroke="#64748b" stroke-width="2" marker-end="url(#ok-a)"/>
+  <path d="M380 206 V222" stroke="#64748b" stroke-width="2" marker-end="url(#ok-a)"/>
+  <path d="M570 206 V222" stroke="#64748b" stroke-width="2" marker-end="url(#ok-a)"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="30" font-weight="700" text-anchor="middle">
+    <text x="190" y="258" fill="#92400e">6</text><text x="380" y="258" fill="#1e40af">4</text><text x="570" y="258" fill="#9f1239">4</text>
+  </g>
+  <text x="380" y="288" font-size="15" fill="#1f2937" text-anchor="middle">keuangan.csv: <tspan font-family="'DejaVu Sans Mono', Consolas, monospace">rw-r--r--</tspan> = <tspan font-weight="700">644</tspan></text>
+</svg>

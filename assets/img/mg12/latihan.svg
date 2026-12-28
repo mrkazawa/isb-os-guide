@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Peta latihan gabungan: empat soal memori, empat soal penyimpanan dan backup, empat soal hak akses, dengan bab yang perlu dibuka jika petunjuk tidak cukup</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <g stroke-width="1.5">
+    <rect x="20" y="20" width="230" height="262" rx="14" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="265" y="20" width="230" height="262" rx="14" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="510" y="20" width="230" height="262" rx="14" fill="#dbeafe" stroke="#2563eb"/>
+  </g>
+  <g font-size="17" font-weight="700">
+    <text x="38" y="52" fill="#5b21b6">Memori</text>
+    <text x="283" y="52" fill="#92400e">Penyimpanan</text>
+    <text x="528" y="52" fill="#1e40af">Hak akses</text>
+  </g>
+  <g font-size="14">
+    <text x="38" y="74" fill="#5b21b6">bab 9 dan 10</text>
+    <text x="283" y="74" fill="#92400e">bab 10</text>
+    <text x="528" y="74" fill="#1e40af">bab 11</text>
+  </g>
+  <g font-size="15" fill="#1f2937">
+    <text x="38" y="114">1  alamat virtual</text>
+    <text x="38" y="150">2  kolom used</text>
+    <text x="38" y="186">3  tafsiran vmstat</text>
+    <text x="38" y="222">4  page fault LRU</text>
+    <text x="283" y="114">5  kebutuhan disk</text>
+    <text x="283" y="150">6  kapan disk penuh</text>
+    <text x="283" y="186">7  set backup</text>
+    <text x="283" y="222">8  RPO 1 jam</text>
+    <text x="528" y="114">9  anggota grup</text>
+    <text x="528" y="150">10 chmod o-rwx</text>
+    <text x="528" y="186">11 saran chmod 777</text>
+    <text x="528" y="222">12 izin arsip backup</text>
+  </g>
+  <text x="38" y="262" font-size="14" fill="#475569">hitung dulu, baru cek</text>
+  <text x="283" y="262" font-size="14" fill="#475569">tulis rumusnya</text>
+  <text x="528" y="262" font-size="14" fill="#475569">set mana yang berlaku?</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Soal terpadu mencampur topik bab 1, 2 dan 3; kerjakan dulu, buka petunjuk hanya bila perlu</title>
+  <rect width="760" height="230" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="cb-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+
+  <rect x="20" y="20" width="200" height="52" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="120" y="52" font-size="15" fill="#1e40af" text-anchor="middle">Bab 1: peran SO</text>
+  <rect x="20" y="88" width="200" height="52" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="120" y="120" font-size="15" fill="#92400e" text-anchor="middle">Bab 2: system call</text>
+  <rect x="20" y="156" width="200" height="52" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="120" y="188" font-size="15" fill="#5b21b6" text-anchor="middle">Bab 3: VM, cloud</text>
+
+  <path d="M222 46 C 260 46, 260 114, 296 114 M222 182 C 260 182, 260 114, 296 114 M222 114 H 296" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#cb-s)"/>
+
+  <!-- quiz card -->
+  <rect x="300" y="44" width="180" height="140" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="390" y="74" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Soal terpadu</text>
+  <circle cx="322" cy="104" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/><rect x="336" y="99" width="120" height="10" rx="4" fill="#e8edf4"/>
+  <circle cx="322" cy="132" r="6" fill="#475569"/><rect x="336" y="127" width="100" height="10" rx="4" fill="#cbd5e1"/>
+  <circle cx="322" cy="160" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/><rect x="336" y="155" width="110" height="10" rx="4" fill="#e8edf4"/>
+
+  <path d="M482 114 H 516" stroke="#64748b" stroke-width="2.5" marker-end="url(#cb-s)"/>
+  <rect x="520" y="44" width="220" height="62" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="630" y="70" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">1. jawab sendiri</text>
+  <text x="630" y="92" font-size="14" fill="#475569" text-anchor="middle">tanpa membuka bab</text>
+  <rect x="520" y="122" width="220" height="62" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="630" y="148" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">2. petunjuk</text>
+  <text x="630" y="170" font-size="14" fill="#475569" text-anchor="middle">hanya bila perlu</text>
+</svg>

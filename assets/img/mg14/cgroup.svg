@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Setiap layanan systemd punya cgroup sendiri di bawah system.slice; kernel mengukur dan membatasi CPU dan memori per kelompok</title>
+  <rect width="760" height="280" rx="18" fill="#ffffff"/>
+  <rect x="20" y="16" width="720" height="214" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="44" font-size="16" font-weight="700" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">/system.slice</text>
+  <!-- groups -->
+  <g>
+    <rect x="40" y="60" width="216" height="152" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="148" y="86" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">pos.service</text>
+    <rect x="62" y="100" width="172" height="30" rx="15" fill="#2563eb"/>
+    <text x="148" y="120" font-size="14" fill="#ffffff" text-anchor="middle">1312 pos</text>
+    <text x="58" y="166" font-size="14" fill="#1e40af">CPU</text>
+    <rect x="124" y="154" width="112" height="14" rx="4" fill="#ffffff" stroke="#2563eb"/><rect x="124" y="154" width="46" height="14" rx="4" fill="#2563eb"/>
+    <text x="58" y="194" font-size="14" fill="#1e40af">Memori</text>
+    <rect x="124" y="182" width="112" height="14" rx="4" fill="#ffffff" stroke="#2563eb"/><rect x="124" y="182" width="60" height="14" rx="4" fill="#2563eb"/>
+  </g>
+  <g>
+    <rect x="272" y="60" width="216" height="152" rx="12" fill="#e8edf4" stroke="#64748b" stroke-width="2"/>
+    <text x="380" y="86" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">mariadb.service</text>
+    <rect x="294" y="100" width="172" height="30" rx="15" fill="#475569"/>
+    <text x="380" y="120" font-size="14" fill="#ffffff" text-anchor="middle">902 mariadbd</text>
+    <text x="290" y="166" font-size="14" fill="#334155">CPU</text>
+    <rect x="356" y="154" width="112" height="14" rx="4" fill="#ffffff" stroke="#64748b"/><rect x="356" y="154" width="30" height="14" rx="4" fill="#64748b"/>
+    <text x="290" y="194" font-size="14" fill="#334155">Memori</text>
+    <rect x="356" y="182" width="112" height="14" rx="4" fill="#ffffff" stroke="#64748b"/><rect x="356" y="182" width="40" height="14" rx="4" fill="#64748b"/>
+  </g>
+  <g>
+    <rect x="504" y="60" width="216" height="152" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="612" y="86" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">laporan.service</text>
+    <rect x="526" y="100" width="172" height="30" rx="15" fill="#d97706"/>
+    <text x="612" y="120" font-size="14" fill="#ffffff" text-anchor="middle">2280 laporan-harian</text>
+    <text x="522" y="166" font-size="14" fill="#92400e">CPU</text>
+    <rect x="588" y="154" width="112" height="14" rx="4" fill="#ffffff" stroke="#d97706"/><rect x="588" y="154" width="104" height="14" rx="4" fill="#d97706"/>
+    <text x="522" y="194" font-size="14" fill="#92400e">Memori</text>
+    <rect x="588" y="182" width="112" height="14" rx="4" fill="#ffffff" stroke="#d97706"/><rect x="588" y="182" width="36" height="14" rx="4" fill="#d97706"/>
+  </g>
+  <text x="380" y="258" font-size="15" fill="#475569" text-anchor="middle">Kernel mengukur dan membatasi per kelompok; lihat dengan systemd-cgtop</text>
+</svg>

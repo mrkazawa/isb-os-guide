@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Susunan laporan AFL-3, maksimal 6 halaman: bagian 1 sampai 3 masing-masing 1,5 halaman, rekomendasi 1 halaman, sumber 0,5 halaman</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- 1 page = 120 px; x0 = 300 -->
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="300" y="34">0</text><text x="420" y="34">1</text><text x="540" y="34">2</text><text x="660" y="34">3</text>
+  </g>
+  <path d="M300 42 V256 M420 42 V256 M540 42 V256 M660 42 V256" stroke="#e8edf4" stroke-width="1.5"/>
+  <g font-size="15" fill="#1f2937">
+    <text x="30" y="75" font-weight="700">1. Analisis memori</text>
+    <text x="30" y="117" font-weight="700">2. Penyimpanan dan backup</text>
+    <text x="30" y="159" font-weight="700">3. Hak akses dan uji</text>
+    <text x="30" y="201" font-weight="700">4. Rekomendasi</text>
+    <text x="30" y="243" font-weight="700">5. Sumber dan log AI</text>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="300" y="54" width="180" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+    <rect x="300" y="96" width="180" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="300" y="138" width="180" height="30" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+    <rect x="300" y="180" width="120" height="30" rx="6" fill="#f1f5f9" stroke="#475569"/>
+    <rect x="300" y="222" width="60" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+  <g font-size="14" fill="#1f2937">
+    <text x="492" y="74">1,5 halaman</text>
+    <text x="492" y="116">1,5 halaman</text>
+    <text x="492" y="158">1,5 halaman</text>
+    <text x="432" y="200">1 halaman</text>
+    <text x="372" y="242">0,5 halaman</text>
+  </g>
+  <text x="30" y="284" font-size="14" fill="#475569">Lampiran (penggunaan AI dan hasil pendeteksi AI) tidak dihitung.</text>
+</svg>

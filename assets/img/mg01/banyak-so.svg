@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat perangkat Sinar Jaya dan SO masing-masing: PC kasir Windows 11, server Ubuntu, ponsel Android, router Linux tertanam</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <path d="M190 30 V 270 M380 30 V 270 M570 30 V 270" stroke="#e8edf4" stroke-width="2"/>
+
+  <!-- PC kasir -->
+  <rect x="45" y="46" width="100" height="68" rx="8" fill="#1f2937"/>
+  <rect x="53" y="54" width="84" height="52" rx="4" fill="#dbeafe"/>
+  <rect x="61" y="62" width="40" height="7" rx="2" fill="#2563eb"/>
+  <rect x="61" y="75" width="66" height="6" rx="2" fill="#38bdf8"/>
+  <rect x="61" y="87" width="50" height="6" rx="2" fill="#38bdf8"/>
+  <rect x="88" y="114" width="14" height="12" fill="#1f2937"/>
+  <rect x="70" y="126" width="50" height="8" rx="3" fill="#475569"/>
+  <text x="95" y="166" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">PC kasir</text>
+  <rect x="25" y="180" width="140" height="30" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="95" y="200" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">Windows 11</text>
+  <text x="95" y="238" font-size="14" fill="#475569" text-anchor="middle">aplikasi kasir,</text>
+  <text x="95" y="258" font-size="14" fill="#475569" text-anchor="middle">printer, pemindai</text>
+
+  <!-- Server -->
+  <rect x="251" y="34" width="68" height="102" rx="8" fill="#334155"/>
+  <rect x="260" y="44" width="50" height="22" rx="4" fill="#475569"/>
+  <rect x="260" y="72" width="50" height="22" rx="4" fill="#475569"/>
+  <rect x="260" y="100" width="50" height="22" rx="4" fill="#475569"/>
+  <circle cx="269" cy="55" r="3.5" fill="#38bdf8"/><circle cx="269" cy="83" r="3.5" fill="#38bdf8"/><circle cx="269" cy="111" r="3.5" fill="#38bdf8"/>
+  <rect x="280" y="52" width="22" height="6" rx="2" fill="#64748b"/><rect x="280" y="80" width="22" height="6" rx="2" fill="#64748b"/><rect x="280" y="108" width="22" height="6" rx="2" fill="#64748b"/>
+  <text x="285" y="166" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Server toko</text>
+  <rect x="210" y="180" width="150" height="30" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="285" y="200" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">Ubuntu 24.04 LTS</text>
+  <text x="285" y="238" font-size="14" fill="#475569" text-anchor="middle">basis data dan</text>
+  <text x="285" y="258" font-size="14" fill="#475569" text-anchor="middle">layanan POS</text>
+
+  <!-- Ponsel -->
+  <rect x="451" y="38" width="48" height="96" rx="9" fill="#1f2937"/>
+  <rect x="456" y="48" width="38" height="74" rx="3" fill="#fef3c7"/>
+  <rect x="462" y="96" width="7" height="20" fill="#d97706"/><rect x="472" y="84" width="7" height="32" fill="#d97706"/><rect x="482" y="72" width="7" height="44" fill="#f59e0b"/>
+  <rect x="463" y="56" width="24" height="5" rx="2" fill="#92400e"/>
+  <text x="475" y="166" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Ponsel pemilik</text>
+  <rect x="410" y="180" width="130" height="30" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="475" y="200" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">Android</text>
+  <text x="475" y="238" font-size="14" fill="#475569" text-anchor="middle">laporan penjualan,</text>
+  <text x="475" y="258" font-size="14" fill="#475569" text-anchor="middle">notifikasi stok</text>
+
+  <!-- Router -->
+  <path d="M633 96 L622 54 M697 96 L708 54" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+  <rect x="615" y="94" width="100" height="38" rx="8" fill="#475569"/>
+  <circle cx="632" cy="113" r="4" fill="#38bdf8"/><circle cx="646" cy="113" r="4" fill="#38bdf8"/><circle cx="660" cy="113" r="4" fill="#fbbf24"/>
+  <rect x="676" y="108" width="28" height="10" rx="2" fill="#334155"/>
+  <path d="M650 70 a22 22 0 0 1 30 0 M656 78 a12 12 0 0 1 18 0" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="665" y="166" font-size="16" font-weight="700" fill="#1f2937" text-anchor="middle">Router</text>
+  <rect x="595" y="180" width="140" height="30" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="665" y="200" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">Linux tertanam</text>
+  <text x="665" y="238" font-size="14" fill="#475569" text-anchor="middle">lalu lintas jaringan,</text>
+  <text x="665" y="258" font-size="14" fill="#475569" text-anchor="middle">alamat IP</text>
+</svg>

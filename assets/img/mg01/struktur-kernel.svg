@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tiga struktur kernel: monolitik, mikrokernel dan hibrida, dengan letak driver di mode kernel atau mode pengguna</title>
+  <rect width="760" height="420" rx="18" fill="#ffffff"/>
+
+  <!-- headers -->
+  <text x="135" y="40" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Monolitik</text>
+  <text x="380" y="40" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Mikrokernel</text>
+  <text x="625" y="40" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Hibrida</text>
+
+  <!-- zones -->
+  <rect x="20" y="56" width="230" height="140" rx="12" fill="#f1f5f9"/>
+  <rect x="265" y="56" width="230" height="140" rx="12" fill="#f1f5f9"/>
+  <rect x="510" y="56" width="230" height="140" rx="12" fill="#f1f5f9"/>
+  <rect x="20" y="204" width="230" height="150" rx="12" fill="#e8edf4"/>
+  <rect x="265" y="204" width="230" height="150" rx="12" fill="#e8edf4"/>
+  <rect x="510" y="204" width="230" height="150" rx="12" fill="#e8edf4"/>
+  <text x="34" y="78" font-size="14" fill="#6b7280">mode pengguna</text>
+  <text x="279" y="78" font-size="14" fill="#6b7280">mode pengguna</text>
+  <text x="524" y="78" font-size="14" fill="#6b7280">mode pengguna</text>
+  <text x="34" y="226" font-size="14" fill="#6b7280">mode kernel</text>
+  <text x="279" y="226" font-size="14" fill="#6b7280">mode kernel</text>
+  <text x="524" y="226" font-size="14" fill="#6b7280">mode kernel</text>
+
+  <!-- monolitik -->
+  <rect x="34" y="96" width="96" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="82" y="119" font-size="14" fill="#92400e" text-anchor="middle">aplikasi</text>
+  <rect x="140" y="96" width="96" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="188" y="119" font-size="14" fill="#92400e" text-anchor="middle">shell</text>
+  <rect x="32" y="236" width="206" height="108" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="42" y="246" width="90" height="26" rx="6" fill="#ffffff"/><text x="87" y="264" font-size="14" fill="#1e40af" text-anchor="middle">penjadwal</text>
+  <rect x="138" y="246" width="90" height="26" rx="6" fill="#ffffff"/><text x="183" y="264" font-size="14" fill="#1e40af" text-anchor="middle">memori</text>
+  <rect x="42" y="278" width="90" height="26" rx="6" fill="#ffffff"/><text x="87" y="296" font-size="14" fill="#1e40af" text-anchor="middle">berkas</text>
+  <rect x="138" y="278" width="90" height="26" rx="6" fill="#ffffff"/><text x="183" y="296" font-size="14" fill="#1e40af" text-anchor="middle">jaringan</text>
+  <rect x="42" y="310" width="186" height="26" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="135" y="328" font-size="14" fill="#9f1239" text-anchor="middle">driver</text>
+
+  <!-- mikrokernel -->
+  <rect x="279" y="92" width="96" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="327" y="115" font-size="14" fill="#92400e" text-anchor="middle">aplikasi</text>
+  <rect x="385" y="92" width="96" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="433" y="115" font-size="14" fill="#92400e" text-anchor="middle">shell</text>
+  <rect x="279" y="140" width="96" height="36" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="327" y="163" font-size="14" fill="#9f1239" text-anchor="middle">driver</text>
+  <rect x="385" y="140" width="96" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="433" y="163" font-size="14" fill="#475569" text-anchor="middle">berkas</text>
+  <rect x="300" y="250" width="160" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="380" y="280" font-size="14" fill="#1e40af" text-anchor="middle">memori dasar,</text>
+  <text x="380" y="302" font-size="14" fill="#1e40af" text-anchor="middle">penjadwal, IPC</text>
+
+  <!-- hibrida -->
+  <rect x="524" y="96" width="96" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="572" y="119" font-size="14" fill="#92400e" text-anchor="middle">aplikasi</text>
+  <rect x="630" y="96" width="96" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="678" y="119" font-size="14" fill="#475569" text-anchor="middle">layanan</text>
+  <rect x="522" y="236" width="206" height="108" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="532" y="246" width="90" height="26" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="577" y="264" font-size="14" fill="#1e40af" text-anchor="middle">penjadwal</text>
+  <rect x="628" y="246" width="90" height="26" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="673" y="264" font-size="14" fill="#1e40af" text-anchor="middle">memori</text>
+  <rect x="532" y="278" width="90" height="26" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="577" y="296" font-size="14" fill="#1e40af" text-anchor="middle">berkas</text>
+  <rect x="628" y="278" width="90" height="26" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1"/><text x="673" y="296" font-size="14" fill="#1e40af" text-anchor="middle">jaringan</text>
+  <rect x="532" y="310" width="186" height="26" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="625" y="328" font-size="14" fill="#9f1239" text-anchor="middle">sebagian besar driver</text>
+
+  <!-- examples -->
+  <rect x="60" y="368" width="150" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="135" y="390" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Linux</text>
+  <rect x="295" y="368" width="170" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="390" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">QNX, MINIX 3</text>
+  <rect x="535" y="368" width="180" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="625" y="390" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Windows, macOS</text>
+</svg>

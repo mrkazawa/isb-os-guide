@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Peta konsep Modul 3: pertanyaan pemilik, bab yang menjawabnya, alat utama, dan bagian laporan AFL-3 tempat buktinya</title>
+  <rect width="760" height="420" rx="18" fill="#ffffff"/>
+  <g font-size="14" font-weight="700" fill="#475569">
+    <text x="30" y="34">Pertanyaan pemilik</text><text x="330" y="34">Bab</text><text x="400" y="34">Alat utama</text><text x="640" y="34">Laporan</text>
+  </g>
+  <!-- rows -->
+  <g stroke-width="1.5">
+    <rect x="20" y="46" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="20" y="104" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="20" y="162" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="20" y="220" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="20" y="278" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <rect x="20" y="336" width="290" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  </g>
+  <g font-size="14" fill="#92400e">
+    <text x="34" y="76">Memori saat sibuk cukup?</text>
+    <text x="34" y="134">Berapa RAM yang dibeli?</text>
+    <text x="34" y="192">Disk cukup setahun?</text>
+    <text x="34" y="250">Data bisa dipulihkan?</text>
+    <text x="34" y="308">Siapa bisa membuka apa?</text>
+    <text x="34" y="366">Dari mana tahu itu benar?</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">
+    <circle cx="345" cy="71" r="18" fill="#dbeafe"/><text x="345" y="76">9</text>
+    <circle cx="345" cy="129" r="18" fill="#dbeafe"/><text x="345" y="134">10</text>
+    <circle cx="345" cy="187" r="18" fill="#dbeafe"/><text x="345" y="192">10</text>
+    <circle cx="345" cy="245" r="18" fill="#dbeafe"/><text x="345" y="250">10</text>
+    <circle cx="345" cy="303" r="18" fill="#dbeafe"/><text x="345" y="308">11</text>
+    <circle cx="345" cy="361" r="18" fill="#dbeafe"/><text x="345" y="366">9</text>
+  </g>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#1f2937">
+    <text x="400" y="76">free -m, vmstat, ps</text>
+    <text x="400" y="134">simulasi FIFO/LRU</text>
+    <text x="400" y="192">lsblk, df, du</text>
+    <text x="400" y="250">tar, diff -r</text>
+    <text x="400" y="308">ls -l, id, sudo -u</text>
+    <text x="400" y="366">man, log verifikasi</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <rect x="630" y="50" width="110" height="100" rx="10" fill="#475569"/><text x="685" y="105">Bagian 1</text>
+    <rect x="630" y="166" width="110" height="100" rx="10" fill="#475569"/><text x="685" y="221">Bagian 2</text>
+    <rect x="630" y="282" width="110" height="42" rx="10" fill="#475569"/><text x="685" y="308">Bagian 3</text>
+    <rect x="630" y="340" width="110" height="42" rx="10" fill="#475569"/><text x="685" y="366">Bagian 5</text>
+  </g>
+  <text x="380" y="410" font-size="14" fill="#475569" text-anchor="middle">Bagian 4 (rekomendasi) menggabungkan semuanya.</text>
+</svg>

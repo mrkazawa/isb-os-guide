@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dari dalam VM kasir-srv hanya terlihat jatah dari hypervisor; kapasitas host dan VM lain tidak terlihat</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <rect x="20" y="16" width="720" height="258" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="40" y="44" font-size="15" font-weight="700" fill="#5b21b6">host fisik</text>
+
+  <!-- VM -->
+  <rect x="40" y="58" width="344" height="152" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="58" y="86" font-size="16" font-weight="700" fill="#1e40af">kasir-srv (VM)</text>
+  <rect x="56" y="102" width="92" height="34" rx="8" fill="#dbeafe"/>
+  <text x="102" y="124" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">4 vCPU</text>
+  <rect x="156" y="102" width="122" height="34" rx="8" fill="#dbeafe"/>
+  <text x="217" y="124" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">3,8 GiB RAM</text>
+  <rect x="286" y="102" width="86" height="34" rx="8" fill="#dbeafe"/>
+  <text x="329" y="124" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">disk 40G</text>
+  <text x="58" y="166" font-size="14" fill="#475569">yang terlihat hanyalah jatah</text>
+  <text x="58" y="188" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#1f2937">Hypervisor vendor: KVM</text>
+
+  <!-- wall -->
+  <path d="M404 58 V 210" stroke="#e11d48" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- unseen -->
+  <text x="574" y="86" font-size="15" font-weight="700" fill="#6b7280" text-anchor="middle">tidak terlihat dari VM</text>
+  <g font-size="14" fill="#6b7280">
+    <rect x="430" y="102" width="290" height="30" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="448" y="122">inti fisik host</text>
+    <rect x="430" y="140" width="290" height="30" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="448" y="160">RAM fisik host</text>
+    <rect x="430" y="178" width="290" height="30" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="448" y="198">VM lain di host yang sama</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#6b7280" text-anchor="middle">
+    <text x="700" y="123">?</text><text x="700" y="161">?</text><text x="700" y="199">?</text>
+  </g>
+
+  <rect x="36" y="224" width="688" height="36" rx="10" fill="#2563eb"/>
+  <text x="380" y="247" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">hypervisor membagi jatah ke setiap VM</text>
+</svg>

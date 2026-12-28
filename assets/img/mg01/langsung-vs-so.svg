@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Perbandingan: aplikasi menulis langsung ke disk sehingga data saling menimpa, dan aplikasi meminta SO yang menulis ke disk</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="lv-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+    <marker id="lv-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+  </defs>
+
+  <!-- left panel -->
+  <rect x="20" y="16" width="350" height="288" rx="14" fill="#f1f5f9"/>
+  <text x="195" y="44" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">Tanpa wasit</text>
+  <rect x="40" y="60" width="130" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="105" y="87" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">POS</text>
+  <rect x="220" y="60" width="130" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="285" y="87" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Laporan</text>
+  <path d="M105 104 L170 174" stroke="#e11d48" stroke-width="3" marker-end="url(#lv-r)"/>
+  <path d="M285 104 L220 174" stroke="#e11d48" stroke-width="3" marker-end="url(#lv-r)"/>
+  <path d="M135 205 v38 a60 11 0 0 0 120 0 v-38" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <ellipse cx="195" cy="205" rx="60" ry="11" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="195" y="240" font-size="15" fill="#5b21b6" text-anchor="middle">disk</text>
+  <path d="M195 184 l5 10 l11 -3 l-6 9 l9 7 l-11 1 l1 11 l-9 -7 l-9 7 l1 -11 l-11 -1 l9 -7 l-6 -9 l11 3z" fill="#e11d48"/>
+  <text x="195" y="286" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">data saling menimpa</text>
+
+  <!-- right panel -->
+  <rect x="390" y="16" width="350" height="288" rx="14" fill="#f1f5f9"/>
+  <text x="565" y="44" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">SO sebagai wasit</text>
+  <rect x="410" y="60" width="130" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="475" y="87" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">POS</text>
+  <rect x="590" y="60" width="130" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="655" y="87" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Laporan</text>
+  <path d="M475 104 V 136" stroke="#2563eb" stroke-width="3" marker-end="url(#lv-b)"/>
+  <path d="M655 104 V 136" stroke="#2563eb" stroke-width="3" marker-end="url(#lv-b)"/>
+  <rect x="420" y="140" width="290" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="565" y="168" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Sistem operasi memutuskan</text>
+  <path d="M565 186 V 206" stroke="#2563eb" stroke-width="3" marker-end="url(#lv-b)"/>
+  <path d="M520 216 v28 a45 9 0 0 0 90 0 v-28" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <ellipse cx="565" cy="216" rx="45" ry="9" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="565" y="246" font-size="15" fill="#5b21b6" text-anchor="middle">disk</text>
+  <rect x="404" y="266" width="100" height="28" rx="10" fill="#dbeafe"/>
+  <text x="454" y="285" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">isolasi</text>
+  <rect x="515" y="266" width="100" height="28" rx="10" fill="#dbeafe"/>
+  <text x="565" y="285" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">keadilan</text>
+  <rect x="626" y="266" width="100" height="28" rx="10" fill="#dbeafe"/>
+  <text x="676" y="285" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">keamanan</text>
+</svg>

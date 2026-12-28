@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Ringkasan kapasitas Sinar Jaya: kebutuhan 467 GB dibandingkan disk 200 GB sekarang, dan saran memisahkan data di disk server 200 GB dari backup di disk eksternal 500 GB</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+  <!-- skala 1,2 px per GB; x0 = 100 -->
+  <text x="30" y="34" font-size="15" font-weight="700" fill="#1f2937">Kebutuhan bulan ke-12 dan disk, skala sama</text>
+  <text x="30" y="79" font-size="14" fill="#475569">perlu</text>
+  <rect x="100" y="56" width="99.6" height="36" fill="#fbbf24"/>
+  <rect x="199.6" y="56" width="348.6" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="548.2" y="56" width="112" height="36" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g font-size="14" text-anchor="middle">
+    <text x="150" y="79" fill="#1f2937">data 83</text>
+    <text x="374" y="79" fill="#92400e">7 backup 290,5</text>
+    <text x="604" y="79" fill="#475569">cadangan 93</text>
+  </g>
+  <text x="670" y="80" font-size="15" font-weight="700" fill="#1f2937">467 GB</text>
+  <text x="30" y="139" font-size="14" fill="#475569">kini</text>
+  <rect x="100" y="116" width="240" height="36" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="220" y="139" font-size="14" fill="#9f1239" text-anchor="middle">200 GB, campur</text>
+  <text x="352" y="139" font-size="14" fill="#9f1239">sisa 140 GB habis sekitar 5 bulan</text>
+  <text x="30" y="199" font-size="14" font-weight="700" fill="#1e40af">saran</text>
+  <rect x="100" y="176" width="240" height="36" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="101" y="177" width="124" height="34" fill="#dbeafe"/>
+  <text x="162" y="199" font-size="14" fill="#1e40af" text-anchor="middle">data 104</text>
+  <text x="352" y="199" font-size="14" fill="#1e40af">disk server tetap 200 GB, khusus data</text>
+  <rect x="100" y="224" width="600" height="36" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="101" y="225" width="435" height="34" fill="#dbeafe"/>
+  <text x="318" y="247" font-size="14" fill="#1e40af" text-anchor="middle">backup 363</text>
+  <text x="100" y="282" font-size="14" fill="#1e40af">disk eksternal 500 GB khusus backup, lalu disalin ke cloud</text>
+  <text x="100" y="308" font-size="14" fill="#475569">Angka saran sudah termasuk cadangan 20%.</text>
+</svg>

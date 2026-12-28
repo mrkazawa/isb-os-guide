@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Gantt chart Priority non-preemptif dan preemptif untuk job mix contoh</title>
+  <rect width="760" height="256" rx="18" fill="#ffffff"/>
+  <text x="20" y="38" font-size="14" fill="#6b7280">datang</text>
+  <path d="M154 44 h12 l-6 9z" fill="#64748b"/>
+  <text x="160" y="36" font-size="14" fill="#475569" text-anchor="middle">K1, L</text>
+  <path d="M190 44 h12 l-6 9z" fill="#64748b"/>
+  <text x="196" y="36" font-size="14" fill="#475569" text-anchor="middle">K2</text>
+  <path d="M226 44 h12 l-6 9z" fill="#64748b"/>
+  <text x="232" y="36" font-size="14" fill="#475569" text-anchor="middle">B</text>
+  <path d="M334 44 h12 l-6 9z" fill="#64748b"/>
+  <text x="340" y="36" font-size="14" fill="#475569" text-anchor="middle">K3</text>
+  <text x="20" y="90" font-size="15" font-weight="700" fill="#1f2937">Non-preemptif</text>
+  <rect x="160" y="62" width="72" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="196.0" y="90" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K1</text>
+  <rect x="232" y="62" width="72" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="268.0" y="90" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K2</text>
+  <rect x="304" y="62" width="216" height="44" rx="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <text x="412.0" y="90" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+  <rect x="520" y="62" width="36" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="538.0" y="90" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K3</text>
+  <rect x="556" y="62" width="144" height="44" rx="6" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+  <text x="628.0" y="90" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+  <text x="20" y="148" font-size="15" font-weight="700" fill="#1f2937">Preemptif</text>
+  <rect x="160" y="120" width="72" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="196.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K1</text>
+  <rect x="232" y="120" width="72" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="268.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K2</text>
+  <rect x="304" y="120" width="36" height="44" rx="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <text x="322.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+  <rect x="340" y="120" width="36" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="358.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">K3</text>
+  <rect x="376" y="120" width="180" height="44" rx="6" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <text x="466.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">L</text>
+  <rect x="556" y="120" width="144" height="44" rx="6" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+  <text x="628.0" y="148" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+  <path d="M160 176 H700" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M160 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="160" y="200" font-size="14" fill="#475569" text-anchor="middle">0</text>
+  <path d="M196 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="196" y="200" font-size="14" fill="#475569" text-anchor="middle">1</text>
+  <path d="M232 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="232" y="200" font-size="14" fill="#475569" text-anchor="middle">2</text>
+  <path d="M268 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="268" y="200" font-size="14" fill="#475569" text-anchor="middle">3</text>
+  <path d="M304 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="304" y="200" font-size="14" fill="#475569" text-anchor="middle">4</text>
+  <path d="M340 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="340" y="200" font-size="14" fill="#475569" text-anchor="middle">5</text>
+  <path d="M376 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="376" y="200" font-size="14" fill="#475569" text-anchor="middle">6</text>
+  <path d="M412 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="412" y="200" font-size="14" fill="#475569" text-anchor="middle">7</text>
+  <path d="M448 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="448" y="200" font-size="14" fill="#475569" text-anchor="middle">8</text>
+  <path d="M484 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="484" y="200" font-size="14" fill="#475569" text-anchor="middle">9</text>
+  <path d="M520 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="520" y="200" font-size="14" fill="#475569" text-anchor="middle">10</text>
+  <path d="M556 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="556" y="200" font-size="14" fill="#475569" text-anchor="middle">11</text>
+  <path d="M592 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="592" y="200" font-size="14" fill="#475569" text-anchor="middle">12</text>
+  <path d="M628 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="628" y="200" font-size="14" fill="#475569" text-anchor="middle">13</text>
+  <path d="M664 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="664" y="200" font-size="14" fill="#475569" text-anchor="middle">14</text>
+  <path d="M700 176 v6" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="700" y="200" font-size="14" fill="#475569" text-anchor="middle">15</text>
+  <text x="20" y="200" font-size="14" fill="#6b7280">waktu</text>
+  <rect x="160" y="215" width="18" height="16" rx="3" fill="#2563eb"/>
+  <text x="186" y="228" font-size="14" fill="#475569">Kasir (K1, K2, K3)</text>
+  <rect x="370" y="215" width="18" height="16" rx="3" fill="#d97706"/>
+  <text x="396" y="228" font-size="14" fill="#475569">Laporan (L)</text>
+  <rect x="520" y="215" width="18" height="16" rx="3" fill="#475569"/>
+  <text x="546" y="228" font-size="14" fill="#475569">Backup (B)</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Klinik: dua peran butuh hak berbeda pada rekam medis; grup dokter lewat izin grup, perawat lewat ACL, peran lain ditolak</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs><marker id="ka-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <!-- folder -->
+  <rect x="280" y="80" width="200" height="130" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <path d="M326 106 h34 l8 8 h66 v52 h-108z" fill="#e11d48"/>
+  <text x="380" y="192" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">rekam_medis/</text>
+  <text x="380" y="62" font-size="14" fill="#9f1239" text-anchor="middle">data rahasia</text>
+  <!-- left roles -->
+  <rect x="20" y="40" width="200" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="40" y="68" font-size="15" font-weight="700" fill="#1e40af">dokter</text>
+  <text x="40" y="92" font-size="14" fill="#1e40af">baca + tulis (grup)</text>
+  <rect x="20" y="130" width="200" height="70" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="40" y="158" font-size="15" font-weight="700" fill="#5b21b6">perawat</text>
+  <text x="40" y="182" font-size="14" fill="#5b21b6">baca saja (ACL)</text>
+  <path d="M220 75 H274" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ka-a)"/>
+  <path d="M220 165 H274" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ka-a)"/>
+  <!-- right denied -->
+  <rect x="540" y="40" width="200" height="70" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="68" font-size="15" font-weight="700" fill="#475569">administrasi</text>
+  <text x="560" y="92" font-size="14" fill="#6b7280">ditolak (lainnya kosong)</text>
+  <rect x="540" y="130" width="200" height="70" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="158" font-size="15" font-weight="700" fill="#475569">apoteker</text>
+  <text x="560" y="182" font-size="14" fill="#6b7280">ditolak (lainnya kosong)</text>
+  <path d="M540 75 H500" stroke="#cbd5e1" stroke-width="2.5"/>
+  <path d="M540 165 H500" stroke="#cbd5e1" stroke-width="2.5"/>
+  <path d="M492 67 l16 16 M508 67 l-16 16" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M492 157 l16 16 M508 157 l-16 16" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+  <rect x="20" y="226" width="720" height="48" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="256" font-size="15" fill="#1f2937" text-anchor="middle">Satu berkas hanya punya satu grup. Peran kedua dengan hak berbeda = kebutuhan ACL.</text>
+</svg>

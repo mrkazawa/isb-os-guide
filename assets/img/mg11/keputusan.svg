@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Cara Linux memilih satu set izin: pemilik dulu, lalu grup, lalu lainnya; set lain tidak dilihat</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs><marker id="kp-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="30" width="140" height="60" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="90" y="56" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Pengguna</text>
+  <text x="90" y="76" font-size="14" fill="#475569" text-anchor="middle">membuka berkas</text>
+  <rect x="190" y="30" width="150" height="60" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="265" y="56" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Pemilik</text>
+  <text x="265" y="76" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">berkas?</text>
+  <rect x="410" y="30" width="150" height="60" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="485" y="56" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Anggota grup</text>
+  <text x="485" y="76" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">berkas?</text>
+  <path d="M160 60 H184" stroke="#475569" stroke-width="2" marker-end="url(#kp-a)"/>
+  <path d="M340 60 H404" stroke="#475569" stroke-width="2" marker-end="url(#kp-a)"/>
+  <text x="372" y="50" font-size="14" fill="#6b7280" text-anchor="middle">tidak</text>
+  <path d="M560 60 H660 V150" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#kp-a)"/>
+  <text x="610" y="50" font-size="14" fill="#6b7280" text-anchor="middle">tidak</text>
+  <path d="M265 90 V150" stroke="#475569" stroke-width="2" marker-end="url(#kp-a)"/>
+  <text x="277" y="126" font-size="14" fill="#6b7280">ya</text>
+  <path d="M485 90 V150" stroke="#475569" stroke-width="2" marker-end="url(#kp-a)"/>
+  <text x="497" y="126" font-size="14" fill="#6b7280">ya</text>
+  <rect x="185" y="156" width="160" height="62" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="265" y="182" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">set pemilik</text>
+  <rect x="405" y="156" width="160" height="62" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="485" y="182" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">set grup</text>
+  <rect x="580" y="156" width="160" height="62" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="660" y="182" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">set lainnya</text>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="15">
+    <text x="216" y="205" fill="#92400e">rw- r-- r--</text>
+    <text x="436" y="205" fill="#1e40af">rw- r-- r--</text>
+    <text x="611" y="205" fill="#9f1239">rw- r-- r--</text>
+  </g>
+  <rect x="213" y="191" width="33" height="19" rx="4" fill="none" stroke="#d97706" stroke-width="2"/>
+  <rect x="469" y="191" width="33" height="19" rx="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <rect x="680" y="191" width="33" height="19" rx="4" fill="none" stroke="#e11d48" stroke-width="2"/>
+  <rect x="20" y="238" width="720" height="38" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="263" font-size="15" fill="#1f2937" text-anchor="middle">Hanya <tspan font-weight="700">satu</tspan> set yang dipakai. Set yang tidak terpilih tidak dilihat sama sekali.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Rata-rata waktu respons kasir untuk lima opsi: FCFS 5,3; SJF 1,3; Priority 2,0; RR quantum 1 1,0; FCFS dengan laporan dan backup digeser 0,3 satuan waktu</title>
+  <rect width="760" height="286" rx="18" fill="#ffffff"/>
+  <text x="20" y="36" font-size="16" font-weight="700" fill="#1f2937">Rata-rata respons kasir (satuan waktu, makin pendek makin baik)</text>
+  <path d="M250 54 V262" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-size="15" fill="#1f2937" text-anchor="end">
+    <text x="236" y="80">FCFS (sekarang)</text>
+    <text x="236" y="122">SJF</text>
+    <text x="236" y="164">Priority</text>
+    <text x="236" y="206">RR quantum 1</text>
+    <text x="236" y="248" font-weight="700">FCFS + digeser</text>
+  </g>
+  <rect x="250" y="60" width="424" height="28" rx="6" fill="#e11d48"/>
+  <rect x="250" y="102" width="104" height="28" rx="6" fill="#64748b"/>
+  <rect x="250" y="144" width="160" height="28" rx="6" fill="#64748b"/>
+  <rect x="250" y="186" width="80" height="28" rx="6" fill="#64748b"/>
+  <rect x="250" y="228" width="24" height="28" rx="6" fill="#2563eb"/>
+  <g font-size="15" font-weight="700">
+    <text x="684" y="80" fill="#9f1239">5,3</text>
+    <text x="364" y="122" fill="#334155">1,3</text>
+    <text x="420" y="164" fill="#334155">2,0</text>
+    <text x="340" y="206" fill="#334155">1,0</text>
+    <text x="284" y="248" fill="#1e40af">0,3</text>
+  </g>
+</svg>

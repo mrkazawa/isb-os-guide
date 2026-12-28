@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Jalur dari fungsi API Python f.write ke buffer, pustaka glibc, system call write dan kernel</title>
+  <rect width="760" height="240" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ap-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <text x="236" y="40" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">mode pengguna</text>
+  <text x="602" y="40" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">mode kernel</text>
+  <path d="M458 24 V 178" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <rect x="20" y="62" width="128" height="84" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="84" y="94" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">API Python</text>
+  <text x="84" y="124" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#92400e" text-anchor="middle">f.write()</text>
+
+  <rect x="168" y="62" width="128" height="84" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="232" y="88" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">buffer</text>
+  <rect x="196" y="100" width="72" height="10" rx="3" fill="#f59e0b"/>
+  <rect x="196" y="114" width="72" height="10" rx="3" fill="#f59e0b"/>
+  <rect x="196" y="128" width="40" height="10" rx="3" fill="#fbbf24"/>
+
+  <rect x="316" y="62" width="128" height="84" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="380" y="94" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">glibc</text>
+  <text x="380" y="124" font-size="14" fill="#475569" text-anchor="middle">pustaka C</text>
+
+  <rect x="472" y="62" width="128" height="84" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="536" y="94" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">system call</text>
+  <text x="536" y="124" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#1e40af" text-anchor="middle">write</text>
+
+  <rect x="616" y="62" width="124" height="84" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="678" y="94" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">disk</text>
+  <text x="678" y="124" font-size="14" fill="#5b21b6" text-anchor="middle">lewat kernel</text>
+
+  <path d="M150 104 H 164" stroke="#475569" stroke-width="2.5" marker-end="url(#ap-s)"/>
+  <path d="M298 104 H 312" stroke="#475569" stroke-width="2.5" marker-end="url(#ap-s)"/>
+  <path d="M446 104 H 468" stroke="#475569" stroke-width="2.5" marker-end="url(#ap-s)"/>
+  <path d="M602 104 H 612" stroke="#475569" stroke-width="2.5" marker-end="url(#ap-s)"/>
+
+  <text x="380" y="210" font-size="15" fill="#1f2937" text-anchor="middle">Banyak <tspan font-family="'DejaVu Sans Mono', Consolas, monospace">f.write()</tspan> kecil ditampung, lalu dikirim sebagai sedikit <tspan font-family="'DejaVu Sans Mono', Consolas, monospace">write</tspan></text>
+</svg>

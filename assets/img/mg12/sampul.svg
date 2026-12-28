@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Dua mahasiswa melakukan uji silang: satu mencoba membuka data di VM rekannya, yang lain mencatat hasilnya sebelum presentasi AFL-3</title>
+  <rect width="760" height="310" rx="18" fill="#f5f7fa"/>
+  <!-- table -->
+  <rect x="20" y="236" width="720" height="54" rx="10" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- laptop left -->
+  <rect x="150" y="120" width="220" height="116" rx="10" fill="#1f2937"/>
+  <rect x="140" y="232" width="240" height="10" rx="4" fill="#475569"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">
+    <text x="164" y="148">$ sudo -u ani</text>
+    <text x="164" y="168">  cat gaji.csv</text>
+    <text x="164" y="196" fill="#38bdf8">Permission</text>
+    <text x="164" y="216" fill="#38bdf8">denied</text>
+  </g>
+  <!-- student left (tester) -->
+  <circle cx="80" cy="152" r="20" fill="#c98b5e"/>
+  <path d="M60 150 a20 20 0 0 1 40 0 v6 h-6 v-8 a14 10 0 0 0 -28 0 v8 h-6z" fill="#3b2f2f"/>
+  <rect x="44" y="176" width="72" height="60" rx="22" fill="#7c3aed"/>
+  <text x="80" y="212" font-size="14" fill="#ffffff" text-anchor="middle">penguji</text>
+  <!-- student right (owner of VM) -->
+  <circle cx="610" cy="152" r="20" fill="#f2c7a5"/>
+  <path d="M590 150 a20 20 0 0 1 40 0 v14 h-6 v-16 a14 10 0 0 0 -28 0 v16 h-6z" fill="#3b2f2f"/>
+  <rect x="560" y="176" width="100" height="60" rx="22" fill="#2563eb"/>
+  <text x="610" y="212" font-size="14" fill="#ffffff" text-anchor="middle">pemilik VM</text>
+  <!-- clipboard -->
+  <rect x="440" y="150" width="96" height="86" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="470" y="142" width="36" height="14" rx="4" fill="#64748b"/>
+  <path d="M454 176 l6 6 l10 -12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="478" y="172" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <path d="M454 206 l6 6 l10 -12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="478" y="202" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <!-- bubbles -->
+  <rect x="20" y="30" width="250" height="44" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="145" y="58" font-size="15" fill="#1f2937" text-anchor="middle">"Coba saya buka gaji.csv..."</text>
+  <path d="M74 74 l4 52 l12 -52z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="75" y="71" width="14" height="5" fill="#ffffff"/>
+  <rect x="470" y="30" width="270" height="44" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="605" y="58" font-size="15" fill="#1f2937" text-anchor="middle">"Ditolak. Catat sebagai bukti."</text>
+  <path d="M602 74 l6 52 l10 -52z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="603" y="71" width="14" height="5" fill="#ffffff"/>
+  <!-- AFL badge -->
+  <rect x="300" y="36" width="140" height="34" rx="17" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="370" y="58" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">AFL-3</text>
+</svg>

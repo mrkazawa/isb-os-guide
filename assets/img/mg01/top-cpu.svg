@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Baris %Cpu dari top dengan keterangan kolom us, sy, id dan wa</title>
+  <rect width="760" height="250" rx="18" fill="#ffffff"/>
+  <rect x="20" y="16" width="720" height="84" rx="12" fill="#1f2937"/>
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="15" fill="#e2e8f0">
+    <text x="40" y="44" fill="#cbd5e1">$ top</text>
+    <text x="40" y="78">%Cpu(s):</text>
+    <text x="150" y="78">5.0 us,</text>
+    <text x="250" y="78">2.0 sy,</text>
+    <text x="350" y="78">0.0 ni,</text>
+    <text x="450" y="78">92.0 id,</text>
+    <text x="560" y="78">1.0 wa,</text>
+    <text x="660" y="78">...</text>
+  </g>
+  <rect x="142" y="60" width="78" height="26" rx="6" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="242" y="60" width="78" height="26" rx="6" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="442" y="60" width="88" height="26" rx="6" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+  <rect x="552" y="60" width="78" height="26" rx="6" fill="none" stroke="#ede9fe" stroke-width="2.5"/>
+
+  <path d="M181 88 L 102 140" stroke="#d97706" stroke-width="2"/>
+  <path d="M281 88 L 287 140" stroke="#2563eb" stroke-width="2"/>
+  <path d="M486 88 L 472 140" stroke="#64748b" stroke-width="2"/>
+  <path d="M591 88 L 657 140" stroke="#7c3aed" stroke-width="2"/>
+
+  <rect x="20" y="140" width="165" height="92" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="102" y="166" font-size="17" font-weight="700" fill="#92400e" text-anchor="middle">us</text>
+  <text x="102" y="192" font-size="15" fill="#92400e" text-anchor="middle">kode aplikasi</text>
+  <text x="102" y="214" font-size="14" fill="#92400e" text-anchor="middle">(mode pengguna)</text>
+
+  <rect x="205" y="140" width="165" height="92" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="287" y="166" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">sy</text>
+  <text x="287" y="192" font-size="15" fill="#1e40af" text-anchor="middle">kernel melayani</text>
+  <text x="287" y="214" font-size="14" fill="#1e40af" text-anchor="middle">(mode kernel)</text>
+
+  <rect x="390" y="140" width="165" height="92" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="472" y="166" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">id</text>
+  <text x="472" y="192" font-size="15" fill="#475569" text-anchor="middle">CPU menganggur</text>
+
+  <rect x="575" y="140" width="165" height="92" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="657" y="166" font-size="17" font-weight="700" fill="#5b21b6" text-anchor="middle">wa</text>
+  <text x="657" y="192" font-size="15" fill="#5b21b6" text-anchor="middle">menganggur,</text>
+  <text x="657" y="214" font-size="14" fill="#5b21b6" text-anchor="middle">menunggu disk</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Perbandingan SIGTERM dan SIGKILL: berhenti rapi dengan data utuh lawan dipotong di tengah jalan</title>
+  <rect width="760" height="310" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="sg1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#2563eb"/></marker>
+    <marker id="sg2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+  </defs>
+  <!-- TERM -->
+  <rect x="20" y="16" width="352" height="210" rx="14" fill="#f1f5f9" stroke="#2563eb" stroke-width="2"/>
+  <text x="196" y="44" font-size="17" font-weight="700" fill="#1e40af" text-anchor="middle">SIGTERM (15)</text>
+  <text x="196" y="66" font-size="14" fill="#475569" text-anchor="middle">permintaan berhenti dengan sopan</text>
+  <g font-size="15" fill="#1e40af">
+    <rect x="40" y="80" width="312" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="56" y="103">proses menangkap sinyal</text>
+    <rect x="40" y="130" width="312" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="56" y="153">selesaikan transaksi, tutup berkas</text>
+    <rect x="40" y="180" width="312" height="34" rx="8" fill="#2563eb"/>
+    <text x="56" y="203" fill="#ffffff" font-weight="700">berhenti rapi, data utuh</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="2" marker-end="url(#sg1)"><path d="M196 115 V127"/><path d="M196 165 V177"/></g>
+  <!-- KILL -->
+  <rect x="388" y="16" width="352" height="210" rx="14" fill="#f1f5f9" stroke="#e11d48" stroke-width="2"/>
+  <text x="564" y="44" font-size="17" font-weight="700" fill="#9f1239" text-anchor="middle">SIGKILL (9)</text>
+  <text x="564" y="66" font-size="14" fill="#475569" text-anchor="middle">matikan seketika</text>
+  <g font-size="15" fill="#9f1239">
+    <rect x="408" y="80" width="312" height="34" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="424" y="103">tidak bisa ditangkap proses</text>
+    <rect x="408" y="130" width="312" height="34" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="424" y="153">dipotong di tengah jalan</text>
+    <rect x="408" y="180" width="312" height="34" rx="8" fill="#e11d48"/>
+    <text x="424" y="203" fill="#ffffff" font-weight="700">transaksi setengah tertulis</text>
+  </g>
+  <g stroke="#e11d48" stroke-width="2" marker-end="url(#sg2)"><path d="M564 115 V127"/><path d="M564 165 V177"/></g>
+  <!-- bottom -->
+  <rect x="20" y="240" width="720" height="56" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="40" y="264" font-size="15" font-weight="700" fill="#92400e">Urutan aman: SIGTERM, tunggu beberapa detik, baru SIGKILL</text>
+  <text x="40" y="286" font-size="14" fill="#92400e">systemctl stop melakukannya untuk semua proses layanan</text>
+</svg>

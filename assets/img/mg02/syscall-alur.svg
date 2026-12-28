@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Alur satu system call: aplikasi menyiapkan permintaan, trap ke mode kernel, kernel memeriksa hak dan mengerjakan, lalu kembali ke mode pengguna dengan hasil</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="sa-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+
+  <rect x="20" y="20" width="720" height="110" rx="14" fill="#fef3c7"/>
+  <text x="36" y="44" font-size="14" font-weight="700" fill="#92400e">mode pengguna: aplikasi kasir</text>
+  <rect x="20" y="166" width="720" height="96" rx="14" fill="#dbeafe"/>
+  <text x="36" y="190" font-size="14" font-weight="700" fill="#1e40af">mode kernel</text>
+
+  <!-- 1 -->
+  <rect x="40" y="62" width="180" height="52" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="40" cy="62" r="13" fill="#d97706"/><text x="40" y="67" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="130" y="84" font-size="14" fill="#92400e" text-anchor="middle">siapkan permintaan:</text>
+  <text x="130" y="104" font-size="14" fill="#92400e" text-anchor="middle">tulis ke berkas 3</text>
+
+  <path d="M222 88 H 250 V 200" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#sa-s)"/>
+  <circle cx="268" cy="148" r="13" fill="#475569"/><text x="268" y="153" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="288" y="153" font-size="14" fill="#1f2937">trap: masuk kernel</text>
+
+  <!-- 3 -->
+  <rect x="270" y="202" width="170" height="48" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="270" cy="202" r="13" fill="#2563eb"/><text x="270" y="207" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="355" y="232" font-size="14" fill="#1e40af" text-anchor="middle">periksa hak</text>
+  <path d="M442 226 H 466" stroke="#2563eb" stroke-width="2.5" marker-end="url(#sa-s)"/>
+  <!-- 4 -->
+  <rect x="470" y="202" width="170" height="48" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="470" cy="202" r="13" fill="#2563eb"/><text x="470" y="207" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="555" y="232" font-size="14" fill="#1e40af" text-anchor="middle">kerjakan, tulis ke disk</text>
+
+  <path d="M642 226 H 680 V 118" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#sa-s)"/>
+  <circle cx="500" cy="148" r="13" fill="#475569"/><text x="500" y="153" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="520" y="153" font-size="14" fill="#1f2937">kembali + hasil</text>
+
+  <rect x="600" y="62" width="124" height="52" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="662" y="93" font-size="14" fill="#92400e" text-anchor="middle">lanjut bekerja</text>
+
+  <text x="380" y="288" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Satu system call = dua perpindahan mode (masuk dan kembali)</text>
+</svg>

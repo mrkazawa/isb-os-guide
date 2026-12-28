@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>PC kasir memakai antarmuka grafis untuk kasir Ani; server tanpa GUI diatur admin dari laptop lewat SSH</title>
+  <rect width="760" height="300" rx="18" fill="#f5f7fa"/>
+  <defs>
+    <marker id="gc-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- left: GUI -->
+  <rect x="20" y="16" width="350" height="268" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="195" y="46" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">PC kasir: GUI</text>
+  <rect x="44" y="72" width="190" height="128" rx="10" fill="#1f2937"/>
+  <rect x="53" y="81" width="172" height="110" rx="5" fill="#dbeafe"/>
+  <rect x="53" y="81" width="172" height="16" rx="4" fill="#2563eb"/>
+  <rect x="63" y="106" width="96" height="9" rx="3" fill="#38bdf8"/>
+  <rect x="63" y="122" width="80" height="9" rx="3" fill="#38bdf8"/>
+  <rect x="63" y="138" width="104" height="9" rx="3" fill="#38bdf8"/>
+  <rect x="136" y="156" width="80" height="28" rx="8" fill="#f59e0b"/>
+  <text x="176" y="175" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Simpan</text>
+  <rect x="131" y="200" width="16" height="14" fill="#1f2937"/>
+  <rect x="104" y="214" width="70" height="8" rx="3" fill="#475569"/>
+  <circle cx="300" cy="130" r="20" fill="#f2c7a5"/>
+  <path d="M280 128 a20 20 0 0 1 40 0 v8 h-6 v-10 a14 10 0 0 0 -28 0 v10 h-6z" fill="#3b2f2f"/>
+  <rect x="272" y="154" width="56" height="100" rx="22" fill="#2563eb"/>
+  <text x="300" y="208" font-size="14" fill="#ffffff" text-anchor="middle">Ani</text>
+
+  <!-- right: headless server + SSH -->
+  <rect x="390" y="16" width="350" height="268" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="565" y="46" font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">Server: CLI lewat SSH</text>
+  <rect x="420" y="74" width="82" height="150" rx="10" fill="#334155"/>
+  <rect x="432" y="88" width="58" height="28" rx="5" fill="#475569"/>
+  <rect x="432" y="124" width="58" height="28" rx="5" fill="#475569"/>
+  <rect x="432" y="160" width="58" height="28" rx="5" fill="#475569"/>
+  <circle cx="443" cy="102" r="4" fill="#38bdf8"/><circle cx="443" cy="138" r="4" fill="#38bdf8"/><circle cx="443" cy="174" r="4" fill="#38bdf8"/>
+  <rect x="456" y="98" width="24" height="8" rx="2" fill="#64748b"/><rect x="456" y="134" width="24" height="8" rx="2" fill="#64748b"/><rect x="456" y="170" width="24" height="8" rx="2" fill="#64748b"/>
+  <rect x="588" y="104" width="136" height="88" rx="8" fill="#1f2937"/>
+  <text x="600" y="132" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">$ ssh</text>
+  <text x="600" y="154" font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="14" fill="#e2e8f0">$ free -h</text>
+  <path d="M576 192 h160 l-10 14 h-140z" fill="#475569"/>
+  <path d="M584 150 H 508" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#gc-s)"/>
+  <text x="546" y="140" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">SSH</text>
+  <text x="656" y="226" font-size="14" fill="#6b7280" text-anchor="middle">laptop admin</text>
+  <rect x="404" y="240" width="148" height="30" rx="10" fill="#dbeafe"/>
+  <text x="478" y="260" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">hemat memori</text>
+  <rect x="562" y="240" width="166" height="30" rx="10" fill="#dbeafe"/>
+  <text x="645" y="260" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">lebih sedikit celah</text>
+</svg>

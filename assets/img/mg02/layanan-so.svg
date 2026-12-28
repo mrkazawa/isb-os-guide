@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Sembilan layanan SO dengan contoh di Sinar Jaya; empat dirasakan langsung pengguna, lima bekerja di belakang layar</title>
+  <rect width="760" height="330" rx="18" fill="#ffffff"/>
+
+  <rect x="150" y="16" width="20" height="20" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="178" y="32" font-size="15" fill="#92400e">dirasakan langsung pengguna</text>
+  <rect x="430" y="16" width="20" height="20" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="458" y="32" font-size="15" fill="#1e40af">di belakang layar</text>
+
+  <g font-size="14">
+    <rect x="20" y="52" width="230" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="36" y="82" font-size="15" font-weight="700" fill="#92400e">Antarmuka pengguna</text>
+    <text x="36" y="112" fill="#92400e">GUI kasir, CLI admin</text>
+
+    <rect x="265" y="52" width="230" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="281" y="82" font-size="15" font-weight="700" fill="#92400e">Menjalankan program</text>
+    <text x="281" y="112" fill="#92400e">systemd menyalakan POS</text>
+
+    <rect x="510" y="52" width="230" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="526" y="82" font-size="15" font-weight="700" fill="#92400e">Operasi I/O</text>
+    <text x="526" y="112" fill="#92400e">cetak struk, pemindai</text>
+
+    <rect x="20" y="144" width="230" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="36" y="174" font-size="15" font-weight="700" fill="#92400e">Sistem berkas</text>
+    <text x="36" y="204" fill="#92400e">simpan transaksi.csv</text>
+
+    <rect x="265" y="144" width="230" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="281" y="174" font-size="15" font-weight="700" fill="#1e40af">Komunikasi</text>
+    <text x="281" y="204" fill="#1e40af">PC kasir ke server</text>
+
+    <rect x="510" y="144" width="230" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="526" y="174" font-size="15" font-weight="700" fill="#1e40af">Deteksi kesalahan</text>
+    <text x="526" y="204" fill="#1e40af">disk hampir rusak dicatat</text>
+
+    <rect x="20" y="236" width="230" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="36" y="266" font-size="15" font-weight="700" fill="#1e40af">Alokasi sumber daya</text>
+    <text x="36" y="296" fill="#1e40af">kasir, laporan berbagi CPU</text>
+
+    <rect x="265" y="236" width="230" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="281" y="266" font-size="15" font-weight="700" fill="#1e40af">Pencatatan (log)</text>
+    <text x="281" y="296" fill="#1e40af">siapa login, pukul berapa</text>
+
+    <rect x="510" y="236" width="230" height="80" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="526" y="266" font-size="15" font-weight="700" fill="#1e40af">Perlindungan</text>
+    <text x="526" y="296" fill="#1e40af">berkas gaji tertutup</text>
+  </g>
+</svg>

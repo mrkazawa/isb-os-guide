@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Pohon proses server Sinar Jaya: systemd menjalankan MariaDB, nginx, cron dan sshd; laporan bisa dijalankan cron atau oleh orang lewat SSH</title>
+  <rect width="760" height="320" rx="18" fill="#ffffff"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="2.5"><path d="M380 70 V92 M100 92 H660 M100 92 V116 M287 92 V116 M473 92 V116 M660 92 V116 M287 166 V206 M473 166 V206 M660 166 V206"/></g>
+  <rect x="290" y="20" width="180" height="52" rx="10" fill="#1e40af"/>
+  <text x="380" y="43" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">systemd</text><text x="380" y="62" font-size="14" fill="#dbeafe" text-anchor="middle">PID 1</text>
+  <g stroke-width="2"><rect x="20" y="116" width="160" height="50" rx="10" fill="#dbeafe" stroke="#2563eb"/><rect x="207" y="116" width="160" height="50" rx="10" fill="#dbeafe" stroke="#2563eb"/><rect x="393" y="116" width="160" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><rect x="580" y="116" width="160" height="50" rx="10" fill="#fce7f3" stroke="#be185d"/>
+  <rect x="207" y="206" width="160" height="50" rx="10" fill="#dbeafe" stroke="#2563eb"/><rect x="393" y="206" width="160" height="50" rx="10" fill="#fef3c7" stroke="#d97706"/><rect x="580" y="206" width="160" height="50" rx="10" fill="#fce7f3" stroke="#be185d"/></g>
+  <g font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle"><text x="100" y="147">mariadbd</text><text x="287" y="147">nginx: master</text><text x="473" y="147">cron</text><text x="660" y="147">sshd, lalu bash</text><text x="287" y="237">nginx: worker</text><text x="473" y="237">backup malam</text><text x="660" y="237">laporan dewi</text></g>
+  <g font-size="15" font-weight="700" text-anchor="middle"><text x="194" y="294" fill="#1e40af">layanan usaha</text><text x="473" y="294" fill="#92400e">jadwal otomatis</text><text x="660" y="294" fill="#9d174d">orang yang login</text></g>
+</svg>

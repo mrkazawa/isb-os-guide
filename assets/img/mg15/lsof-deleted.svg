@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Menghapus log yang masih dibuka proses tidak membebaskan ruang, sedangkan truncate mengosongkan isinya sehingga ruang langsung kembali</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ld" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker>
+  </defs>
+  <!-- left: rm -->
+  <rect x="16" y="14" width="356" height="262" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <text x="194" y="42" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">rm debug.log</text>
+  <rect x="32" y="60" width="140" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="44" y="84" font-size="14" fill="#475569" font-family="'DejaVu Sans Mono', Consolas, monospace">/var/log/app/</text>
+  <text x="44" y="114" font-size="14" fill="#94a3b8" font-family="'DejaVu Sans Mono', Consolas, monospace">debug.log</text>
+  <path d="M44 109 H120" stroke="#e11d48" stroke-width="2" transform="translate(0 -4)"/>
+  <rect x="226" y="60" width="130" height="70" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="291" y="92" font-size="16" font-weight="700" fill="#9f1239" text-anchor="middle">7 GB data</text>
+  <text x="291" y="114" font-size="14" fill="#9f1239" text-anchor="middle">masih di disk</text>
+  <rect x="32" y="160" width="140" height="36" rx="18" fill="#2563eb"/>
+  <text x="102" y="183" font-size="14" fill="#ffffff" text-anchor="middle">pos (PID 1312)</text>
+  <path d="M174 178 C 230 178, 270 170, 286 134" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ld)"/>
+  <text x="228" y="196" font-size="14" fill="#475569">masih membuka</text>
+  <text x="194" y="236" font-size="15" fill="#9f1239" text-anchor="middle">Ruang belum kembali sampai</text>
+  <text x="194" y="258" font-size="15" fill="#9f1239" text-anchor="middle">proses menutup berkasnya</text>
+  <!-- right: truncate -->
+  <rect x="388" y="14" width="356" height="262" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="566" y="42" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle" font-family="'DejaVu Sans Mono', Consolas, monospace">truncate -s 0 debug.log</text>
+  <rect x="404" y="60" width="140" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="416" y="84" font-size="14" fill="#475569" font-family="'DejaVu Sans Mono', Consolas, monospace">/var/log/app/</text>
+  <text x="416" y="114" font-size="14" fill="#1f2937" font-family="'DejaVu Sans Mono', Consolas, monospace">debug.log</text>
+  <path d="M502 109 H 594" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ld)"/>
+  <rect x="598" y="60" width="130" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="663" y="92" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">0 B</text>
+  <text x="663" y="114" font-size="14" fill="#1e40af" text-anchor="middle">isi dikosongkan</text>
+  <rect x="404" y="160" width="140" height="36" rx="18" fill="#2563eb"/>
+  <text x="474" y="183" font-size="14" fill="#ffffff" text-anchor="middle">pos (PID 1312)</text>
+  <path d="M546 178 C 600 178, 640 170, 658 134" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ld)"/>
+  <text x="600" y="196" font-size="14" fill="#475569">tetap menulis</text>
+  <text x="566" y="236" font-size="15" fill="#1e40af" text-anchor="middle">Ruang langsung kembali,</text>
+  <text x="566" y="258" font-size="15" fill="#1e40af" text-anchor="middle">berkas tetap ada dan dipakai</text>
+</svg>

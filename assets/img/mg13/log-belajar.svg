@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Tangga jenjang log belajar pada kriteria Strategi belajar mandiri, dari D sampai A</title>
+  <rect width="760" height="290" rx="18" fill="#ffffff"/>
+  <rect x="20" y="150" width="176" height="122" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="40" y="180" font-size="20" font-weight="700" fill="#9f1239">D</text>
+  <g font-size="14" fill="#9f1239"><text x="40" y="206">tidak ada, atau</text><text x="40" y="226">ditulis sekaligus</text><text x="40" y="246">di akhir</text></g>
+  <rect x="204" y="120" width="176" height="152" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="224" y="150" font-size="20" font-weight="700" fill="#92400e">C</text>
+  <g font-size="14" fill="#92400e"><text x="224" y="176">ada, tetapi tidak</text><text x="224" y="196">berkala atau</text><text x="224" y="216">tanpa verifikasi</text></g>
+  <rect x="388" y="90" width="176" height="182" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="408" y="120" font-size="20" font-weight="700" fill="#1e40af">B</text>
+  <g font-size="14" fill="#1e40af"><text x="408" y="146">berkala</text><text x="408" y="166">jawaban AI diuji</text><text x="408" y="186">refleksi: apa yang</text><text x="408" y="206">akan diubah</text></g>
+  <rect x="572" y="60" width="168" height="212" rx="12" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+  <text x="592" y="90" font-size="20" font-weight="700" fill="#ffffff">A</text>
+  <g font-size="14" fill="#ffffff"><text x="592" y="116">semua syarat B</text><text x="592" y="136">ditambah evaluasi</text><text x="592" y="156">strategi belajar</text></g>
+  <text x="20" y="40" font-size="16" font-weight="700" fill="#1f2937">Log belajar menurut rubrik ALP</text>
+</svg>

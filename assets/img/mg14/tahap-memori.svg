@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Lima tahap ketika memori makin penuh: normal, cache diambil, swap, thrashing, OOM</title>
+  <rect width="760" height="344" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="tm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+  </defs>
+  <!-- stage 1 -->
+  <rect x="20" y="14" width="136" height="290" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="88" cy="38" r="13" fill="#475569"/><text x="88" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="36" y="60" width="52" height="140" rx="6" fill="#ffffff"/>
+  <rect x="36" y="81" width="52" height="63" fill="#dbeafe"/>
+  <rect x="36" y="144" width="52" height="56" fill="#f59e0b"/>
+  <rect x="36" y="60" width="52" height="140" rx="6" fill="none" stroke="#64748b" stroke-width="2"/>
+  <rect x="110" y="140" width="30" height="60" rx="5" fill="#ffffff"/>
+  <rect x="110" y="200" width="30" height="0" fill="#7c3aed"/>
+  <rect x="110" y="140" width="30" height="60" rx="5" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text x="62" y="220" font-size="14" fill="#6b7280" text-anchor="middle">RAM</text>
+  <text x="125" y="220" font-size="14" fill="#6b7280" text-anchor="middle">swap</text>
+  <text x="88" y="246" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Normal</text>
+  <text x="88" y="268" font-size="14" fill="#475569" text-anchor="middle">available</text>
+  <text x="88" y="288" font-size="14" fill="#475569" text-anchor="middle">besar</text>
+  <!-- stage 2 -->
+  <rect x="166" y="14" width="136" height="290" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="234" cy="38" r="13" fill="#475569"/><text x="234" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="182" y="60" width="52" height="140" rx="6" fill="#ffffff"/>
+  <rect x="182" y="67" width="52" height="35" fill="#dbeafe"/>
+  <rect x="182" y="102" width="52" height="98" fill="#f59e0b"/>
+  <rect x="182" y="60" width="52" height="140" rx="6" fill="none" stroke="#64748b" stroke-width="2"/>
+  <rect x="256" y="140" width="30" height="60" rx="5" fill="#ffffff"/>
+  <rect x="256" y="200" width="30" height="0" fill="#7c3aed"/>
+  <rect x="256" y="140" width="30" height="60" rx="5" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text x="208" y="220" font-size="14" fill="#6b7280" text-anchor="middle">RAM</text>
+  <text x="271" y="220" font-size="14" fill="#6b7280" text-anchor="middle">swap</text>
+  <text x="234" y="246" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Cache diambil</text>
+  <text x="234" y="268" font-size="14" fill="#475569" text-anchor="middle">buff/cache</text>
+  <text x="234" y="288" font-size="14" fill="#475569" text-anchor="middle">mengecil</text>
+  <!-- stage 3 -->
+  <rect x="312" y="14" width="136" height="290" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="380" cy="38" r="13" fill="#475569"/><text x="380" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="328" y="60" width="52" height="140" rx="6" fill="#ffffff"/>
+  <rect x="328" y="60" width="52" height="11" fill="#dbeafe"/>
+  <rect x="328" y="71" width="52" height="129" fill="#f59e0b"/>
+  <rect x="328" y="60" width="52" height="140" rx="6" fill="none" stroke="#64748b" stroke-width="2"/>
+  <rect x="402" y="140" width="30" height="60" rx="5" fill="#ffffff"/>
+  <rect x="402" y="176" width="30" height="24" fill="#7c3aed"/>
+  <rect x="402" y="140" width="30" height="60" rx="5" fill="none" stroke="#64748b" stroke-width="2"/>
+  <text x="354" y="220" font-size="14" fill="#6b7280" text-anchor="middle">RAM</text>
+  <text x="417" y="220" font-size="14" fill="#6b7280" text-anchor="middle">swap</text>
+  <text x="380" y="246" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">Swap</text>
+  <text x="380" y="268" font-size="14" fill="#475569" text-anchor="middle">swpd naik,</text>
+  <text x="380" y="288" font-size="14" fill="#475569" text-anchor="middle">si/so sesekali</text>
+  <!-- stage 4 -->
+  <rect x="458" y="14" width="136" height="290" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="526" cy="38" r="13" fill="#475569"/><text x="526" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="474" y="60" width="52" height="140" rx="6" fill="#ffffff"/>
+  <rect x="474" y="60" width="52" height="4" fill="#dbeafe"/>
+  <rect x="474" y="64" width="52" height="136" fill="#f59e0b"/>
+  <rect x="474" y="60" width="52" height="140" rx="6" fill="none" stroke="#d97706" stroke-width="2"/>
+  <rect x="548" y="140" width="30" height="60" rx="5" fill="#ffffff"/>
+  <rect x="548" y="149" width="30" height="51" fill="#7c3aed"/>
+  <rect x="548" y="140" width="30" height="60" rx="5" fill="none" stroke="#d97706" stroke-width="2"/>
+  <text x="500" y="220" font-size="14" fill="#6b7280" text-anchor="middle">RAM</text>
+  <text x="563" y="220" font-size="14" fill="#6b7280" text-anchor="middle">swap</text>
+  <text x="526" y="246" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Thrashing</text>
+  <text x="526" y="268" font-size="14" fill="#475569" text-anchor="middle">si/so tinggi,</text>
+  <text x="526" y="288" font-size="14" fill="#475569" text-anchor="middle">wa naik, lambat</text>
+  <!-- stage 5 -->
+  <rect x="604" y="14" width="136" height="290" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="672" cy="38" r="13" fill="#475569"/><text x="672" y="43" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="620" y="60" width="52" height="140" rx="6" fill="#ffffff"/>
+  <rect x="620" y="60" width="52" height="0" fill="#dbeafe"/>
+  <rect x="620" y="60" width="52" height="140" fill="#f59e0b"/>
+  <rect x="620" y="60" width="52" height="140" rx="6" fill="none" stroke="#e11d48" stroke-width="2"/>
+  <rect x="694" y="140" width="30" height="60" rx="5" fill="#ffffff"/>
+  <rect x="694" y="140" width="30" height="60" fill="#7c3aed"/>
+  <rect x="694" y="140" width="30" height="60" rx="5" fill="none" stroke="#e11d48" stroke-width="2"/>
+  <text x="646" y="220" font-size="14" fill="#6b7280" text-anchor="middle">RAM</text>
+  <text x="709" y="220" font-size="14" fill="#6b7280" text-anchor="middle">swap</text>
+  <text x="672" y="246" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">OOM</text>
+  <text x="672" y="268" font-size="14" fill="#475569" text-anchor="middle">Out of memory:</text>
+  <text x="672" y="288" font-size="14" fill="#475569" text-anchor="middle">Killed process</text>
+  <!-- thrashing arrows -->
+  <path d="M528 160 H 540" stroke="#e11d48" stroke-width="2.5" marker-end="url(#tm)"/>
+  <path d="M542 182 H 530" stroke="#e11d48" stroke-width="2.5" marker-end="url(#tm)"/>
+  <!-- OOM badge -->
+  <circle cx="646" cy="130" r="14" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+  <path d="M640 124 l12 12 M652 124 l-12 12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <g font-size="14" fill="#475569"><rect x="40" y="317" width="16" height="16" rx="3" fill="#f59e0b"/><text x="62" y="330">memori aplikasi</text><rect x="210" y="317" width="16" height="16" rx="3" fill="#dbeafe" stroke="#94a3b8"/><text x="232" y="330">cache disk</text><rect x="350" y="317" width="16" height="16" rx="3" fill="#ffffff" stroke="#94a3b8"/><text x="372" y="330">kosong</text><rect x="460" y="317" width="16" height="16" rx="3" fill="#7c3aed"/><text x="482" y="330">swap terpakai</text></g>
+</svg>

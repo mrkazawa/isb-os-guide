@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Garis waktu 0 sampai 13 milidetik: status proses kasir budi dan proses laporan yang bergantian memakai satu CPU</title>
+  <rect width="760" height="296" rx="18" fill="#ffffff"/>
+  <!-- lane labels -->
+  <text x="20" y="99" font-size="15" font-weight="700" fill="#1e40af">Kasir budi</text>
+  <text x="20" y="179" font-size="15" font-weight="700" fill="#9f1239">Laporan</text>
+  <!-- kasir lane: x = 150 + 44 t -->
+  <rect x="150" y="72" width="176" height="44" rx="6" fill="#dbeafe" stroke="#ffffff" stroke-width="2"/>
+  <rect x="326" y="72" width="44" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <rect x="370" y="72" width="176" height="44" rx="6" fill="#fef3c7" stroke="#ffffff" stroke-width="2"/>
+  <rect x="546" y="72" width="132" height="44" rx="6" fill="#dbeafe" stroke="#ffffff" stroke-width="2"/>
+  <rect x="678" y="72" width="44" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text x="238" y="99" font-size="15" fill="#1e40af" text-anchor="middle">Siap</text>
+  <text x="458" y="99" font-size="15" fill="#92400e" text-anchor="middle">Menunggu disk</text>
+  <text x="612" y="99" font-size="15" fill="#1e40af" text-anchor="middle">Siap</text>
+  <!-- laporan lane -->
+  <rect x="150" y="152" width="176" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <rect x="326" y="152" width="44" height="44" rx="6" fill="#dbeafe" stroke="#ffffff" stroke-width="2"/>
+  <rect x="370" y="152" width="308" height="44" rx="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <rect x="678" y="152" width="44" height="44" rx="6" fill="#dbeafe" stroke="#ffffff" stroke-width="2"/>
+  <text x="238" y="179" font-size="15" fill="#ffffff" text-anchor="middle">Berjalan</text>
+  <text x="524" y="179" font-size="15" fill="#ffffff" text-anchor="middle">Berjalan</text>
+  <!-- context switch markers -->
+  <g fill="#e11d48">
+    <path d="M320 50 h12 l-6 10z"/><path d="M364 50 h12 l-6 10z"/><path d="M672 50 h12 l-6 10z"/><path d="M716 50 h12 l-6 10z"/>
+  </g>
+  <g stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M326 62 V200"/><path d="M370 62 V200"/><path d="M678 62 V200"/><path d="M722 62 V200"/>
+  </g>
+  <!-- axis -->
+  <path d="M150 214 H722" stroke="#cbd5e1" stroke-width="2"/>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="150" y="234">0</text><text x="194" y="234">1</text><text x="238" y="234">2</text><text x="282" y="234">3</text>
+    <text x="326" y="234">4</text><text x="370" y="234">5</text><text x="414" y="234">6</text><text x="458" y="234">7</text>
+    <text x="502" y="234">8</text><text x="546" y="234">9</text><text x="590" y="234">10</text><text x="634" y="234">11</text>
+    <text x="678" y="234">12</text><text x="722" y="234">13</text>
+  </g>
+  <text x="20" y="234" font-size="14" fill="#6b7280">waktu (md)</text>
+  <!-- legend -->
+  <g font-size="14" fill="#475569">
+    <rect x="150" y="258" width="22" height="16" rx="3" fill="#2563eb"/><text x="180" y="271">Berjalan</text>
+    <rect x="268" y="258" width="22" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/><text x="298" y="271">Siap</text>
+    <rect x="356" y="258" width="22" height="16" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/><text x="386" y="271">Menunggu</text>
+    <path d="M490 260 h14 l-7 12z" fill="#e11d48"/><text x="512" y="271">pergantian konteks</text>
+  </g>
+</svg>

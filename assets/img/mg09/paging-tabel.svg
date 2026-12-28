@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Page table proses POS: page 0 ke frame 5, page 1 ke frame 2, page 2 ke frame 7, page 3 di swap, page 4 ke frame 0</title>
+  <rect width="760" height="420" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="ptA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#d97706"/></marker>
+    <marker id="ptR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+    <marker id="ptS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <!-- headers -->
+  <text x="90" y="50" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">Page POS</text>
+  <text x="300" y="50" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">Page table</text>
+  <text x="635" y="50" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">RAM (frame)</text>
+  <!-- pages -->
+  <rect x="30" y="70" width="120" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="90" y="94" font-size="15" fill="#92400e" text-anchor="middle">page 0</text>
+  <rect x="30" y="116" width="120" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="90" y="140" font-size="15" fill="#92400e" text-anchor="middle">page 1</text>
+  <rect x="30" y="162" width="120" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="90" y="186" font-size="15" fill="#92400e" text-anchor="middle">page 2</text>
+  <rect x="30" y="208" width="120" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="90" y="232" font-size="15" fill="#92400e" text-anchor="middle">page 3</text>
+  <rect x="30" y="254" width="120" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="90" y="278" font-size="15" fill="#92400e" text-anchor="middle">page 4</text>
+  <!-- page table rows -->
+  <rect x="210" y="70" width="180" height="38" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="226" y="94" font-size="15" fill="#1e40af">page 0</text><text x="374" y="94" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">frame 5</text>
+  <rect x="210" y="116" width="180" height="38" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="226" y="140" font-size="15" fill="#1e40af">page 1</text><text x="374" y="140" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">frame 2</text>
+  <rect x="210" y="162" width="180" height="38" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="226" y="186" font-size="15" fill="#1e40af">page 2</text><text x="374" y="186" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">frame 7</text>
+  <rect x="210" y="208" width="180" height="38" rx="9" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/><text x="226" y="232" font-size="15" fill="#9f1239">page 3</text><text x="374" y="232" font-size="15" font-weight="700" fill="#9f1239" text-anchor="end">swap</text>
+  <rect x="210" y="254" width="180" height="38" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="226" y="278" font-size="15" fill="#1e40af">page 4</text><text x="374" y="278" font-size="15" font-weight="700" fill="#1e40af" text-anchor="end">frame 0</text>
+  <path d="M152 89 H206 M152 135 H206 M152 181 H206 M152 227 H206 M152 273 H206" stroke="#64748b" stroke-width="1.5" marker-end="url(#ptS)"/>
+  <!-- RAM frames -->
+  <rect x="560" y="66" width="150" height="28" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="635" y="85" font-size="14" fill="#92400e" text-anchor="middle">frame 0 · page 4</text>
+  <rect x="560" y="98" width="150" height="28" rx="7" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/><text x="635" y="117" font-size="14" fill="#6b7280" text-anchor="middle">frame 1</text>
+  <rect x="560" y="130" width="150" height="28" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="635" y="149" font-size="14" fill="#92400e" text-anchor="middle">frame 2 · page 1</text>
+  <rect x="560" y="162" width="150" height="28" rx="7" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/><text x="635" y="181" font-size="14" fill="#6b7280" text-anchor="middle">frame 3</text>
+  <rect x="560" y="194" width="150" height="28" rx="7" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/><text x="635" y="213" font-size="14" fill="#6b7280" text-anchor="middle">frame 4</text>
+  <rect x="560" y="226" width="150" height="28" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="635" y="245" font-size="14" fill="#92400e" text-anchor="middle">frame 5 · page 0</text>
+  <rect x="560" y="258" width="150" height="28" rx="7" fill="#e8edf4" stroke="#cbd5e1" stroke-width="1.5"/><text x="635" y="277" font-size="14" fill="#6b7280" text-anchor="middle">frame 6</text>
+  <rect x="560" y="290" width="150" height="28" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="635" y="309" font-size="14" fill="#92400e" text-anchor="middle">frame 7 · page 2</text>
+  <!-- swap disk -->
+  <path d="M570 346 v34 a65 10 0 0 0 130 0 v-34" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <ellipse cx="635" cy="346" rx="65" ry="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="635" y="378" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">swap · page 3</text>
+  <!-- mapping arrows -->
+  <path d="M390 89 C 470 89, 480 240, 556 240" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#ptA)"/>
+  <path d="M390 135 C 470 135, 480 144, 556 144" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#ptA)"/>
+  <path d="M390 181 C 470 181, 480 304, 556 304" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#ptA)"/>
+  <path d="M390 273 C 470 273, 480 80, 556 80" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#ptA)"/>
+  <path d="M390 227 C 460 227, 470 362, 564 362" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ptR)"/>
+  <text x="30" y="350" font-size="15" fill="#1f2937">1 page = 1 frame = 4096 byte</text>
+  <text x="30" y="376" font-size="14" fill="#6b7280">Page boleh tersebar di RAM;</text>
+  <text x="30" y="396" font-size="14" fill="#6b7280">page table mencatat letaknya.</text>
+</svg>

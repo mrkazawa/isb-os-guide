@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat unsur rekomendasi kuat dengan contoh lemah dan kuat dari R1: data, trade-off, dampak, dan batas</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <g fill="#f1f5f9">
+    <rect x="16" y="16" width="172" height="268" rx="14"/>
+    <rect x="200" y="16" width="172" height="268" rx="14"/>
+    <rect x="384" y="16" width="172" height="268" rx="14"/>
+    <rect x="568" y="16" width="172" height="268" rx="14"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <text x="102" y="48">Data</text><text x="286" y="48">Trade-off</text><text x="470" y="48">Dampak</text><text x="654" y="48">Batas</text>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="102" y="72">Apa buktinya?</text><text x="286" y="72">Apa harganya?</text><text x="470" y="72">Siapa merasakan?</text><text x="654" y="72">Kapan tidak berlaku?</text>
+  </g>
+  <!-- weak -->
+  <g fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5">
+    <rect x="28" y="88" width="148" height="80" rx="10"/>
+    <rect x="212" y="88" width="148" height="80" rx="10"/>
+    <rect x="396" y="88" width="148" height="80" rx="10"/>
+    <rect x="580" y="88" width="148" height="80" rx="10"/>
+  </g>
+  <g font-size="14" fill="#9f1239">
+    <text x="40" y="110" font-weight="700">lemah</text><text x="224" y="110" font-weight="700">lemah</text><text x="408" y="110" font-weight="700">lemah</text><text x="592" y="110" font-weight="700">lemah</text>
+    <text x="40" y="134">"Kasir jadi</text><text x="40" y="154">lebih cepat"</text>
+    <text x="224" y="134">tidak disebut</text>
+    <text x="408" y="134">istilah teknis</text>
+    <text x="592" y="134">tidak ada</text>
+  </g>
+  <!-- strong -->
+  <g fill="#dbeafe" stroke="#2563eb" stroke-width="1.5">
+    <rect x="28" y="180" width="148" height="92" rx="10"/>
+    <rect x="212" y="180" width="148" height="92" rx="10"/>
+    <rect x="396" y="180" width="148" height="92" rx="10"/>
+    <rect x="580" y="180" width="148" height="92" rx="10"/>
+  </g>
+  <g font-size="14" fill="#1e40af">
+    <text x="40" y="202" font-weight="700">kuat</text><text x="224" y="202" font-weight="700">kuat</text><text x="408" y="202" font-weight="700">kuat</text><text x="592" y="202" font-weight="700">kuat</text>
+    <text x="40" y="226">respons kasir</text><text x="40" y="246">5,3 → 0,3</text>
+    <text x="224" y="226">laporan diterima</text><text x="224" y="246">21.30, bukan</text><text x="224" y="266">17.30</text>
+    <text x="408" y="226">pelanggan sore</text><text x="408" y="246">tidak antre lebih</text><text x="408" y="266">lama</text>
+    <text x="592" y="226">tidak berlaku</text><text x="592" y="246">pada hari tutup</text><text x="592" y="266">buku</text>
+  </g>
+</svg>

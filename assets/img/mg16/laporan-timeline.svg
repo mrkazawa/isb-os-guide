@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Garis waktu insiden memori Sinar Jaya pada contoh laporan, dari dua kejadian OOM sampai data sesudah</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+  <!-- phases -->
+  <rect x="30" y="30" width="196" height="30" rx="8" fill="#ffe4e6"/>
+  <text x="128" y="51" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">insiden berlangsung</text>
+  <rect x="236" y="30" width="196" height="30" rx="8" fill="#dbeafe"/>
+  <text x="334" y="51" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">ukur dan tindak</text>
+  <rect x="442" y="30" width="288" height="30" rx="8" fill="#ede9fe"/>
+  <text x="586" y="51" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">uji pencegahan dan verifikasi</text>
+  <!-- axis -->
+  <path d="M30 150 H730" stroke="#cbd5e1" stroke-width="4"/>
+  <!-- events: x positions -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <circle cx="60" cy="150" r="9" fill="#e11d48"/><text x="60" y="126" fill="#9f1239">12.41</text>
+    <circle cx="150" cy="150" r="9" fill="#e11d48"/><text x="150" y="126" fill="#9f1239">13.15</text>
+    <circle cx="210" cy="150" r="9" fill="#64748b"/><text x="210" y="190" fill="#475569">13.20</text>
+    <circle cx="270" cy="150" r="9" fill="#2563eb"/><text x="270" y="126" fill="#1e40af">13.24</text>
+    <circle cx="350" cy="150" r="9" fill="#d97706"/><text x="350" y="190" fill="#92400e">13.26</text>
+    <circle cx="420" cy="150" r="9" fill="#d97706"/><text x="420" y="126" fill="#92400e">13.27</text>
+    <circle cx="560" cy="150" r="9" fill="#7c3aed"/><text x="560" y="190" fill="#5b21b6">13.38</text>
+    <circle cx="680" cy="150" r="9" fill="#2563eb"/><text x="680" y="126" fill="#1e40af">13.40</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="60" y="88" fill="#9f1239">OOM:</text><text x="60" y="106" fill="#9f1239">kasir mati</text>
+    <text x="150" y="88" fill="#9f1239">OOM:</text><text x="150" y="106" fill="#9f1239">kasir mati</text>
+    <text x="210" y="210" fill="#475569">keluhan</text><text x="210" y="228" fill="#475569">Ani</text>
+    <text x="270" y="88" fill="#1e40af">data</text><text x="270" y="106" fill="#1e40af">sebelum</text>
+    <text x="350" y="210" fill="#92400e">restart</text><text x="350" y="228" fill="#92400e">sinkron-stok</text>
+    <text x="420" y="88" fill="#92400e">MemoryMax</text><text x="420" y="106" fill="#92400e">=512M</text>
+    <text x="560" y="210" fill="#5b21b6">OOM di cgroup:</text><text x="560" y="228" fill="#5b21b6">sinkron-stok</text>
+    <text x="680" y="88" fill="#1e40af">data</text><text x="680" y="106" fill="#1e40af">sesudah</text>
+  </g>
+  <rect x="30" y="254" width="700" height="34" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="276" font-size="14" fill="#475569" text-anchor="middle">Data sebelum dan sesudah memakai perintah yang sama: free -m dan vmstat 1 5</text>
+</svg>

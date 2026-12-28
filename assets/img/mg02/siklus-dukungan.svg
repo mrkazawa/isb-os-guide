@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Garis waktu siklus dukungan: Ubuntu 24.04 LTS, Windows Server 2025, RHEL 9 dan Windows 10 yang sudah berakhir Oktober 2025</title>
+  <rect width="760" height="300" rx="18" fill="#ffffff"/>
+
+  <!-- legend -->
+  <rect x="180" y="18" width="22" height="16" rx="4" fill="#2563eb"/>
+  <text x="210" y="31" font-size="14" fill="#1f2937">dukungan utama</text>
+  <rect x="350" y="18" width="22" height="16" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="380" y="31" font-size="14" fill="#1f2937">perpanjangan</text>
+  <rect x="500" y="18" width="22" height="16" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="530" y="31" font-size="14" fill="#1f2937">sudah berakhir</text>
+
+  <!-- grid -->
+  <g stroke="#e8edf4" stroke-width="1.5">
+    <path d="M180 50 V 246 M259 50 V 246 M337 50 V 246 M416 50 V 246 M494 50 V 246 M573 50 V 246 M652 50 V 246 M730 50 V 246"/>
+  </g>
+  <path d="M180 246 H 730" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M374 46 V 246" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <g font-size="14" fill="#6b7280" text-anchor="middle">
+    <text x="180" y="268">2022</text><text x="259" y="268">2024</text><text x="337" y="268">2026</text><text x="416" y="268">2028</text>
+    <text x="494" y="268">2030</text><text x="573" y="268">2032</text><text x="652" y="268">2034</text><text x="730" y="268">2036</text>
+  </g>
+
+  <!-- rows -->
+  <g font-size="14" font-weight="700" fill="#1f2937">
+    <text x="20" y="80">Ubuntu 24.04 LTS</text>
+    <text x="20" y="126">Windows Server</text>
+    <text x="20" y="144" font-weight="400" fill="#475569">2025</text>
+    <text x="20" y="180">RHEL 9</text>
+    <text x="20" y="226">Windows 10</text>
+  </g>
+  <rect x="270" y="62" width="196" height="26" rx="6" fill="#2563eb"/>
+  <text x="368" y="80" font-size="14" fill="#ffffff" text-anchor="middle">standar 5 tahun</text>
+  <rect x="466" y="62" width="197" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="564" y="80" font-size="14" fill="#1e40af" text-anchor="middle">Ubuntu Pro</text>
+
+  <rect x="291" y="112" width="197" height="26" rx="6" fill="#2563eb"/>
+  <text x="390" y="130" font-size="14" fill="#ffffff" text-anchor="middle">utama</text>
+  <rect x="488" y="112" width="197" height="26" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="586" y="130" font-size="14" fill="#1e40af" text-anchor="middle">diperpanjang</text>
+
+  <rect x="195" y="162" width="392" height="26" rx="6" fill="#2563eb"/>
+  <text x="391" y="180" font-size="14" fill="#ffffff" text-anchor="middle">sekitar 10 tahun</text>
+
+  <rect x="180" y="208" width="148" height="26" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <path d="M328 200 V 242" stroke="#e11d48" stroke-width="2.5"/>
+  <text x="254" y="226" font-size="14" font-weight="700" fill="#9f1239" text-anchor="middle">EOL 14 Okt 2025</text>
+
+  <!-- now marker -->
+  <rect x="319" y="276" width="110" height="20" rx="6" fill="#fef3c7"/>
+  <text x="374" y="291" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">akhir 2026</text>
+</svg>

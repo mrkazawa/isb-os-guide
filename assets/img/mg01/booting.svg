@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Enam langkah booting server Linux: firmware UEFI, GRUB, kernel, systemd, layanan bisnis, login</title>
+  <rect width="760" height="310" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="bt-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker>
+  </defs>
+
+  <!-- row 1 -->
+  <rect x="20" y="20" width="220" height="112" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="46" cy="48" r="14" fill="#7c3aed"/><text x="46" y="53" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="68" y="54" font-size="16" font-weight="700" fill="#5b21b6">Firmware UEFI</text>
+  <text x="38" y="88" font-size="14" fill="#5b21b6">cek perangkat keras,</text>
+  <text x="38" y="110" font-size="14" fill="#5b21b6">cari disk boot</text>
+
+  <rect x="270" y="20" width="220" height="112" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="296" cy="48" r="14" fill="#475569"/><text x="296" y="53" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="318" y="54" font-size="16" font-weight="700" fill="#1f2937">GRUB</text>
+  <text x="288" y="88" font-size="14" fill="#475569">muat kernel dan</text>
+  <text x="288" y="110" font-size="14" fill="#475569">initramfs ke memori</text>
+
+  <rect x="520" y="20" width="220" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="546" cy="48" r="14" fill="#2563eb"/><text x="546" y="53" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="568" y="54" font-size="16" font-weight="700" fill="#1e40af">Kernel Linux</text>
+  <text x="538" y="88" font-size="14" fill="#1e40af">kenali perangkat,</text>
+  <text x="538" y="110" font-size="14" fill="#1e40af">pasang disk utama</text>
+
+  <path d="M242 76 H 266" stroke="#64748b" stroke-width="2.5" marker-end="url(#bt-a)"/>
+  <path d="M492 76 H 516" stroke="#64748b" stroke-width="2.5" marker-end="url(#bt-a)"/>
+  <path d="M630 134 V 152 H 130 V 168" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#bt-a)"/>
+
+  <!-- row 2 -->
+  <rect x="20" y="172" width="220" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="46" cy="200" r="14" fill="#2563eb"/><text x="46" y="205" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="68" y="206" font-size="16" font-weight="700" fill="#1e40af">systemd</text>
+  <text x="38" y="240" font-size="14" fill="#1e40af">proses pertama,</text>
+  <text x="38" y="262" font-size="14" fill="#1e40af">nyalakan layanan</text>
+
+  <rect x="270" y="172" width="220" height="112" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="296" cy="200" r="14" fill="#d97706"/><text x="296" y="205" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="318" y="206" font-size="16" font-weight="700" fill="#92400e">Layanan bisnis</text>
+  <text x="288" y="240" font-size="14" fill="#92400e">sshd, mariadb, pos,</text>
+  <text x="288" y="262" font-size="14" fill="#92400e">nginx siap melayani</text>
+
+  <rect x="520" y="172" width="220" height="112" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="546" cy="200" r="14" fill="#d97706"/><text x="546" y="205" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="568" y="206" font-size="16" font-weight="700" fill="#92400e">Login</text>
+  <text x="538" y="240" font-size="14" fill="#92400e">admin lewat SSH,</text>
+  <text x="538" y="262" font-size="14" fill="#92400e">kasir memakai POS</text>
+
+  <path d="M242 228 H 266" stroke="#64748b" stroke-width="2.5" marker-end="url(#bt-a)"/>
+  <path d="M492 228 H 516" stroke="#64748b" stroke-width="2.5" marker-end="url(#bt-a)"/>
+</svg>

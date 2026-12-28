@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Empat syarat Coffman pada transaksi T1 dan T2: saling eksklusif, memegang sambil menunggu, tidak bisa direbut, menunggu melingkar</title>
+  <rect width="760" height="256" rx="18" fill="#ffffff"/>
+  <defs>
+    <marker id="cf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#e11d48"/></marker>
+    <g id="cf-lock"><path d="M-10 0 v-10 a10 10 0 0 1 20 0 v10" fill="none" stroke="#2563eb" stroke-width="4"/><rect x="-15" y="-2" width="30" height="24" rx="4" fill="#2563eb"/></g>
+    <g id="cf-key"><circle cx="0" cy="0" r="9" fill="none" stroke="#d97706" stroke-width="4"/><rect x="8" y="-3" width="30" height="6" rx="2" fill="#d97706"/><rect x="28" y="3" width="5" height="8" fill="#d97706"/></g>
+  </defs>
+  <g fill="#f1f5f9">
+    <rect x="16" y="16" width="172" height="192" rx="14"/>
+    <rect x="200" y="16" width="172" height="192" rx="14"/>
+    <rect x="384" y="16" width="172" height="192" rx="14"/>
+    <rect x="568" y="16" width="172" height="192" rx="14"/>
+  </g>
+  <!-- icons -->
+  <use href="#cf-lock" x="102" y="72"/>
+  <use href="#cf-key" x="252" y="76"/>
+  <path d="M308 60 h20 l-10 14 l10 14 h-20 l10 -14z" fill="#f59e0b"/>
+  <use href="#cf-lock" x="470" y="72"/>
+  <path d="M528 82 H498" stroke="#e11d48" stroke-width="2.5" fill="none" marker-end="url(#cf-a)"/>
+  <path d="M510 64 l14 14 M524 64 l-14 14" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M630 60 a26 26 0 0 1 46 10" stroke="#e11d48" stroke-width="3" fill="none" marker-end="url(#cf-a)"/>
+  <path d="M678 96 a26 26 0 0 1 -46 -10" stroke="#e11d48" stroke-width="3" fill="none" marker-end="url(#cf-a)"/>
+  <!-- names -->
+  <g font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">
+    <text x="102" y="134">Saling</text><text x="102" y="154">eksklusif</text>
+    <text x="286" y="134">Memegang sambil</text><text x="286" y="154">menunggu</text>
+    <text x="470" y="134">Tidak bisa</text><text x="470" y="154">direbut</text>
+    <text x="654" y="134">Menunggu</text><text x="654" y="154">melingkar</text>
+  </g>
+  <g font-size="14" fill="#475569" text-anchor="middle">
+    <text x="102" y="180">satu kunci,</text><text x="102" y="198">satu pemegang</text>
+    <text x="286" y="180">T1 pegang Stok,</text><text x="286" y="198">minta Pesanan</text>
+    <text x="470" y="180">kunci tidak bisa</text><text x="470" y="198">diambil paksa</text>
+    <text x="654" y="180">T1 tunggu T2,</text><text x="654" y="198">T2 tunggu T1</text>
+  </g>
+  <text x="380" y="238" font-size="15" fill="#9f1239" text-anchor="middle">Deadlock butuh keempatnya sekaligus; patahkan satu, deadlock tidak terjadi.</text>
+</svg>

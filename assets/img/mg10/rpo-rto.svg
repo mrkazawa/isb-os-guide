@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <title>Garis waktu RPO dan RTO: backup terakhir pukul 23.00, server rusak pukul 15.00 sehingga data 16 jam hilang, lalu layanan berhenti sampai pulih</title>
+  <rect width="760" height="270" rx="18" fill="#ffffff"/>
+  <!-- spans -->
+  <rect x="90" y="70" width="400" height="40" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="290" y="96" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">data 16 jam terakhir hilang</text>
+  <rect x="490" y="70" width="200" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="590" y="96" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">layanan berhenti</text>
+  <!-- axis -->
+  <path d="M40 150 H 730" stroke="#1f2937" stroke-width="2.5"/>
+  <circle cx="90" cy="150" r="10" fill="#2563eb"/>
+  <path d="M480 140 l20 20 M500 140 l-20 20" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="690" cy="150" r="10" fill="#0d9488"/>
+  <path d="M90 112 V 138 M490 112 V 138 M690 112 V 138" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="90" y="182" font-size="15" font-weight="700" fill="#1e40af" text-anchor="middle">Rab 23.00</text>
+  <text x="90" y="202" font-size="14" fill="#475569" text-anchor="middle">backup terakhir</text>
+  <text x="490" y="182" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">Kam 15.00</text>
+  <text x="490" y="202" font-size="14" fill="#475569" text-anchor="middle">server rusak</text>
+  <text x="690" y="182" font-size="15" font-weight="700" fill="#115e59" text-anchor="middle">pulih</text>
+  <text x="690" y="202" font-size="14" fill="#475569" text-anchor="middle">layanan jalan</text>
+  <!-- questions -->
+  <text x="260" y="44" font-size="15" font-weight="700" fill="#9f1239" text-anchor="middle">RPO: berapa lama data boleh hilang?</text>
+  <text x="595" y="44" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">RTO: berapa lama boleh berhenti?</text>
+  <text x="290" y="246" font-size="14" fill="#475569" text-anchor="middle">menentukan jadwal backup</text>
+  <text x="600" y="246" font-size="14" fill="#475569" text-anchor="middle">menentukan kecepatan pulih</text>
+</svg>
